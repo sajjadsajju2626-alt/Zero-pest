@@ -11,11 +11,11 @@
   <meta name="theme-color" content="#143326" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manjari:wght@400;700&family=Noto+Serif+Malayalam:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manjari:wght@400;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif+Malayalam:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --font-display: "Cormorant Garamond", "Noto Serif Malayalam", Georgia, serif;
-      --font-sans: "Plus Jakarta Sans", "Manjari", system-ui, -apple-system, sans-serif;
+      --font-sans: "Plus Jakarta Sans", "Manjari", "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Kannada", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
 
       --zp-bg: #FAF8F4;
       --zp-surface: #FFFFFF;
@@ -330,6 +330,190 @@
       font-family: "Noto Serif Malayalam", "Cormorant Garamond", Georgia, serif;
       line-height: 1.4;
     }
+    html[lang="hi"] body, html[lang="hi"] .hero-title, html[lang="hi"] .section-title, html[lang="hi"] .card-title, html[lang="hi"] .font-display {
+      font-family: "Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif;
+    }
+    html[lang="hi"] .hero-title { font-weight: 600; line-height: 1.32; font-size: clamp(2.05rem, 3.6vw, 3.2rem); }
+    html[lang="ta"] body, html[lang="ta"] .hero-title, html[lang="ta"] .section-title, html[lang="ta"] .card-title, html[lang="ta"] .font-display {
+      font-family: "Noto Sans Tamil", "Plus Jakarta Sans", sans-serif;
+    }
+    html[lang="ta"] .hero-title { font-weight: 600; line-height: 1.38; font-size: clamp(1.85rem, 3.2vw, 2.85rem); }
+    html[lang="kn"] body, html[lang="kn"] .hero-title, html[lang="kn"] .section-title, html[lang="kn"] .card-title, html[lang="kn"] .font-display {
+      font-family: "Noto Sans Kannada", "Plus Jakarta Sans", sans-serif;
+    }
+    html[lang="kn"] .hero-title { font-weight: 600; line-height: 1.38; font-size: clamp(1.95rem, 3.4vw, 3rem); }
+    html[lang="ur"] body, html[lang="ur"] .hero-title, html[lang="ur"] .section-title, html[lang="ur"] .card-title, html[lang="ur"] .font-display {
+      font-family: "Noto Sans Arabic", "Plus Jakarta Sans", sans-serif;
+    }
+    html[lang="ur"] .hero-title { font-weight: 600; line-height: 1.52; font-size: clamp(2rem, 3.6vw, 3.15rem); }
+    html[lang="hi"] .brand-wordmark,
+    html[lang="ta"] .brand-wordmark,
+    html[lang="kn"] .brand-wordmark,
+    html[lang="ur"] .brand-wordmark,
+    html[lang="ml"] .brand-wordmark {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      direction: ltr;
+    }
+    /* RTL Mirroring for Urdu */
+    [dir="rtl"] .offer-banner-close { right: auto; left: 12px; }
+    [dir="rtl"] .wa-float { right: auto; left: 22px; }
+    [dir="rtl"] .drawer { border-left: none; border-right: 1px solid var(--zp-border); }
+    [dir="rtl"] table.zp-table { text-align: right; }
+    [dir="rtl"] table.zp-table th, [dir="rtl"] table.zp-table td { padding: 12px 0 12px 12px; }
+    [dir="rtl"] .brand-link { justify-self: start; }
+    [dir="rtl"] .header-actions { justify-self: end; }
+    /* Full-Screen Luxury Language Welcome Selector */
+    .lang-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: var(--zp-bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 20px;
+      overflow-y: auto;
+      opacity: 1;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+    .lang-screen::before, .lang-screen::after {
+      content: "";
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--zp-primary) 0%, var(--zp-accent) 50%, var(--zp-primary) 100%);
+      pointer-events: none;
+    }
+    .lang-screen::before { top: 0; }
+    .lang-screen::after { bottom: 0; }
+    .lang-screen.lang-leaving { opacity: 0; transform: scale(1.015); pointer-events: none; }
+    .lang-shell {
+      width: 100%;
+      max-width: 780px;
+      margin: auto;
+      text-align: center;
+      padding: 20px 0;
+      position: relative;
+    }
+    .lang-close-btn {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--zp-border);
+      background: var(--zp-surface);
+      color: var(--zp-primary);
+      font-size: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 125;
+    }
+    [dir="rtl"] .lang-close-btn { right: auto; left: 20px; }
+    .lang-close-btn:hover { background: var(--zp-surface-muted); }
+    .lang-logo {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: var(--zp-primary);
+      margin: 0;
+      line-height: 1;
+      direction: ltr;
+    }
+    .lang-divider {
+      width: 64px;
+      height: 1px;
+      background: var(--zp-accent);
+      margin: 18px auto 16px;
+    }
+    .lang-subtitle {
+      font-size: 13.5px;
+      color: var(--zp-ink-muted);
+      margin: 0 0 34px;
+      letter-spacing: 0.04em;
+    }
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    @media (min-width: 640px) {
+      .lang-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    }
+    .lang-card {
+      background: var(--zp-surface);
+      border: 1px solid var(--zp-border);
+      padding: 26px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 122px;
+      position: relative;
+      transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .lang-card::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid transparent;
+      pointer-events: none;
+      transition: border-color 0.18s ease;
+    }
+    .lang-card:hover {
+      border-color: var(--zp-primary);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(20, 51, 38, 0.09);
+    }
+    .lang-card:hover::after { border-color: rgba(182, 147, 82, 0.45); }
+    .lang-card.selected {
+      border-color: var(--zp-primary);
+      background: color-mix(in srgb, var(--zp-accent-soft) 55%, var(--zp-surface));
+    }
+    .lang-card.selected::after { border-color: var(--zp-accent); }
+    .lang-native {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--zp-primary);
+      line-height: 1.45;
+    }
+    .lang-en {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--zp-ink-muted);
+    }
+    .lang-foot {
+      margin-top: 28px;
+      font-size: 11.5px;
+      color: var(--zp-ink-muted);
+      letter-spacing: 0.05em;
+      direction: ltr;
+    }
+    .lang-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 11px;
+      height: 36px;
+      border: 1px solid var(--zp-border);
+      background: var(--zp-surface);
+      color: var(--zp-primary);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .lang-nav-btn:hover { background: var(--zp-surface-muted); border-color: var(--zp-primary); }
     .hero-sub {
       font-size: 15px;
       color: var(--zp-ink-muted);
@@ -691,25 +875,121 @@
         bulk_stock: STUDIO_COMBO_PHOTO
       };
 
+      const LANGUAGES = [
+        { code: "ml", native: "മലയാളം", english: "Malayalam", dir: "ltr", font: "'Noto Serif Malayalam', Georgia, serif" },
+        { code: "en", native: "English", english: "English", dir: "ltr", font: "'Cormorant Garamond', Georgia, serif" },
+        { code: "hi", native: "हिन्दी", english: "Hindi", dir: "ltr", font: "'Noto Sans Devanagari', sans-serif" },
+        { code: "ta", native: "தமிழ்", english: "Tamil", dir: "ltr", font: "'Noto Sans Tamil', sans-serif" },
+        { code: "kn", native: "ಕನ್ನಡ", english: "Kannada", dir: "ltr", font: "'Noto Sans Kannada', sans-serif" },
+        { code: "ur", native: "اردو", english: "Urdu", dir: "rtl", font: "'Noto Sans Arabic', sans-serif" }
+      ];
+
       const TRUST_BADGES = [
-        { en: "Lab Tested", ml: "ലാബ് പരിശോധിച്ചത്" },
-        { en: "100% Allergen Free", ml: "100% അലർജി വിമുക്തം" },
-        { en: "Ready to Use", ml: "നേരിട്ട് ഉപയോഗിക്കാം" },
-        { en: "Fast Acting Formula", ml: "വേഗത്തിലുള്ള ഫലം" },
-        { en: "100% Satisfaction Guaranteed", ml: "100% സംതൃപ്തി ഉറപ്പ്" },
-        { en: "Made in India", ml: "മെയ്ഡ് ഇൻ ഇന്ത്യ" },
-        { en: "Best Before 24 Months", ml: "24 മാസം കാലാവധി" }
+        { en: "Lab Tested", ml: "ലാബ് പരിശോധിച്ചത്", hi: "लैब परीक्षित", ta: "ஆய்வக சோதனை", kn: "ಲ್ಯಾಬ್ ಪರೀಕ್ಷಿತ", ur: "لیب ٹیسٹ شدہ" },
+        { en: "100% Allergen Free", ml: "100% അലർജി വിമുക്തം", hi: "100% एलर्जी मुक्त", ta: "100% ஒவ்வாமை இல்லாதது", kn: "100% ಅಲರ್ಜಿ ಮುಕ್ತ", ur: "100% الرجی فری" },
+        { en: "Ready to Use", ml: "നേരിട്ട് ഉപയോഗിക്കാം", hi: "सीधे उपयोग करें", ta: "நேரடியாகப் பயன்படுத்தலாம்", kn: "ನೇರವಾಗಿ ಬಳಸಿ", ur: "استعمال کے لیے تیار" },
+        { en: "Fast Acting Formula", ml: "വേഗത്തിലുള്ള ഫലം", hi: "तेज़ असर वाला फ़ॉर्मूला", ta: "விரைவான பலன்", kn: "ವೇಗವಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುವುದು", ur: "تیز اثر فارمولا" },
+        { en: "100% Satisfaction Guaranteed", ml: "100% സംതൃപ്തി ഉറപ്പ്", hi: "100% संतुष्टि की गारंटी", ta: "100% திருப்தி உத்தரவாதம்", kn: "100% ತೃಪ್ತಿ ಖಾತರಿ", ur: "100% اطمینان کی ضمانت" },
+        { en: "Made in India", ml: "മെയ്ഡ് ഇൻ ഇന്ത്യ", hi: "मेड इन इंडिया", ta: "இந்தியாவில் தயாரிக்கப்பட்டது", kn: "ಭಾರತದಲ್ಲಿ ತಯಾರಿಸಲ್ಪಟ್ಟಿದೆ", ur: "میڈ ان انڈیا" },
+        { en: "Best Before 24 Months", ml: "24 മാസം കാലാവധി", hi: "24 महीने की वैधता", ta: "24 மாத காலாவதி", kn: "24 ತಿಂಗಳುಗಳ ಅವಧಿ", ur: "24 ماہ تک مؤثر" }
       ];
 
       // Strictly NO Onam, Vishu, Christmas, or non-Islamic religious festival themes
       const SEASONAL_THEMES = [
-        { id: "classic", labelEn: "Default Classic", descEn: "Year-round luxury ivory, herbal green & antique gold", bannerEn: "Direct WhatsApp Ordering across Kerala · Lab-Tested Botanical Protection", bannerMl: "കേരളത്തിലുടനീളം വാട്ട്‌സ്ആപ്പ് ഓർഡർ സൗകര്യം · ലാബ് പരിശോധിച്ച പ്രകൃതിദത്ത സംരക്ഷണം", c1: "#143326", c2: "#B69352" },
-        { id: "ramadan_eid", labelEn: "Ramadan & Eid", descEn: "Ramadan Kareem / Eid Mubarak greetings & festive combo offers", bannerEn: "Ramadan Kareem & Eid Mubarak · Special 4-in-1 Home Protection Combo Offers", bannerMl: "റമദാൻ കരീം & ഈദ് മുബാറക് · പ്രത്യേക 4-ഇൻ-1 ഹോം പ്രൊട്ടക്ഷൻ കോംബോ ഓഫറുകൾ", c1: "#0F382E", c2: "#C59B3F" },
-        { id: "kerala_piravi", labelEn: "Kerala Piravi", descEn: "Natural Kerala celebration & regional home-care specials", bannerEn: "Kerala Piravi Greetings · Celebrate Pure, Allergen-Free Kerala Homes", bannerMl: "കേരളപ്പിറവി ആശംസകൾ · ശുദ്ധവും അലർജി വിമുക്തവുമായ കേരളീയ ഭവനങ്ങൾക്കായി", c1: "#18422C", c2: "#C29635" },
-        { id: "monsoon", labelEn: "Monsoon Protection", descEn: "Rainy season pest-control care for ants, flies & termites", bannerEn: "Monsoon Home Shield · Fast-Acting Botanical Protection Against Rainy Season Pests", bannerMl: "മഴക്കാല സുരക്ഷ · ഈച്ച, ഉറുമ്പ്, ചിതൽ എന്നിവയിൽ നിന്ന് വേഗത്തിലുള്ള സംരക്ഷണം", c1: "#1A3A3A", c2: "#6A8B82" },
-        { id: "mega_sale", labelEn: "Mega Sale / Flash Offer", descEn: "Pure seasonal discount banners with zero religious greetings", bannerEn: "Seasonal Flash Offer · Save on 200 ml Packs & 4-in-1 Home Protection Combos", bannerMl: "സീസണൽ ഫ്ലാഷ് ഓഫർ · 200 ml പാക്കുകളിലും കോംബോ പാക്കുകളിലും പ്രത്യേക ലാഭം", c1: "#1B2A24", c2: "#A65A38" },
-        { id: "custom", labelEn: "Custom Offer Strip", descEn: "Display your own custom English & Malayalam offer text", bannerEn: "Special Offer — Edit your message in Admin Settings", bannerMl: "പ്രത്യേക ഓഫർ — അഡ്മിൻ സെറ്റിംഗ്സിൽ മാറ്റാം", c1: "#143326", c2: "#B69352" }
+        {
+          id: "classic", labelEn: "Default Classic", descEn: "Year-round luxury ivory, herbal green & antique gold",
+          bannerEn: "Direct WhatsApp Ordering across Kerala · Lab-Tested Botanical Protection",
+          bannerMl: "കേരളത്തിലുടനീളം വാട്ട്‌സ്ആപ്പ് ഓർഡർ സൗകര്യം · ലാബ് പരിശോധിച്ച പ്രകൃതിദത്ത സംരക്ഷണം",
+          bannerHi: "केरल भर में व्हाट्सऐप ऑर्डर सुविधा · लैब परीक्षित प्राकृतिक सुरक्षा",
+          bannerTa: "கேரளா முழுவதும் வாட்ஸ்அப் ஆர்டர் · ஆய்வகச் சோதனை இயற்கை பாதுகாப்பு",
+          bannerKn: "ಕೇರಳದಾದ್ಯಂತ ವಾಟ್ಸಾಪ್ ಆರ್ಡರ್ · ಲ್ಯಾಬ್ ಪರೀಕ್ಷಿತ ನೈಸರ್ಗಿಕ ರಕ್ಷಣೆ",
+          bannerUr: "کیرالہ بھر میں واٹس ایپ آرڈر · لیب ٹیسٹ شدہ قدرتی تحفظ",
+          c1: "#143326", c2: "#B69352"
+        },
+        {
+          id: "ramadan_eid", labelEn: "Ramadan & Eid", descEn: "Ramadan Kareem / Eid Mubarak greetings & festive combo offers",
+          bannerEn: "Ramadan Kareem & Eid Mubarak · Special 4-in-1 Home Protection Combo Offers",
+          bannerMl: "റമദാൻ കരീം & ഈദ് മുബാറക് · പ്രത്യേക 4-ഇൻ-1 ഹോം പ്രൊട്ടക്ഷൻ കോംബോ ഓഫറുകൾ",
+          bannerHi: "रमज़ान करीम और ईद मुबारक · विशेष 4-इन-1 होम प्रोटेक्शन कॉम्बो ऑफ़र",
+          bannerTa: "ரமலான் கரீம் & ஈத் முபாரக் · சிறப்பு 4-இன்-1 காம்போ சலுகைகள்",
+          bannerKn: "ರಂಜಾನ್ ಕರೀಂ & ಈದ್ ಮುಬಾರಕ್ · ವಿಶೇಷ 4-ಇನ್-1 ಕಾಂಬೊ ಕೊಡುಗೆಗಳು",
+          bannerUr: "رمضان کریم اور عید مبارک · خصوصی 4-ان-1 ہوم پروٹیکشن کومبو آفرز",
+          c1: "#0F382E", c2: "#C59B3F"
+        },
+        {
+          id: "kerala_piravi", labelEn: "Kerala Piravi", descEn: "Natural Kerala celebration & regional home-care specials",
+          bannerEn: "Kerala Piravi Greetings · Celebrate Pure, Allergen-Free Kerala Homes",
+          bannerMl: "കേരളപ്പിറവി ആശംസകൾ · ശുദ്ധവും അലർജി വിമുക്തവുമായ കേരളീയ ഭവനങ്ങൾക്കായി",
+          bannerHi: "केरल पिरवी की शुभकामनाएँ · शुद्ध और एलर्जी-मुक्त घरों के लिए",
+          bannerTa: "கேரள பிறவி வாழ்த்துக்கள் · தூய, ஒவ்வாமையற்ற வீடுகளுக்கு",
+          bannerKn: "ಕೇರಳ ಪಿರವಿ ಶುಭಾಶಯಗಳು · ಶುದ್ಧ, ಅಲರ್ಜಿ ಮುಕ್ತ ಮನೆಗಳಿಗಾಗಿ",
+          bannerUr: "کیرالہ پراوی مبارک · خالص اور الرجی فری گھروں کے لیے",
+          c1: "#18422C", c2: "#C29635"
+        },
+        {
+          id: "monsoon", labelEn: "Monsoon Protection", descEn: "Rainy season pest-control care for ants, flies & termites",
+          bannerEn: "Monsoon Home Shield · Fast-Acting Botanical Protection Against Rainy Season Pests",
+          bannerMl: "മഴക്കാല സുരക്ഷ · ഈച്ച, ഉറുമ്പ്, ചിതൽ എന്നിവയിൽ നിന്ന് വേഗത്തിലുള്ള സംരക്ഷണം",
+          bannerHi: "मॉनसून सुरक्षा · चींटियों, मक्खियों और दीमक से तेज़ प्राकृतिक सुरक्षा",
+          bannerTa: "மழைக்கால பாதுகாப்பு · எறும்பு, ஈ, கரையான் ஆகியவற்றிலிருந்து விரைவான பாதுகாப்பு",
+          bannerKn: "ಮಳೆಗಾಲದ ರಕ್ಷಣೆ · ಇರುವೆ, ನೊಣ ಮತ್ತು ಗೆದ್ದಲುಗಳಿಂದ ವೇಗದ ರಕ್ಷಣೆ",
+          bannerUr: "مون سون تحفظ · چیونٹیوں، مکھیوں اور دیمک سے تیز قدرتی تحفظ",
+          c1: "#1A3A3A", c2: "#6A8B82"
+        },
+        {
+          id: "mega_sale", labelEn: "Mega Sale / Flash Offer", descEn: "Pure seasonal discount banners with zero religious greetings",
+          bannerEn: "Seasonal Flash Offer · Save on 200 ml Packs & 4-in-1 Home Protection Combos",
+          bannerMl: "സീസണൽ ഫ്ലാഷ് ഓഫർ · 200 ml പാക്കുകളിലും കോംബോ പാക്കുകളിലും പ്രത്യേക ലാഭം",
+          bannerHi: "सीज़नल फ़्लैश ऑफ़र · 200 ml पैक और कॉम्बो पर विशेष बचत",
+          bannerTa: "பருவகால ஃப்ளாஷ் சலுகை · 200 ml & காம்போ பேக்குகளில் சிறப்பு சேமிப்பு",
+          bannerKn: "ಸೀಸನಲ್ ಫ್ಲ್ಯಾಶ್ ಆಫರ್ · 200 ml ಮತ್ತು ಕಾಂಬೊ ಪ್ಯಾಕ್‌ಗಳಲ್ಲಿ ವಿಶೇಷ ಉಳಿತಾಯ",
+          bannerUr: "سیزنل فلیش آفر · 200 ملی لیٹر اور کومبو پیک پر خصوصی بچت",
+          c1: "#1B2A24", c2: "#A65A38"
+        },
+        {
+          id: "custom", labelEn: "Custom Offer Strip", descEn: "Display your own custom English & Malayalam offer text",
+          bannerEn: "Special Offer — Edit your message in Admin Settings",
+          bannerMl: "പ്രത്യേക ഓഫർ — അഡ്മിൻ സെറ്റിംഗ്സിൽ മാറ്റാം",
+          bannerHi: "विशेष ऑफ़र — एडमिन सेटिंग्स में बदलें",
+          bannerTa: "சிறப்பு சலுகை — அட்மின் அமைப்புகளில் மாற்றலாம்",
+          bannerKn: "ವಿಶೇಷ ಕೊಡುಗೆ — ಅಡ್ಮಿನ್ ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ಬದಲಾಯಿಸಿ",
+          bannerUr: "خصوصی آفر — ایڈمن سیٹنگز میں تبدیل کریں",
+          c1: "#143326", c2: "#B69352"
+        }
       ];
+
+      const PRODUCT_I18N = {
+        fly_remover: {
+          hi: { name: "फ़्लाई रिमूवर (मक्खी)", tagline: "मक्खियों और रसोई के पतंगों पर तेज़ प्राकृतिक नियंत्रण।", usage: "अच्छी तरह हिलाकर मक्खियों वाले क्षेत्रों पर सीधे स्प्रे करें। कुछ ही मिनटों में असर। गीली सतहों से बचें।" },
+          ta: { name: "ஈ விரட்டி", tagline: "வீட்டு ஈக்கள் மற்றும் சமையலறை பூச்சிகளுக்கு விரைவான இயற்கை தீர்வு.", usage: "நன்றாக குலுக்கி ஈக்கள் உள்ள இடங்களில் நேரடியாக ஸ்ப்ரே செய்யவும். சில நிமிடங்களில் பலன் கிடைக்கும்." },
+          kn: { name: "ನೊಣ ನಿವಾರಕ", tagline: "ಮನೆ ನೊಣಗಳು ಮತ್ತು ಅಡುಗೆಮನೆ ಹುಳುಗಳಿಗೆ ವೇಗದ ನೈಸರ್ಗಿಕ ನಿಯಂತ್ರಣ.", usage: "ಚೆನ್ನಾಗಿ ಅಲ್ಲಾಡಿಸಿ ನೊಣಗಳಿರುವ ಸ್ಥಳಗಳಲ್ಲಿ ನೇರವಾಗಿ ಸ್ಪ್ರೇ ಮಾಡಿ. ಕೆಲವೇ ನಿಮಿಷಗಳಲ್ಲಿ ಫಲಿತಾಂಶ." },
+          ur: { name: "فلائی ریموور (مکھی)", tagline: "مکھیوں اور کچن کیڑوں سے تیز قدرتی تحفظ۔", usage: "اچھی طرح ہلا کر مکھیوں والی جگہوں پر براہِ راست اسپرے کریں۔ چند منٹوں میں اثر۔" }
+        },
+        cockroach_remover: {
+          hi: { name: "कॉकरोच रिमूवर", tagline: "नीम, पान और तुलसी के साथ कोनों की गहरी सुरक्षा।", usage: "अच्छी तरह हिलाकर कोनों, छिपी जगहों और नालियों के पास स्प्रे करें। रात में उपयोग करना सबसे अच्छा।" },
+          ta: { name: "கரப்பான் பூச்சி விரட்டி", tagline: "வேப்பிலை, வெற்றிலை, துளசி சாறுடன் ஆழமான பாதுகாப்பு.", usage: "நன்றாக குலுக்கி மூலைகளிலும் கழிவு வெளியேறும் இடங்களிலும் இரவில் ஸ்ப்ரே செய்யவும்." },
+          kn: { name: "ಜಿರಳೆ ನಿವಾರಕ", tagline: "ಬೇವು, ವೀಳ್ಯದೆಲೆ ಮತ್ತು ತುಳಸಿ ಸತ್ವಗಳೊಂದಿಗೆ ಆಳವಾದ ರಕ್ಷಣೆ.", usage: "ಚೆನ್ನಾಗಿ ಅಲ್ಲಾಡಿಸಿ ಮೂಲೆಗಳಲ್ಲಿ ಮತ್ತು ರಾತ್ರಿ ವೇಳೆ ಸ್ಪ್ರೇ ಮಾಡುವುದು ಉತ್ತಮ." },
+          ur: { name: "کاکروچ ریموور", tagline: "نیم، پان اور تلسی کے ساتھ کونوں کا گہرا تحفظ۔", usage: "اچھی طرح ہلا کر کونوں اور چھپی جگہوں پر رات کے وقت اسپرے کریں۔" }
+        },
+        termite_remover: {
+          hi: { name: "टर्माइट रिमूवर (दीमक)", tagline: "लकड़ी, फ़र्नीचर और दीमक के घोंसलों के लिए प्राकृतिक कवच।", usage: "अच्छी तरह हिलाकर दीमक या उनके घोंसलों पर सीधे स्प्रे करें। 24 घंटों में असर दिखेगा।" },
+          ta: { name: "கரையான் விரட்டி", tagline: "மரச் சாமான்கள் மற்றும் கரையான் கூடுகளுக்கு வலிமையான இயற்கை கவசம்.", usage: "நன்றாக குலுக்கி கரையான்கள் அல்லது கூடுகளில் நேரடியாக ஸ்ப்ரே செய்யவும். 24 மணி நேரத்தில் பலன்." },
+          kn: { name: "ಗೆದ್ದಲು ನಿವಾರಕ", tagline: "ಮರ, ಪೀಠೋಪಕರಣ ಮತ್ತು ಗೆದ್ದಲು ಗೂಡುಗಳಿಗೆ ನೈಸರ್ಗಿಕ ಕವಚ.", usage: "ಚೆನ್ನಾಗಿ ಅಲ್ಲಾಡಿಸಿ ಗೆದ್ದಲು ಅಥವಾ ಗೂಡುಗಳ ಮೇಲೆ ನೇರವಾಗಿ ಸ್ಪ್ರೇ ಮಾಡಿ. 24 ಗಂಟೆಗಳಲ್ಲಿ ಫಲಿತಾಂಶ." },
+          ur: { name: "ٹرمائٹ ریموور (دیمک)", tagline: "لکڑی، فرنیچر اور دیمک کے لیے قدرتی حفاظت۔", usage: "اچھی طرح ہلا کر دیمک یا اس کے ٹھکانوں پر اسپرے کریں۔ 24 گھنٹوں میں اثر۔" }
+        },
+        ant_remover: {
+          hi: { name: "एंट रिमूवर (चींटी)", tagline: "पुदीना, अदरक और अमरूद के अर्क से चींटियों से सुरक्षित सुरक्षा।", usage: "अच्छी तरह हिलाकर चींटियों और उनके घोंसलों पर सीधे स्प्रे करें। 3–4 घंटों में असर।" },
+          ta: { name: "எறும்பு விரட்டி", tagline: "புதினா, இஞ்சி, கொய்யா இலைகளால் எறும்புகளை பாதுகாப்பாக அகற்றும்.", usage: "நன்றாக குலுக்கி எறும்புகள் உள்ள இடங்களில் நேரடியாக ஸ்ப்ரே செய்யவும். 3–4 மணி நேரத்தில் பலன்." },
+          kn: { name: "ಇರುವೆ ನಿವಾರಕ", tagline: "ಪುದೀನಾ, ಶುಂಠಿ ಮತ್ತು ಸೀಬೆ ಎಲೆಗಳಿಂದ ಸುರಕ್ಷಿತ ಇರುವೆ ನಿಯಂತ್ರಣ.", usage: "ಚೆನ್ನಾಗಿ ಅಲ್ಲಾಡಿಸಿ ಇರುವೆ ಇರುವ ಸ್ಥಳಗಳಲ್ಲಿ ನೇರವಾಗಿ ಸ್ಪ್ರೇ ಮಾಡಿ. 3–4 ಗಂಟೆಗಳಲ್ಲಿ ಫಲಿತಾಂಶ." },
+          ur: { name: "اینٹ ریموور (چیونٹی)", tagline: "پودینہ، ادرک اور امرود کے پتوں سے چیونٹیوں کا محفوظ حل۔", usage: "اچھی طرح ہلا کر چیونٹیوں والی جگہوں پر اسپرے کریں۔ 3–4 گھنٹوں میں اثر۔" }
+        },
+        combo_pack: {
+          hi: { name: "4-इन-1 होम प्रोटेक्शन कॉम्बो", tagline: "मक्खी, कॉकरोच, दीमक और चींटी रिमूवर एक साथ पूरा सेट।", usage: "हर बोतल के निर्देशों का पालन करें। सूखी सतहों पर स्प्रे करें।" },
+          ta: { name: "4-இன்-1 ஹோம் புரொடெக்ஷன் காம்போ", tagline: "ஈ, கரப்பான், கரையான், எறும்பு விரட்டிகள் அனைத்தும் ஒரே தொகுப்பில்.", usage: "ஒவ்வொரு பாட்டிலின் வழிமுறைகளையும் பின்பற்றி உலர்ந்த இடங்களில் ஸ்ப்ரே செய்யவும்." },
+          kn: { name: "4-ಇನ್-1 ಹೋಮ್ ಪ್ರೊಟೆಕ್ಷನ್ ಕಾಂಬೊ", tagline: "ನೊಣ, ಜಿರಳೆ, ಗೆದ್ದಲು ಮತ್ತು ಇರುವೆ ನಿವಾರಕಗಳ ಸಂಪೂರ್ಣ ಸೆಟ್.", usage: "ಪ್ರತಿ ಬಾಟಲಿಯ ಸೂಚನೆಗಳನ್ನು ಅನುಸರಿಸಿ ಒಣ ಮೇಲ್ಮೈಗಳಲ್ಲಿ ಸ್ಪ್ರೇ ಮಾಡಿ." },
+          ur: { name: "4-ان-1 ہوم پروٹیکشن کومبو", tagline: "مکھی، کاکروچ، دیمک اور چیونٹی ریموور ایک ہی پیک میں۔", usage: "ہر بوتل کی ہدایات کے مطابق اچھی طرح ہلا کر خشک جگہ پر اسپرے کریں۔" }
+        }
+      };
 
       const DEFAULT_CONFIG = {
         brandName: "ZERO PEST",
@@ -836,7 +1116,8 @@
           partnerLogin: "Partner Portal", adminLogin: "Admin Control", cartTitle: "Your Bag", cartEmpty: "Your bag is currently empty.",
           subtotal: "Total Amount", checkoutDetails: "Delivery Details", paymentMethod: "Order Confirmation Method",
           placeOrder: "Place Order on WhatsApp", orderConfirmed: "Order Saved", orderConfirmedSub: "Your order is saved and ready to confirm on WhatsApp.",
-          openWhatsApp: "Open WhatsApp Message", close: "Close", mfdBy: "Mfd. & Packed by", mfgLic: "Mfg Lic", customerCare: "Customer Care & WhatsApp"
+          openWhatsApp: "Open WhatsApp Message", close: "Close", mfdBy: "Mfd. & Packed by", mfgLic: "Mfg Lic", customerCare: "Customer Care & WhatsApp",
+          language: "Language", themeMode: "Theme Mode", lightMode: "Light Mode", darkMode: "Dark Mode", remove: "Remove", waText: "WhatsApp"
         },
         ml: {
           navCollection: "ഉൽപ്പന്നങ്ങൾ", navFormulas: "ചേരുവകൾ", navReviews: "അഭിപ്രായങ്ങൾ", navAbout: "ഞങ്ങളെക്കുറിച്ച്", bag: "ബാഗ്",
@@ -856,7 +1137,92 @@
           partnerLogin: "പാർട്ണർ പോർട്ടൽ", adminLogin: "അഡ്മിൻ കൺട്രോൾ", cartTitle: "നിങ്ങളുടെ ബാഗ്", cartEmpty: "ബാഗിൽ ഉൽപ്പന്നങ്ങൾ ഒന്നും ചേർത്തിട്ടില്ല.",
           subtotal: "ആകെ തുക", checkoutDetails: "വിലാസ വിവരങ്ങൾ", paymentMethod: "പേയ്‌മെന്റ് & ഓർഡർ രീതി",
           placeOrder: "വാട്ട്‌സ്ആപ്പിൽ ഓർഡർ നൽകുക", orderConfirmed: "ഓർഡർ രജിസ്റ്റർ ചെയ്തു", orderConfirmedSub: "നിങ്ങളുടെ ഓർഡർ സേവ് ചെയ്തു. വാട്ട്‌സ്ആപ്പിൽ സ്ഥിരീകരിക്കാം.",
-          openWhatsApp: "വാട്ട്‌സ്ആപ്പ് സന്ദേശം തുറക്കുക", close: "അടയ്ക്കുക", mfdBy: "നിർമ്മാണവും പാക്കിംഗും", mfgLic: "ലൈസൻസ് നമ്പർ", customerCare: "കസ്റ്റമർ കെയർ & വാട്ട്‌സ്ആപ്പ്"
+          openWhatsApp: "വാട്ട്‌സ്ആപ്പ് സന്ദേശം തുറക്കുക", close: "അടയ്ക്കുക", mfdBy: "നിർമ്മാണവും പാക്കിംഗും", mfgLic: "ലൈസൻസ് നമ്പർ", customerCare: "കസ്റ്റമർ കെയർ & വാട്ട്‌സ്ആപ്പ്",
+          language: "ഭാഷ", themeMode: "തീം മോഡ്", lightMode: "ലൈറ്റ് മോഡ്", darkMode: "ഡാർക്ക് മോഡ്", remove: "നീക്കം", waText: "WhatsApp"
+        },
+        hi: {
+          navCollection: "उत्पाद", navFormulas: "फ़ॉर्मूला", navReviews: "समीक्षाएँ", navAbout: "हमारे बारे में", bag: "बैग",
+          heroKicker: "कासरगोड, केरल · प्राकृतिक घरेलू देखभाल",
+          heroTitle: "कीट-मुक्त घर, प्रकृति की देखभाल में।",
+          heroSubtitle: "लैब परीक्षित और 100% एलर्जी-मुक्त ऑर्गेनिक स्प्रे। पारंपरिक केरल जड़ी-बूटियों से निर्मित, सीधे उपयोग के लिए तैयार और तेज़ असरदार।",
+          heroPrimaryCta: "उत्पाद देखें", heroSecondaryCta: "व्हाट्सऐप पर पूछें",
+          collectionHeading: "प्रमुख चार उत्पाद", collectionSub: "100 ml और 200 ml स्प्रे बोतलों में तुरंत उपयोग के लिए प्राकृतिक फ़ॉर्मूला।",
+          comboKicker: "संपूर्ण घरेलू सेट", comboHeading: "4-इन-1 होम प्रोटेक्शन कॉम्बो", comboSub: "मक्खी, कॉकरोच, दीमक और चींटी रिमूवर एक साथ एक ही पैक में।",
+          addToBag: "बैग में जोड़ें", added: "जोड़ा गया", viewDetails: "सामग्री और उपयोग", ingredients: "सामग्री", howToUse: "उपयोग विधि", mrp: "MRP",
+          storyKicker: "केरल में निर्मित", storyTitle: "सच्ची हर्बल सामग्री। पारदर्शी निर्माण।",
+          storyBody: "ज़ीरो पेस्ट का निर्माण और पैकिंग मलप्पुरम के हाईजीनियस हाईजीन केयर में सख्त स्वच्छता मानकों के तहत की जाती है। हर बोतल लैब परीक्षित है और 24 महीने तक असरदार रहती है।",
+          bulkHeading: "वितरण और थोक स्टॉक", bulkBody: "केरल भर में डीलर, दुकानदार या होम रीसेलर के रूप में ज़ीरो पेस्ट के साथ जुड़ें। स्पष्ट मार्जिन और आसान स्टॉक ट्रैकिंग।",
+          becomePartner: "पार्टनर बनें", reviewsHeading: "ग्राहकों के अनुभव", reviewsSub: "हमारी वेबसाइट और मोबाइल ऐप पर लाइव सिंक किया गया।",
+          writeReview: "समीक्षा लिखें", submitReview: "समीक्षा भेजें", reviewSuccess: "धन्यवाद! एडमिन स्वीकृति के बाद आपकी समीक्षा प्रदर्शित होगी।",
+          noReviewsYet: "स्वीकृत ग्राहक समीक्षाएँ यहाँ दिखाई देंगी।", featured: "विशेष",
+          partnerLogin: "पार्टनर पोर्टल", adminLogin: "एडमिन कंट्रोल", cartTitle: "आपका बैग", cartEmpty: "आपका बैग अभी खाली है।",
+          subtotal: "कुल राशि", checkoutDetails: "डिलीवरी विवरण", paymentMethod: "ऑर्डर पुष्टि विधि",
+          placeOrder: "व्हाट्सऐप पर ऑर्डर करें", orderConfirmed: "ऑर्डर सहेजा गया", orderConfirmedSub: "आपका ऑर्डर सहेजा गया है, व्हाट्सऐप पर पुष्टि करें।",
+          openWhatsApp: "व्हाट्सऐप संदेश खोलें", close: "बंद करें", mfdBy: "निर्माता और पैकर", mfgLic: "लाइसेंस नंबर", customerCare: "कस्टमर केयर और व्हाट्सऐप",
+          language: "भाषा", themeMode: "थीम मोड", lightMode: "लाइट मोड", darkMode: "डार्क मोड", remove: "हटाएँ", waText: "WhatsApp"
+        },
+        ta: {
+          navCollection: "தயாரிப்புகள்", navFormulas: "மூலப்பொருட்கள்", navReviews: "கருத்துகள்", navAbout: "எங்களைப் பற்றி", bag: "பை",
+          heroKicker: "காசர்கோடு, கேரளா · இயற்கை வீட்டு பராமரிப்பு",
+          heroTitle: "பூச்சியற்ற வீடு, இயற்கையின் பாதுகாப்பில்.",
+          heroSubtitle: "ஆய்வகச் சோதனை செய்யப்பட்ட, 100% ஒவ்வாமை இல்லாத ஆர்கானிக் ஸ்ப்ரேக்கள். பாரம்பரிய கேரள மூலிகைகளால் தயாரிக்கப்பட்டு நேரடியாகப் பயன்படுத்தலாம்.",
+          heroPrimaryCta: "தயாரிப்புகளைப் பார்க்க", heroSecondaryCta: "வாட்ஸ்அப்பில் கேட்க",
+          collectionHeading: "முக்கிய நான்கு தயாரிப்புகள்", collectionSub: "100 ml மற்றும் 200 ml அளவுகளில் நேரடியாகப் பயன்படுத்தக்கூடிய இயற்கை ஸ்ப்ரேக்கள்.",
+          comboKicker: "முழுமையான குடும்பத் தொகுப்பு", comboHeading: "4-இன்-1 ஹோம் புரொடெக்ஷன் காம்போ", comboSub: "ஈ, கரப்பான், கரையான் மற்றும் எறும்பு விரட்டிகள் அனைத்தும் ஒரே தொகுப்பில்.",
+          addToBag: "பையில் சேர்க்க", added: "சேர்க்கப்பட்டது", viewDetails: "மூலப்பொருட்கள் & பயன்பாடு", ingredients: "மூலப்பொருட்கள்", howToUse: "பயன்படுத்தும் முறை", mrp: "MRP",
+          storyKicker: "கேரளாவில் தயாரிக்கப்பட்டது", storyTitle: "உண்மையான மூலிகைகள். வெளிப்படையான தயாரிப்பு.",
+          storyBody: "மலப்புரத்தில் உள்ள ஹைஜீனியஸ் ஹைஜீன் கேர் நிறுவனத்தால் கடுமையான சுகாதாரத் தரங்களில் தயாரிக்கப்படுகிறது. ஒவ்வொரு பாட்டிலும் ஆய்வகச் சோதனை செய்யப்பட்டது.",
+          bulkHeading: "விநியோகம் & மொத்த இருப்பு", bulkBody: "கேரளா முழுவதும் டீலர், கடைக்காரர் அல்லது ஹோம் ரீசெல்லராக இணைந்து செயல்படுங்கள்.",
+          becomePartner: "பங்குதாரர் ஆகுங்கள்", reviewsHeading: "வாடிக்கையாளர் கருத்துகள்", reviewsSub: "இணையதளம் மற்றும் மொபைல் செயலியில் உடனடியாக ஒத்திசைக்கப்படுகிறது.",
+          writeReview: "கருத்து எழுத", submitReview: "சமர்ப்பிக்கவும்", reviewSuccess: "நன்றி! அட்மின் ஒப்புதலுக்குப் பிறகு உங்கள் கருத்து காட்டப்படும்.",
+          noReviewsYet: "ஒப்புதல் அளிக்கப்பட்ட கருத்துகள் இங்கே தோன்றும்.", featured: "சிறப்பானது",
+          partnerLogin: "பங்குதாரர் போர்டல்", adminLogin: "அட்மின் கண்ட்ரோல்", cartTitle: "உங்கள் பை", cartEmpty: "உங்கள் பை காலியாக உள்ளது.",
+          subtotal: "மொத்த தொகை", checkoutDetails: "டெலிவரி விவரங்கள்", paymentMethod: "ஆர்டர் உறுதிப்படுத்தல் முறை",
+          placeOrder: "வாட்ஸ்அப்பில் ஆர்டர் செய்ய", orderConfirmed: "ஆர்டர் சேமிக்கப்பட்டது", orderConfirmedSub: "வாட்ஸ்அப்பில் உங்கள் ஆர்டரை உறுதிப்படுத்தலாம்.",
+          openWhatsApp: "வாட்ஸ்அப் செய்தியைத் திற", close: "மூடு", mfdBy: "தயாரிப்பு & பேக்கிங்", mfgLic: "உரிமம் எண்", customerCare: "வாடிக்கையாளர் சேவை & வாட்ஸ்அப்",
+          language: "மொழி", themeMode: "தீம்", lightMode: "வெளிச்சம்", darkMode: "இருள்", remove: "நீக்கு", waText: "WhatsApp"
+        },
+        kn: {
+          navCollection: "ಉತ್ಪನ್ನಗಳು", navFormulas: "ಸೂತ್ರಗಳು", navReviews: "ವಿಮರ್ಶೆಗಳು", navAbout: "ನಮ್ಮ ಬಗ್ಗೆ", bag: "ಚೀಲ",
+          heroKicker: "ಕಾಸರಗೋಡು, ಕೇರಳ · ನೈಸರ್ಗಿಕ ಗೃಹ ರಕ್ಷಣೆ",
+          heroTitle: "ಕೀಟಮುಕ್ತ ಮನೆ, ಪ್ರಕೃತಿಯ ಆರೈಕೆಯಲ್ಲಿ.",
+          heroSubtitle: "ಲ್ಯಾಬ್ ಪರೀಕ್ಷಿತ ಮತ್ತು 100% ಅಲರ್ಜಿ ಮುಕ್ತ ಸಾವಯವ ಸ್ಪ್ರೇಗಳು. ಸಾಂಪ್ರದಾಯಿಕ ಕೇರಳ ಗಿಡಮೂಲಿಕೆಗಳಿಂದ ತಯಾರಿಸಲ್ಪಟ್ಟಿದೆ, ನೇರವಾಗಿ ಬಳಸಲು ಸಿದ್ಧ.",
+          heroPrimaryCta: "ಉತ್ಪನ್ನಗಳನ್ನು ನೋಡಿ", heroSecondaryCta: "ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕೇಳಿ",
+          collectionHeading: "ಪ್ರಮುಖ ನಾಲ್ಕು ಉತ್ಪನ್ನಗಳು", collectionSub: "100 ml ಮತ್ತು 200 ml ಸ್ಪ್ರೇ ಬಾಟಲ್‌ಗಳಲ್ಲಿ ಲಭ್ಯವಿರುವ ನೈಸರ್ಗಿಕ ಸೂತ್ರಗಳು.",
+          comboKicker: "ಸಂಪೂರ್ಣ ಕುಟುಂಬ ಪ್ಯಾಕ್", comboHeading: "4-ಇನ್-1 ಹೋಮ್ ಪ್ರೊಟೆಕ್ಷನ್ ಕಾಂಬೊ", comboSub: "ನೊಣ, ಜಿರಳೆ, ಗೆದ್ದಲು ಮತ್ತು ಇರುವೆ ನಿವಾರಕಗಳು ಒಂದೇ ಪ್ಯಾಕ್‌ನಲ್ಲಿ.",
+          addToBag: "ಚೀಲಕ್ಕೆ ಸೇರಿಸಿ", added: "ಸೇರಿಸಲಾಗಿದೆ", viewDetails: "ಸಾಮಗ್ರಿ ಮತ್ತು ಬಳಕೆ", ingredients: "ಸಾಮಗ್ರಿಗಳು", howToUse: "ಬಳಸುವ ವಿಧಾನ", mrp: "MRP",
+          storyKicker: "ಕೇರಳದಲ್ಲಿ ತಯಾರಿಸಲ್ಪಟ್ಟಿದೆ", storyTitle: "ಶುದ್ಧ ಗಿಡಮೂಲಿಕೆಗಳು. ಪಾರದರ್ಶಕ ತಯಾರಿಕೆ.",
+          storyBody: "ಮಲಪ್ಪುರಂನ ಹೈಜೀನಿಯಸ್ ಹೈಜೀನ್ ಕೇರ್ ಸಂಸ್ಥೆಯಿಂದ ಕಠಿಣ ನೈರ್ಮಲ್ಯ ಮಾನದಂಡಗಳಡಿ ತಯಾರಿಸಲಾಗಿದೆ. ಪ್ರತಿ ಬಾಟಲಿಯೂ ಲ್ಯಾಬ್ ಪರೀಕ್ಷಿತವಾಗಿದ್ದು 24 ತಿಂಗಳು ಪರಿಣಾಮಕಾರಿಯಾಗಿರುತ್ತದೆ.",
+          bulkHeading: "ವಿತರಣೆ ಮತ್ತು ಸಗಟು ಸ್ಟಾಕ್", bulkBody: "ಕೇರಳದಾದ್ಯಂತ ಡೀಲರ್, ಅಂಗಡಿಯವರು ಅಥವಾ ಹೋಮ್ ರೀಸೆಲ್ಲರ್ ಆಗಿ ನಮ್ಮೊಂದಿಗೆ ಸೇರಿ.",
+          becomePartner: "ಪಾಲುದಾರರಾಗಿ", reviewsHeading: "ಗ್ರಾಹಕರ ಅಭಿಪ್ರಾಯಗಳು", reviewsSub: "ವೆಬ್‌ಸೈಟ್ ಮತ್ತು ಮೊಬೈಲ್ ಆ್ಯಪ್‌ನಲ್ಲಿ ನೇರವಾಗಿ ಸಿಂಕ್ ಆಗುತ್ತದೆ.",
+          writeReview: "ವಿಮರ್ಶೆ ಬರೆಯಿರಿ", submitReview: "ಸಲ್ಲಿಸಿ", reviewSuccess: "ಧನ್ಯವಾದಗಳು! ಅಡ್ಮಿನ್ ಅನುಮೋದನೆಯ ನಂತರ ನಿಮ್ಮ ವಿಮರ್ಶೆ ಪ್ರಕಟವಾಗುತ್ತದೆ.",
+          noReviewsYet: "ಅನುಮೋದಿತ ಗ್ರಾಹಕ ವಿಮರ್ಶೆಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.", featured: "ವಿಶೇಷ",
+          partnerLogin: "ಪಾರ್ಟ್ನರ್ ಪೋರ್ಟಲ್", adminLogin: "ಅಡ್ಮಿನ್ ಕಂಟ್ರೋಲ್", cartTitle: "ನಿಮ್ಮ ಚೀಲ", cartEmpty: "ನಿಮ್ಮ ಚೀಲ ಖಾಲಿಯಾಗಿದೆ.",
+          subtotal: "ಒಟ್ಟು ಮೊತ್ತ", checkoutDetails: "ಡೆಲಿವರಿ ವಿವರಗಳು", paymentMethod: "ಆರ್ಡರ್ ದೃಢೀಕರಣ ವಿಧಾನ",
+          placeOrder: "ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಆರ್ಡರ್ ಮಾಡಿ", orderConfirmed: "ಆರ್ಡರ್ ಉಳಿಸಲಾಗಿದೆ", orderConfirmedSub: "ನಿಮ್ಮ ಆರ್ಡರ್ ಅನ್ನು ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ದೃಢೀಕರಿಸಿ.",
+          openWhatsApp: "ವಾಟ್ಸಾಪ್ ಸಂದೇಶ ತೆರೆಯಿರಿ", close: "ಮುಚ್ಚಿ", mfdBy: "ತಯಾರಕರು", mfgLic: "ಪರವಾನಗಿ ಸಂಖ್ಯೆ", customerCare: "ಗ್ರಾಹಕ ಸೇವೆ ಮತ್ತು ವಾಟ್ಸಾಪ್",
+          language: "ಭಾಷೆ", themeMode: "ಥೀಮ್", lightMode: "ಲೈಟ್ ಮೋಡ್", darkMode: "ಡಾರ್ಕ್ ಮೋಡ್", remove: "ತೆಗೆದುಹಾಕಿ", waText: "WhatsApp"
+        },
+        ur: {
+          navCollection: "مصنوعات", navFormulas: "اجزاء", navReviews: "آراء", navAbout: "ہمارے بارے میں", bag: "بیگ",
+          heroKicker: "کاسرگوڈ، کیرالہ · قدرتی گھریلو تحفظ",
+          heroTitle: "کیڑوں سے پاک گھر، فطرت کے سائے میں۔",
+          heroSubtitle: "لیب ٹیسٹ شدہ اور 100% الرجی فری آرگینک اسپرے۔ کیرالہ کی روایتی جڑی بوٹیوں سے تیار، استعمال کے لیے تیار اور تیز اثر فارمولا۔",
+          heroPrimaryCta: "مصنوعات دیکھیں", heroSecondaryCta: "واٹس ایپ پر پوچھیں",
+          collectionHeading: "چار بنیادی مصنوعات", collectionSub: "100 ملی لیٹر اور 200 ملی لیٹر اسپرے بوتلوں میں قدرتی فارمولا۔",
+          comboKicker: "مکمل گھریلو سیٹ", comboHeading: "4-ان-1 ہوم پروٹیکشن کومبو", comboSub: "مکھی، کاکروچ، دیمک اور چیونٹی ریموور ایک ہی پیک میں۔",
+          addToBag: "بیگ میں شامل کریں", added: "شامل کیا گیا", viewDetails: "اجزاء اور استعمال", ingredients: "اجزاء", howToUse: "طریقہ استعمال", mrp: "MRP",
+          storyKicker: "کیرالہ میں تیار", storyTitle: "خالص جڑی بوٹیاں۔ شفاف تیاری۔",
+          storyBody: "زیرو پیسٹ کو ملاپرم کے ہائیجینیئس ہائیجین کیئر میں سخت صفائی کے معیارات کے تحت تیار کیا جاتا ہے۔ ہر بوتل لیب ٹیسٹ شدہ ہے اور 24 ماہ تک مؤثر رہتی ہے۔",
+          bulkHeading: "تقسیم اور تھوک اسٹاک", bulkBody: "کیرالہ بھر میں ڈیلر، دکاندار یا ہوم ری سیلر کے طور پر ہمارے ساتھ شامل ہوں۔",
+          becomePartner: "پارٹنر بنیں", reviewsHeading: "صارفین کے تجربات", reviewsSub: "ویب سائٹ اور موبائل ایپ پر براہِ راست ہم آہنگ۔",
+          writeReview: "رائے لکھیں", submitReview: "رائے بھیجیں", reviewSuccess: "شکریہ! ایڈمن کی منظوری کے بعد آپ کی رائے شائع ہوگی۔",
+          noReviewsYet: "منظور شدہ صارفین کی آراء یہاں ظاہر ہوں گی۔", featured: "نمایاں",
+          partnerLogin: "پارٹنر پورٹل", adminLogin: "ایڈمن کنٹرول", cartTitle: "آپ کا بیگ", cartEmpty: "آپ کا بیگ خالی ہے۔",
+          subtotal: "کل رقم", checkoutDetails: "ڈیلیوری کی تفصیلات", paymentMethod: "آرڈر کی تصدیق کا طریقہ",
+          placeOrder: "واٹس ایپ پر آرڈر کریں", orderConfirmed: "آرڈر محفوظ ہوگیا", orderConfirmedSub: "اپنا آرڈر واٹس ایپ پر تصدیق کریں۔",
+          openWhatsApp: "واٹس ایپ پیغام کھولیں", close: "بند کریں", mfdBy: "تیار کنندہ", mfgLic: "لائسنس نمبر", customerCare: "کسٹمر کیئر اور واٹس ایپ",
+          language: "زبان", themeMode: "تھیم موڈ", lightMode: "لائٹ موڈ", darkMode: "ڈارک موڈ", remove: "ہٹائیں", waText: "WhatsApp"
         }
       };
 
@@ -1041,9 +1407,20 @@
       // ============================================================
       // 3. APP STATE
       // ============================================================
+      const VALID_LANGS = ["ml", "en", "hi", "ta", "kn", "ur"];
+      function getSavedLang() {
+        try {
+          const s = localStorage.getItem(LS_LANG);
+          return s && VALID_LANGS.includes(s) ? s : null;
+        } catch (e) { return null; }
+      }
+      const initialSavedLang = getSavedLang();
+
       const state = {
         view: "storefront", // 'storefront' | 'partner' | 'admin'
-        lang: (function () { try { return localStorage.getItem(LS_LANG) === "en" ? "en" : "ml"; } catch (e) { return "ml"; } })(),
+        lang: initialSavedLang || "ml",
+        hasChosenLang: Boolean(initialSavedLang),
+        showLangSelector: !initialSavedLang,
         mode: (function () { try { return localStorage.getItem(LS_MODE) === "dark" ? "dark" : "light"; } catch (e) { return "light"; } })(),
         firebaseStatus: "connecting", // 'connected' | 'local'
         db: loadLocalDB(),
@@ -1080,8 +1457,36 @@
 
       let fbApi = null; // Populated by ESM module loader below if Firebase succeeds
 
+      function langMeta(code) {
+        return LANGUAGES.find(l => l.code === code) || LANGUAGES[0];
+      }
+      function prodText(p, field) {
+        const lang = state.lang;
+        if (lang === "ml") {
+          return field === "name" ? (p.nameMl || p.nameEn) : field === "tagline" ? (p.taglineMl || p.taglineEn) : (p.usageMl || p.usageEn);
+        }
+        if (lang === "en") {
+          return field === "name" ? p.nameEn : field === "tagline" ? p.taglineEn : p.usageEn;
+        }
+        const t = PRODUCT_I18N[p.id] && PRODUCT_I18N[p.id][lang];
+        if (t && t[field]) return t[field];
+        return field === "name" ? p.nameEn : field === "tagline" ? p.taglineEn : p.usageEn;
+      }
+      function prodSubName(p) {
+        return state.lang === "en" ? (p.nameMl || "") : (p.nameEn || "");
+      }
+      function themeBanner(themeMeta, cfg) {
+        const l = state.lang;
+        if (cfg.activeTheme === "custom") {
+          if (l === "ml") return cfg.customOfferMl || themeMeta.bannerMl;
+          if (l === "en") return cfg.customOfferEn || themeMeta.bannerEn;
+        }
+        const key = "banner" + l.charAt(0).toUpperCase() + l.slice(1);
+        return themeMeta[key] || themeMeta.bannerEn;
+      }
       function applyThemeAndMode() {
         document.documentElement.setAttribute("lang", state.lang);
+        document.documentElement.setAttribute("dir", state.lang === "ur" ? "rtl" : "ltr");
         document.documentElement.setAttribute("data-theme", state.db.config.activeTheme || "classic");
         document.documentElement.setAttribute("data-mode", state.mode);
       }
@@ -1257,13 +1662,12 @@
       // 5. RENDERING FUNCTIONS
       // ============================================================
       function renderStorefront() {
-        const c = COPY[state.lang];
+        const c = COPY[state.lang] || COPY.ml;
         const cfg = state.db.config;
         const waDigits = String(cfg.whatsappNumber || BRAND.whatsappDigits).replace(/\D/g, "");
         const themeMeta = SEASONAL_THEMES.find(t => t.id === cfg.activeTheme) || SEASONAL_THEMES[0];
-        const bannerText = cfg.activeTheme === "custom"
-          ? (state.lang === "ml" ? (cfg.customOfferMl || themeMeta.bannerMl) : (cfg.customOfferEn || themeMeta.bannerEn))
-          : (state.lang === "ml" ? themeMeta.bannerMl : themeMeta.bannerEn);
+        const bannerText = themeBanner(themeMeta, cfg);
+        const curLangMeta = langMeta(state.lang);
 
         const coreProducts = state.db.products.filter(p => p.active && !p.isCombo).sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
         const comboProducts = state.db.products.filter(p => p.active && p.isCombo).sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
@@ -1293,10 +1697,11 @@
               </nav>
 
               <div class="header-actions">
-                <div class="seg-toggle">
-                  <button data-action="lang" data-lang="en" class="${state.lang === "en" ? "active" : ""}">EN</button>
-                  <button data-action="lang" data-lang="ml" class="${state.lang === "ml" ? "active" : ""}">മലയാളം</button>
-                </div>
+                <button class="lang-nav-btn" data-action="open-lang" title="Change Language" aria-label="Change Language">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                  <span>${esc(curLangMeta.native)}</span>
+                  <span style="font-size:9px;opacity:0.7;">▾</span>
+                </button>
                 <button class="icon-btn" data-action="toggle-mode" title="Toggle Dark/Light Mode" aria-label="Toggle theme mode">
                   ${state.mode === "dark" ? "☀" : "☾"}
                 </button>
@@ -1333,7 +1738,7 @@
                 </div>
                 <div class="trust-strip">
                   ${TRUST_BADGES.map((b, i) => `
-                    <span>${esc(state.lang === "ml" ? b.ml : b.en)}</span>
+                    <span>${esc(b[state.lang] || b.en)}</span>
                     ${i < TRUST_BADGES.length - 1 ? `<span class="trust-dot" aria-hidden="true">·</span>` : ""}
                   `).join("")}
                 </div>
@@ -1361,9 +1766,9 @@
                         </button>
                         <div class="card-body">
                           <div>
-                            <p class="card-meta">${esc(state.lang === "ml" ? p.nameEn : p.nameMl)}</p>
-                            <h3 class="card-title">${esc(state.lang === "ml" ? p.nameMl : p.nameEn)}</h3>
-                            <p class="card-desc">${esc(state.lang === "ml" ? p.taglineMl : p.taglineEn)}</p>
+                            <p class="card-meta">${esc(prodSubName(p))}</p>
+                            <h3 class="card-title">${esc(prodText(p, "name"))}</h3>
+                            <p class="card-desc">${esc(prodText(p, "tagline"))}</p>
                           </div>
                           <div class="card-footer">
                             <div class="price-row">
@@ -1395,8 +1800,8 @@
                       <div class="combo-media"><img src="${esc(imgFor(combo.id))}" alt="${esc(combo.nameEn)}" /></div>
                       <div class="combo-body">
                         <p class="kicker">${esc(c.comboKicker)}</p>
-                        <h3 class="section-title">${esc(state.lang === "ml" ? combo.nameMl : c.comboHeading)}</h3>
-                        <p class="section-sub">${esc(state.lang === "ml" ? combo.taglineMl : c.comboSub)}</p>
+                        <h3 class="section-title">${esc(prodText(combo, "name"))}</h3>
+                        <p class="section-sub">${esc(prodText(combo, "tagline"))}</p>
                         <div class="combo-divider">
                           <div class="seg-toggle">
                             <button data-action="size" data-id="${esc(combo.id)}" data-size="100ml" class="${sz === "100ml" ? "active" : ""}">4 × 100 ml</button>
@@ -1458,7 +1863,7 @@
                     </div>
                     <div class="form-grid-2" style="margin-bottom:12px;">
                       <select class="select" name="rProduct">
-                        ${state.db.products.map(p => `<option value="${esc(p.id)}">${esc(state.lang === "ml" ? p.nameMl : p.nameEn)}</option>`).join("")}
+                        ${state.db.products.map(p => `<option value="${esc(p.id)}">${esc(prodText(p, "name"))}</option>`).join("")}
                       </select>
                       <select class="select" name="rRating">
                         <option value="5">5 Stars — Excellent</option>
@@ -1549,9 +1954,13 @@
                 </div>
                 <div class="drawer-body" style="display:flex;flex-direction:column;justify-content:space-between;gap:24px;">
                   <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--zp-border);margin-bottom:14px;">
+                      <span style="font-size:12px;color:var(--zp-ink-muted);">${esc(c.language || "Language")}</span>
+                      <button class="btn btn-outline btn-sm" data-action="open-lang">${esc(langMeta(state.lang).native)} ▾</button>
+                    </div>
                     <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--zp-border);margin-bottom:16px;">
-                      <span style="font-size:12px;color:var(--zp-ink-muted);">Theme Mode</span>
-                      <button class="btn btn-outline btn-sm" data-action="toggle-mode">${state.mode === "dark" ? "Light Mode" : "Dark Mode"}</button>
+                      <span style="font-size:12px;color:var(--zp-ink-muted);">${esc(c.themeMode || "Theme Mode")}</span>
+                      <button class="btn btn-outline btn-sm" data-action="toggle-mode">${esc(state.mode === "dark" ? (c.lightMode || "Light Mode") : (c.darkMode || "Dark Mode"))}</button>
                     </div>
                     <div style="display:flex;flex-direction:column;gap:8px;padding-bottom:18px;border-bottom:1px solid var(--zp-border);">
                       <a href="#collection" data-action="close-menu" class="font-display" style="font-size:24px;">${esc(c.navCollection)}</a>
@@ -1595,12 +2004,12 @@
                       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
                         <div>
                           <div style="font-size:11.5px;color:var(--zp-accent);font-weight:600;">${esc(p.isCombo ? c.comboKicker : "Zero Pest Botanical Formula")}</div>
-                          <h2 class="font-display" style="font-size:30px;margin:2px 0;color:var(--zp-primary);">${esc(state.lang === "ml" ? p.nameMl : p.nameEn)}</h2>
-                          <div style="font-size:13px;color:var(--zp-ink-muted);">${esc(state.lang === "ml" ? p.nameEn : p.nameMl)}</div>
+                          <h2 class="font-display" style="font-size:30px;margin:2px 0;color:var(--zp-primary);">${esc(prodText(p, "name"))}</h2>
+                          <div style="font-size:13px;color:var(--zp-ink-muted);">${esc(prodSubName(p))}</div>
                         </div>
                         <button data-action="close-product" style="font-size:24px;line-height:1;">×</button>
                       </div>
-                      <p style="font-size:13.5px;color:var(--zp-ink-muted);margin:12px 0 0;">${esc(state.lang === "ml" ? p.taglineMl : p.taglineEn)}</p>
+                      <p style="font-size:13.5px;color:var(--zp-ink-muted);margin:12px 0 0;">${esc(prodText(p, "tagline"))}</p>
                       <div class="combo-divider" style="margin:16px 0;padding:12px 0;">
                         <div class="seg-toggle">
                           <button data-action="modal-size" data-size="100ml" class="${sz === "100ml" ? "active" : ""}">100 ml</button>
@@ -1610,7 +2019,7 @@
                       </div>
                       <div style="font-size:13px;display:grid;gap:12px;">
                         <div><strong>${esc(c.ingredients)}:</strong><div style="color:var(--zp-ink-muted);margin-top:2px;">${esc(p.ingredients)}</div></div>
-                        <div><strong>${esc(c.howToUse)}:</strong><div style="color:var(--zp-ink-muted);margin-top:2px;">${esc(state.lang === "ml" ? p.usageMl : p.usageEn)}</div></div>
+                        <div><strong>${esc(c.howToUse)}:</strong><div style="color:var(--zp-ink-muted);margin-top:2px;">${esc(prodText(p, "usage"))}</div></div>
                       </div>
                     </div>
                     <div style="display:flex;gap:10px;flex-wrap:wrap;">
@@ -1661,8 +2070,8 @@
                           <img src="${esc(imgFor(it.productId))}" alt="${esc(it.nameEn)}" style="width:62px;height:62px;object-fit:cover;background:var(--zp-media-bg);" />
                           <div style="flex:1;min-width:0;">
                             <div style="display:flex;justify-content:space-between;gap:8px;">
-                              <strong style="font-size:13.5px;">${esc(state.lang === "ml" ? it.nameMl : it.nameEn)}</strong>
-                              <button data-action="cart-rm" data-id="${esc(it.productId)}" data-size="${esc(it.size)}" style="font-size:12px;color:var(--zp-ink-muted);">Remove</button>
+                              <strong style="font-size:13.5px;">${esc(prodText({ id: it.productId, nameEn: it.nameEn, nameMl: it.nameMl }, "name"))}</strong>
+                              <button data-action="cart-rm" data-id="${esc(it.productId)}" data-size="${esc(it.size)}" style="font-size:12px;color:var(--zp-ink-muted);">${esc(c.remove || "Remove")}</button>
                             </div>
                             <div style="font-size:12px;color:var(--zp-ink-muted);">${it.size} · ${esc(fmtINR(it.unitPrice))}</div>
                             <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
@@ -1735,10 +2144,9 @@
                 <h1 class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);">${isMl ? "പാർട്ണർ പോർട്ടൽ" : "Partner Portal"}</h1>
               </div>
               <div style="display:flex;align-items:center;gap:8px;">
-                <div class="seg-toggle">
-                  <button data-action="lang" data-lang="en" class="${state.lang === "en" ? "active" : ""}">EN</button>
-                  <button data-action="lang" data-lang="ml" class="${state.lang === "ml" ? "active" : ""}">മലയാളം</button>
-                </div>
+                <button class="lang-nav-btn" data-action="open-lang" title="Change Language">
+                  <span>${esc(langMeta(state.lang).native)}</span><span style="font-size:9px;opacity:0.7;">▾</span>
+                </button>
                 <button class="icon-btn" data-action="toggle-mode">${state.mode === "dark" ? "☀" : "☾"}</button>
                 ${partner ? `<button class="btn btn-outline btn-sm" data-action="partner-logout">${isMl ? "ലോഗ് ഔട്ട്" : "Sign Out"}</button>` : ""}
               </div>
@@ -2320,17 +2728,46 @@
         `;
       }
 
+      function renderLanguageSelector() {
+        const logoSrc = (state.db.media && state.db.media.brand_logo) || state.db.config.logoUrl;
+        return `
+          <div class="lang-screen" id="lang-screen" role="dialog" aria-modal="true" aria-label="Select Language">
+            ${state.hasChosenLang ? `<button class="lang-close-btn" data-action="close-lang" aria-label="Close">×</button>` : ""}
+            <div class="lang-shell">
+              ${logoSrc
+                ? `<img src="${esc(logoSrc)}" alt="ZERO PEST" style="height:56px;width:auto;margin:0 auto 6px;object-fit:contain;" />`
+                : `<h1 class="lang-logo">ZERO PEST</h1>`
+              }
+              <p class="kicker" style="margin:12px 0 0;direction:ltr;">Kasaragod, Kerala · Organic Botanical Home Care</p>
+              <div class="lang-divider"></div>
+              <p class="lang-subtitle">Select your preferred language · നിങ്ങളുടെ ഭാഷ തിരഞ്ഞെടുക്കുക</p>
+              <div class="lang-grid">
+                ${LANGUAGES.map(l => `
+                  <button type="button" class="lang-card ${state.hasChosenLang && state.lang === l.code ? "selected" : ""}" data-action="select-lang" data-lang="${l.code}">
+                    <span class="lang-native" dir="${l.dir}" style="font-family:${l.font};">${esc(l.native)}</span>
+                    <span class="lang-en">${esc(l.english)}</span>
+                  </button>
+                `).join("")}
+              </div>
+              <p class="lang-foot">Lab Tested · 100% Allergen Free · Ready to Use</p>
+            </div>
+          </div>
+        `;
+      }
+
       function render() {
         applyThemeAndMode();
         const root = document.getElementById("app");
         if (!root) return;
+        let mainHtml = "";
         if (state.view === "storefront") {
-          root.innerHTML = renderStorefront() + renderOverlays();
+          mainHtml = renderStorefront() + renderOverlays();
         } else if (state.view === "partner") {
-          root.innerHTML = renderPartnerPortal();
+          mainHtml = renderPartnerPortal();
         } else {
-          root.innerHTML = renderAdminPanel();
+          mainHtml = renderAdminPanel();
         }
+        root.innerHTML = mainHtml + (state.showLangSelector ? renderLanguageSelector() : "");
       }
 
       // ============================================================
@@ -2343,10 +2780,31 @@
         const action = btn.getAttribute("data-action");
         if ((action === "close-menu" || action === "close-cart" || action === "close-product") && stop && ev.target !== btn) return;
 
-        if (action === "lang") {
-          state.lang = btn.getAttribute("data-lang");
-          try { localStorage.setItem(LS_LANG, state.lang); } catch (e) {}
+        if (action === "open-lang") {
+          state.menuOpen = false;
+          state.showLangSelector = true;
           render();
+        } else if (action === "close-lang") {
+          state.showLangSelector = false;
+          render();
+        } else if (action === "select-lang" || action === "lang") {
+          const nextLang = btn.getAttribute("data-lang");
+          if (!nextLang || !VALID_LANGS.includes(nextLang)) return;
+          state.lang = nextLang;
+          state.hasChosenLang = true;
+          try { localStorage.setItem(LS_LANG, nextLang); } catch (e) {}
+          const screen = document.getElementById("lang-screen");
+          if (screen && action === "select-lang") {
+            screen.classList.add("lang-leaving");
+            setTimeout(() => {
+              state.showLangSelector = false;
+              render();
+              window.scrollTo(0, 0);
+            }, 250);
+          } else {
+            state.showLangSelector = false;
+            render();
+          }
         } else if (action === "toggle-mode") {
           state.mode = state.mode === "dark" ? "light" : "dark";
           try { localStorage.setItem(LS_MODE, state.mode); } catch (e) {}
