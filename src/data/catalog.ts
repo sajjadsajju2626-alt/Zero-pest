@@ -10,8 +10,8 @@ export const BRAND_INFO = {
   instagramUrl: 'https://instagram.com/zeropest.kerala',
   email: 'zeropest.kerala@gmail.com',
   website: 'www.zeropest.kerala.com',
-  manufacturer: 'Hyginius Hygiene Care, Morayur, Malappuram, Kerala - 673 642',
-  mfgLicense: 'KLMSME-2940/2025',
+  marketedBy: 'ZERO PEST',
+  marketedAddress: '#6A, Madhur, Kasaragod, Kerala - 671 124',
   ownerBootstrapEmail: 'sajjadsajju2626@gmail.com',
   adBufferPerBottle: 2.5,
 };

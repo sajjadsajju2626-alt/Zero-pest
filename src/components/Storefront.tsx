@@ -592,17 +592,25 @@ export const Storefront: React.FC<Props> = ({
                   <span className="text-xs text-[var(--zp-ink-muted)] block mb-0.5">
                     {copy.mfdBy}
                   </span>
-                  <span className="text-[var(--zp-ink)] font-medium">
-                    {BRAND_INFO.manufacturer}
+                  <span className="text-[var(--zp-ink)] font-semibold block">
+                    {BRAND_INFO.marketedBy}
+                  </span>
+                  <span className="text-[var(--zp-ink)] font-medium block">
+                    {BRAND_INFO.marketedAddress}
                   </span>
                 </div>
                 <div>
                   <span className="text-xs text-[var(--zp-ink-muted)] block mb-0.5">
-                    {copy.mfgLic}
+                    {copy.customerCare}
                   </span>
-                  <span className="text-[var(--zp-ink)] font-medium tabular-nums">
-                    {BRAND_INFO.mfgLicense}
-                  </span>
+                  <a
+                    href={`https://wa.me/${whatsappDigits}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-[var(--zp-primary)] font-medium tabular-nums hover:underline"
+                  >
+                    {BRAND_INFO.phoneDisplay}
+                  </a>
                 </div>
               </div>
             </div>
@@ -799,11 +807,8 @@ export const Storefront: React.FC<Props> = ({
         <div className="max-w-[1280px] mx-auto px-5 md:px-10 py-14 grid grid-cols-1 md:grid-cols-12 gap-10">
           <div className="md:col-span-5 space-y-3">
             <p className="font-display text-3xl tracking-[0.12em]">{BRAND_INFO.name}</p>
-            <p className="text-sm text-[#FAF8F4]/75 leading-relaxed max-w-[40ch]">
-              {BRAND_INFO.address}
-            </p>
-            <p className="text-xs text-[#FAF8F4]/65 pt-2">
-              {copy.mfdBy}: {BRAND_INFO.manufacturer} · {copy.mfgLic}: {BRAND_INFO.mfgLicense}
+            <p className="text-xs text-[#FAF8F4]/75 pt-1 leading-relaxed max-w-[44ch]">
+              {copy.mfdBy} <strong className="text-[#FAF8F4] font-semibold">{BRAND_INFO.marketedBy}</strong> · {BRAND_INFO.address}
             </p>
           </div>
 

@@ -30,7 +30,7 @@ export const UI_COPY = {
     storyKicker: 'Formulated in Kerala',
     storyTitle: 'Honest herbal ingredients. Transparent manufacturing.',
     storyBody:
-      'Zero Pest is formulated and packed in Kerala under strict hygiene standards by Hyginius Hygiene Care, Morayur, Malappuram. Every bottle is lab tested, ready to use directly without mixing, and stays effective for 24 months.',
+      'Zero Pest is formulated under strict hygiene standards. Every bottle is lab tested, ready to use directly without mixing, and stays effective for 24 months.',
     bulkHeading: 'Distribution & Bulk Stock',
     bulkBody:
       'Partner with Zero Pest as a Dealer, Shopkeeper, or Home Reseller across Kerala. Enjoy transparent tier margins, simple stock tracking, and direct restock support.',
@@ -73,7 +73,7 @@ export const UI_COPY = {
     openWhatsApp: 'Open WhatsApp Message',
     close: 'Close',
     offlineNotice: 'Offline mode — showing saved catalog.',
-    mfdBy: 'Mfd. & Packed by',
+    mfdBy: 'Marketed by:',
     mfgLic: 'Mfg Lic',
     customerCare: 'Customer Care & WhatsApp',
   },
@@ -105,7 +105,7 @@ export const UI_COPY = {
     storyKicker: 'കേരളത്തിൽ നിർമ്മിച്ചത്',
     storyTitle: 'സത്യസന്ധമായ ഔഷധക്കൂട്ടുകൾ. സുതാര്യമായ നിർമ്മാണം.',
     storyBody:
-      'മലപ്പുറം മൊറയൂരിലെ ഹൈജീനിയസ് ഹൈജീൻ കെയർ കർശനമായ ശുചിത്വ മാനദണ്ഡങ്ങളോടെയാണ് സീറോ പെസ്റ്റ് നിർമ്മിക്കുന്നത്. ഓരോ കുപ്പിയും ലാബ് പരിശോധിച്ചതും 24 മാസം കാലാവധിയുള്ളതുമാണ്.',
+      'കർശനമായ ശുചിത്വ മാനദണ്ഡങ്ങളോടെയാണ് സീറോ പെസ്റ്റ് നിർമ്മിക്കുന്നത്. ഓരോ കുപ്പിയും ലാബ് പരിശോധിച്ചതും 24 മാസം കാലാവധിയുള്ളതുമാണ്.',
     bulkHeading: 'വിതരണവും മൊത്ത സ്റ്റോക്കും',
     bulkBody:
       'കേരളത്തിലുടനീളം ഡീലർ, ഷോപ്പ്കീപ്പർ അല്ലെങ്കിൽ ഹോം റീസെല്ലർ ആയി സീറോ പെസ്റ്റിനൊപ്പം പ്രവർത്തിക്കാം. മികച്ച ലാഭവിഹിതവും ലളിതമായ സ്റ്റോക്ക് മാനേജ്‌മെന്റും.',
@@ -148,7 +148,7 @@ export const UI_COPY = {
     openWhatsApp: 'വാട്ട്‌സ്ആപ്പ് സന്ദേശം തുറക്കുക',
     close: 'അടയ്ക്കുക',
     offlineNotice: 'ഓഫ്‌ലൈൻ മോഡ് — സേവ് ചെയ്ത വിവരങ്ങൾ കാണിക്കുന്നു.',
-    mfdBy: 'നിർമ്മാണവും പാക്കിംഗും',
+    mfdBy: 'വിപണനം ചെയ്യുന്നത്:',
     mfgLic: 'ലൈസൻസ് നമ്പർ',
     customerCare: 'കസ്റ്റമർ കെയർ & വാട്ട്‌സ്ആപ്പ്',
   },
