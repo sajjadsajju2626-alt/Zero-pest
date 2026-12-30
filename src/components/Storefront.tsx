@@ -302,8 +302,17 @@ export const Storefront: React.FC<Props> = ({
                 {copy.heroKicker}
               </p>
               <h1
-                className="font-display text-[clamp(2.4rem,4.4vw,4rem)] leading-[1.06] text-[var(--zp-primary)] font-medium mb-5"
-                style={{ textWrap: 'balance' }}
+                className={`font-display text-[var(--zp-primary)] mb-5 ${
+                  lang === 'ml'
+                    ? 'text-[clamp(1.95rem,3.5vw,3.05rem)] leading-[1.45] font-semibold'
+                    : 'text-[clamp(2.4rem,4.4vw,4rem)] leading-[1.06] font-medium'
+                }`}
+                style={{
+                  textWrap: 'balance',
+                  ...(lang === 'ml'
+                    ? { fontFamily: '"Noto Serif Malayalam", "Cormorant Garamond", Georgia, serif' }
+                    : {}),
+                }}
               >
                 {copy.heroTitle}
               </h1>
