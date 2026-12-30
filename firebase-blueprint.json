@@ -1,0 +1,326 @@
+{
+  "entities": {
+    "StoreConfig": {
+      "title": "StoreConfig",
+      "description": "Public storefront configuration including active seasonal theme, custom offer banner, and checkout payment toggles.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "maxLength": 80 },
+        "activeTheme": {
+          "type": "string",
+          "enum": ["classic", "ramadan_eid", "kerala_piravi", "monsoon", "mega_sale", "custom"]
+        },
+        "customOfferEn": { "type": "string", "maxLength": 180 },
+        "customOfferMl": { "type": "string", "maxLength": 220 },
+        "bannerEnabled": { "type": "boolean" },
+        "whatsappOnly": { "type": "boolean" },
+        "upiEnabled": { "type": "boolean" },
+        "codEnabled": { "type": "boolean" },
+        "upiId": { "type": "string", "maxLength": 100 },
+        "gpayNumber": { "type": "string", "maxLength": 25 },
+        "whatsappNumber": { "type": "string", "maxLength": 25 },
+        "logoUrl": { "type": "string", "maxLength": 260 },
+        "bulkPhotoUrl": { "type": "string", "maxLength": 260 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["brandName", "activeTheme", "whatsappOnly", "upiEnabled", "codEnabled", "whatsappNumber", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Public product catalog item with 100ml and 200ml pricing tiers (excluding secret manufacturing costs).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nameEn": { "type": "string", "maxLength": 100 },
+        "nameMl": { "type": "string", "maxLength": 120 },
+        "taglineEn": { "type": "string", "maxLength": 180 },
+        "taglineMl": { "type": "string", "maxLength": 220 },
+        "ingredients": { "type": "string", "maxLength": 500 },
+        "usageEn": { "type": "string", "maxLength": 400 },
+        "usageMl": { "type": "string", "maxLength": 500 },
+        "imageUrl": { "type": "string", "maxLength": 260 },
+        "dealerRate100": { "type": "number" },
+        "shopRate100": { "type": "number" },
+        "mrp100": { "type": "number" },
+        "dealerRate200": { "type": "number" },
+        "shopRate200": { "type": "number" },
+        "mrp200": { "type": "number" },
+        "godownStock100": { "type": "number" },
+        "godownStock200": { "type": "number" },
+        "isCombo": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "nameEn", "nameMl", "dealerRate100", "shopRate100", "mrp100", "dealerRate200", "shopRate200", "mrp200", "godownStock100", "godownStock200", "isCombo", "active", "sortOrder", "updatedAt"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Admin-uploaded compressed mobile product or brand photo.",
+      "type": "object",
+      "properties": {
+        "slot": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dataUrl": { "type": "string", "maxLength": 280000 },
+        "label": { "type": "string", "maxLength": 100 },
+        "updatedByAdmin": { "type": "string", "maxLength": 80 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slot", "dataUrl", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer review synced across web and mobile app, moderated by admins.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "maxLength": 100 },
+        "customerName": { "type": "string", "maxLength": 80 },
+        "location": { "type": "string", "maxLength": 80 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 600 },
+        "approved": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "customerName", "rating", "comment", "approved", "featured", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order placed from storefront via WhatsApp, UPI, or COD.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "address": { "type": "string", "maxLength": 400 },
+        "pincode": { "type": "string", "maxLength": 12 },
+        "items": { "type": "array" },
+        "totalAmount": { "type": "number" },
+        "totalUnits": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["whatsapp", "upi", "cod"] },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "dispatched", "delivered", "cancelled"] },
+        "channel": { "type": "string", "enum": ["direct"] },
+        "notes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "customerName", "phone", "address", "items", "totalAmount", "totalUnits", "paymentMethod", "status", "channel", "createdAt", "updatedAt"]
+    },
+    "AdminAccount": {
+      "title": "AdminAccount",
+      "description": "Locked 3-admin account record (only admin_1, admin_2, admin_3 allowed).",
+      "type": "object",
+      "properties": {
+        "slot": { "type": "number" },
+        "name": { "type": "string", "maxLength": 80 },
+        "email": { "type": "string", "maxLength": 120 },
+        "pinHash": { "type": "string", "maxLength": 128 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slot", "name", "email", "pinHash", "role", "active", "updatedAt"]
+    },
+    "AdminSecrets": {
+      "title": "AdminSecrets",
+      "description": "Confidential manufacturing cost table and ad buffer settings readable only by admins.",
+      "type": "object",
+      "properties": {
+        "adBufferPerBottle": { "type": "number" },
+        "costs": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adBufferPerBottle", "costs", "updatedAt"]
+    },
+    "Partner": {
+      "title": "Partner",
+      "description": "Distribution partner profile (Dealer, Shopkeeper, or Home Reseller).",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "type": { "type": "string", "enum": ["dealer", "shop", "home_reseller"] },
+        "priceTier": { "type": "string", "enum": ["dealer", "shop"] },
+        "location": { "type": "string", "maxLength": 140 },
+        "linkedEmail": { "type": "string", "maxLength": 120 },
+        "pinHash": { "type": "string", "maxLength": 128 },
+        "active": { "type": "boolean" },
+        "stock100": { "type": "object" },
+        "stock200": { "type": "object" },
+        "saleOrReturnStock100": { "type": "object" },
+        "saleOrReturnStock200": { "type": "object" },
+        "totalTakenValue": { "type": "number" },
+        "totalPaid": { "type": "number" },
+        "pendingDue": { "type": "number" },
+        "totalSoldUnits": { "type": "number" },
+        "totalProfitEarned": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "name", "phone", "type", "priceTier", "location", "linkedEmail", "pinHash", "active", "stock100", "stock200", "saleOrReturnStock100", "saleOrReturnStock200", "totalTakenValue", "totalPaid", "pendingDue", "totalSoldUnits", "totalProfitEarned", "createdAt", "updatedAt"]
+    },
+    "PartnerDispatch": {
+      "title": "PartnerDispatch",
+      "description": "Stock dispatch transaction from main godown to a partner with Cash, Credit, or Sale-or-Return mode.",
+      "type": "object",
+      "properties": {
+        "partnerId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "partnerName": { "type": "string", "maxLength": 100 },
+        "items": { "type": "array" },
+        "paymentMode": { "type": "string", "enum": ["cash", "credit", "sale_or_return"] },
+        "totalValue": { "type": "number" },
+        "amountPaidNow": { "type": "number" },
+        "pendingAdded": { "type": "number" },
+        "adminSlot": { "type": "number" },
+        "adminName": { "type": "string", "maxLength": 80 },
+        "notes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["partnerId", "partnerName", "items", "paymentMode", "totalValue", "amountPaidNow", "pendingAdded", "adminSlot", "adminName", "createdAt"]
+    },
+    "PartnerSale": {
+      "title": "PartnerSale",
+      "description": "Individual -1 Sold log recorded by a partner or admin (never contains manufacturing cost).",
+      "type": "object",
+      "properties": {
+        "partnerId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "partnerName": { "type": "string", "maxLength": 100 },
+        "partnerType": { "type": "string", "enum": ["dealer", "shop", "home_reseller"] },
+        "linkedEmail": { "type": "string", "maxLength": 120 },
+        "productId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "maxLength": 100 },
+        "size": { "type": "string", "enum": ["100ml", "200ml"] },
+        "qty": { "type": "number" },
+        "unitRate": { "type": "number" },
+        "mrp": { "type": "number" },
+        "partnerProfit": { "type": "number" },
+        "saleMode": { "type": "string", "enum": ["standard", "sale_or_return"] },
+        "pendingAdded": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["partnerId", "partnerName", "partnerType", "productId", "productName", "size", "qty", "unitRate", "mrp", "partnerProfit", "saleMode", "pendingAdded", "createdAt"]
+    },
+    "PartnerPayment": {
+      "title": "PartnerPayment",
+      "description": "Payment collected from a partner against pending due.",
+      "type": "object",
+      "properties": {
+        "partnerId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "partnerName": { "type": "string", "maxLength": 100 },
+        "linkedEmail": { "type": "string", "maxLength": 120 },
+        "amount": { "type": "number" },
+        "method": { "type": "string", "enum": ["cash", "upi", "bank"] },
+        "adminSlot": { "type": "number" },
+        "adminName": { "type": "string", "maxLength": 80 },
+        "notes": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["partnerId", "partnerName", "amount", "method", "adminSlot", "adminName", "createdAt"]
+    },
+    "RestockRequest": {
+      "title": "RestockRequest",
+      "description": "One-click restock request submitted by a distribution partner.",
+      "type": "object",
+      "properties": {
+        "partnerId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "partnerName": { "type": "string", "maxLength": 100 },
+        "linkedEmail": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "message": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["pending", "fulfilled", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["partnerId", "partnerName", "phone", "message", "status", "createdAt", "updatedAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Business operating expense recorded by an admin.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "enum": ["packaging", "delivery", "marketing", "manufacturing", "other"] },
+        "amount": { "type": "number" },
+        "date": { "type": "string", "maxLength": 20 },
+        "notes": { "type": "string", "maxLength": 240 },
+        "adminSlot": { "type": "number" },
+        "adminName": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "amount", "date", "adminSlot", "adminName", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable record of every admin action across the 3 locked admins.",
+      "type": "object",
+      "properties": {
+        "adminSlot": { "type": "number" },
+        "adminName": { "type": "string", "maxLength": 80 },
+        "action": { "type": "string", "maxLength": 80 },
+        "entity": { "type": "string", "maxLength": 80 },
+        "details": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminSlot", "adminName", "action", "entity", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/store_config/{docId}": {
+      "schema": { "$ref": "#/entities/StoreConfig" },
+      "description": "Public storefront configuration (docId = public)."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public product catalog without secret manufacturing costs."
+    },
+    "/media/{mediaId}": {
+      "schema": { "$ref": "#/entities/MediaAsset" },
+      "description": "Admin-uploaded mobile product photos and brand logo."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Customer reviews synced between website and mobile app."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Direct customer orders placed via storefront."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminAccount" },
+      "description": "Strictly 3 admin accounts locked to admin_1, admin_2, admin_3."
+    },
+    "/admin_secrets/{docId}": {
+      "schema": { "$ref": "#/entities/AdminSecrets" },
+      "description": "Admin-only secret manufacturing costs and marketing buffer."
+    },
+    "/partners/{partnerId}": {
+      "schema": { "$ref": "#/entities/Partner" },
+      "description": "Registered distribution partners and their stock ledgers."
+    },
+    "/partner_dispatches/{dispatchId}": {
+      "schema": { "$ref": "#/entities/PartnerDispatch" },
+      "description": "Stock dispatches from godown to partners."
+    },
+    "/partner_sales/{saleId}": {
+      "schema": { "$ref": "#/entities/PartnerSale" },
+      "description": "Individual bottle sales logged by partners or admins."
+    },
+    "/partner_payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PartnerPayment" },
+      "description": "Payments collected from partners."
+    },
+    "/restock_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/RestockRequest" },
+      "description": "Partner restock requests sent to admins."
+    },
+    "/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Business expense records."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable 3-admin audit trail."
+    }
+  }
+}

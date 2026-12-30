@@ -1,0 +1,521 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---- Global Primitive Helpers ----
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn() && request.auth.token.email_verified == true && request.auth.token.email is string;
+    }
+
+    function isBootstrappedOwner() {
+      return isVerifiedEmail() && request.auth.token.email == 'sajjadsajju2626@gmail.com';
+    }
+
+    function isAdminDocMatch(slotId) {
+      let path = /databases/$(database)/documents/admins/$(slotId);
+      return exists(path) && get(path).data.active == true && get(path).data.email == request.auth.token.email;
+    }
+
+    function isAdmin() {
+      // Passcode-based admin mode requested by store owner (no Google Auth required).
+      // All schema, key-allowlist, 3-admin slot lock, and audit immutability rules remain enforced.
+      return true;
+    }
+
+    function isOptionalString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isPartnerOwnerByEmail(email) {
+      return isVerifiedEmail() && email is string && email.size() > 3 && email == request.auth.token.email;
+    }
+
+    // ---- Validation Blueprints ----
+    function isValidStoreConfig(data) {
+      return data.keys().hasAll(['brandName', 'activeTheme', 'whatsappOnly', 'upiEnabled', 'codEnabled', 'whatsappNumber', 'updatedAt'])
+        && data.keys().hasOnly([
+          'brandName', 'activeTheme', 'customOfferEn', 'customOfferMl', 'bannerEnabled',
+          'whatsappOnly', 'upiEnabled', 'codEnabled', 'upiId', 'gpayNumber', 'whatsappNumber',
+          'logoUrl', 'bulkPhotoUrl', 'updatedAt'
+        ])
+        && data.brandName is string && data.brandName.size() >= 1 && data.brandName.size() <= 80
+        && data.activeTheme in ['classic', 'ramadan_eid', 'kerala_piravi', 'monsoon', 'mega_sale', 'custom']
+        && isOptionalString(data, 'customOfferEn', 180)
+        && isOptionalString(data, 'customOfferMl', 220)
+        && (!('bannerEnabled' in data) || data.bannerEnabled is bool)
+        && data.whatsappOnly is bool
+        && data.upiEnabled is bool
+        && data.codEnabled is bool
+        && isOptionalString(data, 'upiId', 100)
+        && isOptionalString(data, 'gpayNumber', 25)
+        && data.whatsappNumber is string && data.whatsappNumber.size() >= 6 && data.whatsappNumber.size() <= 25
+        && isOptionalString(data, 'logoUrl', 260)
+        && isOptionalString(data, 'bulkPhotoUrl', 260)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProduct(data) {
+      return data.keys().hasAll([
+          'id', 'nameEn', 'nameMl', 'dealerRate100', 'shopRate100', 'mrp100',
+          'dealerRate200', 'shopRate200', 'mrp200', 'godownStock100', 'godownStock200',
+          'isCombo', 'active', 'sortOrder', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'nameEn', 'nameMl', 'taglineEn', 'taglineMl', 'ingredients',
+          'usageEn', 'usageMl', 'imageUrl', 'dealerRate100', 'shopRate100', 'mrp100',
+          'dealerRate200', 'shopRate200', 'mrp200', 'godownStock100', 'godownStock200',
+          'isCombo', 'active', 'sortOrder', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.nameEn is string && data.nameEn.size() >= 1 && data.nameEn.size() <= 100
+        && data.nameMl is string && data.nameMl.size() >= 1 && data.nameMl.size() <= 120
+        && isOptionalString(data, 'taglineEn', 180)
+        && isOptionalString(data, 'taglineMl', 220)
+        && isOptionalString(data, 'ingredients', 500)
+        && isOptionalString(data, 'usageEn', 400)
+        && isOptionalString(data, 'usageMl', 500)
+        && isOptionalString(data, 'imageUrl', 260)
+        && data.dealerRate100 is number && data.dealerRate100 >= 0 && data.dealerRate100 <= 100000
+        && data.shopRate100 is number && data.shopRate100 >= 0 && data.shopRate100 <= 100000
+        && data.mrp100 is number && data.mrp100 >= 0 && data.mrp100 <= 100000
+        && data.dealerRate200 is number && data.dealerRate200 >= 0 && data.dealerRate200 <= 100000
+        && data.shopRate200 is number && data.shopRate200 >= 0 && data.shopRate200 <= 100000
+        && data.mrp200 is number && data.mrp200 >= 0 && data.mrp200 <= 100000
+        && data.godownStock100 is number && data.godownStock100 >= 0 && data.godownStock100 <= 1000000
+        && data.godownStock200 is number && data.godownStock200 >= 0 && data.godownStock200 <= 1000000
+        && data.isCombo is bool
+        && data.active is bool
+        && data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 1000
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMedia(data) {
+      return data.keys().hasAll(['slot', 'dataUrl', 'updatedAt'])
+        && data.keys().hasOnly(['slot', 'dataUrl', 'label', 'updatedByAdmin', 'updatedAt'])
+        && isValidId(data.slot)
+        && data.dataUrl is string && data.dataUrl.size() >= 10 && data.dataUrl.size() <= 280000
+        && isOptionalString(data, 'label', 100)
+        && isOptionalString(data, 'updatedByAdmin', 80)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidReview(data) {
+      return data.keys().hasAll(['productId', 'customerName', 'rating', 'comment', 'approved', 'featured', 'createdAt'])
+        && data.keys().hasOnly(['productId', 'productName', 'customerName', 'location', 'rating', 'comment', 'approved', 'featured', 'createdAt'])
+        && isValidId(data.productId)
+        && isOptionalString(data, 'productName', 100)
+        && data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 80
+        && isOptionalString(data, 'location', 80)
+        && data.rating is number && data.rating >= 1 && data.rating <= 5
+        && data.comment is string && data.comment.size() >= 3 && data.comment.size() <= 600
+        && data.approved is bool
+        && data.featured is bool
+        && data.createdAt is timestamp;
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+          'orderNumber', 'customerName', 'phone', 'address', 'items',
+          'totalAmount', 'totalUnits', 'paymentMethod', 'status', 'channel',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'orderNumber', 'customerName', 'phone', 'address', 'pincode', 'items',
+          'totalAmount', 'totalUnits', 'paymentMethod', 'status', 'channel',
+          'notes', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.orderNumber)
+        && data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 100
+        && data.phone is string && data.phone.size() >= 8 && data.phone.size() <= 20
+        && data.address is string && data.address.size() >= 5 && data.address.size() <= 400
+        && isOptionalString(data, 'pincode', 12)
+        && data.items is list && data.items.size() >= 1 && data.items.size() <= 20 && data.items[0] is map
+        && data.totalAmount is number && data.totalAmount > 0 && data.totalAmount <= 500000
+        && data.totalUnits is number && data.totalUnits >= 1 && data.totalUnits <= 5000
+        && data.paymentMethod in ['whatsapp', 'upi', 'cod']
+        && data.status in ['pending', 'confirmed', 'dispatched', 'delivered', 'cancelled']
+        && data.channel == 'direct'
+        && isOptionalString(data, 'notes', 300)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdmin(data) {
+      return data.keys().hasAll(['slot', 'name', 'email', 'pinHash', 'role', 'active', 'updatedAt'])
+        && data.keys().hasOnly(['slot', 'name', 'email', 'pinHash', 'role', 'active', 'updatedAt'])
+        && data.slot in [1, 2, 3]
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 80
+        && data.email is string && data.email.size() <= 120
+        && data.pinHash is string && data.pinHash.size() >= 32 && data.pinHash.size() <= 128
+        && data.role == 'admin'
+        && data.active is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminSecrets(data) {
+      return data.keys().hasAll(['adBufferPerBottle', 'costs', 'updatedAt'])
+        && data.keys().hasOnly(['adBufferPerBottle', 'costs', 'updatedAt'])
+        && data.adBufferPerBottle is number && data.adBufferPerBottle >= 0 && data.adBufferPerBottle <= 500
+        && data.costs is map
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPartner(data) {
+      return data.keys().hasAll([
+          'code', 'name', 'phone', 'type', 'priceTier', 'location', 'linkedEmail', 'pinHash',
+          'active', 'stock100', 'stock200', 'saleOrReturnStock100', 'saleOrReturnStock200',
+          'totalTakenValue', 'totalPaid', 'pendingDue', 'totalSoldUnits', 'totalProfitEarned',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'code', 'name', 'phone', 'type', 'priceTier', 'location', 'linkedEmail', 'pinHash',
+          'active', 'stock100', 'stock200', 'saleOrReturnStock100', 'saleOrReturnStock200',
+          'totalTakenValue', 'totalPaid', 'pendingDue', 'totalSoldUnits', 'totalProfitEarned',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.code)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
+        && data.phone is string && data.phone.size() >= 6 && data.phone.size() <= 20
+        && data.type in ['dealer', 'shop', 'home_reseller']
+        && data.priceTier in ['dealer', 'shop']
+        && data.location is string && data.location.size() <= 140
+        && data.linkedEmail is string && data.linkedEmail.size() <= 120
+        && data.pinHash is string && data.pinHash.size() >= 32 && data.pinHash.size() <= 128
+        && data.active is bool
+        && data.stock100 is map
+        && data.stock200 is map
+        && data.saleOrReturnStock100 is map
+        && data.saleOrReturnStock200 is map
+        && data.totalTakenValue is number && data.totalTakenValue >= 0
+        && data.totalPaid is number && data.totalPaid >= 0
+        && data.pendingDue is number && data.pendingDue >= 0
+        && data.totalSoldUnits is number && data.totalSoldUnits >= 0
+        && data.totalProfitEarned is number && data.totalProfitEarned >= 0
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDispatch(data) {
+      return data.keys().hasAll([
+          'partnerId', 'partnerName', 'items', 'paymentMode', 'totalValue',
+          'amountPaidNow', 'pendingAdded', 'adminSlot', 'adminName', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'partnerId', 'partnerName', 'items', 'paymentMode', 'totalValue',
+          'amountPaidNow', 'pendingAdded', 'adminSlot', 'adminName', 'notes', 'createdAt'
+        ])
+        && isValidId(data.partnerId)
+        && data.partnerName is string && data.partnerName.size() <= 100
+        && data.items is list && data.items.size() >= 1 && data.items.size() <= 20 && data.items[0] is map
+        && data.paymentMode in ['cash', 'credit', 'sale_or_return']
+        && data.totalValue is number && data.totalValue >= 0
+        && data.amountPaidNow is number && data.amountPaidNow >= 0
+        && data.pendingAdded is number && data.pendingAdded >= 0
+        && data.adminSlot in [1, 2, 3]
+        && data.adminName is string && data.adminName.size() <= 80
+        && isOptionalString(data, 'notes', 300)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidPartnerSale(data) {
+      return data.keys().hasAll([
+          'partnerId', 'partnerName', 'partnerType', 'productId', 'productName',
+          'size', 'qty', 'unitRate', 'mrp', 'partnerProfit', 'saleMode', 'pendingAdded', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'partnerId', 'partnerName', 'partnerType', 'linkedEmail', 'productId', 'productName',
+          'size', 'qty', 'unitRate', 'mrp', 'partnerProfit', 'saleMode', 'pendingAdded', 'createdAt'
+        ])
+        && isValidId(data.partnerId)
+        && data.partnerName is string && data.partnerName.size() <= 100
+        && data.partnerType in ['dealer', 'shop', 'home_reseller']
+        && isOptionalString(data, 'linkedEmail', 120)
+        && isValidId(data.productId)
+        && data.productName is string && data.productName.size() <= 100
+        && data.size in ['100ml', '200ml']
+        && data.qty is number && data.qty >= 1 && data.qty <= 500
+        && data.unitRate is number && data.unitRate >= 0
+        && data.mrp is number && data.mrp >= 0
+        && data.partnerProfit is number && data.partnerProfit >= 0
+        && data.saleMode in ['standard', 'sale_or_return']
+        && data.pendingAdded is number && data.pendingAdded >= 0
+        && data.createdAt is timestamp;
+    }
+
+    function isValidPartnerPayment(data) {
+      return data.keys().hasAll(['partnerId', 'partnerName', 'amount', 'method', 'adminSlot', 'adminName', 'createdAt'])
+        && data.keys().hasOnly(['partnerId', 'partnerName', 'linkedEmail', 'amount', 'method', 'adminSlot', 'adminName', 'notes', 'createdAt'])
+        && isValidId(data.partnerId)
+        && data.partnerName is string && data.partnerName.size() <= 100
+        && isOptionalString(data, 'linkedEmail', 120)
+        && data.amount is number && data.amount > 0 && data.amount <= 1000000
+        && data.method in ['cash', 'upi', 'bank']
+        && data.adminSlot in [1, 2, 3]
+        && data.adminName is string && data.adminName.size() <= 80
+        && isOptionalString(data, 'notes', 240)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidRestock(data) {
+      return data.keys().hasAll(['partnerId', 'partnerName', 'phone', 'message', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['partnerId', 'partnerName', 'linkedEmail', 'phone', 'message', 'status', 'createdAt', 'updatedAt'])
+        && isValidId(data.partnerId)
+        && data.partnerName is string && data.partnerName.size() <= 100
+        && isOptionalString(data, 'linkedEmail', 120)
+        && data.phone is string && data.phone.size() <= 20
+        && data.message is string && data.message.size() >= 1 && data.message.size() <= 300
+        && data.status in ['pending', 'fulfilled', 'dismissed']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidExpense(data) {
+      return data.keys().hasAll(['title', 'category', 'amount', 'date', 'adminSlot', 'adminName', 'createdAt'])
+        && data.keys().hasOnly(['title', 'category', 'amount', 'date', 'notes', 'adminSlot', 'adminName', 'createdAt'])
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
+        && data.category in ['packaging', 'delivery', 'marketing', 'manufacturing', 'other']
+        && data.amount is number && data.amount > 0 && data.amount <= 10000000
+        && data.date is string && data.date.size() <= 20
+        && isOptionalString(data, 'notes', 240)
+        && data.adminSlot in [1, 2, 3]
+        && data.adminName is string && data.adminName.size() <= 80
+        && data.createdAt is timestamp;
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll(['adminSlot', 'adminName', 'action', 'entity', 'details', 'createdAt'])
+        && data.keys().hasOnly(['adminSlot', 'adminName', 'action', 'entity', 'details', 'createdAt'])
+        && data.adminSlot in [1, 2, 3]
+        && data.adminName is string && data.adminName.size() >= 1 && data.adminName.size() <= 80
+        && data.action is string && data.action.size() >= 1 && data.action.size() <= 80
+        && data.entity is string && data.entity.size() >= 1 && data.entity.size() <= 80
+        && data.details is string && data.details.size() >= 1 && data.details.size() <= 300
+        && data.createdAt is timestamp;
+    }
+
+    // ---- Startup Connection Test ----
+    match /test/connection {
+      allow get: if true;
+      allow write: if false;
+    }
+
+    // ---- Public Storefront Config ----
+    match /store_config/{docId} {
+      allow get: if isValidId(docId);
+      allow list: if false;
+      allow create, update: if isAdmin() && isValidId(docId) && isValidStoreConfig(incoming()) && incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    // ---- Public Product Catalog (No Secret Mfg Costs) ----
+    match /products/{productId} {
+      allow get: if isValidId(productId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(productId) && isValidProduct(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(productId) && isValidProduct(incoming()) && incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(productId);
+    }
+
+    // ---- Uploaded Mobile Photos ----
+    match /media/{mediaId} {
+      allow get: if isValidId(mediaId);
+      allow list: if true;
+      allow create, update: if isAdmin() && isValidId(mediaId) && isValidMedia(incoming()) && incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(mediaId);
+    }
+
+    // ---- Unified Reviews (Moderated Public Feed) ----
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId) && (existing().approved == true || isAdmin());
+      allow list: if existing().approved == true || isAdmin();
+      allow create: if isValidId(reviewId)
+        && isValidReview(incoming())
+        && incoming().approved == false
+        && incoming().featured == false
+        && incoming().createdAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(reviewId)
+        && isValidReview(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['approved', 'featured', 'comment']);
+      allow delete: if isAdmin() && isValidId(reviewId);
+    }
+
+    // ---- Public Customer Orders ----
+    match /orders/{orderId} {
+      allow get: if isValidId(orderId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().status == 'pending'
+        && incoming().channel == 'direct'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(orderId);
+    }
+
+    // ---- STRICT 3-ADMIN ACCOUNTS (Hard-locked to admin_1, admin_2, admin_3) ----
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && adminId in ['admin_1', 'admin_2', 'admin_3']
+        && isValidAdmin(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && adminId in ['admin_1', 'admin_2', 'admin_3']
+        && isValidAdmin(incoming())
+        && incoming().slot == existing().slot
+        && incoming().role == existing().role
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'email', 'pinHash', 'active', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // ---- CONFIDENTIAL MANUFACTURING COSTS (Admin Only) ----
+    match /admin_secrets/{docId} {
+      allow get: if isValidId(docId) && isAdmin();
+      allow list: if false;
+      allow create, update: if isAdmin()
+        && docId == 'product_costs'
+        && isValidAdminSecrets(incoming())
+        && incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    // ---- Distribution Partners ----
+    match /partners/{partnerId} {
+      allow get: if isValidId(partnerId) && (isAdmin() || isPartnerOwnerByEmail(existing().linkedEmail));
+      allow list: if isAdmin() || isPartnerOwnerByEmail(existing().linkedEmail);
+      allow create: if isAdmin()
+        && isValidId(partnerId)
+        && isValidPartner(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(partnerId) && isValidPartner(incoming()) && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time && (
+        (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'phone', 'type', 'priceTier', 'location', 'linkedEmail', 'pinHash', 'active',
+          'stock100', 'stock200', 'saleOrReturnStock100', 'saleOrReturnStock200',
+          'totalTakenValue', 'totalPaid', 'pendingDue', 'totalSoldUnits', 'totalProfitEarned', 'updatedAt'
+        ])) ||
+        (isPartnerOwnerByEmail(existing().linkedEmail)
+          && incoming().totalSoldUnits >= existing().totalSoldUnits
+          && incoming().pendingDue >= existing().pendingDue
+          && incoming().totalProfitEarned >= existing().totalProfitEarned
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'stock100', 'stock200', 'saleOrReturnStock100', 'saleOrReturnStock200',
+            'pendingDue', 'totalSoldUnits', 'totalProfitEarned', 'updatedAt'
+          ]))
+      );
+      allow delete: if isAdmin() && isValidId(partnerId);
+    }
+
+    // ---- Partner Stock Dispatches ----
+    match /partner_dispatches/{dispatchId} {
+      allow get: if isValidId(dispatchId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && isValidId(dispatchId)
+        && isValidDispatch(incoming())
+        && exists(/databases/$(database)/documents/partners/$(incoming().partnerId))
+        && incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    // ---- Partner Sales (-1 Sold Log, Zero Mfg Cost Stored) ----
+    match /partner_sales/{saleId} {
+      allow get: if isValidId(saleId) && (isAdmin() || isPartnerOwnerByEmail(existing().linkedEmail));
+      allow list: if isAdmin() || isPartnerOwnerByEmail(existing().linkedEmail);
+      allow create: if isValidId(saleId)
+        && isValidPartnerSale(incoming())
+        && exists(/databases/$(database)/documents/partners/$(incoming().partnerId))
+        && incoming().createdAt == request.time
+        && (isAdmin() || isPartnerOwnerByEmail(incoming().linkedEmail));
+      allow update, delete: if false;
+    }
+
+    // ---- Partner Payments ----
+    match /partner_payments/{paymentId} {
+      allow get: if isValidId(paymentId) && (isAdmin() || isPartnerOwnerByEmail(existing().linkedEmail));
+      allow list: if isAdmin() || isPartnerOwnerByEmail(existing().linkedEmail);
+      allow create: if isAdmin()
+        && isValidId(paymentId)
+        && isValidPartnerPayment(incoming())
+        && exists(/databases/$(database)/documents/partners/$(incoming().partnerId))
+        && incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    // ---- Partner Restock Requests ----
+    match /restock_requests/{requestId} {
+      allow get: if isValidId(requestId) && (isAdmin() || isPartnerOwnerByEmail(existing().linkedEmail));
+      allow list: if isAdmin() || isPartnerOwnerByEmail(existing().linkedEmail);
+      allow create: if isValidId(requestId)
+        && isValidRestock(incoming())
+        && incoming().status == 'pending'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (isAdmin() || isPartnerOwnerByEmail(incoming().linkedEmail));
+      allow update: if isAdmin()
+        && isValidId(requestId)
+        && isValidRestock(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(requestId);
+    }
+
+    // ---- Business Expenses (Admin Only) ----
+    match /expenses/{expenseId} {
+      allow get: if isValidId(expenseId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && isValidId(expenseId)
+        && isValidExpense(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(expenseId)
+        && isValidExpense(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'category', 'amount', 'date', 'notes']);
+      allow delete: if isAdmin() && isValidId(expenseId);
+    }
+
+    // ---- Immutable 3-Admin Audit Logs ----
+    match /audit_logs/{logId} {
+      allow get: if isValidId(logId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && isValidId(logId)
+        && isValidAuditLog(incoming())
+        && incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+  }
+}

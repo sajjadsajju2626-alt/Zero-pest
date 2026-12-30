@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", "Noto Sans Malayalam", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Malayalam", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --zp-bg: #FAF8F4;
+  --zp-surface: #FFFFFF;
+  --zp-surface-muted: #F3EFE7;
+  --zp-ink: #1C241E;
+  --zp-ink-muted: #5A645D;
+  --zp-border: rgba(20, 51, 38, 0.11);
+  --zp-primary: #143326;
+  --zp-primary-hover: #0E261C;
+  --zp-accent: #B69352;
+  --zp-accent-soft: #EFE7D6;
+  --zp-banner-bg: #143326;
+  --zp-banner-text: #FAF8F4;
+}
+
+[data-theme="ramadan_eid"] {
+  --zp-primary: #0F382E;
+  --zp-primary-hover: #09261F;
+  --zp-accent: #C59B3F;
+  --zp-accent-soft: #F3EBDA;
+  --zp-banner-bg: #0F382E;
+  --zp-banner-text: #F7EAD0;
+}
+
+[data-theme="kerala_piravi"] {
+  --zp-primary: #18422C;
+  --zp-primary-hover: #103020;
+  --zp-accent: #C29635;
+  --zp-accent-soft: #F5EEDB;
+  --zp-banner-bg: #18422C;
+  --zp-banner-text: #FBF4DE;
+}
+
+[data-theme="monsoon"] {
+  --zp-primary: #1A3A3A;
+  --zp-primary-hover: #112828;
+  --zp-accent: #6A8B82;
+  --zp-accent-soft: #E5ECEA;
+  --zp-banner-bg: #1A3A3A;
+  --zp-banner-text: #EEF4F2;
+}
+
+[data-theme="mega_sale"] {
+  --zp-primary: #1B2A24;
+  --zp-primary-hover: #101A16;
+  --zp-accent: #A65A38;
+  --zp-accent-soft: #F4E6DF;
+  --zp-banner-bg: #8C3F23;
+  --zp-banner-text: #FFF8F2;
+}
+
+[data-theme="custom"] {
+  --zp-primary: #143326;
+  --zp-primary-hover: #0E261C;
+  --zp-accent: #B69352;
+  --zp-accent-soft: #EFE7D6;
+  --zp-banner-bg: #143326;
+  --zp-banner-text: #FAF8F4;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--zp-bg);
+  color: var(--zp-ink);
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: var(--zp-bg);
+  color: var(--zp-ink);
+  margin: 0;
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

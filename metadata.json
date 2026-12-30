@@ -1,0 +1,6 @@
+{
+  "name": "Zero Pest Kerala",
+  "description": "Luxury organic pest-control storefront, installable mobile app, partner distribution portal, and 3-admin control panel for Zero Pest Kerala.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
