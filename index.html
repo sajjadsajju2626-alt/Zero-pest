@@ -1567,10 +1567,20 @@
       // ============================================================
       // 4. FIREBASE CLOUD SYNC (Optional ESM Loader + Safe Fallback)
       // ============================================================
+      function withTimeout(promise, ms, label) {
+        return new Promise((resolve, reject) => {
+          const timer = setTimeout(() => reject(new Error(label || "Request timed out")), ms);
+          promise.then(
+            val => { clearTimeout(timer); resolve(val); },
+            err => { clearTimeout(timer); reject(err); }
+          );
+        });
+      }
+
       window.__zpAttachFirebase = async function (api) {
         fbApi = api;
         try {
-          const remote = await api.loadAllPublic();
+          const remote = await withTimeout(api.loadAllPublic(), 12000, "Firestore sync timed out");
           if (remote.config) state.db.config = Object.assign({}, state.db.config, remote.config);
           if (remote.products && remote.products.length) state.db.products = remote.products.sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
           if (remote.media) state.db.media = Object.assign({}, state.db.media, remote.media);
@@ -3486,10 +3496,10 @@
   <!-- Optional Live Firebase Firestore ESM Loader (safely falls back to localStorage) -->
   <script type="module">
     try {
-      const { initializeApp } = await import("https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js");
+      const { initializeApp } = await import("https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js");
       const {
-        getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, collection, query, where, limit, serverTimestamp
-      } = await import("https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js");
+        initializeFirestore, getFirestore, doc, getDoc, getDocFromServer, getDocs, setDoc, updateDoc, deleteDoc, collection, query, where, limit, serverTimestamp
+      } = await import("https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js");
 
       const firebaseConfig = {
         projectId: "arcane-dialect-66t0w",
@@ -3502,89 +3512,149 @@
       };
 
       const app = initializeApp(firebaseConfig);
-      const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
-
-      function tsToMs(val) {
-        if (!val) return Date.now();
-        if (typeof val === "number") return val;
-        if (typeof val === "object" && typeof val.toMillis === "function") return val.toMillis();
-        if (typeof val === "object" && typeof val.seconds === "number") return val.seconds * 1000;
-        return Date.now();
-      }
-      function normalizeDoc(d) {
-        const x = Object.assign({ id: d.id }, d.data());
-        if (x.createdAt) x.createdAt = tsToMs(x.createdAt);
-        if (x.updatedAt) x.updatedAt = tsToMs(x.updatedAt);
-        return x;
+      let db;
+      try {
+        // Force HTTP long-polling so Firestore does not stall on WebChannel streaming in iframes/proxies.
+        db = initializeFirestore(app, {
+          experimentalForceLongPolling: true,
+          useFetchStreams: false,
+          ignoreUndefinedProperties: true
+        }, firebaseConfig.firestoreDatabaseId);
+      } catch (_initErr) {
+        db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
       }
 
-      window.__zpAttachFirebase({
-        async loadAllPublic() {
-          const [cfgSnap, prodSnap, mediaSnap, revSnap] = await Promise.all([
-            getDoc(doc(db, "store_config", "public")),
-            getDocs(query(collection(db, "products"), limit(50))),
-            getDocs(query(collection(db, "media"), limit(30))),
-            getDocs(query(collection(db, "reviews"), where("approved", "==", true), limit(50)))
-          ]);
-          const media = {};
-          mediaSnap.docs.forEach(d => { const x = d.data(); if (x.slot && x.dataUrl) media[x.slot] = x.dataUrl; });
-          return {
-            config: cfgSnap.exists() ? cfgSnap.data() : null,
-            products: prodSnap.docs.map(d => normalizeDoc(d)),
-            media,
-            reviews: revSnap.docs.map(d => normalizeDoc(d))
-          };
-        },
-        async loadAllAdmin() {
-          const [o, r, p, ps, rr, ex, al, sc, ad] = await Promise.all([
-            getDocs(query(collection(db, "orders"), limit(100))),
-            getDocs(query(collection(db, "reviews"), limit(100))),
-            getDocs(query(collection(db, "partners"), limit(100))),
-            getDocs(query(collection(db, "partner_sales"), limit(150))),
-            getDocs(query(collection(db, "restock_requests"), limit(100))),
-            getDocs(query(collection(db, "expenses"), limit(100))),
-            getDocs(query(collection(db, "audit_logs"), limit(100))),
-            getDoc(doc(db, "admin_secrets", "product_costs")),
-            getDocs(query(collection(db, "admins"), limit(5)))
-          ]);
-          const sortDesc = arr => arr.sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
-          return {
-            orders: sortDesc(o.docs.map(normalizeDoc)),
-            reviews: sortDesc(r.docs.map(normalizeDoc)),
-            partners: p.docs.map(normalizeDoc),
-            partnerSales: sortDesc(ps.docs.map(normalizeDoc)),
-            restockRequests: sortDesc(rr.docs.map(normalizeDoc)),
-            expenses: sortDesc(ex.docs.map(normalizeDoc)),
-            auditLogs: sortDesc(al.docs.map(normalizeDoc)),
-            secrets: sc.exists() ? sc.data() : null,
-            admins: ad.docs.map(normalizeDoc).sort((a, b) => Number(a.slot || 0) - Number(b.slot || 0))
-          };
-        },
-        async writeDoc(col, id, data) {
-          const clean = Object.assign({}, data);
-          if (col !== "products") delete clean.id;
-          if (col === "orders" || col === "reviews" || col === "partners" || col === "partner_sales" || col === "partner_dispatches" || col === "partner_payments" || col === "restock_requests" || col === "expenses" || col === "audit_logs") {
-            clean.createdAt = serverTimestamp();
+      async function testConnection() {
+        try {
+          await getDocFromServer(doc(db, "test", "connection"));
+          return true;
+        } catch (error) {
+          const msg = error instanceof Error ? error.message : String(error);
+          if (msg.includes("the client is offline") || msg.includes("unavailable")) {
+            console.warn("Firestore backend unreachable; using localStorage mode.");
+            return false;
           }
-          if (col === "store_config" || col === "products" || col === "media" || col === "orders" || col === "admins" || col === "admin_secrets" || col === "partners" || col === "restock_requests") {
-            clean.updatedAt = serverTimestamp();
-          }
-          await setDoc(doc(db, col, id), clean);
-        },
-        async updateFields(col, id, patch) {
-          const clean = Object.assign({}, patch);
-          if (col === "orders" || col === "partners" || col === "restock_requests" || col === "admins" || col === "products" || col === "store_config") {
-            clean.updatedAt = serverTimestamp();
-          }
-          await updateDoc(doc(db, col, id), clean);
-        },
-        async deleteDoc(col, id) {
-          await deleteDoc(doc(db, col, id));
+          return true;
         }
-      });
+      }
+
+      const reachable = await testConnection();
+      if (!reachable) {
+        console.warn("Skipping initial Firestore sync; running in standalone localStorage mode.");
+      } else {
+        function tsToMs(val) {
+          if (!val) return Date.now();
+          if (typeof val === "number") return val;
+          if (typeof val === "object" && typeof val.toMillis === "function") return val.toMillis();
+          if (typeof val === "object" && typeof val.seconds === "number") return val.seconds * 1000;
+          return Date.now();
+        }
+        function normalizeDoc(d) {
+          const x = Object.assign({ id: d.id }, d.data());
+          if (x.createdAt) x.createdAt = tsToMs(x.createdAt);
+          if (x.updatedAt) x.updatedAt = tsToMs(x.updatedAt);
+          return x;
+        }
+
+        window.__zpAttachFirebase({
+          async loadAllPublic() {
+            const [cfgSnap, prodSnap, mediaSnap, revSnap] = await Promise.all([
+              getDoc(doc(db, "store_config", "public")),
+              getDocs(query(collection(db, "products"), limit(50))),
+              getDocs(query(collection(db, "media"), limit(30))),
+              getDocs(query(collection(db, "reviews"), where("approved", "==", true), limit(50)))
+            ]);
+            const media = {};
+            mediaSnap.docs.forEach(d => { const x = d.data(); if (x.slot && x.dataUrl) media[x.slot] = x.dataUrl; });
+            return {
+              config: cfgSnap.exists() ? cfgSnap.data() : null,
+              products: prodSnap.docs.map(d => normalizeDoc(d)),
+              media,
+              reviews: revSnap.docs.map(d => normalizeDoc(d))
+            };
+          },
+          async loadAllAdmin() {
+            const [o, r, p, ps, rr, ex, al, sc, ad] = await Promise.all([
+              getDocs(query(collection(db, "orders"), limit(100))),
+              getDocs(query(collection(db, "reviews"), limit(100))),
+              getDocs(query(collection(db, "partners"), limit(100))),
+              getDocs(query(collection(db, "partner_sales"), limit(150))),
+              getDocs(query(collection(db, "restock_requests"), limit(100))),
+              getDocs(query(collection(db, "expenses"), limit(100))),
+              getDocs(query(collection(db, "audit_logs"), limit(100))),
+              getDoc(doc(db, "admin_secrets", "product_costs")),
+              getDocs(query(collection(db, "admins"), limit(5)))
+            ]);
+            const sortDesc = arr => arr.sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+            return {
+              orders: sortDesc(o.docs.map(normalizeDoc)),
+              reviews: sortDesc(r.docs.map(normalizeDoc)),
+              partners: p.docs.map(normalizeDoc),
+              partnerSales: sortDesc(ps.docs.map(normalizeDoc)),
+              restockRequests: sortDesc(rr.docs.map(normalizeDoc)),
+              expenses: sortDesc(ex.docs.map(normalizeDoc)),
+              auditLogs: sortDesc(al.docs.map(normalizeDoc)),
+              secrets: sc.exists() ? sc.data() : null,
+              admins: ad.docs.map(normalizeDoc).sort((a, b) => Number(a.slot || 0) - Number(b.slot || 0))
+            };
+          },
+          async writeDoc(col, id, data) {
+            const clean = Object.assign({}, data);
+            if (col !== "products") delete clean.id;
+            if (col === "orders" || col === "reviews" || col === "partners" || col === "partner_sales" || col === "partner_dispatches" || col === "partner_payments" || col === "restock_requests" || col === "expenses" || col === "audit_logs") {
+              clean.createdAt = serverTimestamp();
+            }
+            if (col === "store_config" || col === "products" || col === "media" || col === "orders" || col === "admins" || col === "admin_secrets" || col === "partners" || col === "restock_requests") {
+              clean.updatedAt = serverTimestamp();
+            }
+            await setDoc(doc(db, col, id), clean);
+          },
+          async updateFields(col, id, patch) {
+            const clean = Object.assign({}, patch);
+            if (col === "orders" || col === "partners" || col === "restock_requests" || col === "admins" || col === "products" || col === "store_config") {
+              clean.updatedAt = serverTimestamp();
+            }
+            await updateDoc(doc(db, col, id), clean);
+          },
+          async deleteDoc(col, id) {
+            await deleteDoc(doc(db, col, id));
+          }
+        });
+      }
     } catch (err) {
       console.warn("Firebase CDN unavailable; running in standalone localStorage mode:", err);
     }
+  </script>
+
+  <!-- Service Worker Registration (GitHub Pages / Installed PWA Auto-Update) -->
+  <script>
+    (function () {
+      if (!("serviceWorker" in navigator)) return;
+      if (location.protocol !== "https:" && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") return;
+      const hadController = !!navigator.serviceWorker.controller;
+      let refreshing = false;
+      navigator.serviceWorker.addEventListener("controllerchange", function () {
+        if (!hadController || refreshing) return;
+        refreshing = true;
+        window.location.reload();
+      });
+      window.addEventListener("load", async function () {
+        try {
+          const check = await fetch("./sw.js", { method: "HEAD", cache: "no-store" });
+          const ct = (check.headers.get("content-type") || "").toLowerCase();
+          if (!check.ok || (!ct.includes("javascript") && !ct.includes("ecmascript"))) return;
+          const reg = await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
+          reg.update().catch(function () {});
+          document.addEventListener("visibilitychange", function () {
+            if (document.visibilityState === "visible") {
+              reg.update().catch(function () {});
+            }
+          });
+        } catch (_err) {
+          // Safe fallback when offline or SW file is not deployed at ./sw.js
+        }
+      });
+    })();
   </script>
 </body>
 </html>
