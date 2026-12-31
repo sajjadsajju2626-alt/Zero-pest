@@ -298,10 +298,10 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 32px;
-      align-items: stretch;
+      align-items: center;
     }
     @media (min-width: 960px) {
-      .hero-grid { grid-template-columns: 5fr 7fr; gap: 48px; }
+      .hero-grid { grid-template-columns: 5fr 7fr; gap: 48px; align-items: center; }
     }
     .hero-copy { display: flex; flex-direction: column; justify-content: center; }
     .kicker {
@@ -525,18 +525,37 @@
     }
     .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
     .hero-visual {
-      background: var(--zp-photo-bg);
-      aspect-ratio: 4 / 3;
-      min-height: 290px;
+      width: 100%;
+      background: transparent;
+      aspect-ratio: 16 / 9;
       overflow: hidden;
-      border: 1px solid var(--zp-border);
-      box-shadow: 0 14px 36px rgba(20, 51, 38, 0.08);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px;
+      border-radius: 16px;
+      border: 1px solid rgba(184, 151, 86, 0.42);
+      box-shadow: 0 20px 48px rgba(13, 38, 28, 0.16), 0 4px 14px rgba(184, 151, 86, 0.12);
+      display: block;
+      padding: 0;
     }
-    .hero-visual > img, .hero-visual > svg { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
+    [data-mode="dark"] .hero-visual {
+      border-color: rgba(201, 169, 106, 0.42);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(201, 169, 106, 0.18);
+    }
+    .hero-visual > img, .hero-visual > svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    @media (max-width: 767px) {
+      .hero-visual {
+        border-radius: 14px;
+        aspect-ratio: 16 / 9;
+      }
+      .hero-visual > img {
+        object-fit: contain;
+        background: #e9e4da;
+      }
+    }
     .zp-bottle-grid {
       width: 100%;
       height: 100%;
@@ -1014,6 +1033,81 @@
     [dir="rtl"] .stock-modal-box table.zp-table { text-align: right; }
     [dir="rtl"] .stock-modal-box table.zp-table th,
     [dir="rtl"] .stock-modal-box table.zp-table td { padding: 10px 0 10px 12px; }
+    /* Separate Manage Stock & Edit Prices Modals */
+    .prod-adj-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 600px) { .prod-adj-grid { grid-template-columns: 1fr 1fr; } }
+    .prod-adj-card {
+      padding: 16px;
+      border: 1px solid var(--zp-border);
+      border-radius: 10px;
+      background: var(--zp-bg);
+      display: grid;
+      gap: 12px;
+    }
+    .prod-adj-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .prod-adj-cur {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(20, 61, 43, 0.08);
+      color: var(--zp-primary);
+      border: 1px solid rgba(20, 61, 43, 0.22);
+    }
+    [data-mode="dark"] .prod-adj-cur { background: rgba(134, 239, 172, 0.12); color: #86efac; border-color: rgba(134, 239, 172, 0.3); }
+    .stock-mode-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .stock-mode-btn {
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--zp-border);
+      background: var(--zp-surface);
+      color: var(--zp-ink-muted);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .stock-mode-btn.is-add.is-active {
+      background: rgba(20, 83, 45, 0.14);
+      border-color: var(--zp-primary);
+      color: var(--zp-primary);
+    }
+    [data-mode="dark"] .stock-mode-btn.is-add.is-active {
+      background: rgba(134, 239, 172, 0.16);
+      border-color: #86efac;
+      color: #86efac;
+    }
+    .stock-mode-btn.is-reduce.is-active {
+      background: rgba(185, 28, 28, 0.12);
+      border-color: #b91c1c;
+      color: #b91c1c;
+    }
+    [data-mode="dark"] .stock-mode-btn.is-reduce.is-active {
+      background: rgba(248, 113, 113, 0.16);
+      border-color: #f87171;
+      color: #f87171;
+    }
+    .stock-preview-bar {
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid var(--zp-border);
+      background: var(--zp-surface);
+      color: var(--zp-ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .stock-preview-bar.is-plus { border-color: rgba(20, 83, 45, 0.35); background: rgba(20, 83, 45, 0.06); color: var(--zp-primary); }
+    [data-mode="dark"] .stock-preview-bar.is-plus { border-color: rgba(134, 239, 172, 0.35); background: rgba(134, 239, 172, 0.1); color: #86efac; }
+    .stock-preview-bar.is-minus { border-color: rgba(185, 28, 28, 0.35); background: rgba(185, 28, 28, 0.06); color: #b91c1c; }
+    [data-mode="dark"] .stock-preview-bar.is-minus { border-color: rgba(248, 113, 113, 0.35); background: rgba(248, 113, 113, 0.1); color: #f87171; }
+    .prod-card-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .kpi-label { font-size: 12px; color: var(--zp-ink-muted); }
     .kpi-val { font-size: 22px; font-weight: 600; color: var(--zp-primary); margin-top: 6px; }
     .tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--zp-border); margin-bottom: 22px; }
@@ -2472,7 +2566,7 @@
           usageMl: "ഓരോ കുപ്പിയിലെയും നിർദ്ദേശങ്ങൾ പാലിച്ച് നന്നായി കുലുക്കി സ്പ്രേ ചെയ്യുക. നനഞ്ഞ പ്രതലങ്ങൾ ഒഴിവാക്കുക.",
           dealerRate100: 313.5, shopRate100: 356.25, mrp100: 475,
           dealerRate200: 461.63, shopRate200: 524.57, mrp200: 715,
-          godownStock100: 50, godownStock200: 40,
+          godownStock100: 0, godownStock200: 0,
           isCombo: true, active: true, sortOrder: 5
         }
       ];
@@ -2854,6 +2948,19 @@
           uploadPhoto: "Upload Photo", replacePhoto: "Replace Photo",
           productsTitle: "Products, Secret Mfg Costs & Bottle Photos", addProduct: "+ Add Future Product", cancel: "Cancel",
           godownStock: "Godown Stock", editPricesStock: "Edit Prices & Stock", saveChanges: "Save Changes",
+          autoCalcStockLabel: "Auto-calculated", comboAutoBadge: "Auto from 4 items",
+          comboAutoHint: "Auto-calculated from the lowest stock among Fly, Cockroach, Termite & Ant Removers. Billing 1 combo deducts 1 bottle from each.",
+          comboSetsShort: "sets", comboSetsNote: "Auto sets (excluded from bottle total)",
+          comboDeductHint: "Deducts {q} each from Fly, Cockroach, Termite & Ant",
+          manageStockBtn: "Manage Stock", editPricesBtn: "Edit Prices",
+          manageStockTitle: "Manage Stock", manageStockSub: "Quickly add or reduce Godown Stock bottles",
+          currentStockLabel: "Current", newStockLabel: "New Stock",
+          addStockMode: "+ Add Stock", reduceStockMode: "− Reduce Stock",
+          stockQtyLabel: "Quantity (bottles)", updateStockBtn: "Update Stock",
+          stockUpdatedToast: "Stock updated successfully",
+          editPricesTitle: "Edit Prices", editPricesSub: "Update secret manufacturing cost and pricing tiers",
+          savePricesBtn: "Save Prices", pricesUpdatedToast: "Prices updated successfully",
+          mfgCostLabel: "Mfg Cost", dealerRateLabel: "Dealer Rate", shopRateLabel: "Shop Rate", mrpLabel: "MRP",
           pendingRestock: "Pending Restock Requests", markFulfilled: "Mark Fulfilled",
           dispatchStock: "Dispatch Stock to Partner", confirmDispatch: "Confirm Dispatch",
           collectPayment: "Collect Partner Payment", recordPayment: "Record Payment",
@@ -2992,6 +3099,19 @@
           uploadPhoto: "ഫോട്ടോ അപ്‌ലോഡ്", replacePhoto: "ഫോട്ടോ മാറ്റുക",
           productsTitle: "ഉൽപ്പന്നങ്ങൾ, നിർമ്മാണ ചെലവ് & ഫോട്ടോകൾ", addProduct: "+ പുതിയ ഉൽപ്പന്നം ചേർക്കുക", cancel: "റദ്ദാക്കുക",
           godownStock: "ഗോഡൗൺ സ്റ്റോക്ക്", editPricesStock: "വിലയും സ്റ്റോക്കും മാറ്റുക", saveChanges: "മാറ്റങ്ങൾ സേവ് ചെയ്യുക",
+          autoCalcStockLabel: "സ്വയമേവ കണക്കാക്കിയത്", comboAutoBadge: "4 ഉൽപ്പന്നങ്ങളിൽ നിന്ന്",
+          comboAutoHint: "ഈച്ച, കൂറ, ചിതൽ, ഉറുമ്പ് റിമൂവറുകളിൽ ഏറ്റവും കുറഞ്ഞ സ്റ്റോക്ക് അടിസ്ഥാനമാക്കി സ്വയമേവ കണക്കാക്കുന്നു. 1 കോംബോ ബിൽ ചെയ്താൽ നാലിലും നിന്ന് 1 വീതം കുറയും.",
+          comboSetsShort: "സെറ്റ്", comboSetsNote: "ഓട്ടോ സെറ്റുകൾ (ആകെ കുപ്പിയിൽ ഉൾപ്പെടുത്തില്ല)",
+          comboDeductHint: "ഈച്ച, കൂറ, ചിതൽ, ഉറുമ്പ് എന്നിവയിൽ നിന്ന് {q} വീതം കുറയും",
+          manageStockBtn: "സ്റ്റോക്ക്", editPricesBtn: "വിലകൾ",
+          manageStockTitle: "സ്റ്റോക്ക് നിയന്ത്രണം", manageStockSub: "ഗോഡൗൺ സ്റ്റോക്ക് എളുപ്പത്തിൽ ചേർക്കുക അല്ലെങ്കിൽ കുറയ്ക്കുക",
+          currentStockLabel: "നിലവിലുള്ളത്", newStockLabel: "പുതിയ സ്റ്റോക്ക്",
+          addStockMode: "+ സ്റ്റോക്ക് ചേർക്കുക", reduceStockMode: "− സ്റ്റോക്ക് കുറയ്ക്കുക",
+          stockQtyLabel: "എണ്ണം (കുപ്പികൾ)", updateStockBtn: "സ്റ്റോക്ക് അപ്‌ഡേറ്റ് ചെയ്യുക",
+          stockUpdatedToast: "സ്റ്റോക്ക് വിജയകരമായി അപ്‌ഡേറ്റ് ചെയ്തു",
+          editPricesTitle: "വിലകൾ തിരുത്തുക", editPricesSub: "നിർമ്മാണ ചെലവും വിൽപ്പന നിരക്കുകളും അപ്‌ഡേറ്റ് ചെയ്യുക",
+          savePricesBtn: "വിലകൾ സേവ് ചെയ്യുക", pricesUpdatedToast: "വിലകൾ വിജയകരമായി അപ്‌ഡേറ്റ് ചെയ്തു",
+          mfgCostLabel: "നിർമ്മാണ ചെലവ്", dealerRateLabel: "ഡീലർ നിരക്ക്", shopRateLabel: "ഷോപ്പ് നിരക്ക്", mrpLabel: "MRP",
           pendingRestock: "റീസ്റ്റോക്ക് അഭ്യർത്ഥനകൾ", markFulfilled: "പൂർത്തിയാക്കി",
           dispatchStock: "പാർട്ണർക്ക് സ്റ്റോക്ക് അയയ്ക്കുക", confirmDispatch: "അയയ്ക്കൽ സ്ഥിരീകരിക്കുക",
           collectPayment: "പാർട്ണർ പേയ്‌മെന്റ് രേഖപ്പെടുത്തുക", recordPayment: "പേയ്‌മെന്റ് സേവ് ചെയ്യുക",
@@ -3130,6 +3250,19 @@
           uploadPhoto: "फ़ोटो अपलोड करें", replacePhoto: "फ़ोटो बदलें",
           productsTitle: "उत्पाद, गुप्त लागत और बोतल फ़ोटो", addProduct: "+ नया उत्पाद जोड़ें", cancel: "रद्द करें",
           godownStock: "गोदाम स्टॉक", editPricesStock: "कीमत और स्टॉक बदलें", saveChanges: "बदलाव सहेजें",
+          autoCalcStockLabel: "स्वतः गणना किया गया", comboAutoBadge: "4 उत्पादों से ऑटो",
+          comboAutoHint: "मक्खी, कॉकरोच, दीमक और चींटी रिमूवर के सबसे कम स्टॉक से स्वतः गणना। 1 कॉम्बो बिल करने पर चारों से 1-1 बोतल घटती है।",
+          comboSetsShort: "सेट", comboSetsNote: "ऑटो सेट (कुल बोतलों में शामिल नहीं)",
+          comboDeductHint: "मक्खी, कॉकरोच, दीमक और चींटी प्रत्येक से {q} घटेगी",
+          manageStockBtn: "स्टॉक बदलें", editPricesBtn: "कीमतें बदलें",
+          manageStockTitle: "स्टॉक प्रबंधन", manageStockSub: "गोदाम स्टॉक में बोतलें तुरंत जोड़ें या घटाएँ",
+          currentStockLabel: "वर्तमान", newStockLabel: "नया स्टॉक",
+          addStockMode: "+ स्टॉक जोड़ें", reduceStockMode: "− स्टॉक घटाएँ",
+          stockQtyLabel: "मात्रा (बोतलें)", updateStockBtn: "स्टॉक अपडेट करें",
+          stockUpdatedToast: "स्टॉक सफलतापूर्वक अपडेट किया गया",
+          editPricesTitle: "कीमतें संपादित करें", editPricesSub: "गुप्त निर्माण लागत और मूल्य स्तर अपडेट करें",
+          savePricesBtn: "कीमतें सहेजें", pricesUpdatedToast: "कीमतें सफलतापूर्वक अपडेट की गईं",
+          mfgCostLabel: "निर्माण लागत", dealerRateLabel: "डीलर दर", shopRateLabel: "शॉप दर", mrpLabel: "MRP",
           pendingRestock: "लंबित रीस्टॉक अनुरोध", markFulfilled: "पूर्ण चिह्नित करें",
           dispatchStock: "पार्टनर को स्टॉक भेजें", confirmDispatch: "डिस्पैच की पुष्टि करें",
           collectPayment: "पार्टनर भुगतान दर्ज करें", recordPayment: "भुगतान सहेजें",
@@ -3268,6 +3401,19 @@
           uploadPhoto: "படம் பதிவேற்று", replacePhoto: "படம் மாற்று",
           productsTitle: "தயாரிப்புகள், விலை & படங்கள்", addProduct: "+ புதிய தயாரிப்பு", cancel: "ரத்து",
           godownStock: "கிடங்கு இருப்பு", editPricesStock: "விலை & இருப்பு திருத்து", saveChanges: "சேமிக்கவும்",
+          autoCalcStockLabel: "தானாகக் கணக்கிடப்பட்டது", comboAutoBadge: "4 பொருட்களிலிருந்து",
+          comboAutoHint: "ஈ, கரப்பான், கரையான் & எறும்பு விரட்டிகளில் குறைந்த இருப்பிலிருந்து தானாகக் கணக்கிடப்படும். 1 காம்போ பில் செய்தால் ஒவ்வொன்றிலிருந்தும் 1 குப்பி குறையும்.",
+          comboSetsShort: "செட்", comboSetsNote: "ஆட்டோ செட் (மொத்த குப்பிகளில் சேர்க்கப்படாது)",
+          comboDeductHint: "ஈ, கரப்பான், கரையான், எறும்பு ஒவ்வொன்றிலிருந்தும் {q} குறையும்",
+          manageStockBtn: "இருப்பு", editPricesBtn: "விலைகள்",
+          manageStockTitle: "இருப்பு மேலாண்மை", manageStockSub: "கிடங்கு இருப்பை எளிதாகச் சேர்க்க அல்லது குறைக்க",
+          currentStockLabel: "தற்போதையது", newStockLabel: "புதிய இருப்பு",
+          addStockMode: "+ இருப்பு சேர்", reduceStockMode: "− இருப்பு குறை",
+          stockQtyLabel: "அளவு (குப்பிகள்)", updateStockBtn: "இருப்பைப் புதுப்பி",
+          stockUpdatedToast: "இருப்பு வெற்றிகரமாகப் புதுப்பிக்கப்பட்டது",
+          editPricesTitle: "விலைகளைத் திருத்து", editPricesSub: "தயாரிப்பு செலவு மற்றும் விற்பனை விலைகளைப் புதுப்பிக்கவும்",
+          savePricesBtn: "விலைகளைச் சேமி", pricesUpdatedToast: "விலைகள் வெற்றிகரமாகப் புதுப்பிக்கப்பட்டன",
+          mfgCostLabel: "தயாரிப்பு செலவு", dealerRateLabel: "டீலர் விலை", shopRateLabel: "கடை விலை", mrpLabel: "MRP",
           pendingRestock: "மீள் இருப்பு கோரிக்கைகள்", markFulfilled: "முடிந்தது எனக் குறி",
           dispatchStock: "பங்குதாரருக்கு இருப்பு அனுப்பு", confirmDispatch: "அனுப்ப உறுதி செய்",
           collectPayment: "பங்குதாரர் கட்டணம் பதிவு", recordPayment: "கட்டணம் சேமி",
@@ -3406,6 +3552,19 @@
           uploadPhoto: "ಫೋಟೋ ಅಪ್‌ಲೋಡ್", replacePhoto: "ಫೋಟೋ ಬದಲಿಸಿ",
           productsTitle: "ಉತ್ಪನ್ನಗಳು, ವೆಚ್ಚ & ಫೋಟೋಗಳು", addProduct: "+ ಹೊಸ ಉತ್ಪನ್ನ ಸೇರಿಸಿ", cancel: "ರದ್ದು",
           godownStock: "ಗೋದಾಮು ಸ್ಟಾಕ್", editPricesStock: "ಬೆಲೆ & ಸ್ಟಾಕ್ ತಿದ್ದುಪಡಿ", saveChanges: "ಉಳಿಸಿ",
+          autoCalcStockLabel: "ಸ್ವಯಂಚಾಲಿತ ಲೆಕ್ಕ", comboAutoBadge: "4 ಉತ್ಪನ್ನಗಳಿಂದ ಆಟೋ",
+          comboAutoHint: "ನೊಣ, ಜಿರಳೆ, ಗೆದ್ದಲು ಮತ್ತು ಇರುವೆ ನಿವಾರಕಗಳ ಕಡಿಮೆ ಸ್ಟಾಕ್ ಆಧಾರದ ಮೇಲೆ ಲೆಕ್ಕಹಾಕಲಾಗಿದೆ. 1 ಕಾಂಬೊ ಬಿಲ್ ಮಾಡಿದರೆ ಪ್ರತಿಯೊಂದರಿಂದ 1 ಬಾಟಲ್ ಕಡಿಮೆಯಾಗುತ್ತದೆ.",
+          comboSetsShort: "ಸೆಟ್", comboSetsNote: "ಆಟೋ ಸೆಟ್ (ಒಟ್ಟು ಬಾಟಲ್‌ಗಳಲ್ಲಿ ಸೇರಿಸಿಲ್ಲ)",
+          comboDeductHint: "ನೊಣ, ಜಿರಳೆ, ಗೆದ್ದಲು, ಇರುವೆ ಪ್ರತಿಯೊಂದರಿಂದ {q} ಕಡಿಮೆಯಾಗುತ್ತದೆ",
+          manageStockBtn: "ಸ್ಟಾಕ್", editPricesBtn: "ಬೆಲೆಗಳು",
+          manageStockTitle: "ಸ್ಟಾಕ್ ನಿರ್ವಹಣೆ", manageStockSub: "ಗೋದಾಮು ಸ್ಟಾಕ್ ಬಾಟಲ್‌ಗಳನ್ನು ತ್ವರಿತವಾಗಿ ಸೇರಿಸಿ ಅಥವಾ ಕಡಿಮೆ ಮಾಡಿ",
+          currentStockLabel: "ಪ್ರಸ್ತುತ", newStockLabel: "ಹೊಸ ಸ್ಟಾಕ್",
+          addStockMode: "+ ಸ್ಟಾಕ್ ಸೇರಿಸಿ", reduceStockMode: "− ಸ್ಟಾಕ್ ಕಡಿಮೆ ಮಾಡಿ",
+          stockQtyLabel: "ಪ್ರಮಾಣ (ಬಾಟಲ್‌ಗಳು)", updateStockBtn: "ಸ್ಟಾಕ್ ನವೀಕರಿಸಿ",
+          stockUpdatedToast: "ಸ್ಟಾಕ್ ಯಶಸ್ವಿಯಾಗಿ ನವೀಕರಿಸಲಾಗಿದೆ",
+          editPricesTitle: "ಬೆಲೆಗಳನ್ನು ತಿದ್ದಿ", editPricesSub: "ರಹಸ್ಯ ತಯಾರಿಕಾ ವೆಚ್ಚ ಮತ್ತು ಬೆಲೆ ಶ್ರೇಣಿಗಳನ್ನು ನವೀಕರಿಸಿ",
+          savePricesBtn: "ಬೆಲೆಗಳನ್ನು ಉಳಿಸಿ", pricesUpdatedToast: "ಬೆಲೆಗಳು ಯಶಸ್ವಿಯಾಗಿ ನವೀಕರಿಸಲ್ಪಟ್ಟಿವೆ",
+          mfgCostLabel: "ತಯಾರಿಕಾ ವೆಚ್ಚ", dealerRateLabel: "ಡೀಲರ್ ದರ", shopRateLabel: "ಅಂಗಡಿ ದರ", mrpLabel: "MRP",
           pendingRestock: "ರೀಸ್ಟಾಕ್ ವಿನಂತಿಗಳು", markFulfilled: "ಪೂರ್ಣಗೊಂಡಿದೆ",
           dispatchStock: "ಪಾಲುದಾರರಿಗೆ ಸ್ಟಾಕ್ ಕಳುಹಿಸಿ", confirmDispatch: "ರವಾನೆ ದೃಢೀಕರಿಸಿ",
           collectPayment: "ಪಾಲುದಾರ ಪಾವತಿ ದಾಖಲಿಸಿ", recordPayment: "ಪಾವತಿ ಉಳಿಸಿ",
@@ -3544,6 +3703,19 @@
           uploadPhoto: "تصویر اپ لوڈ", replacePhoto: "تصویر بدلیں",
           productsTitle: "مصنوعات، لاگت اور تصاویر", addProduct: "+ نئی پروڈکٹ شامل کریں", cancel: "منسوخ",
           godownStock: "گودام اسٹاک", editPricesStock: "قیمت اور اسٹاک بدلیں", saveChanges: "تبدیلیاں محفوظ کریں",
+          autoCalcStockLabel: "خودکار شمار شدہ", comboAutoBadge: "4 اشیاء سے خودکار",
+          comboAutoHint: "مکھی، کاکروچ، دیمک اور چیونٹی ریموور کے سب سے کم اسٹاک سے خودکار حساب۔ 1 کومبو بل کرنے پر چاروں میں سے 1 بوتل کم ہوتی ہے۔",
+          comboSetsShort: "سیٹ", comboSetsNote: "آٹو سیٹ (کل بوتلوں میں شامل نہیں)",
+          comboDeductHint: "مکھی، کاکروچ، دیمک اور چیونٹی ہر ایک سے {q} کم ہوگی",
+          manageStockBtn: "اسٹاک", editPricesBtn: "قیمتیں",
+          manageStockTitle: "اسٹاک کا انتظام", manageStockSub: "گودام اسٹاک میں بوتلیں آسانی سے شامل کریں یا کم کریں",
+          currentStockLabel: "موجودہ", newStockLabel: "نیا اسٹاک",
+          addStockMode: "+ اسٹاک شامل کریں", reduceStockMode: "− اسٹاک کم کریں",
+          stockQtyLabel: "مقدار (بوتلیں)", updateStockBtn: "اسٹاک اپ ڈیٹ کریں",
+          stockUpdatedToast: "اسٹاک کامیابی سے اپ ڈیٹ ہو گیا",
+          editPricesTitle: "قیمتوں میں ترمیم", editPricesSub: "خفیہ لاگت اور فروخت کی قیمتیں اپ ڈیٹ کریں",
+          savePricesBtn: "قیمتیں محفوظ کریں", pricesUpdatedToast: "قیمتیں کامیابی سے اپ ڈیٹ ہو گئیں",
+          mfgCostLabel: "تیاری کی لاگت", dealerRateLabel: "ڈیلر ریٹ", shopRateLabel: "شاپ ریٹ", mrpLabel: "MRP",
           pendingRestock: "ری اسٹاک درخواستیں", markFulfilled: "مکمل نشان زد کریں",
           dispatchStock: "پارٹنر کو اسٹاک بھیجیں", confirmDispatch: "ترسیل کی تصدیق",
           collectPayment: "پارٹنر ادائیگی درج کریں", recordPayment: "ادائیگی محفوظ کریں",
@@ -3912,8 +4084,8 @@
           dealerRate200: Number(p.dealerRate200 || 0),
           shopRate200: Number(p.shopRate200 || 0),
           mrp200: Number(p.mrp200 || 0),
-          godownStock100: Math.max(0, Number(p.godownStock100 || 0)),
-          godownStock200: Math.max(0, Number(p.godownStock200 || 0)),
+          godownStock100: p.isCombo ? 0 : Math.max(0, Number(p.godownStock100 || 0)),
+          godownStock200: p.isCombo ? 0 : Math.max(0, Number(p.godownStock200 || 0)),
           isCombo: Boolean(p.isCombo),
           active: p.active !== false,
           sortOrder: Number(p.sortOrder || 1)
@@ -4055,6 +4227,9 @@
         adminErr: "",
         adminLoginErr: "",
         editingProductId: null,
+        stockModalProdId: null,
+        priceModalProdId: null,
+        stockDraft: { m100: "add", q100: "", m200: "add", q200: "" },
         showAddPartner: false,
         showAddProduct: false,
         showAdminSwitch: false,
@@ -4839,9 +5014,12 @@
                     </div>
                   </div>
                   <div class="hero-visual">
-                    ${state.db.media && state.db.media.hero
-                      ? `<img src="${esc(state.db.media.hero)}" alt="Zero Pest Kerala botanical sprays" />`
-                      : renderFourBottleGrid(false)}
+                    <img
+                      src="/assets/aistudio/1798724653940_c9f14236.png"
+                      alt="Zero Pest Kerala 200ml botanical sprays — Fly, Cockroach, Termite, and Ant Removers"
+                      loading="eager"
+                      decoding="async"
+                    />
                   </div>
                 </div>
                 <div class="trust-strip">
@@ -5453,8 +5631,51 @@
         `;
       }
 
+      const COMBO_COMPONENT_IDS = ["fly_remover", "cockroach_remover", "termite_remover", "ant_remover"];
+      function getComboComponentProducts() {
+        const prods = state.db.products || [];
+        const matched = COMBO_COMPONENT_IDS.map(id => prods.find(p => p.id === id)).filter(Boolean);
+        if (matched.length === 4) return matched;
+        return prods.filter(p => !p.isCombo).slice(0, 4);
+      }
+      function getEffectiveStock(prod, sz) {
+        if (!prod) return 0;
+        const key = (sz === "200ml" || sz === "200") ? "godownStock200" : "godownStock100";
+        if (prod.isCombo) {
+          const comps = getComboComponentProducts();
+          if (!comps.length) return 0;
+          return Math.max(0, Math.min(...comps.map(c => Math.max(0, Number(c[key] || 0)))));
+        }
+        return Math.max(0, Number(prod[key] || 0));
+      }
+      function getEffectiveStockInfo(prod) {
+        return { s100: getEffectiveStock(prod, "100ml"), s200: getEffectiveStock(prod, "200ml") };
+      }
+      function deductProductStock(prodOrId, sz, qty) {
+        const q = Math.max(0, Number(qty || 0));
+        if (!q) return [];
+        const prod = typeof prodOrId === "string"
+          ? (state.db.products || []).find(p => p.id === prodOrId)
+          : prodOrId;
+        if (!prod) return [];
+        const key = (sz === "200ml" || sz === "200") ? "godownStock200" : "godownStock100";
+        const changed = [];
+        if (prod.isCombo) {
+          getComboComponentProducts().forEach(c => {
+            c[key] = Math.max(0, (Number(c[key]) || 0) - q);
+            changed.push(c.id);
+          });
+        } else {
+          prod[key] = Math.max(0, (Number(prod[key]) || 0) - q);
+          changed.push(prod.id);
+        }
+        return changed;
+      }
+
       function computeAnalytics() {
-        const godownUnits = state.db.products.reduce((s, p) => s + Number(p.godownStock100 || 0) + Number(p.godownStock200 || 0), 0);
+        const godownUnits = state.db.products
+          .filter(p => !p.isCombo)
+          .reduce((s, p) => s + Math.max(0, Number(p.godownStock100 || 0)) + Math.max(0, Number(p.godownStock200 || 0)), 0);
         const marketUnits = state.db.partners.reduce((s, p) => s + partnerTotalBottles(p), 0);
         const pendingDues = state.db.partners.reduce((s, p) => s + Number(p.pendingDue || 0), 0);
         const totalExpenses = state.db.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
@@ -5749,7 +5970,7 @@
 
                 ${state.db.products.map(p => {
                   const cost = (state.db.secrets.costs || {})[p.id] || { mfgCost100: 0, mfgCost200: 0 };
-                  const ed = state.editingProductId === p.id;
+                  const stk = getEffectiveStockInfo(p);
                   return `
                     <div class="surface-box" style="display:flex;flex-wrap:wrap;gap:18px;">
                       <div style="width:150px;flex-shrink:0;">
@@ -5757,41 +5978,33 @@
                         <label class="file-btn" style="width:100%;justify-content:center;">${esc(ac.replacePhoto)}<input type="file" accept="image/*" data-action="upload-photo" data-slot="${esc(p.id)}" data-label="${esc(p.nameEn)}" /></label>
                       </div>
                       <div style="flex:1;min-width:260px;">
-                        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px;">
+                        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
                           <div>
                             <h4 class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);">${esc(prodText(p, "name"))}</h4>
-                            <div class="tabular" style="font-size:12px;color:var(--zp-ink-muted);">${esc(ac.godownStock)}: ${p.godownStock100} (100 ml) · ${p.godownStock200} (200 ml)</div>
+                            ${p.isCombo ? `
+                              <div class="tabular" style="font-size:12px;color:var(--zp-ink-muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px;">
+                                <span>${esc(ac.autoCalcStockLabel)}: <strong style="color:var(--zp-primary);">${stk.s100}</strong> (100 ml) · <strong style="color:var(--zp-primary);">${stk.s200}</strong> (200 ml)</span>
+                                <span class="review-badge" style="font-size:10.5px;">${esc(ac.comboAutoBadge)}</span>
+                              </div>
+                            ` : `
+                              <div class="tabular" style="font-size:12px;color:var(--zp-ink-muted);margin-top:2px;">${esc(ac.godownStock)}: <strong style="color:var(--zp-primary);">${stk.s100}</strong> (100 ml) · <strong style="color:var(--zp-primary);">${stk.s200}</strong> (200 ml)</div>
+                            `}
                           </div>
-                          ${ed ? `<button class="btn btn-outline btn-sm" data-action="cancel-edit-prod">${esc(ac.cancel)}</button>` : `<button class="btn btn-outline btn-sm" data-action="edit-prod" data-id="${esc(p.id)}">${esc(ac.editPricesStock)}</button>`}
+                          <div class="prod-card-actions">
+                            ${!p.isCombo ? `<button type="button" class="btn btn-primary btn-sm" data-action="open-manage-stock" data-id="${esc(p.id)}" aria-haspopup="dialog">${esc(ac.manageStockBtn)}</button>` : ""}
+                            <button type="button" class="btn btn-outline btn-sm" data-action="open-edit-prices" data-id="${esc(p.id)}" aria-haspopup="dialog">${esc(ac.editPricesBtn)}</button>
+                          </div>
                         </div>
-                        ${ed ? `
-                          <form class="edit-product-form" data-id="${esc(p.id)}" style="display:grid;gap:10px;">
-                            <div class="form-grid-2">
-                              ${[["100", cost.mfgCost100, p.dealerRate100, p.shopRate100, p.mrp100, p.godownStock100], ["200", cost.mfgCost200, p.dealerRate200, p.shopRate200, p.mrp200, p.godownStock200]].map(([sz, mfg, dl, sh, mrp, stk]) => `
-                                <div style="padding:12px;border:1px solid var(--zp-border);background:var(--zp-bg);display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11.5px;">
-                                  <strong style="grid-column:1/-1;color:var(--zp-primary);">${sz} ml</strong>
-                                  <label>Mfg Cost<input class="input" name="mfg${sz}" type="number" step="0.01" value="${mfg}" /></label>
-                                  <label>Dealer Rate<input class="input" name="dealer${sz}" type="number" step="0.01" value="${dl}" /></label>
-                                  <label>Shop Rate<input class="input" name="shop${sz}" type="number" step="0.01" value="${sh}" /></label>
-                                  <label>MRP<input class="input" name="mrp${sz}" type="number" step="0.01" value="${mrp}" /></label>
-                                  <label style="grid-column:1/-1;">Godown Stock<input class="input" name="stk${sz}" type="number" value="${stk}" /></label>
-                                </div>
-                              `).join("")}
-                            </div>
-                            <button type="submit" class="btn btn-primary btn-sm" style="justify-self:start;">${esc(ac.saveChanges)}</button>
-                          </form>
-                        ` : `
-                          <div class="form-grid-2" style="font-size:12.5px;color:var(--zp-ink-muted);">
-                            <div style="padding:10px;border:1px solid var(--zp-border);background:var(--zp-bg);" class="tabular">
-                              <strong style="color:var(--zp-primary);">100 ml</strong> · Secret Mfg: <strong>${esc(fmtINR(cost.mfgCost100))}</strong><br/>
-                              Dealer ${esc(fmtINR(p.dealerRate100))} · Shop ${esc(fmtINR(p.shopRate100))} · MRP <strong>${esc(fmtINR(p.mrp100))}</strong>
-                            </div>
+                        <div class="form-grid-2" style="font-size:12.5px;color:var(--zp-ink-muted);">
+                          <div style="padding:10px;border:1px solid var(--zp-border);background:var(--zp-bg);" class="tabular">
+                            <strong style="color:var(--zp-primary);">100 ml</strong> · Secret Mfg: <strong>${esc(fmtINR(cost.mfgCost100))}</strong><br/>
+                            Dealer ${esc(fmtINR(p.dealerRate100))} · Shop ${esc(fmtINR(p.shopRate100))} · MRP <strong>${esc(fmtINR(p.mrp100))}</strong>
+                          </div>
                             <div style="padding:10px;border:1px solid var(--zp-border);background:var(--zp-bg);" class="tabular">
                               <strong style="color:var(--zp-primary);">200 ml</strong> · Secret Mfg: <strong>${esc(fmtINR(cost.mfgCost200))}</strong><br/>
                               Dealer ${esc(fmtINR(p.dealerRate200))} · Shop ${esc(fmtINR(p.shopRate200))} · MRP <strong>${esc(fmtINR(p.mrp200))}</strong>
                             </div>
                           </div>
-                        `}
                       </div>
                     </div>
                   `;
@@ -6107,6 +6320,8 @@
             `}
           </main>
           ${state.adminUnlocked && state.godownStockModalOpen ? renderGodownStockModal(ac) : ""}
+          ${state.adminUnlocked && state.stockModalProdId ? renderManageStockModal(ac) : ""}
+          ${state.adminUnlocked && state.priceModalProdId ? renderEditPricesModal(ac) : ""}
           ${state.adminUnlocked && state.activeKpiModal ? renderKpiDetailModal(state.activeKpiModal, a, ac) : ""}
           ${state.adminUnlocked && state.billing.inventoryModalOpen ? renderBillingInventorySheet(ac) : ""}
           ${state.adminUnlocked && state.billing.editingItemUid ? renderBillingItemEditorSheet(ac) : ""}
@@ -6724,25 +6939,27 @@
               </div>
               <div class="pos-sheet-body">
                 ${products.map(p => {
-                  const s100 = Math.max(0, Number(p.godownStock100 || 0));
-                  const s200 = Math.max(0, Number(p.godownStock200 || 0));
+                  const { s100, s200 } = getEffectiveStockInfo(p);
                   return `
                     <div class="pos-inv-row">
                       <div style="display:flex;align-items:center;gap:12px;min-width:160px;flex:1;">
                         <img src="${esc(imgFor(p.id))}" alt="${esc(prodText(p, "name"))}" class="pos-item-thumb" />
                         <div>
-                          <div style="font-weight:700;font-size:14px;color:var(--zp-primary);">${esc(prodText(p, "name"))}</div>
+                          <div style="font-weight:700;font-size:14px;color:var(--zp-primary);display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                            <span>${esc(prodText(p, "name"))}</span>
+                            ${p.isCombo ? `<span class="review-badge" style="font-size:10px;padding:1px 6px;">${esc(ac.comboAutoBadge)}</span>` : ""}
+                          </div>
                           <div class="tabular" style="font-size:11.5px;color:var(--zp-ink-muted);">100 ml: ${esc(fmtINR(p.mrp100))} · 200 ml: ${esc(fmtINR(p.mrp200))}</div>
                         </div>
                       </div>
                       <div style="display:flex;gap:8px;flex-wrap:wrap;">
                         <button type="button" class="btn btn-outline-strong btn-sm" data-action="pos-add-item" data-id="${esc(p.id)}" data-size="100ml" style="flex-direction:column;gap:1px;padding:6px 10px;line-height:1.15;">
                           <span>+ 100 ml</span>
-                          <span class="tabular" style="font-size:10.5px;color:${s100 === 0 ? "var(--zp-danger)" : s100 < 20 ? "#B45309" : "var(--zp-ink-muted)"};">${s100 === 0 ? esc(ac.outOfStock) : s100 + (s100 < 20 ? " · " + esc(ac.lowStockShort) : "")}</span>
+                          <span class="tabular" style="font-size:10.5px;color:${s100 === 0 ? "var(--zp-danger)" : s100 < 20 ? "#B45309" : "var(--zp-ink-muted)"};">${s100 === 0 ? esc(ac.outOfStock) : s100 + (p.isCombo ? " " + esc(ac.comboSetsShort) : "") + (s100 < 20 ? " · " + esc(ac.lowStockShort) : "")}</span>
                         </button>
                         <button type="button" class="btn btn-primary btn-sm" data-action="pos-add-item" data-id="${esc(p.id)}" data-size="200ml" style="flex-direction:column;gap:1px;padding:6px 10px;line-height:1.15;">
                           <span>+ 200 ml</span>
-                          <span class="tabular" style="font-size:10.5px;color:${s200 === 0 ? "#FCA5A5" : s200 < 20 ? "#FCD34D" : "rgba(255,255,255,0.82)"};">${s200 === 0 ? esc(ac.outOfStock) : s200 + (s200 < 20 ? " · " + esc(ac.lowStockShort) : "")}</span>
+                          <span class="tabular" style="font-size:10.5px;color:${s200 === 0 ? "#FCA5A5" : s200 < 20 ? "#FCD34D" : "rgba(255,255,255,0.82)"};">${s200 === 0 ? esc(ac.outOfStock) : s200 + (p.isCombo ? " " + esc(ac.comboSetsShort) : "") + (s200 < 20 ? " · " + esc(ac.lowStockShort) : "")}</span>
                         </button>
                       </div>
                     </div>
@@ -6933,7 +7150,7 @@
                       ${b.items.map(it => {
                         const c = calcBillItem(it);
                         const prod = (state.db.products || []).find(p => p.id === it.productId);
-                        const avail = prod ? Math.max(0, Number(it.size === "200ml" ? prod.godownStock200 : prod.godownStock100) || 0) : 0;
+                        const avail = prod ? getEffectiveStock(prod, it.size) : 0;
                         const over = c.qty > avail;
                         return `
                           <div class="pos-item-row">
@@ -6946,7 +7163,8 @@
                               <div class="tabular" style="font-size:12px;color:var(--zp-ink-muted);margin-top:3px;">
                                 ${esc(tierLabel(it.tier, ac))} · ${esc(fmtINR(c.rate))}${c.unitDisc > 0 ? ` <span style="color:#9B2C2C;font-weight:600;">−${esc(it.discType === "pct" ? it.discVal + "%" : fmtINR(it.discVal))}</span>` : ""} = <strong>${esc(fmtINR(c.finalUnit))}</strong>
                               </div>
-                              ${over ? `<div style="font-size:11px;color:var(--zp-danger);margin-top:2px;">${esc(ac.stockExceedWarn)} (${avail})</div>` : ""}
+                              ${prod && prod.isCombo ? `<div style="font-size:11px;color:var(--zp-ink-muted);margin-top:2px;">${esc(ac.comboDeductHint.replace("{q}", String(c.qty)))}</div>` : ""}
+                              ${over ? `<div style="font-size:11px;color:var(--zp-danger);margin-top:2px;">${esc(ac.stockExceedWarn)} (${avail}${prod && prod.isCombo ? " " + esc(ac.comboSetsShort) : ""})</div>` : ""}
                             </div>
                             <div class="pos-item-right" style="display:flex;align-items:center;gap:8px;">
                               <button type="button" class="pos-edit-btn" data-action="pos-edit-item" data-uid="${esc(it.uid)}" title="${esc(ac.editItemTitle)}">✏️ ${esc(ac.colRate)}</button>
@@ -7404,14 +7622,147 @@
         `;
       }
 
+      function calcStockAdjPreview(cur, mode, rawQty) {
+        const c = Math.max(0, Number(cur || 0));
+        const q = Math.max(0, Math.floor(Number(rawQty) || 0));
+        if (!q) return { cur: c, qty: 0, next: c, cls: "" };
+        if (mode === "reduce") return { cur: c, qty: q, next: Math.max(0, c - q), cls: "is-minus" };
+        return { cur: c, qty: q, next: c + q, cls: "is-plus" };
+      }
+
+      function syncStockPreviewDOM(sz) {
+        const p = (state.db.products || []).find(x => x.id === state.stockModalProdId);
+        if (!p || p.isCombo) return;
+        const ac = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+        const cur = sz === "200" ? Math.max(0, Number(p.godownStock200 || 0)) : Math.max(0, Number(p.godownStock100 || 0));
+        const mode = state.stockDraft["m" + sz] || "add";
+        const rawQty = state.stockDraft["q" + sz];
+        const pv = calcStockAdjPreview(cur, mode, rawQty);
+        const box = document.getElementById("stock-preview-" + sz);
+        if (!box) return;
+        box.className = "stock-preview-bar tabular" + (pv.cls ? " " + pv.cls : "");
+        const arrow = state.lang === "ur" ? "←" : "→";
+        box.innerHTML = `<span>${esc(ac.currentStockLabel)}: <strong>${pv.cur}</strong></span><span>${arrow}</span><span>${esc(ac.newStockLabel)}: <strong>${pv.next}</strong></span>`;
+      }
+
+      function renderManageStockModal(ac) {
+        const p = (state.db.products || []).find(x => x.id === state.stockModalProdId);
+        if (!p || p.isCombo) return "";
+        const arrow = state.lang === "ur" ? "←" : "→";
+        const sizes = [
+          ["100", Math.max(0, Number(p.godownStock100 || 0))],
+          ["200", Math.max(0, Number(p.godownStock200 || 0))]
+        ];
+        return `
+          <div class="overlay overlay-center" data-action="close-manage-stock" role="dialog" aria-modal="true" aria-labelledby="manage-stock-title">
+            <div class="stock-modal-box" data-stop="1" style="max-width:640px;">
+              <div class="stock-modal-head">
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <img src="${esc(imgFor(p.id))}" alt="${esc(prodText(p, "name"))}" style="width:46px;height:46px;object-fit:contain;background:var(--zp-photo-bg);padding:3px;border:1px solid var(--zp-border);border-radius:8px;flex-shrink:0;" />
+                  <div>
+                    <h2 id="manage-stock-title" class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);line-height:1.2;">${esc(ac.manageStockTitle)}</h2>
+                    <p style="font-size:12.5px;color:var(--zp-ink-muted);margin:3px 0 0;">${esc(prodText(p, "name"))} · ${esc(ac.manageStockSub)}</p>
+                  </div>
+                </div>
+                <button type="button" data-action="close-manage-stock" aria-label="${esc(ac.cancel)}" style="font-size:24px;line-height:1;padding:2px 6px;color:var(--zp-ink-muted);">×</button>
+              </div>
+              <form id="manage-stock-form" data-id="${esc(p.id)}">
+                <div class="stock-modal-body">
+                  <div class="prod-adj-grid">
+                    ${sizes.map(([sz, cur]) => {
+                      const mode = state.stockDraft["m" + sz] || "add";
+                      const rawQty = state.stockDraft["q" + sz] || "";
+                      const pv = calcStockAdjPreview(cur, mode, rawQty);
+                      return `
+                        <div class="prod-adj-card">
+                          <div class="prod-adj-head">
+                            <strong style="font-size:15px;color:var(--zp-primary);">${sz} ml</strong>
+                            <span class="prod-adj-cur tabular">${esc(ac.currentStockLabel)}: ${cur}</span>
+                          </div>
+                          <div class="stock-mode-toggle" role="radiogroup" aria-label="${sz} ml">
+                            <button type="button" class="stock-mode-btn is-add${mode === "add" ? " is-active" : ""}" data-action="stock-mode-toggle" data-sz="${sz}" data-mode="add" aria-pressed="${mode === "add" ? "true" : "false"}">${esc(ac.addStockMode)}</button>
+                            <button type="button" class="stock-mode-btn is-reduce${mode === "reduce" ? " is-active" : ""}" data-action="stock-mode-toggle" data-sz="${sz}" data-mode="reduce" aria-pressed="${mode === "reduce" ? "true" : "false"}">${esc(ac.reduceStockMode)}</button>
+                          </div>
+                          <label class="field-label" style="margin:0;">
+                            ${esc(ac.stockQtyLabel)}
+                            <input class="input tabular" style="margin-top:5px;" name="q${sz}" data-stock-input="q${sz}" type="number" min="0" step="1" inputmode="numeric" placeholder="0" value="${esc(rawQty)}" />
+                          </label>
+                          <div id="stock-preview-${sz}" class="stock-preview-bar tabular${pv.cls ? " " + pv.cls : ""}">
+                            <span>${esc(ac.currentStockLabel)}: <strong>${pv.cur}</strong></span>
+                            <span>${arrow}</span>
+                            <span>${esc(ac.newStockLabel)}: <strong>${pv.next}</strong></span>
+                          </div>
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+                </div>
+                <div class="stock-modal-foot">
+                  <button type="button" class="btn btn-outline btn-sm" data-action="close-manage-stock">${esc(ac.cancel)}</button>
+                  <button type="submit" class="btn btn-primary btn-sm">${esc(ac.updateStockBtn)}</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderEditPricesModal(ac) {
+        const p = (state.db.products || []).find(x => x.id === state.priceModalProdId);
+        if (!p) return "";
+        const cost = (state.db.secrets.costs || {})[p.id] || { mfgCost100: 0, mfgCost200: 0 };
+        const sizes = [
+          ["100", cost.mfgCost100, p.dealerRate100, p.shopRate100, p.mrp100],
+          ["200", cost.mfgCost200, p.dealerRate200, p.shopRate200, p.mrp200]
+        ];
+        return `
+          <div class="overlay overlay-center" data-action="close-edit-prices" role="dialog" aria-modal="true" aria-labelledby="edit-prices-title">
+            <div class="stock-modal-box" data-stop="1" style="max-width:640px;">
+              <div class="stock-modal-head">
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <img src="${esc(imgFor(p.id))}" alt="${esc(prodText(p, "name"))}" style="width:46px;height:46px;object-fit:${p.isCombo ? "cover" : "contain"};background:var(--zp-photo-bg);padding:${p.isCombo ? "0" : "3px"};border:1px solid var(--zp-border);border-radius:8px;flex-shrink:0;" />
+                  <div>
+                    <h2 id="edit-prices-title" class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);line-height:1.2;">${esc(ac.editPricesTitle)}</h2>
+                    <p style="font-size:12.5px;color:var(--zp-ink-muted);margin:3px 0 0;">${esc(prodText(p, "name"))} · ${esc(ac.editPricesSub)}</p>
+                  </div>
+                </div>
+                <button type="button" data-action="close-edit-prices" aria-label="${esc(ac.cancel)}" style="font-size:24px;line-height:1;padding:2px 6px;color:var(--zp-ink-muted);">×</button>
+              </div>
+              <form id="edit-prices-form" data-id="${esc(p.id)}">
+                <div class="stock-modal-body">
+                  <div class="prod-adj-grid">
+                    ${sizes.map(([sz, mfg, dl, sh, mrp]) => `
+                      <div class="prod-adj-card">
+                        <strong style="font-size:15px;color:var(--zp-primary);">${sz} ml</strong>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:11.5px;">
+                          <label>${esc(ac.mfgCostLabel)}<input class="input tabular" style="margin-top:4px;" name="mfg${sz}" type="number" step="0.01" min="0" value="${mfg}" /></label>
+                          <label>${esc(ac.dealerRateLabel)}<input class="input tabular" style="margin-top:4px;" name="dealer${sz}" type="number" step="0.01" min="0" value="${dl}" /></label>
+                          <label>${esc(ac.shopRateLabel)}<input class="input tabular" style="margin-top:4px;" name="shop${sz}" type="number" step="0.01" min="0" value="${sh}" /></label>
+                          <label>${esc(ac.mrpLabel)}<input class="input tabular" style="margin-top:4px;" name="mrp${sz}" type="number" step="0.01" min="0" value="${mrp}" /></label>
+                        </div>
+                      </div>
+                    `).join("")}
+                  </div>
+                </div>
+                <div class="stock-modal-foot">
+                  <button type="button" class="btn btn-outline btn-sm" data-action="close-edit-prices">${esc(ac.cancel)}</button>
+                  <button type="submit" class="btn btn-primary btn-sm">${esc(ac.savePricesBtn)}</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        `;
+      }
+
       function renderGodownStockModal(ac) {
         const LOW_THRESHOLD = 20;
         const products = state.db.products || [];
-        const total100 = products.reduce((s, p) => s + Math.max(0, Number(p.godownStock100 || 0)), 0);
-        const total200 = products.reduce((s, p) => s + Math.max(0, Number(p.godownStock200 || 0)), 0);
+        const singleProducts = products.filter(p => !p.isCombo);
+        const total100 = singleProducts.reduce((s, p) => s + Math.max(0, Number(p.godownStock100 || 0)), 0);
+        const total200 = singleProducts.reduce((s, p) => s + Math.max(0, Number(p.godownStock200 || 0)), 0);
         const totalAll = total100 + total200;
         let lowCount = 0;
-        products.forEach(p => {
+        singleProducts.forEach(p => {
           if (Math.max(0, Number(p.godownStock100 || 0)) < LOW_THRESHOLD) lowCount++;
           if (Math.max(0, Number(p.godownStock200 || 0)) < LOW_THRESHOLD) lowCount++;
         });
@@ -7460,8 +7811,7 @@
                       </thead>
                       <tbody>
                         ${products.map(p => {
-                          const s100 = Math.max(0, Number(p.godownStock100 || 0));
-                          const s200 = Math.max(0, Number(p.godownStock200 || 0));
+                          const { s100, s200 } = getEffectiveStockInfo(p);
                           const rowTotal = s100 + s200;
                           const isOut = rowTotal === 0;
                           const isLow = !isOut && (s100 < LOW_THRESHOLD || s200 < LOW_THRESHOLD);
@@ -7474,12 +7824,15 @@
                               <td style="vertical-align:middle;">
                                 <div style="display:flex;align-items:center;gap:10px;min-width:150px;">
                                   <img src="${esc(imgFor(p.id))}" alt="${esc(prodText(p, "name"))}" style="width:38px;height:38px;object-fit:${p.isCombo ? "cover" : "contain"};background:var(--zp-photo-bg);padding:${p.isCombo ? "0" : "2px"};border:1px solid var(--zp-border);border-radius:4px;flex-shrink:0;" />
-                                  <strong style="font-size:13px;color:var(--zp-ink);">${esc(prodText(p, "name"))}</strong>
+                                  <div>
+                                    <strong style="font-size:13px;color:var(--zp-ink);display:block;">${esc(prodText(p, "name"))}</strong>
+                                    ${p.isCombo ? `<span style="font-size:10.5px;color:var(--zp-ink-muted);">${esc(ac.comboSetsNote)}</span>` : ""}
+                                  </div>
                                 </div>
                               </td>
-                              <td class="tabular ${c100Cls}" style="vertical-align:middle;white-space:nowrap;">${s100}</td>
-                              <td class="tabular ${c200Cls}" style="vertical-align:middle;white-space:nowrap;">${s200}</td>
-                              <td class="tabular" style="vertical-align:middle;font-weight:600;color:var(--zp-primary);white-space:nowrap;">${rowTotal}</td>
+                              <td class="tabular ${c100Cls}" style="vertical-align:middle;white-space:nowrap;">${s100}${p.isCombo ? " " + esc(ac.comboSetsShort) : ""}</td>
+                              <td class="tabular ${c200Cls}" style="vertical-align:middle;white-space:nowrap;">${s200}${p.isCombo ? " " + esc(ac.comboSetsShort) : ""}</td>
+                              <td class="tabular" style="vertical-align:middle;font-weight:600;color:var(--zp-primary);white-space:nowrap;">${rowTotal}${p.isCombo ? " " + esc(ac.comboSetsShort) : ""}</td>
                               <td style="vertical-align:middle;"><span class="stock-badge ${badgeCls}">${esc(badgeLbl)}</span></td>
                             </tr>
                           `;
@@ -7917,11 +8270,51 @@
         } else if (action === "toggle-add-product") {
           state.showAddProduct = !state.showAddProduct;
           render();
+        } else if (action === "open-manage-stock") {
+          const id = btn.getAttribute("data-id");
+          const p = (state.db.products || []).find(x => x.id === id);
+          if (p && !p.isCombo) {
+            state.stockModalProdId = id;
+            state.priceModalProdId = null;
+            state.stockDraft = { m100: "add", q100: "", m200: "add", q200: "" };
+            render();
+          }
+        } else if (action === "close-manage-stock") {
+          state.stockModalProdId = null;
+          render();
+        } else if (action === "stock-mode-toggle") {
+          const sz = btn.getAttribute("data-sz") === "200" ? "200" : "100";
+          const mode = btn.getAttribute("data-mode") === "reduce" ? "reduce" : "add";
+          state.stockDraft["m" + sz] = mode;
+          const group = btn.closest(".stock-mode-toggle");
+          if (group) {
+            group.querySelectorAll(".stock-mode-btn").forEach(b => {
+              const active = b.getAttribute("data-mode") === mode;
+              b.classList.toggle("is-active", active);
+              b.setAttribute("aria-pressed", active ? "true" : "false");
+            });
+          }
+          syncStockPreviewDOM(sz);
+        } else if (action === "open-edit-prices") {
+          const id = btn.getAttribute("data-id");
+          const p = (state.db.products || []).find(x => x.id === id);
+          if (p) {
+            state.priceModalProdId = id;
+            state.stockModalProdId = null;
+            render();
+          }
+        } else if (action === "close-edit-prices") {
+          state.priceModalProdId = null;
+          render();
         } else if (action === "edit-prod") {
-          state.editingProductId = btn.getAttribute("data-id");
+          const id = btn.getAttribute("data-id");
+          state.priceModalProdId = id;
+          state.stockModalProdId = null;
           render();
         } else if (action === "cancel-edit-prod") {
           state.editingProductId = null;
+          state.priceModalProdId = null;
+          state.stockModalProdId = null;
           render();
         } else if (action === "toggle-add-partner") {
           state.showAddPartner = !state.showAddPartner;
@@ -8268,14 +8661,10 @@
             adminName: adm.name,
             createdAt: Date.now()
           };
-          // Deduct billed qty from Godown Stock & sync product docs
+          // Deduct billed qty from Godown Stock (for combos, deduct 1×qty from each of the 4 individual bottles)
           const updatedProds = new Set();
           for (const it of billItems) {
-            const prod = (state.db.products || []).find(p => p.id === it.productId);
-            if (!prod) continue;
-            if (it.size === "200ml") prod.godownStock200 = Math.max(0, (Number(prod.godownStock200) || 0) - it.qty);
-            else prod.godownStock100 = Math.max(0, (Number(prod.godownStock100) || 0) - it.qty);
-            updatedProds.add(prod.id);
+            deductProductStock(it.productId, it.size, it.qty).forEach(pid => updatedProds.add(pid));
           }
           updatedProds.forEach(pid => {
             const prod = state.db.products.find(p => p.id === pid);
@@ -8377,6 +8766,12 @@
           }
           return;
         }
+        const stockKey = el.getAttribute("data-stock-input");
+        if (stockKey === "q100" || stockKey === "q200") {
+          state.stockDraft[stockKey] = el.value;
+          syncStockPreviewDOM(stockKey === "q200" ? "200" : "100");
+          return;
+        }
         const k = el.getAttribute("data-pos-input");
         if (!k) return;
         const b = state.billing;
@@ -8430,8 +8825,10 @@
       });
 
       document.addEventListener("keydown", function (ev) {
-        if (ev.key === "Escape" && (state.godownStockModalOpen || state.activeKpiModal || state.adminLangMenuOpen || state.billing.inventoryModalOpen || state.billing.editingItemUid || state.billing.showPartyDropdown)) {
+        if (ev.key === "Escape" && (state.godownStockModalOpen || state.stockModalProdId || state.priceModalProdId || state.activeKpiModal || state.adminLangMenuOpen || state.billing.inventoryModalOpen || state.billing.editingItemUid || state.billing.showPartyDropdown)) {
           state.godownStockModalOpen = false;
+          state.stockModalProdId = null;
+          state.priceModalProdId = null;
           state.activeKpiModal = null;
           state.adminLangMenuOpen = false;
           state.billing.inventoryModalOpen = false;
@@ -8695,7 +9092,24 @@
           state.adminErr = "";
           state.adminMsg = "Added " + nameEn + " to catalog.";
           render();
-        } else if (form.classList.contains("edit-product-form")) {
+        } else if (form.id === "manage-stock-form") {
+          const id = form.getAttribute("data-id");
+          const p = state.db.products.find(x => x.id === id);
+          if (!p || p.isCombo) return;
+          const prev100 = Math.max(0, Number(p.godownStock100 || 0));
+          const prev200 = Math.max(0, Number(p.godownStock200 || 0));
+          const pv100 = calcStockAdjPreview(prev100, state.stockDraft.m100 || "add", fd.get("q100"));
+          const pv200 = calcStockAdjPreview(prev200, state.stockDraft.m200 || "add", fd.get("q200"));
+          p.godownStock100 = pv100.next;
+          p.godownStock200 = pv200.next;
+          saveLocalDB();
+          fbWrite("products", id, sanitizeProductForFB(p));
+          logAudit("UPDATE_STOCK", "products/" + id, p.nameEn + " 100ml: " + prev100 + "->" + pv100.next + ", 200ml: " + prev200 + "->" + pv200.next);
+          state.stockModalProdId = null;
+          state.stockDraft = { m100: "add", q100: "", m200: "add", q200: "" };
+          showToast((ADMIN_COPY[state.lang] || ADMIN_COPY.en).stockUpdatedToast);
+          render();
+        } else if (form.id === "edit-prices-form" || form.classList.contains("edit-product-form")) {
           const id = form.getAttribute("data-id");
           const p = state.db.products.find(x => x.id === id);
           if (!p) return;
@@ -8703,15 +9117,17 @@
             p["dealerRate" + sz] = Math.max(0, Number(fd.get("dealer" + sz)));
             p["shopRate" + sz] = Math.max(0, Number(fd.get("shop" + sz)));
             p["mrp" + sz] = Math.max(0, Number(fd.get("mrp" + sz)));
-            p["godownStock" + sz] = Math.max(0, Number(fd.get("stk" + sz)));
+            if (p.isCombo) p["godownStock" + sz] = 0;
           });
+          if (!state.db.secrets.costs) state.db.secrets.costs = {};
           state.db.secrets.costs[id] = { mfgCost100: Math.max(0, Number(fd.get("mfg100"))), mfgCost200: Math.max(0, Number(fd.get("mfg200"))) };
           saveLocalDB();
           fbWrite("products", id, sanitizeProductForFB(p));
           fbWrite("admin_secrets", "product_costs", sanitizeSecretsForFB(state.db.secrets));
-          logAudit("UPDATE_PRODUCT", "products/" + id, "Updated prices/stock for " + p.nameEn);
+          logAudit("UPDATE_PRICES", "products/" + id, "Updated prices for " + p.nameEn);
           state.editingProductId = null;
-          state.adminMsg = "Updated " + p.nameEn + ".";
+          state.priceModalProdId = null;
+          showToast((ADMIN_COPY[state.lang] || ADMIN_COPY.en).pricesUpdatedToast);
           render();
         } else if (form.id === "add-partner-form") {
           const name = String(fd.get("name") || "").trim();
