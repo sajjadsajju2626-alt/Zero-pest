@@ -56,13 +56,15 @@ service cloud.firestore {
         && data.keys().hasOnly([
           'brandName', 'activeTheme', 'customOfferEn', 'customOfferMl', 'bannerEnabled',
           'whatsappOnly', 'upiEnabled', 'codEnabled', 'upiId', 'gpayNumber', 'whatsappNumber',
-          'logoUrl', 'bulkPhotoUrl', 'updatedAt'
+          'logoUrl', 'bulkPhotoUrl', 'seasonalAnimTheme', 'seasonalAnimEnabled', 'updatedAt'
         ])
         && data.brandName is string && data.brandName.size() >= 1 && data.brandName.size() <= 80
         && data.activeTheme in ['classic', 'ramadan_eid', 'kerala_piravi', 'monsoon', 'mega_sale', 'custom']
         && isOptionalString(data, 'customOfferEn', 180)
         && isOptionalString(data, 'customOfferMl', 220)
         && (!('bannerEnabled' in data) || data.bannerEnabled is bool)
+        && (!('seasonalAnimTheme' in data) || data.seasonalAnimTheme in ['none', 'monsoon', 'winter', 'summer', 'festive'])
+        && (!('seasonalAnimEnabled' in data) || data.seasonalAnimEnabled is bool)
         && data.whatsappOnly is bool
         && data.upiEnabled is bool
         && data.codEnabled is bool

@@ -782,6 +782,108 @@
     .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     @media (min-width: 900px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
     .kpi-card { background: var(--zp-surface); border: 1px solid var(--zp-border); padding: 18px; }
+    .kpi-card-clickable {
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+    }
+    .kpi-card-clickable:hover, .kpi-card-clickable:focus-visible {
+      border-color: var(--zp-primary);
+      box-shadow: 0 6px 18px rgba(15, 38, 28, 0.09);
+      transform: translateY(-2px);
+      outline: none;
+    }
+    [data-mode="dark"] .kpi-card-clickable:hover, [data-mode="dark"] .kpi-card-clickable:focus-visible {
+      border-color: var(--zp-accent);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+    [dir="rtl"] .kpi-card-clickable { text-align: right; }
+    .kpi-hint {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--zp-accent);
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .stock-modal-box {
+      width: 100%;
+      max-width: 720px;
+      max-height: 88vh;
+      background: var(--zp-surface);
+      border: 1px solid var(--zp-border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      margin: auto;
+    }
+    .stock-modal-head {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--zp-border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--zp-surface);
+    }
+    .stock-modal-body {
+      padding: 20px 24px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .stock-modal-foot {
+      padding: 16px 24px;
+      border-top: 1px solid var(--zp-border);
+      background: var(--zp-bg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+    .stock-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (min-width: 600px) { .stock-summary-grid { grid-template-columns: repeat(4, 1fr); } }
+    .stock-summary-item {
+      background: var(--zp-bg);
+      border: 1px solid var(--zp-border);
+      padding: 12px 14px;
+    }
+    .stock-summary-label { font-size: 11px; color: var(--zp-ink-muted); }
+    .stock-summary-val { font-size: 18px; font-weight: 700; color: var(--zp-primary); margin-top: 4px; }
+    .stock-summary-val.is-warn { color: #b45309; }
+    [data-mode="dark"] .stock-summary-val.is-warn { color: #fbbf24; }
+    .stock-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      border: 1px solid;
+      white-space: nowrap;
+    }
+    .stock-badge-ok { background: rgba(20, 61, 43, 0.08); color: var(--zp-primary); border-color: rgba(20, 61, 43, 0.24); }
+    [data-mode="dark"] .stock-badge-ok { background: rgba(134, 239, 172, 0.12); color: #86efac; border-color: rgba(134, 239, 172, 0.3); }
+    .stock-badge-low { background: rgba(180, 83, 9, 0.12); color: #b45309; border-color: rgba(180, 83, 9, 0.35); }
+    [data-mode="dark"] .stock-badge-low { background: rgba(251, 191, 36, 0.12); color: #fbbf24; border-color: rgba(251, 191, 36, 0.35); }
+    .stock-badge-out { background: rgba(185, 28, 28, 0.12); color: #b91c1c; border-color: rgba(185, 28, 28, 0.35); }
+    [data-mode="dark"] .stock-badge-out { background: rgba(248, 113, 113, 0.14); color: #f87171; border-color: rgba(248, 113, 113, 0.35); }
+    .stock-cell-low { color: #b45309; font-weight: 700; }
+    [data-mode="dark"] .stock-cell-low { color: #fbbf24; }
+    .stock-cell-out { color: #b91c1c; font-weight: 700; }
+    [data-mode="dark"] .stock-cell-out { color: #f87171; }
+    [dir="rtl"] .stock-modal-box table.zp-table { text-align: right; }
+    [dir="rtl"] .stock-modal-box table.zp-table th,
+    [dir="rtl"] .stock-modal-box table.zp-table td { padding: 10px 0 10px 12px; }
     .kpi-label { font-size: 12px; color: var(--zp-ink-muted); }
     .kpi-val { font-size: 22px; font-weight: 600; color: var(--zp-primary); margin-top: 6px; }
     .tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--zp-border); margin-bottom: 22px; }
@@ -825,14 +927,191 @@
     .file-btn input { display: none; }
     .divider-y > * + * { border-top: 1px solid var(--zp-border); }
 
+    .admin-lang-select {
+      height: 34px;
+      padding: 0 8px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      background: var(--zp-surface);
+      color: var(--zp-ink);
+      border: 1px solid var(--zp-border);
+      cursor: pointer;
+      outline: none;
+    }
+    .admin-lang-select:hover, .admin-lang-select:focus { border-color: var(--zp-primary); }
+    @media (max-width: 640px) {
+      .panel-header-inner { height: auto; min-height: 60px; padding: 10px 0; flex-wrap: wrap; }
+    }
+    [dir="rtl"] .panel-header-inner table, [dir="rtl"] .admin-lang-select { text-align: right; }
+
+    #zp-print-area { display: none; }
+    @media print {
+      body { background: #ffffff !important; color: #111111 !important; }
+      #app { display: none !important; }
+      #zp-print-area {
+        display: block !important;
+        padding: 24px;
+        font-family: var(--font-sans);
+        color: #111111;
+      }
+      #zp-print-area h1 { margin: 0 0 4px; font-size: 22px; color: #143326; }
+      #zp-print-area .print-meta { font-size: 12px; color: #555; margin-bottom: 16px; border-bottom: 2px solid #143326; padding-bottom: 10px; }
+      #zp-print-area table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 12px; }
+      #zp-print-area th, #zp-print-area td { border: 1px solid #d1d5db; padding: 8px; text-align: start; vertical-align: top; }
+      #zp-print-area th { background: #f3f4f6; font-weight: 700; }
+      #zp-print-area .print-card { border: 1px solid #d1d5db; padding: 14px; margin-bottom: 14px; page-break-inside: avoid; }
+    }
+
+    /* Seasonal Animated Theme Overlay (pointer-events: none, battery-friendly) */
+    #zp-seasonal-fx {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 35;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    #zp-seasonal-fx.is-active { opacity: 1; }
+    #zp-seasonal-fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+    .zp-fx-tint {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      transition: background 0.55s ease, opacity 0.55s ease;
+      opacity: 0;
+    }
+    #zp-seasonal-fx[data-fx="monsoon"] .zp-fx-tint {
+      opacity: 1;
+      background:
+        linear-gradient(180deg, rgba(16, 78, 92, 0.09) 0%, rgba(28, 102, 114, 0.03) 55%, rgba(16, 78, 92, 0) 100%);
+    }
+    [data-mode="dark"] #zp-seasonal-fx[data-fx="monsoon"] .zp-fx-tint {
+      background:
+        linear-gradient(180deg, rgba(56, 189, 208, 0.09) 0%, rgba(14, 116, 144, 0.035) 55%, transparent 100%);
+    }
+    #zp-seasonal-fx[data-fx="winter"] .zp-fx-tint {
+      opacity: 1;
+      background:
+        radial-gradient(ellipse 65% 40% at 0% 0%, rgba(186, 214, 232, 0.24) 0%, transparent 72%),
+        radial-gradient(ellipse 65% 40% at 100% 0%, rgba(203, 224, 240, 0.20) 0%, transparent 72%),
+        linear-gradient(180deg, rgba(215, 232, 245, 0.14) 0%, transparent 45%);
+    }
+    [data-mode="dark"] #zp-seasonal-fx[data-fx="winter"] .zp-fx-tint {
+      background:
+        radial-gradient(ellipse 65% 40% at 0% 0%, rgba(148, 197, 235, 0.13) 0%, transparent 72%),
+        radial-gradient(ellipse 65% 40% at 100% 0%, rgba(186, 222, 248, 0.11) 0%, transparent 72%),
+        linear-gradient(180deg, rgba(186, 222, 248, 0.06) 0%, transparent 48%);
+    }
+    #zp-seasonal-fx[data-fx="summer"] .zp-fx-tint {
+      opacity: 1;
+      background:
+        radial-gradient(ellipse 52% 42% at 6% 0%, rgba(235, 192, 92, 0.20) 0%, transparent 68%),
+        radial-gradient(ellipse 46% 36% at 94% 0%, rgba(242, 200, 102, 0.15) 0%, transparent 66%),
+        repeating-linear-gradient(125deg, rgba(235, 188, 72, 0.045) 0px, rgba(235, 188, 72, 0.045) 22px, transparent 22px, transparent 78px);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.35) 38%, transparent 75%);
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.35) 38%, transparent 75%);
+    }
+    [data-mode="dark"] #zp-seasonal-fx[data-fx="summer"] .zp-fx-tint {
+      background:
+        radial-gradient(ellipse 52% 42% at 6% 0%, rgba(245, 198, 86, 0.14) 0%, transparent 68%),
+        radial-gradient(ellipse 46% 36% at 94% 0%, rgba(235, 184, 72, 0.10) 0%, transparent 66%),
+        repeating-linear-gradient(125deg, rgba(245, 198, 86, 0.04) 0px, rgba(245, 198, 86, 0.04) 22px, transparent 22px, transparent 78px);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.35) 38%, transparent 75%);
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.35) 38%, transparent 75%);
+    }
+    #zp-seasonal-fx[data-fx="festive"] .zp-fx-tint {
+      opacity: 1;
+      background:
+        radial-gradient(ellipse 55% 36% at 15% 0%, rgba(198, 158, 66, 0.14) 0%, transparent 70%),
+        radial-gradient(ellipse 55% 36% at 85% 0%, rgba(20, 72, 52, 0.10) 0%, transparent 70%);
+    }
+    [data-mode="dark"] #zp-seasonal-fx[data-fx="festive"] .zp-fx-tint {
+      background:
+        radial-gradient(ellipse 55% 36% at 15% 0%, rgba(218, 178, 78, 0.13) 0%, transparent 70%),
+        radial-gradient(ellipse 55% 36% at 85% 0%, rgba(16, 120, 88, 0.11) 0%, transparent 70%);
+    }
+    .anim-theme-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 640px) { .anim-theme-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .anim-theme-grid { grid-template-columns: repeat(5, 1fr); } }
+    .anim-theme-card {
+      text-align: left;
+      padding: 12px;
+      border: 1px solid var(--zp-border);
+      background: var(--zp-surface);
+      color: var(--zp-ink);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+    }
+    .anim-theme-card:hover { border-color: var(--zp-primary); transform: translateY(-1px); }
+    .anim-theme-card.is-selected { border-color: var(--zp-primary); background: var(--zp-bg); box-shadow: inset 0 0 0 1px var(--zp-primary); }
+    [dir="rtl"] .anim-theme-card { text-align: right; }
+    .zp-switch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px 5px 6px;
+      border: 1px solid var(--zp-border);
+      background: var(--zp-bg);
+      color: var(--zp-ink);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .zp-switch-btn:hover { border-color: var(--zp-primary); }
+    .zp-switch-track {
+      position: relative;
+      width: 34px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--zp-border);
+      transition: background 0.22s ease;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .zp-switch-btn[aria-checked="true"] .zp-switch-track { background: var(--zp-primary); }
+    .zp-switch-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.22s ease;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+    .zp-switch-btn[aria-checked="true"] .zp-switch-thumb { transform: translateX(16px); }
+
+    @media print {
+      #zp-seasonal-fx { display: none !important; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+      #zp-seasonal-fx { display: none !important; }
       * { transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
 <body>
   <div id="app"></div>
+  <div id="zp-print-area" aria-hidden="true"></div>
+  <div id="zp-seasonal-fx" aria-hidden="true" data-fx="none">
+    <div class="zp-fx-tint"></div>
+    <canvas id="zp-seasonal-fx-canvas"></canvas>
+  </div>
 
   <script>
     (function () {
@@ -1006,6 +1285,15 @@
         ant_remover: "ഉറുമ്പ് റിമൂവർ"
       };
 
+      const SEASONAL_ANIM_THEMES = [
+        { id: "none",    swatch1: "#143326", swatch2: "#E6DFD2", en: "Default",           ml: "സാധാരണ തീം - No animation", descEn: "Clean luxury storefront with no overlay",      descMl: "ആനിമേഷൻ ഇല്ലാത്ത സാധാരണ തീം",            hi: "डिफ़ॉल्ट (बिना एनिमेशन)",   ta: "இயல்பு (அனிமேஷன் இல்லை)", kn: "ಡೀಫಾಲ್ಟ್ (ಅನಿಮೇಷನ್ ಇಲ್ಲ)", ur: "ڈیفالٹ (بغیر اینیمیشن)" },
+        { id: "monsoon", swatch1: "#145364", swatch2: "#70B5C4", en: "Monsoon / Rainy",   ml: "മൺസൂൺ / മഴക്കാലം",          descEn: "Gentle diagonal rain & cool blue-teal tint",   descMl: "നേരിയ മഴത്തുള്ളികളും തണുത്ത നീല-ടീൽ നിറവും", hi: "मानसून / बारिश",            ta: "பருவமழை / மழைக்காலம்",     kn: "ಮಾನ್ಸೂನ್ / ಮಳೆಗಾಲ",        ur: "مون سون / بارش" },
+        { id: "winter",  swatch1: "#4C7596", swatch2: "#DCEAF5", en: "Winter / Snow",     ml: "തണുപ്പുകാലം / മഞ്ഞുകാലം",     descEn: "Soft drifting snowflakes & misty frost glow",  descMl: "മൃദുവായി വീഴുന്ന മഞ്ഞും തണുത്ത മൂടൽമഞ്ഞും",  hi: "सर्दी / बर्फ़बारी",          ta: "குளிர்காலம் / பனி",         kn: "ಚಳಿಗಾಲ / ಹಿಮ",             ur: "سردیاں / برف باری" },
+        { id: "summer",  swatch1: "#C4912F", swatch2: "#F3D999", en: "Summer / Sunny",    ml: "വേനൽക്കാലം",                  descEn: "Warm golden sun rays & floating dust motes",   descMl: "ഇളം സ്വർണ്ണ വെയിൽ രശ്മികളും പൊടിക്കണങ്ങളും",  hi: "गर्मी / धूप",               ta: "கோடைக்காலம் / வெயில்",      kn: "ಬೇಸಿಗೆ / ಬಿಸಿಲು",          ur: "گرمیاں / دھوپ" },
+        { id: "festive", swatch1: "#0F382E", swatch2: "#D4AF37", en: "Festive / Ramadan", ml: "ആഘോഷവേള / റമദാൻ",            descEn: "Twinkling golden stars & drifting crescents",  descMl: "മിന്നുന്ന സ്വർണ്ണ നക്ഷത്രങ്ങളും ചന്ദ്രക്കലകളും", hi: "त्यौहार / रमज़ान",           ta: "பண்டிகை / ரமலான்",          kn: "ಹಬ್ಬ / ರಂಜಾನ್",            ur: "تہوار / رمضان" }
+      ];
+      const VALID_ANIM_THEMES = SEASONAL_ANIM_THEMES.map(t => t.id);
+
       const DEFAULT_CONFIG = {
         brandName: "ZERO PEST",
         activeTheme: "classic",
@@ -1019,7 +1307,9 @@
         gpayNumber: "+91 70341 32343",
         whatsappNumber: "917034132343",
         logoUrl: "",
-        bulkPhotoUrl: ""
+        bulkPhotoUrl: "",
+        seasonalAnimTheme: "none",
+        seasonalAnimEnabled: true
       };
 
       const DEFAULT_PRODUCTS = [
@@ -1313,6 +1603,389 @@
         }
       };
 
+      const ADMIN_COPY = {
+        en: {
+          storefront: "Storefront", adminControl: "Admin Control", signOut: "Sign Out",
+          loginTitle: "3-Admin Control Login",
+          loginSub: "Enter your admin passcode to manage stock, orders, pricing, photos, themes, and partners.",
+          passcodeLabel: "Admin Passcode", passcodePh: "Enter passcode", loginBtn: "Login",
+          wrongPasscode: "Incorrect passcode. Please try again.",
+          switchLabel: "Switch Active Admin for Audit Log:", pinPh: "PIN", switchBtn: "Switch",
+          tabOverview: "Analytics", tabOrders: "Orders", tabProducts: "Products & Photos",
+          tabPartners: "Partners", tabReviews: "Reviews", tabFinance: "Expenses & Audit", tabSettings: "Settings",
+          kpiGodown: "Godown Stock", kpiMarket: "Market Stock (Partners)", kpiRevenue: "Total Revenue",
+          kpiDues: "Pending Partner Dues", kpiNetProfit: "Net Profit (Secret Mfg Cost)",
+          kpiBuffer: "Marketing Buffer (₹2.50/btl)", kpiExpenses: "Recorded Expenses", kpiSold: "Total Units Sold",
+          bottles: "bottles", channelSales: "Channel-wise Sales Revenue",
+          cloudSynced: "Cloud Firestore Synced", localFallback: "Local Fallback Active",
+          ordersTitle: "Direct Customer Orders",
+          ordersEmpty: "No orders placed yet. Orders placed via checkout appear here live.",
+          colOrderId: "Order ID", colCustomer: "Customer", colItems: "Items",
+          colMethod: "Method", colTotal: "Total", colStatus: "Status", colAction: "Action",
+          stPending: "Pending", stConfirmed: "Confirmed", stDispatched: "Dispatched", stDelivered: "Delivered", stCancelled: "Cancelled",
+          savePdf: "Save PDF", saveAllPdf: "Save All as PDF",
+          payMethodWa: "WhatsApp", payMethodUpi: "UPI", payMethodCod: "COD",
+          invoiceSubtitle: "Official Order Summary", printedOn: "Printed on",
+          mediaTitle: "Brand Logo & Real Bulk Stock Photo Uploader", brandLogo: "Brand Logo", bulkHeroPhoto: "Bulk Stock / Hero Photo",
+          uploadPhoto: "Upload Photo", replacePhoto: "Replace Photo",
+          productsTitle: "Products, Secret Mfg Costs & Bottle Photos", addProduct: "+ Add Future Product", cancel: "Cancel",
+          godownStock: "Godown Stock", editPricesStock: "Edit Prices & Stock", saveChanges: "Save Changes",
+          pendingRestock: "Pending Restock Requests", markFulfilled: "Mark Fulfilled",
+          dispatchStock: "Dispatch Stock to Partner", confirmDispatch: "Confirm Dispatch",
+          collectPayment: "Collect Partner Payment", recordPayment: "Record Payment",
+          selectPartner: "Select Partner", partnersTitle: "Partners", addPartner: "+ Add Partner",
+          colPartner: "Partner", colType: "Type", colStock: "Stock", colSold: "Sold", colPaid: "Paid", colDue: "Due",
+          openView: "Open View →", noPartnersYet: "No partners yet. Click \"+ Add Partner\" to register Dealers, Shopkeepers, or Home Resellers.",
+          reviewsTitle: "Customer Reviews Moderation", noReviewsYet: "No reviews submitted yet.",
+          approve: "Approve", hide: "Hide", feature: "Feature", unfeature: "Unfeature", del: "Delete",
+          approvedLabel: "Approved", pendingLabel: "Pending", featuredLabel: "Featured",
+          expensesTitle: "Business Expenses", recordExpense: "Record Expense", noExpensesYet: "No expenses recorded yet.",
+          auditTitle: "Immutable 3-Admin Audit Log", noAuditYet: "Every admin action is logged permanently here.",
+          paymentSwitches: "Checkout Payment Switches", savePaymentSettings: "Save Payment Settings",
+          themeSwitcher: "Seasonal Theme & Offer Switcher", showBanner: "Show Offer Banner", saveOfferText: "Save Offer Text",
+          adminAccountsTitle: "3-Admin Accounts (Hard-Locked)", saveAdmin: "Save Admin", activeLabel: "Active",
+          cloudSyncTitle: "Cloud Database Sync", syncCatalog: "Sync Official Catalog",
+          statusLabel: "Status", connectedLabel: "Connected", localLabel: "Local Fallback",
+          viewDetails: "View Details",
+          stockModalTitle: "Godown Stock Breakdown",
+          stockModalSub: "Live bottle inventory split by product and size (Low stock alert below 20 bottles).",
+          stockTotalLabel: "Total Godown Stock", stockTotal100: "100 ml Total", stockTotal200: "200 ml Total", stockLowCount: "Low Stock Items",
+          stockColProduct: "Product", stockCol100: "100 ml", stockCol200: "200 ml", stockColTotal: "Total", stockColStatus: "Status",
+          stockStatusOk: "In Stock", stockStatusLow: "Low Stock", stockStatusOut: "Out of Stock",
+          stockEditBtn: "Edit Stock in Products & Photos", stockCloseBtn: "Close", stockEmpty: "No products found.",
+          animThemeTitle: "Seasonal Theme", animThemeSub: "Subtle ambient CSS/Canvas animation synced live for all visitors.",
+          animSelectLabel: "Active Animated Theme", animToggleOn: "Animations ON", animToggleOff: "Animations OFF",
+          animLiveNote: "Synced live to Cloud Firestore", animLocalNote: "Saved locally (offline fallback)",
+          animActiveBadge: "Selected", animUpdatedMsg: "Seasonal animated theme updated."
+        },
+        ml: {
+          storefront: "സ്റ്റോർ", adminControl: "അഡ്മിൻ കൺട്രോൾ", signOut: "ലോഗ് ഔട്ട്",
+          loginTitle: "3-അഡ്മിൻ കൺട്രോൾ ലോഗിൻ",
+          loginSub: "സ്റ്റോക്ക്, ഓർഡറുകൾ, വില, ഫോട്ടോകൾ, തീം, പാർട്ണർമാർ എന്നിവ നിയന്ത്രിക്കാൻ പാസ്‌കോഡ് നൽകുക.",
+          passcodeLabel: "അഡ്മിൻ പാസ്‌കോഡ്", passcodePh: "പാസ്‌കോഡ് നൽകുക", loginBtn: "ലോഗിൻ",
+          wrongPasscode: "തെറ്റായ പാസ്‌കോഡ്. ദയവായി വീണ്ടും ശ്രമിക്കുക.",
+          switchLabel: "ഓഡിറ്റ് ലോഗിനായി സജീവ അഡ്മിനെ മാറ്റുക:", pinPh: "പിൻ", switchBtn: "മാറ്റുക",
+          tabOverview: "അനലിറ്റിക്സ്", tabOrders: "ഓർഡറുകൾ", tabProducts: "ഉൽപ്പന്നങ്ങളും ഫോട്ടോകളും",
+          tabPartners: "പാർട്ണർമാർ", tabReviews: "അഭിപ്രായങ്ങൾ", tabFinance: "ചെലവുകളും ഓഡിറ്റും", tabSettings: "സെറ്റിംഗ്സ്",
+          kpiGodown: "ഗോഡൗൺ സ്റ്റോക്ക്", kpiMarket: "മാർക്കറ്റ് സ്റ്റോക്ക് (പാർട്ണർമാർ)", kpiRevenue: "ആകെ വരുമാനം",
+          kpiDues: "ലഭിക്കാനുള്ള തുക", kpiNetProfit: "അറ്റാദായം (നിർമ്മാണ ചെലവ് പ്രകാരം)",
+          kpiBuffer: "മാർക്കറ്റിംഗ് ബഫർ (₹2.50/കുപ്പി)", kpiExpenses: "രേഖപ്പെടുത്തിയ ചെലവുകൾ", kpiSold: "ആകെ വിറ്റത്",
+          bottles: "കുപ്പികൾ", channelSales: "ചാനൽ തിരിച്ചുള്ള വിൽപ്പന",
+          cloudSynced: "ക്ലൗഡ് ഫയർസ്റ്റോർ സിങ്ക് ചെയ്തു", localFallback: "ലോക്കൽ മോഡ് സജീവം",
+          ordersTitle: "നേരിട്ടുള്ള ഉപഭോക്തൃ ഓർഡറുകൾ",
+          ordersEmpty: "ഇതുവരെ ഓർഡറുകൾ ലഭിച്ചിട്ടില്ല. ചെക്കൗട്ട് വഴി വരുന്ന ഓർഡറുകൾ ഇവിടെ കാണാം.",
+          colOrderId: "ഓർഡർ ഐഡി", colCustomer: "ഉപഭോക്താവ്", colItems: "ഉൽപ്പന്നങ്ങൾ",
+          colMethod: "പേയ്‌മെന്റ്", colTotal: "ആകെ തുക", colStatus: "നില", colAction: "നടപടി",
+          stPending: "കാത്തിരിക്കുന്നു", stConfirmed: "സ്ഥിരീകരിച്ചു", stDispatched: "അയച്ചു", stDelivered: "എത്തിച്ചു", stCancelled: "റദ്ദാക്കി",
+          savePdf: "PDF സേവ്", saveAllPdf: "എല്ലാം PDF ആയി സേവ് ചെയ്യുക",
+          payMethodWa: "വാട്ട്‌സ്ആപ്പ്", payMethodUpi: "UPI", payMethodCod: "COD",
+          invoiceSubtitle: "ഔദ്യോഗിക ഓർഡർ റിപ്പോർട്ട്", printedOn: "പ്രിന്റ് ചെയ്ത തീയതി",
+          mediaTitle: "ബ്രാൻഡ് ലോഗോ & ബൾക്ക് സ്റ്റോക്ക് ഫോട്ടോ", brandLogo: "ബ്രാൻഡ് ലോഗോ", bulkHeroPhoto: "ബൾക്ക് സ്റ്റോക്ക് / ഹീറോ ഫോട്ടോ",
+          uploadPhoto: "ഫോട്ടോ അപ്‌ലോഡ്", replacePhoto: "ഫോട്ടോ മാറ്റുക",
+          productsTitle: "ഉൽപ്പന്നങ്ങൾ, നിർമ്മാണ ചെലവ് & ഫോട്ടോകൾ", addProduct: "+ പുതിയ ഉൽപ്പന്നം ചേർക്കുക", cancel: "റദ്ദാക്കുക",
+          godownStock: "ഗോഡൗൺ സ്റ്റോക്ക്", editPricesStock: "വിലയും സ്റ്റോക്കും മാറ്റുക", saveChanges: "മാറ്റങ്ങൾ സേവ് ചെയ്യുക",
+          pendingRestock: "റീസ്റ്റോക്ക് അഭ്യർത്ഥനകൾ", markFulfilled: "പൂർത്തിയാക്കി",
+          dispatchStock: "പാർട്ണർക്ക് സ്റ്റോക്ക് അയയ്ക്കുക", confirmDispatch: "അയയ്ക്കൽ സ്ഥിരീകരിക്കുക",
+          collectPayment: "പാർട്ണർ പേയ്‌മെന്റ് രേഖപ്പെടുത്തുക", recordPayment: "പേയ്‌മെന്റ് സേവ് ചെയ്യുക",
+          selectPartner: "പാർട്ണറെ തിരഞ്ഞെടുക്കുക", partnersTitle: "പാർട്ണർമാർ", addPartner: "+ പാർട്ണറെ ചേർക്കുക",
+          colPartner: "പാർട്ണർ", colType: "തരം", colStock: "സ്റ്റോക്ക്", colSold: "വിറ്റത്", colPaid: "അടച്ചത്", colDue: "ബാക്കി",
+          openView: "കാണുക →", noPartnersYet: "ഇതുവരെ പാർട്ണർമാരില്ല.",
+          reviewsTitle: "ഉപഭോക്തൃ അഭിപ്രായ നിയന്ത്രണം", noReviewsYet: "ഇതുവരെ അഭിപ്രായങ്ങൾ ലഭിച്ചിട്ടില്ല.",
+          approve: "അംഗീകരിക്കുക", hide: "മറയ്ക്കുക", feature: "ഹൈലൈറ്റ്", unfeature: "മാറ്റുക", del: "നീക്കം ചെയ്യുക",
+          approvedLabel: "അംഗീകരിച്ചു", pendingLabel: "കാത്തിരിക്കുന്നു", featuredLabel: "ഹൈലൈറ്റ്",
+          expensesTitle: "ബിസിനസ് ചെലവുകൾ", recordExpense: "ചെലവ് രേഖപ്പെടുത്തുക", noExpensesYet: "ഇതുവരെ ചെലവുകൾ രേഖപ്പെടുത്തിയിട്ടില്ല.",
+          auditTitle: "3-അഡ്മിൻ ഓഡിറ്റ് ലോഗ്", noAuditYet: "എല്ലാ അഡ്മിൻ നടപടികളും ഇവിടെ സുരക്ഷിതമായി രേഖപ്പെടുത്തും.",
+          paymentSwitches: "ചെക്കൗട്ട് പേയ്‌മെന്റ് നിയന്ത്രണങ്ങൾ", savePaymentSettings: "പേയ്‌മെന്റ് സെറ്റിംഗ്സ് സേവ്",
+          themeSwitcher: "സീസണൽ തീം & ഓഫർ", showBanner: "ഓഫർ ബാനർ കാണിക്കുക", saveOfferText: "ഓഫർ ടെക്സ്റ്റ് സേവ്",
+          adminAccountsTitle: "3-അഡ്മിൻ അക്കൗണ്ടുകൾ", saveAdmin: "അഡ്മിനെ സേവ് ചെയ്യുക", activeLabel: "സജീവം",
+          cloudSyncTitle: "ക്ലൗഡ് ഡാറ്റാബേസ് സിങ്ക്", syncCatalog: "കറ്റലോഗ് സിങ്ക് ചെയ്യുക",
+          statusLabel: "നില", connectedLabel: "ബന്ധിപ്പിച്ചു", localLabel: "ലോക്കൽ മോഡ്",
+          viewDetails: "വിശദാംശങ്ങൾ കാണുക",
+          stockModalTitle: "ഗോഡൗൺ സ്റ്റോക്ക് വിവരങ്ങൾ",
+          stockModalSub: "ഉൽപ്പന്നവും അളവും തിരിച്ചുള്ള നിലവിലെ സ്റ്റോക്ക് (20 കുപ്പികളിൽ താഴെയായാൽ കുറഞ്ഞ സ്റ്റോക്ക് മുന്നറിയിപ്പ്).",
+          stockTotalLabel: "ആകെ ഗോഡൗൺ സ്റ്റോക്ക്", stockTotal100: "100 ml ആകെ", stockTotal200: "200 ml ആകെ", stockLowCount: "കുറഞ്ഞ സ്റ്റോക്ക്",
+          stockColProduct: "ഉൽപ്പന്നം", stockCol100: "100 ml", stockCol200: "200 ml", stockColTotal: "ആകെ", stockColStatus: "നില",
+          stockStatusOk: "സ്റ്റോക്കുണ്ട്", stockStatusLow: "സ്റ്റോക്ക് കുറവ്", stockStatusOut: "സ്റ്റോക്ക് തീർന്നു",
+          stockEditBtn: "ഉൽപ്പന്നങ്ങളിലും ഫോട്ടോകളിലും സ്റ്റോക്ക് മാറ്റുക", stockCloseBtn: "അടയ്ക്കുക", stockEmpty: "ഉൽപ്പന്നങ്ങൾ ലഭ്യമല്ല.",
+          animThemeTitle: "സീസണൽ തീം", animThemeSub: "എല്ലാ ഉപയോക്താക്കൾക്കും തത്സമയം മാറുന്ന നേരിയ സീസണൽ ആനിമേഷൻ.",
+          animSelectLabel: "ആനിമേഷൻ തീം തിരഞ്ഞെടുക്കുക", animToggleOn: "ആനിമേഷൻ ഓൺ", animToggleOff: "ആനിമേഷൻ ഓഫ്",
+          animLiveNote: "ക്ലൗഡ് ഫയർസ്റ്റോറിൽ തത്സമയം സേവ് ചെയ്തു", animLocalNote: "ലോക്കൽ മോഡിൽ സേവ് ചെയ്തു (ഓഫ്‌ലൈൻ)",
+          animActiveBadge: "തിരഞ്ഞെടുത്തത്", animUpdatedMsg: "സീസണൽ ആനിമേഷൻ തീം അപ്‌ഡേറ്റ് ചെയ്തു."
+        },
+        hi: {
+          storefront: "स्टोरफ्रंट", adminControl: "एडमिन कंट्रोल", signOut: "साइन आउट",
+          loginTitle: "3-एडमिन कंट्रोल लॉगिन",
+          loginSub: "स्टॉक, ऑर्डर, कीमत, फ़ोटो, थीम और पार्टनर प्रबंधित करने के लिए पासकोड दर्ज करें।",
+          passcodeLabel: "एडमिन पासकोड", passcodePh: "पासकोड दर्ज करें", loginBtn: "लॉगिन",
+          wrongPasscode: "गलत पासकोड। कृपया पुनः प्रयास करें।",
+          switchLabel: "ऑडिट लॉग के लिए सक्रिय एडमिन बदलें:", pinPh: "पिन", switchBtn: "बदलें",
+          tabOverview: "एनालिटिक्स", tabOrders: "ऑर्डर", tabProducts: "उत्पाद और फ़ोटो",
+          tabPartners: "पार्टनर", tabReviews: "समीक्षाएँ", tabFinance: "खर्च और ऑडिट", tabSettings: "सेटिंग्स",
+          kpiGodown: "गोदाम स्टॉक", kpiMarket: "मार्केट स्टॉक (पार्टनर)", kpiRevenue: "कुल राजस्व",
+          kpiDues: "बकाया राशि", kpiNetProfit: "शुद्ध लाभ (गुप्त लागत)",
+          kpiBuffer: "मार्केटिंग बफर (₹2.50/बोतल)", kpiExpenses: "दर्ज खर्च", kpiSold: "कुल बिक्री इकाइयाँ",
+          bottles: "बोतलें", channelSales: "चैनल के अनुसार बिक्री राजस्व",
+          cloudSynced: "क्लाउड फ़ायरस्टोर सिंक", localFallback: "लोकल मोड सक्रिय",
+          ordersTitle: "सीधे ग्राहक ऑर्डर",
+          ordersEmpty: "अभी तक कोई ऑर्डर नहीं मिला है। चेकआउट से आने वाले ऑर्डर यहाँ दिखेंगे।",
+          colOrderId: "ऑर्डर आईडी", colCustomer: "ग्राहक", colItems: "उत्पाद",
+          colMethod: "विधि", colTotal: "कुल", colStatus: "स्थिति", colAction: "कार्रवाई",
+          stPending: "लंबित", stConfirmed: "पुष्ट", stDispatched: "भेजा गया", stDelivered: "डिलीवर", stCancelled: "रद्द",
+          savePdf: "PDF सहेजें", saveAllPdf: "सभी को PDF में सहेजें",
+          payMethodWa: "व्हाट्सऐप", payMethodUpi: "UPI", payMethodCod: "COD",
+          invoiceSubtitle: "आधिकारिक ऑर्डर सारांश", printedOn: "प्रिंट दिनांक",
+          mediaTitle: "ब्रांड लोगो और थोक स्टॉक फ़ोटो अपलोडर", brandLogo: "ब्रांड लोगो", bulkHeroPhoto: "थोक स्टॉक / हीरो फ़ोटो",
+          uploadPhoto: "फ़ोटो अपलोड करें", replacePhoto: "फ़ोटो बदलें",
+          productsTitle: "उत्पाद, गुप्त लागत और बोतल फ़ोटो", addProduct: "+ नया उत्पाद जोड़ें", cancel: "रद्द करें",
+          godownStock: "गोदाम स्टॉक", editPricesStock: "कीमत और स्टॉक बदलें", saveChanges: "बदलाव सहेजें",
+          pendingRestock: "लंबित रीस्टॉक अनुरोध", markFulfilled: "पूर्ण चिह्नित करें",
+          dispatchStock: "पार्टनर को स्टॉक भेजें", confirmDispatch: "डिस्पैच की पुष्टि करें",
+          collectPayment: "पार्टनर भुगतान दर्ज करें", recordPayment: "भुगतान सहेजें",
+          selectPartner: "पार्टनर चुनें", partnersTitle: "पार्टनर", addPartner: "+ पार्टनर जोड़ें",
+          colPartner: "पार्टनर", colType: "प्रकार", colStock: "स्टॉक", colSold: "बिका", colPaid: "भुगतान", colDue: "बकाया",
+          openView: "देखें →", noPartnersYet: "अभी कोई पार्टनर नहीं है।",
+          reviewsTitle: "ग्राहक समीक्षा मॉडरेशन", noReviewsYet: "अभी कोई समीक्षा नहीं आई है।",
+          approve: "स्वीकृत करें", hide: "छिपाएँ", feature: "विशेष करें", unfeature: "सामान्य करें", del: "हटाएँ",
+          approvedLabel: "स्वीकृत", pendingLabel: "लंबित", featuredLabel: "विशेष",
+          expensesTitle: "व्यावसायिक खर्च", recordExpense: "खर्च दर्ज करें", noExpensesYet: "अभी कोई खर्च दर्ज नहीं हुआ।",
+          auditTitle: "3-एडमिन ऑडिट लॉग", noAuditYet: "हर एडमिन कार्रवाई यहाँ स्थायी रूप से दर्ज होती है।",
+          paymentSwitches: "चेकआउट भुगतान विकल्प", savePaymentSettings: "भुगतान सेटिंग्स सहेजें",
+          themeSwitcher: "सीज़नल थीम और ऑफ़र", showBanner: "ऑफ़र बैनर दिखाएँ", saveOfferText: "ऑफ़र टेक्स्ट सहेजें",
+          adminAccountsTitle: "3-एडमिन खाते", saveAdmin: "एडमिन सहेजें", activeLabel: "सक्रिय",
+          cloudSyncTitle: "क्लाउड डेटाबेस सिंक", syncCatalog: "कैटलॉग सिंक करें",
+          statusLabel: "स्थिति", connectedLabel: "कनेक्टेड", localLabel: "लोकल फ़ॉलबैक",
+          viewDetails: "विवरण देखें",
+          stockModalTitle: "गोदाम स्टॉक विवरण",
+          stockModalSub: "उत्पाद और आकार के अनुसार लाइव बोतल स्टॉक (20 बोतलों से कम पर कम स्टॉक चेतावनी)।",
+          stockTotalLabel: "कुल गोदाम स्टॉक", stockTotal100: "100 ml कुल", stockTotal200: "200 ml कुल", stockLowCount: "कम स्टॉक आइटम",
+          stockColProduct: "उत्पाद", stockCol100: "100 ml", stockCol200: "200 ml", stockColTotal: "कुल", stockColStatus: "स्थिति",
+          stockStatusOk: "स्टॉक उपलब्ध", stockStatusLow: "कम स्टॉक", stockStatusOut: "स्टॉक खत्म",
+          stockEditBtn: "उत्पाद और फ़ोटो में स्टॉक बदलें", stockCloseBtn: "बंद करें", stockEmpty: "कोई उत्पाद नहीं मिला।",
+          animThemeTitle: "सीज़नल एनिमेटेड थीम", animThemeSub: "सभी उपयोगकर्ताओं के लिए लाइव अपडेट होने वाला हल्का सीज़नल एनिमेशन।",
+          animSelectLabel: "एनिमेटेड थीम चुनें", animToggleOn: "एनिमेशन चालू", animToggleOff: "एनिमेशन बंद",
+          animLiveNote: "क्लाउड फ़ायरस्टोर पर लाइव सिंक", animLocalNote: "लोकल स्टोरेज में सहेजा गया",
+          animActiveBadge: "चयनित", animUpdatedMsg: "सीज़नल एनिमेटेड थीम अपडेट हो गई।"
+        },
+        ta: {
+          storefront: "கடை", adminControl: "அட்மின் கண்ட்ரோல்", signOut: "வெளியேறு",
+          loginTitle: "3-அட்மின் கண்ட்ரோல் உள்நுழைவு",
+          loginSub: "இருப்பு, ஆர்டர்கள், விலை, புகைப்படங்கள் மற்றும் பங்குதாரர்களை நிர்வகிக்க பாஸ்கோடை உள்ளிடவும்.",
+          passcodeLabel: "அட்மின் பாஸ்கோட்", passcodePh: "பாஸ்கோட் உள்ளிடவும்", loginBtn: "உள்நுழைக",
+          wrongPasscode: "தவறான பாஸ்கோட். மீண்டும் முயற்சிக்கவும்.",
+          switchLabel: "தணிக்கை பதிவுக்கு அட்மினை மாற்றவும்:", pinPh: "பின்", switchBtn: "மாற்று",
+          tabOverview: "பகுப்பாய்வு", tabOrders: "ஆர்டர்கள்", tabProducts: "தயாரிப்புகள் & படங்கள்",
+          tabPartners: "பங்குதாரர்கள்", tabReviews: "கருத்துகள்", tabFinance: "செலவுகள் & தணிக்கை", tabSettings: "அமைப்புகள்",
+          kpiGodown: "கிடங்கு இருப்பு", kpiMarket: "சந்தை இருப்பு", kpiRevenue: "மொத்த வருவாய்",
+          kpiDues: "நிலுவைத் தொகை", kpiNetProfit: "நிகர லாபம்",
+          kpiBuffer: "மார்க்கெட்டிங் பஃபர் (₹2.50)", kpiExpenses: "பதிவு செய்த செலவுகள்", kpiSold: "விற்பனை எண்ணிக்கை",
+          bottles: "பாட்டில்கள்", channelSales: "விற்பனை வருவாய் பிரிவு",
+          cloudSynced: "கிளவுட் ஒத்திசைக்கப்பட்டது", localFallback: "உள்ளூர் முறை செயல்பாட்டில்",
+          ordersTitle: "நேரடி வாடிக்கையாளர் ஆர்டர்கள்",
+          ordersEmpty: "இதுவரை ஆர்டர்கள் எதுவும் இல்லை.",
+          colOrderId: "ஆர்டர் எண்", colCustomer: "வாடிக்கையாளர்", colItems: "பொருட்கள்",
+          colMethod: "முறை", colTotal: "மொத்தம்", colStatus: "நிலை", colAction: "செயல்",
+          stPending: "நிலுவை", stConfirmed: "உறுதி", stDispatched: "அனுப்பப்பட்டது", stDelivered: "வழங்கப்பட்டது", stCancelled: "ரத்து",
+          savePdf: "PDF சேமி", saveAllPdf: "அனைத்தையும் PDF ஆக சேமி",
+          payMethodWa: "வாட்ஸ்அப்", payMethodUpi: "UPI", payMethodCod: "COD",
+          invoiceSubtitle: "அதிகாரப்பூர்வ ஆர்டர் சுருக்கம்", printedOn: "அச்சிடப்பட்ட தேதி",
+          mediaTitle: "லோகோ & மொத்த இருப்பு படங்கள்", brandLogo: "பிராண்ட் லோகோ", bulkHeroPhoto: "மொத்த இருப்பு / ஹீரோ படம்",
+          uploadPhoto: "படம் பதிவேற்று", replacePhoto: "படம் மாற்று",
+          productsTitle: "தயாரிப்புகள், விலை & படங்கள்", addProduct: "+ புதிய தயாரிப்பு", cancel: "ரத்து",
+          godownStock: "கிடங்கு இருப்பு", editPricesStock: "விலை & இருப்பு திருத்து", saveChanges: "சேமிக்கவும்",
+          pendingRestock: "மீள் இருப்பு கோரிக்கைகள்", markFulfilled: "முடிந்தது எனக் குறி",
+          dispatchStock: "பங்குதாரருக்கு இருப்பு அனுப்பு", confirmDispatch: "அனுப்ப உறுதி செய்",
+          collectPayment: "பங்குதாரர் கட்டணம் பதிவு", recordPayment: "கட்டணம் சேமி",
+          selectPartner: "பங்குதாரர் தேர்ந்தெடு", partnersTitle: "பங்குதாரர்கள்", addPartner: "+ பங்குதாரர் சேர்",
+          colPartner: "பங்குதாரர்", colType: "வகை", colStock: "இருப்பு", colSold: "விற்பனை", colPaid: "செலுத்தியது", colDue: "பாக்கி",
+          openView: "பார்க்க →", noPartnersYet: "இதுவரை பங்குதாரர்கள் இல்லை.",
+          reviewsTitle: "வாடிக்கையாளர் கருத்து கட்டுப்பாடு", noReviewsYet: "இதுவரை கருத்துகள் இல்லை.",
+          approve: "ஒப்புதல்", hide: "மறை", feature: "சிறப்பி", unfeature: "நீக்கு", del: "அழி",
+          approvedLabel: "ஒப்புதல்", pendingLabel: "நிலுவை", featuredLabel: "சிறப்பானது",
+          expensesTitle: "வணிகச் செலவுகள்", recordExpense: "செலவு பதிவு செய்", noExpensesYet: "செலவுகள் எதுவும் இல்லை.",
+          auditTitle: "3-அட்மின் தணிக்கை பதிவு", noAuditYet: "அனைத்து செயல்களும் இங்கே பதிவு செய்யப்படும்.",
+          paymentSwitches: "கட்டண விருப்பங்கள்", savePaymentSettings: "கட்டண அமைப்பைச் சேமி",
+          themeSwitcher: "தீம் & சலுகை மாற்றி", showBanner: "சலுகை பேனர் காட்டு", saveOfferText: "சலுகை உரையைச் சேமி",
+          adminAccountsTitle: "3-அட்மின் கணக்குகள்", saveAdmin: "அட்மின் சேமி", activeLabel: "செயலில்",
+          cloudSyncTitle: "கிளவுட் தரவு ஒத்திசைவு", syncCatalog: "பட்டியலை ஒத்திசை",
+          statusLabel: "நிலை", connectedLabel: "இணைக்கப்பட்டது", localLabel: "உள்ளூர் முறை",
+          viewDetails: "விவரங்களைக் காண்க",
+          stockModalTitle: "கிடங்கு இருப்பு விவரம்",
+          stockModalSub: "தயாரிப்பு மற்றும் அளவு வாரியான தற்போதைய இருப்பு (20 பாட்டில்களுக்கு கீழே குறைந்த இருப்பு எச்சரிக்கை).",
+          stockTotalLabel: "மொத்த கிடங்கு இருப்பு", stockTotal100: "100 ml மொத்தம்", stockTotal200: "200 ml மொத்தம்", stockLowCount: "குறைந்த இருப்பு",
+          stockColProduct: "தயாரிப்பு", stockCol100: "100 ml", stockCol200: "200 ml", stockColTotal: "மொத்தம்", stockColStatus: "நிலை",
+          stockStatusOk: "இருப்பில் உள்ளது", stockStatusLow: "குறைந்த இருப்பு", stockStatusOut: "இருப்பு இல்லை",
+          stockEditBtn: "தயாரிப்புகள் & படங்களில் இருப்பு திருத்து", stockCloseBtn: "மூடு", stockEmpty: "தயாரிப்புகள் இல்லை.",
+          animThemeTitle: "பருவகால அனிமேஷன் தீம்", animThemeSub: "அனைத்து பயனர்களுக்கும் நேரடியாக புதுப்பிக்கப்படும் மென்மையான அனிமேஷன்.",
+          animSelectLabel: "அனிமேஷன் தீம் தேர்வு", animToggleOn: "அனிமேஷன் ஆன்", animToggleOff: "அனிமேஷன் ஆஃப்",
+          animLiveNote: "கிளவுட் ஃபயர்ஸ்டோரில் ஒத்திசைக்கப்பட்டது", animLocalNote: "உள்ளூரில் சேமிக்கப்பட்டது",
+          animActiveBadge: "தேர்வு", animUpdatedMsg: "பருவகால அனிமேஷன் தீம் புதுப்பிக்கப்பட்டது."
+        },
+        kn: {
+          storefront: "ಸ್ಟೋರ್", adminControl: "ಅಡ್ಮಿನ್ ಕಂಟ್ರೋಲ್", signOut: "ಸೈನ್ ಔಟ್",
+          loginTitle: "3-ಅಡ್ಮಿನ್ ಕಂಟ್ರೋಲ್ ಲಾಗಿನ್",
+          loginSub: "ಸ್ಟಾಕ್, ಆರ್ಡರ್, ಬೆಲೆ, ಫೋಟೋ ಮತ್ತು ಪಾಲುದಾರರನ್ನು ನಿರ್ವಹಿಸಲು ಪಾಸ್‌ಕೋಡ್ ನಮೂದಿಸಿ.",
+          passcodeLabel: "ಅಡ್ಮಿನ್ ಪಾಸ್‌ಕೋಡ್", passcodePh: "ಪಾಸ್‌ಕೋಡ್ ನಮೂದಿಸಿ", loginBtn: "ಲಾಗಿನ್",
+          wrongPasscode: "ತಪ್ಪಾದ ಪಾಸ್‌ಕೋಡ್. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+          switchLabel: "ಆಡಿಟ್ ಲಾಗ್‌ಗಾಗಿ ಅಡ್ಮಿನ್ ಬದಲಿಸಿ:", pinPh: "ಪಿನ್", switchBtn: "ಬದಲಿಸಿ",
+          tabOverview: "ಅನಲಿಟಿಕ್ಸ್", tabOrders: "ಆರ್ಡರ್‌ಗಳು", tabProducts: "ಉತ್ಪನ್ನಗಳು & ಫೋಟೋಗಳು",
+          tabPartners: "ಪಾಲುದಾರರು", tabReviews: "ವಿಮರ್ಶೆಗಳು", tabFinance: "ಖರ್ಚು & ಆಡಿಟ್", tabSettings: "ಸೆಟ್ಟಿಂಗ್ಸ್",
+          kpiGodown: "ಗೋದಾಮು ಸ್ಟಾಕ್", kpiMarket: "ಮಾರುಕಟ್ಟೆ ಸ್ಟಾಕ್", kpiRevenue: "ಒಟ್ಟು ಆದಾಯ",
+          kpiDues: "ಬಾಕಿ ಮೊತ್ತ", kpiNetProfit: "ನಿವ್ವಳ ಲಾಭ",
+          kpiBuffer: "ಮಾರ್ಕೆಟಿಂಗ್ ಬಫರ್ (₹2.50)", kpiExpenses: "ದಾಖಲಾದ ಖರ್ಚುಗಳು", kpiSold: "ಒಟ್ಟು ಮಾರಾಟ",
+          bottles: "ಬಾಟಲಿಗಳು", channelSales: "ಚಾನೆಲ್‌ವಾರು ಮಾರಾಟ ಆದಾಯ",
+          cloudSynced: "ಕ್ಲೌಡ್ ಸಿಂಕ್ ಆಗಿದೆ", localFallback: "ಲೋಕಲ್ ಮೋಡ್ ಸಕ್ರಿಯ",
+          ordersTitle: "ನೇರ ಗ್ರಾಹಕ ಆರ್ಡರ್‌ಗಳು",
+          ordersEmpty: "ಇನ್ನೂ ಯಾವುದೇ ಆರ್ಡರ್ ಬಂದಿಲ್ಲ.",
+          colOrderId: "ಆರ್ಡರ್ ಐಡಿ", colCustomer: "ಗ್ರಾಹಕ", colItems: "ಉತ್ಪನ್ನಗಳು",
+          colMethod: "ವಿಧಾನ", colTotal: "ಒಟ್ಟು", colStatus: "ಸ್ಥಿತಿ", colAction: "ಕ್ರಿಯೆ",
+          stPending: "ಬಾಕಿ", stConfirmed: "ದೃಢೀಕೃತ", stDispatched: "ರವಾನೆ", stDelivered: "ವಿತರಣೆ", stCancelled: "ರದ್ದು",
+          savePdf: "PDF ಉಳಿಸಿ", saveAllPdf: "ಎಲ್ಲವನ್ನು PDF ಆಗಿ ಉಳಿಸಿ",
+          payMethodWa: "ವಾಟ್ಸಾಪ್", payMethodUpi: "UPI", payMethodCod: "COD",
+          invoiceSubtitle: "ಅಧಿಕೃತ ಆರ್ಡರ್ ಸಾರಾಂಶ", printedOn: "ಮುದ್ರಿತ ದಿನಾಂಕ",
+          mediaTitle: "ಬ್ರಾಂಡ್ ಲೋಗೋ & ಬಲ್ಕ್ ಫೋಟೋ", brandLogo: "ಬ್ರಾಂಡ್ ಲೋಗೋ", bulkHeroPhoto: "ಬಲ್ಕ್ ಸ್ಟಾಕ್ / ಹೀರೋ ಫೋಟೋ",
+          uploadPhoto: "ಫೋಟೋ ಅಪ್‌ಲೋಡ್", replacePhoto: "ಫೋಟೋ ಬದಲಿಸಿ",
+          productsTitle: "ಉತ್ಪನ್ನಗಳು, ವೆಚ್ಚ & ಫೋಟೋಗಳು", addProduct: "+ ಹೊಸ ಉತ್ಪನ್ನ ಸೇರಿಸಿ", cancel: "ರದ್ದು",
+          godownStock: "ಗೋದಾಮು ಸ್ಟಾಕ್", editPricesStock: "ಬೆಲೆ & ಸ್ಟಾಕ್ ತಿದ್ದುಪಡಿ", saveChanges: "ಉಳಿಸಿ",
+          pendingRestock: "ರೀಸ್ಟಾಕ್ ವಿನಂತಿಗಳು", markFulfilled: "ಪೂರ್ಣಗೊಂಡಿದೆ",
+          dispatchStock: "ಪಾಲುದಾರರಿಗೆ ಸ್ಟಾಕ್ ಕಳುಹಿಸಿ", confirmDispatch: "ರವಾನೆ ದೃಢೀಕರಿಸಿ",
+          collectPayment: "ಪಾಲುದಾರ ಪಾವತಿ ದಾಖಲಿಸಿ", recordPayment: "ಪಾವತಿ ಉಳಿಸಿ",
+          selectPartner: "ಪಾಲುದಾರರನ್ನು ಆಯ್ಕೆ ಮಾಡಿ", partnersTitle: "ಪಾಲುದಾರರು", addPartner: "+ ಪಾಲುದಾರರನ್ನು ಸೇರಿಸಿ",
+          colPartner: "ಪಾಲುದಾರ", colType: "ಪ್ರಕಾರ", colStock: "ಸ್ಟಾಕ್", colSold: "ಮಾರಾಟ", colPaid: "ಪಾವತಿ", colDue: "ಬಾಕಿ",
+          openView: "ತೆರೆಯಿರಿ →", noPartnersYet: "ಇನ್ನೂ ಪಾಲುದಾರರಿಲ್ಲ.",
+          reviewsTitle: "ಗ್ರಾಹಕ ವಿಮರ್ಶೆ ನಿಯಂತ್ರಣ", noReviewsYet: "ಇನ್ನೂ ವಿಮರ್ಶೆಗಳಿಲ್ಲ.",
+          approve: "ಅನುಮೋದಿಸಿ", hide: "ಮರೆಮಾಡಿ", feature: "ವಿಶೇಷ", unfeature: "ತೆಗೆಯಿರಿ", del: "ಅಳಿಸಿ",
+          approvedLabel: "ಅನುಮೋದಿತ", pendingLabel: "ಬಾಕಿ", featuredLabel: "ವಿಶೇಷ",
+          expensesTitle: "ವ್ಯಾಪಾರ ವೆಚ್ಚಗಳು", recordExpense: "ಖರ್ಚು ದಾಖಲಿಸಿ", noExpensesYet: "ಇನ್ನೂ ಖರ್ಚುಗಳಿಲ್ಲ.",
+          auditTitle: "3-ಅಡ್ಮಿನ್ ಆಡಿಟ್ ಲಾಗ್", noAuditYet: "ಎಲ್ಲಾ ಅಡ್ಮಿನ್ ಕ್ರಿಯೆಗಳು ಇಲ್ಲಿ ದಾಖಲಾಗುತ್ತವೆ.",
+          paymentSwitches: "ಪಾವತಿ ಆಯ್ಕೆಗಳು", savePaymentSettings: "ಪಾವತಿ ಸೆಟ್ಟಿಂಗ್ಸ್ ಉಳಿಸಿ",
+          themeSwitcher: "ಥೀಮ್ & ಆಫರ್ ಬದಲಾವಣೆ", showBanner: "ಆಫರ್ ಬ್ಯಾನರ್ ತೋರಿಸಿ", saveOfferText: "ಆಫರ್ ಪಠ್ಯ ಉಳಿಸಿ",
+          adminAccountsTitle: "3-ಅಡ್ಮಿನ್ ಖಾತೆಗಳು", saveAdmin: "ಅಡ್ಮಿನ್ ಉಳಿಸಿ", activeLabel: "ಸಕ್ರಿಯ",
+          cloudSyncTitle: "ಕ್ಲೌಡ್ ಡೇಟಾಬೇಸ್ ಸಿಂಕ್", syncCatalog: "ಕ್ಯಾಟಲಾಗ್ ಸಿಂಕ್ ಮಾಡಿ",
+          statusLabel: "ಸ್ಥಿತಿ", connectedLabel: "ಸಂಪರ್ಕಗೊಂಡಿದೆ", localLabel: "ಲೋಕಲ್ ಮೋಡ್",
+          viewDetails: "ವಿವರಗಳನ್ನು ನೋಡಿ",
+          stockModalTitle: "ಗೋದಾಮು ಸ್ಟಾಕ್ ವಿವರ",
+          stockModalSub: "ಉತ್ಪನ್ನ ಮತ್ತು ಗಾತ್ರದ ಪ್ರಕಾರ ಪ್ರಸ್ತುತ ಬಾಟಲಿಗಳ ಸ್ಟಾಕ್ (20 ಬಾಟಲಿಗಳಿಗಿಂತ ಕಡಿಮೆ ಇದ್ದರೆ ಕಡಿಮೆ ಸ್ಟಾಕ್ ಎಚ್ಚರಿಕೆ).",
+          stockTotalLabel: "ಒಟ್ಟು ಗೋದಾಮು ಸ್ಟಾಕ್", stockTotal100: "100 ml ಒಟ್ಟು", stockTotal200: "200 ml ಒಟ್ಟು", stockLowCount: "ಕಡಿಮೆ ಸ್ಟಾಕ್",
+          stockColProduct: "ಉತ್ಪನ್ನ", stockCol100: "100 ml", stockCol200: "200 ml", stockColTotal: "ಒಟ್ಟು", stockColStatus: "ಸ್ಥಿತಿ",
+          stockStatusOk: "ಸ್ಟಾಕ್ ಇದೆ", stockStatusLow: "ಕಡಿಮೆ ಸ್ಟಾಕ್", stockStatusOut: "ಸ್ಟಾಕ್ ಇಲ್ಲ",
+          stockEditBtn: "ಉತ್ಪನ್ನಗಳು & ಫೋಟೋಗಳಲ್ಲಿ ಸ್ಟಾಕ್ ತಿದ್ದುಪಡಿ", stockCloseBtn: "ಮುಚ್ಚಿ", stockEmpty: "ಯಾವುದೇ ಉತ್ಪನ್ನಗಳಿಲ್ಲ.",
+          animThemeTitle: "ಸೀಸನಲ್ ಅನಿಮೇಟೆಡ್ ಥೀಮ್", animThemeSub: "ಎಲ್ಲಾ ಬಳಕೆದಾರರಿಗೂ ಲೈವ್ ಆಗಿ ಅಪ್‌ಡೇಟ್ ಆಗುವ ಹಗುರ ಅನಿಮೇಷನ್.",
+          animSelectLabel: "ಅನಿಮೇಟೆಡ್ ಥೀಮ್ ಆಯ್ಕೆ", animToggleOn: "ಅನಿಮೇಷನ್ ಆನ್", animToggleOff: "ಅನಿಮೇಷನ್ ಆಫ್",
+          animLiveNote: "ಕ್ಲೌಡ್ ಫೈರ್‌ಸ್ಟೋರ್‌ನಲ್ಲಿ ಸಿಂಕ್ ಆಗಿದೆ", animLocalNote: "ಲೋಕಲ್ ಸ್ಟೋರೇಜ್‌ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ",
+          animActiveBadge: "ಆಯ್ಕೆ", animUpdatedMsg: "ಸೀಸನಲ್ ಅನಿಮೇಟೆಡ್ ಥೀಮ್ ನವೀಕರಿಸಲಾಗಿದೆ."
+        },
+        ur: {
+          storefront: "اسٹور فرنٹ", adminControl: "ایڈمن کنٹرول", signOut: "سائن آؤٹ",
+          loginTitle: "3-ایڈمن کنٹرول لاگ ان",
+          loginSub: "اسٹاک، آرڈرز، قیمتیں، تصاویر، تھیم اور پارٹنرز سنبھالنے کے لیے پاس کوڈ درج کریں۔",
+          passcodeLabel: "ایڈمن پاس کوڈ", passcodePh: "پاس کوڈ درج کریں", loginBtn: "لاگ ان",
+          wrongPasscode: "غلط پاس کوڈ۔ براہ کرم دوبارہ کوشش کریں۔",
+          switchLabel: "آڈٹ لاگ کے لیے فعال ایڈمن بدلیں:", pinPh: "پن", switchBtn: "بدلیں",
+          tabOverview: "تجزیات", tabOrders: "آرڈرز", tabProducts: "مصنوعات اور تصاویر",
+          tabPartners: "پارٹنرز", tabReviews: "آراء", tabFinance: "اخراجات اور آڈٹ", tabSettings: "ترتیبات",
+          kpiGodown: "گودام اسٹاک", kpiMarket: "مارکیٹ اسٹاک", kpiRevenue: "کل آمدنی",
+          kpiDues: "واجب الادا رقم", kpiNetProfit: "خالص منافع",
+          kpiBuffer: "مارکیٹنگ بفر (₹2.50)", kpiExpenses: "درج اخراجات", kpiSold: "کل فروخت",
+          bottles: "بوتلیں", channelSales: "چینل کے لحاظ سے فروخت",
+          cloudSynced: "کلاؤڈ فائر اسٹور منسلک", localFallback: "مقامی موڈ فعال",
+          ordersTitle: "براہِ راست صارفین کے آرڈرز",
+          ordersEmpty: "ابھی تک کوئی آرڈر موصول نہیں ہوا۔",
+          colOrderId: "آرڈر آئی ڈی", colCustomer: "صارف", colItems: "اشیاء",
+          colMethod: "طریقہ", colTotal: "کل", colStatus: "حیثیت", colAction: "عمل",
+          stPending: "زیر التواء", stConfirmed: "تصدیق شدہ", stDispatched: "روانہ کیا گیا", stDelivered: "موصول ہوگیا", stCancelled: "منسوخ",
+          savePdf: "PDF محفوظ کریں", saveAllPdf: "سب کو PDF میں محفوظ کریں",
+          payMethodWa: "واٹس ایپ", payMethodUpi: "UPI", payMethodCod: "COD",
+          invoiceSubtitle: "سرکاری آرڈر رپورٹ", printedOn: "پرنٹ کی تاریخ",
+          mediaTitle: "برانڈ لوگو اور تھوک اسٹاک تصاویر", brandLogo: "برانڈ لوگو", bulkHeroPhoto: "تھوک اسٹاک / ہیرو تصویر",
+          uploadPhoto: "تصویر اپ لوڈ", replacePhoto: "تصویر بدلیں",
+          productsTitle: "مصنوعات، لاگت اور تصاویر", addProduct: "+ نئی پروڈکٹ شامل کریں", cancel: "منسوخ",
+          godownStock: "گودام اسٹاک", editPricesStock: "قیمت اور اسٹاک بدلیں", saveChanges: "تبدیلیاں محفوظ کریں",
+          pendingRestock: "ری اسٹاک درخواستیں", markFulfilled: "مکمل نشان زد کریں",
+          dispatchStock: "پارٹنر کو اسٹاک بھیجیں", confirmDispatch: "ترسیل کی تصدیق",
+          collectPayment: "پارٹنر ادائیگی درج کریں", recordPayment: "ادائیگی محفوظ کریں",
+          selectPartner: "پارٹنر منتخب کریں", partnersTitle: "پارٹنرز", addPartner: "+ پارٹنر شامل کریں",
+          colPartner: "پارٹنر", colType: "قسم", colStock: "اسٹاک", colSold: "فروخت", colPaid: "ادا شدہ", colDue: "باقی",
+          openView: "دیکھیں →", noPartnersYet: "ابھی کوئی پارٹنر نہیں ہے۔",
+          reviewsTitle: "صارفین کی آراء کی نگرانی", noReviewsYet: "ابھی کوئی رائے موجود نہیں ہے۔",
+          approve: "منظور", hide: "چھپائیں", feature: "نمایاں", unfeature: "ہٹائیں", del: "حذف",
+          approvedLabel: "منظور شدہ", pendingLabel: "زیر التواء", featuredLabel: "نمایاں",
+          expensesTitle: "کاروباری اخراجات", recordExpense: "خرچ درج کریں", noExpensesYet: "ابھی کوئی خرچ درج نہیں۔",
+          auditTitle: "3-ایڈمن آڈٹ لاگ", noAuditYet: "ہر ایڈمن عمل یہاں محفوظ رہتا ہے۔",
+          paymentSwitches: "ادائیگی کے اختیارات", savePaymentSettings: "ادائیگی کی ترتیبات محفوظ کریں",
+          themeSwitcher: "تھیم اور پیشکش", showBanner: "آفر بینر دکھائیں", saveOfferText: "آفر ٹیکسٹ محفوظ کریں",
+          adminAccountsTitle: "3-ایڈمن اکاؤنٹس", saveAdmin: "ایڈمن محفوظ کریں", activeLabel: "فعال",
+          cloudSyncTitle: "کلاؤڈ ڈیٹا بیس ہم آہنگی", syncCatalog: "کیٹلاگ ہم آہنگ کریں",
+          statusLabel: "حیثیت", connectedLabel: "منسلک", localLabel: "مقامی موڈ",
+          viewDetails: "تفصیلات دیکھیں",
+          stockModalTitle: "گودام اسٹاک کی تفصیل",
+          stockModalSub: "پروڈکٹ اور سائز کے لحاظ سے موجودہ بوتلوں کا اسٹاک (20 بوتلوں سے کم پر کم اسٹاک الرٹ)۔",
+          stockTotalLabel: "کل گودام اسٹاک", stockTotal100: "100 ml کل", stockTotal200: "200 ml کل", stockLowCount: "کم اسٹاک اشیاء",
+          stockColProduct: "پروڈکٹ", stockCol100: "100 ml", stockCol200: "200 ml", stockColTotal: "کل", stockColStatus: "حیثیت",
+          stockStatusOk: "دستیاب ہے", stockStatusLow: "کم اسٹاک", stockStatusOut: "ختم ہوگیا",
+          stockEditBtn: "مصنوعات اور تصاویر میں اسٹاک بدلیں", stockCloseBtn: "بند کریں", stockEmpty: "کوئی پروڈکٹ موجود نہیں۔",
+          animThemeTitle: "موسمی اینیمیٹڈ تھیم", animThemeSub: "تمام صارفین کے لیے لائیو اپ ڈیٹ ہونے والی ہلکی موسمی اینیمیشن۔",
+          animSelectLabel: "اینیمیٹڈ تھیم منتخب کریں", animToggleOn: "اینیمیشن آن", animToggleOff: "اینیمیشن آف",
+          animLiveNote: "کلاؤڈ فائر اسٹور پر لائیو منسلک", animLocalNote: "مقامی طور پر محفوظ (آف لائن)",
+          animActiveBadge: "منتخب", animUpdatedMsg: "موسمی اینیمیٹڈ تھیم اپ ڈیٹ ہوگئی۔"
+        }
+      };
+
+      function adminOrderStatusLabel(st, ac) {
+        if (st === "confirmed") return ac.stConfirmed;
+        if (st === "dispatched") return ac.stDispatched;
+        if (st === "delivered") return ac.stDelivered;
+        if (st === "cancelled") return ac.stCancelled;
+        return ac.stPending;
+      }
+
+      function adminPayMethodLabel(pm, ac) {
+        if (pm === "upi") return ac.payMethodUpi;
+        if (pm === "cod") return ac.payMethodCod;
+        return ac.payMethodWa;
+      }
+
+      function printOrdersPdf(ordersList) {
+        const area = document.getElementById("zp-print-area");
+        if (!area) return;
+        const ac = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+        const dir = state.lang === "ur" ? "rtl" : "ltr";
+        const nowStr = new Date().toLocaleString("en-IN");
+        const grandTotal = ordersList.reduce((s, o) => s + Number(o.totalAmount || 0), 0);
+        area.setAttribute("dir", dir);
+        area.innerHTML = `
+          <h1>${esc(BRAND.name)} — ${esc(ac.invoiceSubtitle)}</h1>
+          <div class="print-meta">
+            <div><strong>${esc(BRAND.marketedBy)}</strong> · ${esc(BRAND.marketedAddress)} · ${esc(BRAND.phoneDisplay)}</div>
+            <div>${esc(ac.printedOn)}: ${esc(nowStr)} · ${esc(ac.tabOrders)}: ${ordersList.length} · ${esc(ac.colTotal)}: <strong>${esc(fmtINR(grandTotal))}</strong></div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>${esc(ac.colOrderId)}</th>
+                <th>${esc(ac.colCustomer)}</th>
+                <th>${esc(ac.colItems)}</th>
+                <th>${esc(ac.colMethod)}</th>
+                <th>${esc(ac.colStatus)}</th>
+                <th>${esc(ac.colTotal)}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${ordersList.map(o => `
+                <tr>
+                  <td><strong>#${esc(o.orderNumber)}</strong></td>
+                  <td><strong>${esc(o.customerName)}</strong><br/>${esc(o.phone)}<br/>${esc(o.address)}${o.pincode ? " - " + esc(o.pincode) : ""}</td>
+                  <td>${esc((o.items || []).map(i => `${prodText({ id: i.productId, nameEn: i.nameEn, nameMl: i.nameMl }, "name")} (${i.size}) × ${i.qty}`).join(", "))}</td>
+                  <td>${esc(adminPayMethodLabel(o.paymentMethod, ac))}</td>
+                  <td>${esc(adminOrderStatusLabel(o.status, ac))}</td>
+                  <td><strong>${esc(fmtINR(o.totalAmount))}</strong></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+        setTimeout(() => { window.print(); }, 60);
+      }
+
       // ============================================================
       // 2. HELPERS & LOCALSTORAGE FALLBACK DATABASE
       // ============================================================
@@ -1391,7 +2064,9 @@
           gpayNumber: String(cfg.gpayNumber || "").slice(0, 25),
           whatsappNumber: String(cfg.whatsappNumber || BRAND.whatsappDigits).slice(0, 25),
           logoUrl: String(cfg.logoUrl || "").startsWith("data:") ? "" : String(cfg.logoUrl || "").slice(0, 260),
-          bulkPhotoUrl: String(cfg.bulkPhotoUrl || "").startsWith("data:") ? "" : String(cfg.bulkPhotoUrl || "").slice(0, 260)
+          bulkPhotoUrl: String(cfg.bulkPhotoUrl || "").startsWith("data:") ? "" : String(cfg.bulkPhotoUrl || "").slice(0, 260),
+          seasonalAnimTheme: VALID_ANIM_THEMES.includes(cfg.seasonalAnimTheme) ? cfg.seasonalAnimTheme : "none",
+          seasonalAnimEnabled: cfg.seasonalAnimEnabled !== false
         };
       }
       function sanitizeProductForFB(p) {
@@ -1539,7 +2214,8 @@
         editingProductId: null,
         showAddPartner: false,
         showAddProduct: false,
-        showAdminSwitch: false
+        showAdminSwitch: false,
+        godownStockModalOpen: false
       };
 
       let fbApi = null; // Populated by ESM module loader below if Firebase succeeds
@@ -1581,6 +2257,301 @@
         document.documentElement.setAttribute("dir", state.lang === "ur" ? "rtl" : "ltr");
         document.documentElement.setAttribute("data-theme", state.db.config.activeTheme || "classic");
         document.documentElement.setAttribute("data-mode", state.mode);
+        syncSeasonalFX();
+      }
+
+      // Lightweight, battery-friendly seasonal Canvas FX controller
+      const zpFX = {
+        rafId: 0,
+        lastTs: 0,
+        activeKey: "",
+        particles: [],
+        width: 0,
+        height: 0,
+        dpr: 1,
+        bound: false
+      };
+
+      function zpReducedMotion() {
+        try { return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; }
+      }
+
+      function zpResizeCanvas() {
+        const canvas = document.getElementById("zp-seasonal-fx-canvas");
+        if (!canvas) return;
+        const w = window.innerWidth || 360;
+        const h = window.innerHeight || 640;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        zpFX.width = w;
+        zpFX.height = h;
+        zpFX.dpr = dpr;
+        canvas.width = Math.max(1, Math.round(w * dpr));
+        canvas.height = Math.max(1, Math.round(h * dpr));
+        const ctx = canvas.getContext("2d");
+        if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function zpCreateParticles(theme) {
+        const w = zpFX.width || window.innerWidth || 360;
+        const h = zpFX.height || window.innerHeight || 640;
+        const isSmall = w < 640;
+        const list = [];
+        if (theme === "monsoon") {
+          const count = isSmall ? 28 : 48;
+          for (let i = 0; i < count; i++) {
+            list.push({
+              x: Math.random() * (w + 160) - 80,
+              y: Math.random() * h,
+              len: 14 + Math.random() * 14,
+              speed: 340 + Math.random() * 210,
+              alpha: 0.16 + Math.random() * 0.22,
+              width: 0.9 + Math.random() * 0.65
+            });
+          }
+        } else if (theme === "winter") {
+          const count = isSmall ? 24 : 38;
+          for (let i = 0; i < count; i++) {
+            list.push({
+              x: Math.random() * w,
+              y: Math.random() * h,
+              r: 1.4 + Math.random() * 2.8,
+              speedY: 18 + Math.random() * 26,
+              driftAmp: 10 + Math.random() * 18,
+              driftFreq: 0.45 + Math.random() * 0.65,
+              phase: Math.random() * Math.PI * 2,
+              alpha: 0.28 + Math.random() * 0.34,
+              crystal: Math.random() > 0.72
+            });
+          }
+        } else if (theme === "summer") {
+          const count = isSmall ? 18 : 28;
+          for (let i = 0; i < count; i++) {
+            const leftSide = Math.random() < 0.55;
+            list.push({
+              x: leftSide ? Math.random() * (w * 0.55) : w * (0.45 + Math.random() * 0.55),
+              y: Math.random() * (h * 0.62),
+              r: 1.1 + Math.random() * 2.2,
+              speedX: (Math.random() - 0.5) * 8,
+              speedY: 4 + Math.random() * 8,
+              phase: Math.random() * Math.PI * 2,
+              alpha: 0.14 + Math.random() * 0.26
+            });
+          }
+        } else if (theme === "festive") {
+          const starCount = isSmall ? 16 : 26;
+          for (let i = 0; i < starCount; i++) {
+            list.push({
+              kind: "star",
+              x: Math.random() * w,
+              y: Math.random() * (h * 0.72),
+              r: 2.2 + Math.random() * 3.2,
+              phase: Math.random() * Math.PI * 2,
+              twinkle: 0.9 + Math.random() * 1.4,
+              alpha: 0.18 + Math.random() * 0.32
+            });
+          }
+          const moonCount = isSmall ? 4 : 6;
+          for (let i = 0; i < moonCount; i++) {
+            list.push({
+              kind: "moon",
+              x: Math.random() * w,
+              y: Math.random() * (h * 0.55),
+              r: 6 + Math.random() * 5,
+              speedX: 4 + Math.random() * 6,
+              phase: Math.random() * Math.PI * 2,
+              alpha: 0.20 + Math.random() * 0.18
+            });
+          }
+        }
+        return list;
+      }
+
+      function zpDrawStar(ctx, x, y, r, color) {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(x, y - r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.quadraticCurveTo(x, y, x, y + r);
+        ctx.quadraticCurveTo(x, y, x - r, y);
+        ctx.quadraticCurveTo(x, y, x, y - r);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function zpDrawCrescent(ctx, x, y, r, color) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(-0.35);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0.35 * Math.PI, 1.65 * Math.PI, false);
+        ctx.arc(r * 0.38, 0, r * 0.78, 1.55 * Math.PI, 0.45 * Math.PI, true);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function zpStepFX(ts) {
+        const cfg = state.db.config;
+        const theme = VALID_ANIM_THEMES.includes(cfg.seasonalAnimTheme) ? cfg.seasonalAnimTheme : "none";
+        const enabled = cfg.seasonalAnimEnabled !== false && theme !== "none" && !zpReducedMotion();
+        if (!enabled) {
+          zpFX.rafId = 0;
+          return;
+        }
+        if (document.visibilityState === "hidden") {
+          zpFX.lastTs = ts;
+          zpFX.rafId = requestAnimationFrame(zpStepFX);
+          return;
+        }
+        const canvas = document.getElementById("zp-seasonal-fx-canvas");
+        const ctx = canvas && canvas.getContext("2d");
+        if (!ctx) { zpFX.rafId = 0; return; }
+
+        const dt = zpFX.lastTs ? Math.min(0.05, Math.max(0.001, (ts - zpFX.lastTs) / 1000)) : 0.016;
+        zpFX.lastTs = ts;
+        const w = zpFX.width;
+        const h = zpFX.height;
+        const isDark = state.mode === "dark";
+        const t = ts / 1000;
+
+        ctx.clearRect(0, 0, w, h);
+
+        if (theme === "monsoon") {
+          const rgb = isDark ? "148, 224, 236" : "34, 112, 128";
+          const dxFactor = 0.27; // gentle diagonal angle
+          ctx.lineCap = "round";
+          for (let i = 0; i < zpFX.particles.length; i++) {
+            const p = zpFX.particles[i];
+            p.y += p.speed * dt;
+            p.x -= p.speed * dxFactor * dt;
+            if (p.y > h + 24 || p.x < -40) {
+              p.y = -20 - Math.random() * 80;
+              p.x = Math.random() * (w + 180);
+            }
+            ctx.strokeStyle = "rgba(" + rgb + "," + p.alpha.toFixed(3) + ")";
+            ctx.lineWidth = p.width;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p.x - p.len * dxFactor, p.y + p.len);
+            ctx.stroke();
+          }
+        } else if (theme === "winter") {
+          const rgb = isDark ? "226, 240, 255" : "92, 130, 162";
+          for (let i = 0; i < zpFX.particles.length; i++) {
+            const p = zpFX.particles[i];
+            p.y += p.speedY * dt;
+            const x = p.x + Math.sin(t * p.driftFreq + p.phase) * p.driftAmp;
+            if (p.y > h + 16) {
+              p.y = -12 - Math.random() * 40;
+              p.x = Math.random() * w;
+            }
+            const col = "rgba(" + rgb + "," + p.alpha.toFixed(3) + ")";
+            if (p.crystal) {
+              ctx.strokeStyle = col;
+              ctx.lineWidth = 0.9;
+              ctx.beginPath();
+              for (let k = 0; k < 3; k++) {
+                const a = t * 0.25 + p.phase + k * (Math.PI / 3);
+                const cr = p.r * 1.45;
+                ctx.moveTo(x - Math.cos(a) * cr, p.y - Math.sin(a) * cr);
+                ctx.lineTo(x + Math.cos(a) * cr, p.y + Math.sin(a) * cr);
+              }
+              ctx.stroke();
+            } else {
+              ctx.fillStyle = col;
+              ctx.beginPath();
+              ctx.arc(x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        } else if (theme === "summer") {
+          const rgb = isDark ? "246, 208, 114" : "196, 146, 44";
+          for (let i = 0; i < zpFX.particles.length; i++) {
+            const p = zpFX.particles[i];
+            p.x += p.speedX * dt + Math.sin(t * 0.5 + p.phase) * 4 * dt;
+            p.y += p.speedY * dt;
+            if (p.y > h * 0.68 || p.x < -20 || p.x > w + 20) {
+              p.y = Math.random() * 30 - 10;
+              p.x = Math.random() < 0.55 ? Math.random() * (w * 0.55) : w * (0.45 + Math.random() * 0.55);
+            }
+            const pulse = 0.55 + 0.45 * Math.sin(t * 1.1 + p.phase);
+            ctx.fillStyle = "rgba(" + rgb + "," + (p.alpha * pulse).toFixed(3) + ")";
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else if (theme === "festive") {
+          const rgb = isDark ? "238, 202, 102" : "184, 142, 46";
+          for (let i = 0; i < zpFX.particles.length; i++) {
+            const p = zpFX.particles[i];
+            if (p.kind === "star") {
+              const twinkle = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * p.twinkle + p.phase));
+              zpDrawStar(ctx, p.x, p.y, p.r * (0.85 + 0.25 * twinkle), "rgba(" + rgb + "," + (p.alpha * twinkle).toFixed(3) + ")");
+            } else {
+              p.x += p.speedX * dt;
+              const y = p.y + Math.sin(t * 0.45 + p.phase) * 7;
+              if (p.x > w + 24) {
+                p.x = -24;
+                p.y = Math.random() * (h * 0.55);
+              }
+              zpDrawCrescent(ctx, p.x, y, p.r, "rgba(" + rgb + "," + p.alpha.toFixed(3) + ")");
+            }
+          }
+        }
+
+        zpFX.rafId = requestAnimationFrame(zpStepFX);
+      }
+
+      function syncSeasonalFX() {
+        const host = document.getElementById("zp-seasonal-fx");
+        const canvas = document.getElementById("zp-seasonal-fx-canvas");
+        if (!host || !canvas) return;
+
+        if (!zpFX.bound) {
+          zpFX.bound = true;
+          let resizeTimer = 0;
+          window.addEventListener("resize", function () {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(function () {
+              zpResizeCanvas();
+              const cur = state.db.config.seasonalAnimTheme || "none";
+              if (cur !== "none" && state.db.config.seasonalAnimEnabled !== false) {
+                zpFX.particles = zpCreateParticles(cur);
+              }
+            }, 180);
+          });
+          document.addEventListener("visibilitychange", function () {
+            if (document.visibilityState === "visible") zpFX.lastTs = 0;
+          });
+        }
+
+        const cfg = state.db.config;
+        const theme = VALID_ANIM_THEMES.includes(cfg.seasonalAnimTheme) ? cfg.seasonalAnimTheme : "none";
+        const active = cfg.seasonalAnimEnabled !== false && theme !== "none" && !zpReducedMotion();
+
+        if (!active) {
+          host.setAttribute("data-fx", "none");
+          host.classList.remove("is-active");
+          if (zpFX.rafId) { cancelAnimationFrame(zpFX.rafId); zpFX.rafId = 0; }
+          zpFX.activeKey = "";
+          const ctx = canvas.getContext("2d");
+          if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+          return;
+        }
+
+        host.setAttribute("data-fx", theme);
+        host.classList.add("is-active");
+        const key = theme + ":" + state.mode;
+        if (zpFX.activeKey !== key) {
+          zpFX.activeKey = key;
+          zpResizeCanvas();
+          zpFX.particles = zpCreateParticles(theme);
+          zpFX.lastTs = 0;
+        }
+        if (!zpFX.rafId) {
+          zpFX.rafId = requestAnimationFrame(zpStepFX);
+        }
       }
 
       function saveCart() {
@@ -1685,6 +2656,20 @@
           saveLocalDB();
           applyThemeAndMode();
           render();
+          // Live listener so seasonal theme & config changes sync automatically for all users
+          if (typeof api.watchPublicConfig === "function") {
+            api.watchPublicConfig(remoteCfg => {
+              if (!remoteCfg) return;
+              const prevAnim = state.db.config.seasonalAnimTheme + ":" + (state.db.config.seasonalAnimEnabled !== false);
+              const prevBanner = state.db.config.activeTheme + ":" + Boolean(state.db.config.bannerEnabled);
+              state.db.config = Object.assign({}, state.db.config, remoteCfg);
+              const nextAnim = state.db.config.seasonalAnimTheme + ":" + (state.db.config.seasonalAnimEnabled !== false);
+              const nextBanner = state.db.config.activeTheme + ":" + Boolean(state.db.config.bannerEnabled);
+              saveLocalDB();
+              applyThemeAndMode();
+              if (prevAnim !== nextAnim || prevBanner !== nextBanner) render();
+            });
+          }
         } catch (err) {
           console.warn("Firebase sync skipped (using localStorage):", err);
           state.firebaseStatus = "local";
@@ -2407,19 +3392,23 @@
         const a = computeAnalytics();
         const maxCh = Math.max(100, ...a.channels.map(c => c.val));
         const cfg = state.db.config;
+        const ac = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
 
         return `
           <header class="panel-header">
             <div class="container panel-header-inner">
               <div style="display:flex;align-items:center;gap:12px;">
-                <button class="btn btn-outline btn-sm" data-action="go-store">← Storefront</button>
-                <h1 class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);">Admin Control</h1>
+                <button class="btn btn-outline btn-sm" data-action="go-store">← ${esc(ac.storefront)}</button>
+                <h1 class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);">${esc(ac.adminControl)}</h1>
               </div>
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:nowrap;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+                <select class="admin-lang-select" data-action="admin-lang-select" aria-label="Language" title="Language">
+                  ${LANGUAGES.map(l => `<option value="${l.code}" ${state.lang === l.code ? "selected" : ""}>${esc(l.native)}</option>`).join("")}
+                </select>
                 <button class="icon-btn" data-action="toggle-mode" title="Toggle Dark/Light">${state.mode === "dark" ? "☀" : "☾"}</button>
                 ${state.adminUnlocked ? `
                   <button class="btn btn-outline btn-sm" data-action="toggle-admin-switch">${esc(adm.name)} (${adm.slot}/3)</button>
-                  <button class="btn btn-outline btn-sm" data-action="admin-logout">Sign Out</button>
+                  <button class="btn btn-outline btn-sm" data-action="admin-logout">${esc(ac.signOut)}</button>
                 ` : ""}
               </div>
             </div>
@@ -2428,39 +3417,39 @@
           <main class="container" style="padding:32px 20px;">
             ${!state.adminUnlocked ? `
               <div class="surface-box" style="max-width:420px;margin:40px auto;text-align:center;">
-                <div class="kicker">Zero Pest Kerala</div>
-                <h2 class="font-display" style="font-size:32px;margin:0 0 8px;color:var(--zp-primary);">3-Admin Control Login</h2>
-                <p style="font-size:13.5px;color:var(--zp-ink-muted);margin:0 0 22px;">Enter your admin passcode to manage stock, orders, pricing, photos, themes, and partners.</p>
+                <div class="kicker">${esc(BRAND.fullName)}</div>
+                <h2 class="font-display" style="font-size:32px;margin:0 0 8px;color:var(--zp-primary);">${esc(ac.loginTitle)}</h2>
+                <p style="font-size:13.5px;color:var(--zp-ink-muted);margin:0 0 22px;">${esc(ac.loginSub)}</p>
                 <form id="admin-login-form" style="text-align:left;display:grid;gap:14px;">
                   <div>
-                    <label class="field-label" for="adm-pass">Admin Passcode</label>
-                    <input class="input" id="adm-pass" name="passcode" type="password" inputmode="numeric" placeholder="Enter passcode" autofocus required />
+                    <label class="field-label" for="adm-pass">${esc(ac.passcodeLabel)}</label>
+                    <input class="input" id="adm-pass" name="passcode" type="password" inputmode="numeric" placeholder="${esc(ac.passcodePh)}" autofocus required />
                   </div>
                   ${state.adminLoginErr ? `<div class="alert alert-error" style="margin-bottom:0;">${esc(state.adminLoginErr)}</div>` : ""}
-                  <button type="submit" class="btn btn-primary btn-full">Login</button>
+                  <button type="submit" class="btn btn-primary btn-full">${esc(ac.loginBtn)}</button>
                 </form>
               </div>
             ` : `
               ${state.showAdminSwitch ? `
                 <form id="admin-switch-form" class="surface-box" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-                  <span style="font-size:12.5px;color:var(--zp-ink-muted);">Switch Active Admin for Audit Log:</span>
+                  <span style="font-size:12.5px;color:var(--zp-ink-muted);">${esc(ac.switchLabel)}</span>
                   <select class="select" style="width:auto;" name="slot">
                     ${state.db.admins.map(ad => `<option value="${ad.slot}" ${ad.slot === state.adminSlot ? "selected" : ""}>Admin ${ad.slot}: ${esc(ad.name)}</option>`).join("")}
                   </select>
-                  <input class="input" style="width:120px;" type="password" name="pin" placeholder="PIN" />
-                  <button type="submit" class="btn btn-primary btn-sm">Switch</button>
+                  <input class="input" style="width:120px;" type="password" name="pin" placeholder="${esc(ac.pinPh)}" />
+                  <button type="submit" class="btn btn-primary btn-sm">${esc(ac.switchBtn)}</button>
                 </form>
               ` : ""}
 
               <div class="tabs">
                 ${[
-                  ["overview", "Analytics"],
-                  ["orders", "Orders (" + state.db.orders.length + ")"],
-                  ["products", "Products & Photos"],
-                  ["partners", "Partners (" + state.db.partners.length + ")"],
-                  ["reviews", "Reviews (" + state.db.reviews.length + ")"],
-                  ["finance", "Expenses & Audit"],
-                  ["settings", "Settings & 3 Admins"]
+                  ["overview", ac.tabOverview],
+                  ["orders", ac.tabOrders + " (" + state.db.orders.length + ")"],
+                  ["products", ac.tabProducts],
+                  ["partners", ac.tabPartners + " (" + state.db.partners.length + ")"],
+                  ["reviews", ac.tabReviews + " (" + state.db.reviews.length + ")"],
+                  ["finance", ac.tabFinance],
+                  ["settings", ac.tabSettings]
                 ].map(([id, lbl]) => `<button class="tab-btn ${state.adminTab === id ? "active" : ""}" data-action="admin-tab" data-tab="${id}">${esc(lbl)}</button>`).join("")}
               </div>
 
@@ -2469,19 +3458,25 @@
 
               ${state.adminTab === "overview" ? `
                 <div class="kpi-grid" style="margin-bottom:24px;">
-                  <div class="kpi-card"><div class="kpi-label">Godown Stock</div><div class="kpi-val tabular">${a.godownUnits} bottles</div></div>
-                  <div class="kpi-card"><div class="kpi-label">Market Stock (Partners)</div><div class="kpi-val tabular">${a.marketUnits} bottles</div></div>
-                  <div class="kpi-card"><div class="kpi-label">Total Revenue</div><div class="kpi-val tabular">${esc(fmtINR(a.totalRev))}</div></div>
-                  <div class="kpi-card"><div class="kpi-label">Pending Partner Dues</div><div class="kpi-val tabular">${esc(fmtINR(a.pendingDues))}</div></div>
-                  <div class="kpi-card"><div class="kpi-label">Net Profit (Secret Mfg Cost)</div><div class="kpi-val tabular">${esc(fmtINR(a.netProfit))}</div></div>
-                  <div class="kpi-card"><div class="kpi-label">Marketing Buffer (₹2.50/btl)</div><div class="kpi-val tabular">${esc(fmtINR(a.adBuffer))}</div></div>
-                  <div class="kpi-card"><div class="kpi-label">Recorded Expenses</div><div class="kpi-val tabular">${esc(fmtINR(a.totalExpenses))}</div></div>
-                  <div class="kpi-card"><div class="kpi-label">Total Units Sold</div><div class="kpi-val tabular">${a.totalUnitsSold}</div></div>
+                  <button type="button" class="kpi-card kpi-card-clickable" data-action="open-godown-stock" aria-haspopup="dialog" aria-expanded="${state.godownStockModalOpen ? "true" : "false"}">
+                    <div>
+                      <div class="kpi-label">${esc(ac.kpiGodown)}</div>
+                      <div class="kpi-val tabular">${a.godownUnits} ${esc(ac.bottles)}</div>
+                    </div>
+                    <span class="kpi-hint">${esc(ac.viewDetails)} ${state.lang === "ur" ? "←" : "→"}</span>
+                  </button>
+                  <div class="kpi-card"><div class="kpi-label">${esc(ac.kpiMarket)}</div><div class="kpi-val tabular">${a.marketUnits} ${esc(ac.bottles)}</div></div>
+                  <div class="kpi-card"><div class="kpi-label">${esc(ac.kpiRevenue)}</div><div class="kpi-val tabular">${esc(fmtINR(a.totalRev))}</div></div>
+                  <div class="kpi-card"><div class="kpi-label">${esc(ac.kpiDues)}</div><div class="kpi-val tabular">${esc(fmtINR(a.pendingDues))}</div></div>
+                  <div class="kpi-card"><div class="kpi-label">${esc(ac.kpiNetProfit)}</div><div class="kpi-val tabular">${esc(fmtINR(a.netProfit))}</div></div>
+                  <div class="kpi-card"><div class="kpi-label">${esc(ac.kpiBuffer)}</div><div class="kpi-val tabular">${esc(fmtINR(a.adBuffer))}</div></div>
+                  <div class="kpi-card"><div class="kpi-label">${esc(ac.kpiExpenses)}</div><div class="kpi-val tabular">${esc(fmtINR(a.totalExpenses))}</div></div>
+                  <div class="kpi-card"><div class="kpi-label">${esc(ac.kpiSold)}</div><div class="kpi-val tabular">${a.totalUnitsSold}</div></div>
                 </div>
                 <div class="surface-box">
-                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-                    <h3 class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);">Channel-wise Sales Revenue</h3>
-                    <span style="font-size:11.5px;color:var(--zp-ink-muted);">${state.firebaseStatus === "connected" ? "Cloud Firestore Synced" : "Local Fallback Active"}</span>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+                    <h3 class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);">${esc(ac.channelSales)}</h3>
+                    <span style="font-size:11.5px;color:var(--zp-ink-muted);">${esc(state.firebaseStatus === "connected" ? ac.cloudSynced : ac.localFallback)}</span>
                   </div>
                   <div class="chart-grid">
                     ${a.channels.map(ch => `
@@ -2497,21 +3492,27 @@
 
               ${state.adminTab === "orders" ? `
                 <div class="surface-box">
-                  <h3 class="font-display" style="font-size:24px;margin:0 0 14px;color:var(--zp-primary);">Direct Customer Orders</h3>
-                  ${state.db.orders.length === 0 ? `<p style="font-size:13.5px;color:var(--zp-ink-muted);">No orders placed yet. Orders placed via checkout appear here live.</p>` : `
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+                    <h3 class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);">${esc(ac.ordersTitle)}</h3>
+                    ${state.db.orders.length > 0 ? `<button type="button" class="btn btn-outline-strong btn-sm" data-action="print-all-orders">${esc(ac.saveAllPdf)}</button>` : ""}
+                  </div>
+                  ${state.db.orders.length === 0 ? `<p style="font-size:13.5px;color:var(--zp-ink-muted);">${esc(ac.ordersEmpty)}</p>` : `
                     <div class="table-wrap"><table class="zp-table">
-                      <thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Method</th><th>Total</th><th>Status</th></tr></thead>
+                      <thead><tr><th>${esc(ac.colOrderId)}</th><th>${esc(ac.colCustomer)}</th><th>${esc(ac.colItems)}</th><th>${esc(ac.colMethod)}</th><th>${esc(ac.colTotal)}</th><th>${esc(ac.colStatus)}</th><th>${esc(ac.colAction)}</th></tr></thead>
                       <tbody>${state.db.orders.map(o => `
                         <tr>
                           <td class="tabular"><strong>#${esc(o.orderNumber)}</strong></td>
                           <td><div><strong>${esc(o.customerName)}</strong></div><div style="font-size:12px;color:var(--zp-ink-muted);">${esc(o.phone)} · ${esc(o.address)}</div></td>
-                          <td style="font-size:12px;">${esc((o.items || []).map(i => `${i.nameEn} (${i.size}) × ${i.qty}`).join(", "))}</td>
-                          <td style="font-size:12px;text-transform:uppercase;">${esc(o.paymentMethod)}</td>
+                          <td style="font-size:12px;">${esc((o.items || []).map(i => `${prodText({ id: i.productId, nameEn: i.nameEn, nameMl: i.nameMl }, "name")} (${i.size}) × ${i.qty}`).join(", "))}</td>
+                          <td style="font-size:12px;">${esc(adminPayMethodLabel(o.paymentMethod, ac))}</td>
                           <td class="tabular"><strong>${esc(fmtINR(o.totalAmount))}</strong></td>
                           <td>
                             <select class="select" style="width:auto;padding:5px 8px;font-size:12px;" data-action="order-status" data-id="${esc(o.id)}">
-                              ${["pending","confirmed","dispatched","delivered","cancelled"].map(st => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`).join("")}
+                              ${["pending","confirmed","dispatched","delivered","cancelled"].map(st => `<option value="${st}" ${o.status === st ? "selected" : ""}>${esc(adminOrderStatusLabel(st, ac))}</option>`).join("")}
                             </select>
+                          </td>
+                          <td>
+                            <button type="button" class="btn btn-outline btn-sm" style="white-space:nowrap;" data-action="print-order" data-id="${esc(o.id)}">${esc(ac.savePdf)}</button>
                           </td>
                         </tr>
                       `).join("")}</tbody>
@@ -2522,26 +3523,26 @@
 
               ${state.adminTab === "products" ? `
                 <div class="surface-box">
-                  <h3 class="font-display" style="font-size:24px;margin:0 0 14px;color:var(--zp-primary);">Brand Logo & Real Bulk Stock Photo Uploader</h3>
+                  <h3 class="font-display" style="font-size:24px;margin:0 0 14px;color:var(--zp-primary);">${esc(ac.mediaTitle)}</h3>
                   <div class="form-grid-2">
                     ${[
-                      ["brand_logo", "Brand Logo"],
-                      ["bulk_stock", "Bulk Stock / Hero Photo"]
+                      ["brand_logo", ac.brandLogo],
+                      ["bulk_stock", ac.bulkHeroPhoto]
                     ].map(([slot, lbl]) => `
                       <div style="display:flex;gap:14px;align-items:center;padding:12px;border:1px solid var(--zp-border);background:var(--zp-bg);">
-                        <img src="${esc(slot === "brand_logo" ? ((state.db.media && state.db.media.brand_logo) || cfg.logoUrl || DEFAULT_ART.combo_pack) : imgFor(slot))}" alt="${lbl}" style="width:72px;height:56px;object-fit:cover;background:var(--zp-media-bg);" />
+                        <img src="${esc(slot === "brand_logo" ? ((state.db.media && state.db.media.brand_logo) || cfg.logoUrl || DEFAULT_ART.combo_pack) : imgFor(slot))}" alt="${esc(lbl)}" style="width:72px;height:56px;object-fit:cover;background:var(--zp-media-bg);" />
                         <div>
-                          <div style="font-size:13.5px;font-weight:600;margin-bottom:6px;">${lbl}</div>
-                          <label class="file-btn">Upload Photo<input type="file" accept="image/*" data-action="upload-photo" data-slot="${slot}" data-label="${lbl}" /></label>
+                          <div style="font-size:13.5px;font-weight:600;margin-bottom:6px;">${esc(lbl)}</div>
+                          <label class="file-btn">${esc(ac.uploadPhoto)}<input type="file" accept="image/*" data-action="upload-photo" data-slot="${slot}" data-label="${esc(lbl)}" /></label>
                         </div>
                       </div>
                     `).join("")}
                   </div>
                 </div>
 
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-                  <h3 class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);">Products, Secret Mfg Costs & Bottle Photos</h3>
-                  <button class="btn btn-primary btn-sm" data-action="toggle-add-product">${state.showAddProduct ? "Cancel" : "+ Add Future Product"}</button>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+                  <h3 class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);">${esc(ac.productsTitle)}</h3>
+                  <button class="btn btn-primary btn-sm" data-action="toggle-add-product">${esc(state.showAddProduct ? ac.cancel : ac.addProduct)}</button>
                 </div>
 
                 ${state.showAddProduct ? `
@@ -2550,7 +3551,7 @@
                     <input class="input" name="nameMl" placeholder="Malayalam Name" />
                     <input class="input" name="mrp100" type="number" required placeholder="MRP 100 ml" />
                     <input class="input" name="mrp200" type="number" required placeholder="MRP 200 ml" />
-                    <button type="submit" class="btn btn-primary btn-sm">Save New Product</button>
+                    <button type="submit" class="btn btn-primary btn-sm">${esc(ac.saveChanges)}</button>
                   </form>
                 ` : ""}
 
@@ -2560,16 +3561,16 @@
                   return `
                     <div class="surface-box" style="display:flex;flex-wrap:wrap;gap:18px;">
                       <div style="width:150px;flex-shrink:0;">
-                        <img src="${esc(imgFor(p.id))}" alt="${esc(p.nameEn)}" style="width:150px;height:112px;object-fit:cover;background:var(--zp-media-bg);margin-bottom:8px;" />
-                        <label class="file-btn" style="width:100%;justify-content:center;">Replace Photo<input type="file" accept="image/*" data-action="upload-photo" data-slot="${esc(p.id)}" data-label="${esc(p.nameEn)}" /></label>
+                        <img src="${esc(imgFor(p.id))}" alt="${esc(prodText(p, "name"))}" style="width:150px;height:112px;object-fit:cover;background:var(--zp-media-bg);margin-bottom:8px;" />
+                        <label class="file-btn" style="width:100%;justify-content:center;">${esc(ac.replacePhoto)}<input type="file" accept="image/*" data-action="upload-photo" data-slot="${esc(p.id)}" data-label="${esc(p.nameEn)}" /></label>
                       </div>
                       <div style="flex:1;min-width:260px;">
                         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px;">
                           <div>
-                            <h4 class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);">${esc(p.nameEn)} (${esc(p.nameMl)})</h4>
-                            <div class="tabular" style="font-size:12px;color:var(--zp-ink-muted);">Godown Stock: ${p.godownStock100} (100 ml) · ${p.godownStock200} (200 ml)</div>
+                            <h4 class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);">${esc(prodText(p, "name"))}</h4>
+                            <div class="tabular" style="font-size:12px;color:var(--zp-ink-muted);">${esc(ac.godownStock)}: ${p.godownStock100} (100 ml) · ${p.godownStock200} (200 ml)</div>
                           </div>
-                          ${ed ? `<button class="btn btn-outline btn-sm" data-action="cancel-edit-prod">Cancel</button>` : `<button class="btn btn-outline btn-sm" data-action="edit-prod" data-id="${esc(p.id)}">Edit Prices & Stock</button>`}
+                          ${ed ? `<button class="btn btn-outline btn-sm" data-action="cancel-edit-prod">${esc(ac.cancel)}</button>` : `<button class="btn btn-outline btn-sm" data-action="edit-prod" data-id="${esc(p.id)}">${esc(ac.editPricesStock)}</button>`}
                         </div>
                         ${ed ? `
                           <form class="edit-product-form" data-id="${esc(p.id)}" style="display:grid;gap:10px;">
@@ -2585,7 +3586,7 @@
                                 </div>
                               `).join("")}
                             </div>
-                            <button type="submit" class="btn btn-primary btn-sm" style="justify-self:start;">Save Changes</button>
+                            <button type="submit" class="btn btn-primary btn-sm" style="justify-self:start;">${esc(ac.saveChanges)}</button>
                           </form>
                         ` : `
                           <div class="form-grid-2" style="font-size:12.5px;color:var(--zp-ink-muted);">
@@ -2608,12 +3609,12 @@
               ${state.adminTab === "partners" ? `
                 ${state.db.restockRequests.filter(r => r.status === "pending").length ? `
                   <div class="surface-box">
-                    <h3 class="font-display" style="font-size:22px;margin:0 0 10px;color:var(--zp-primary);">Pending Restock Requests</h3>
+                    <h3 class="font-display" style="font-size:22px;margin:0 0 10px;color:var(--zp-primary);">${esc(ac.pendingRestock)}</h3>
                     <div class="divider-y">
                       ${state.db.restockRequests.filter(r => r.status === "pending").map(r => `
                         <div style="padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
                           <div><strong>${esc(r.partnerName)}</strong><div style="font-size:12px;color:var(--zp-ink-muted);">${esc(r.phone)} · ${esc(r.message)}</div></div>
-                          <button class="btn btn-primary btn-sm" data-action="fulfill-restock" data-id="${esc(r.id)}">Mark Fulfilled</button>
+                          <button class="btn btn-primary btn-sm" data-action="fulfill-restock" data-id="${esc(r.id)}">${esc(ac.markFulfilled)}</button>
                         </div>
                       `).join("")}
                     </div>
@@ -2622,43 +3623,43 @@
 
                 <div class="form-grid-2" style="margin-bottom:20px;">
                   <form id="dispatch-form" class="surface-box" style="margin:0;display:grid;gap:10px;">
-                    <h3 class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);">Dispatch Stock to Partner</h3>
+                    <h3 class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);">${esc(ac.dispatchStock)}</h3>
                     <select class="select" name="partnerId" required>
-                      <option value="">Select Partner</option>
+                      <option value="">${esc(ac.selectPartner)}</option>
                       ${state.db.partners.map(p => `<option value="${esc(p.id)}">${esc(p.name)} (${esc(p.type)})</option>`).join("")}
                     </select>
                     <div class="form-grid-3">
-                      <select class="select" name="prodId">${state.db.products.filter(x => !x.isCombo).map(x => `<option value="${esc(x.id)}">${esc(x.nameEn)}</option>`).join("")}</select>
+                      <select class="select" name="prodId">${state.db.products.filter(x => !x.isCombo).map(x => `<option value="${esc(x.id)}">${esc(prodText(x, "name"))}</option>`).join("")}</select>
                       <select class="select" name="size"><option value="100ml">100 ml</option><option value="200ml">200 ml</option></select>
                       <input class="input" name="qty" type="number" min="1" value="10" required />
                     </div>
                     <select class="select" name="mode">
-                      <option value="sale_or_return">Sale-or-Return (വിറ്റശേഷം മാത്രം പണം — ₹0 initial due)</option>
-                      <option value="credit">Credit (കടം — full value added to due)</option>
-                      <option value="cash">Cash / Paid Immediately</option>
+                      <option value="sale_or_return">Sale-or-Return (₹0)</option>
+                      <option value="credit">Credit</option>
+                      <option value="cash">Cash</option>
                     </select>
-                    <button type="submit" class="btn btn-primary btn-sm">Confirm Dispatch</button>
+                    <button type="submit" class="btn btn-primary btn-sm">${esc(ac.confirmDispatch)}</button>
                   </form>
 
                   <form id="payment-form" class="surface-box" style="margin:0;display:grid;gap:10px;">
-                    <h3 class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);">Collect Partner Payment</h3>
+                    <h3 class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);">${esc(ac.collectPayment)}</h3>
                     <select class="select" name="partnerId" required>
-                      <option value="">Select Partner</option>
-                      ${state.db.partners.map(p => `<option value="${esc(p.id)}">${esc(p.name)} — Due ${esc(fmtINR(p.pendingDue || 0))}</option>`).join("")}
+                      <option value="">${esc(ac.selectPartner)}</option>
+                      ${state.db.partners.map(p => `<option value="${esc(p.id)}">${esc(p.name)} — ${esc(ac.colDue)} ${esc(fmtINR(p.pendingDue || 0))}</option>`).join("")}
                     </select>
                     <div class="form-grid-2">
-                      <input class="input" name="amount" type="number" step="0.01" min="1" required placeholder="Amount (₹)" />
-                      <select class="select" name="method"><option value="upi">GPay / UPI</option><option value="cash">Cash</option><option value="bank">Bank Transfer</option></select>
+                      <input class="input" name="amount" type="number" step="0.01" min="1" required placeholder="₹" />
+                      <select class="select" name="method"><option value="upi">GPay / UPI</option><option value="cash">Cash</option><option value="bank">Bank</option></select>
                     </div>
-                    <input class="input" name="notes" placeholder="Optional receipt note" />
-                    <button type="submit" class="btn btn-outline-strong btn-sm">Record Payment</button>
+                    <input class="input" name="notes" placeholder="..." />
+                    <button type="submit" class="btn btn-outline-strong btn-sm">${esc(ac.recordPayment)}</button>
                   </form>
                 </div>
 
                 <div class="surface-box">
-                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-                    <h3 class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);">Partners (${state.db.partners.length})</h3>
-                    <button class="btn btn-primary btn-sm" data-action="toggle-add-partner">${state.showAddPartner ? "Cancel" : "+ Add Partner"}</button>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+                    <h3 class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);">${esc(ac.partnersTitle)} (${state.db.partners.length})</h3>
+                    <button class="btn btn-primary btn-sm" data-action="toggle-add-partner">${esc(state.showAddPartner ? ac.cancel : ac.addPartner)}</button>
                   </div>
                   ${state.showAddPartner ? `
                     <form id="add-partner-form" class="form-grid-3" style="padding:14px;border:1px solid var(--zp-border);background:var(--zp-bg);margin-bottom:16px;">
@@ -2672,12 +3673,12 @@
                       </select>
                       <input class="input" name="location" placeholder="Town / District" />
                       <input class="input" name="pin" value="1234" placeholder="4-Digit PIN" />
-                      <button type="submit" class="btn btn-primary btn-sm" style="grid-column:1/-1;justify-self:start;">Save Partner</button>
+                      <button type="submit" class="btn btn-primary btn-sm" style="grid-column:1/-1;justify-self:start;">${esc(ac.saveChanges)}</button>
                     </form>
                   ` : ""}
-                  ${state.db.partners.length === 0 ? `<p style="font-size:13.5px;color:var(--zp-ink-muted);">No partners yet. Click "+ Add Partner" to register Dealers, Shopkeepers, or Home Resellers.</p>` : `
+                  ${state.db.partners.length === 0 ? `<p style="font-size:13.5px;color:var(--zp-ink-muted);">${esc(ac.noPartnersYet)}</p>` : `
                     <div class="table-wrap"><table class="zp-table">
-                      <thead><tr><th>Partner</th><th>Type</th><th>Stock</th><th>Sold</th><th>Paid</th><th>Due</th><th>Action</th></tr></thead>
+                      <thead><tr><th>${esc(ac.colPartner)}</th><th>${esc(ac.colType)}</th><th>${esc(ac.colStock)}</th><th>${esc(ac.colSold)}</th><th>${esc(ac.colPaid)}</th><th>${esc(ac.colDue)}</th><th>${esc(ac.colAction)}</th></tr></thead>
                       <tbody>${state.db.partners.map(p => `
                         <tr>
                           <td><strong>${esc(p.name)}</strong><div style="font-size:12px;color:var(--zp-ink-muted);">${esc(p.code)} · ${esc(p.phone)}</div></td>
@@ -2686,7 +3687,7 @@
                           <td class="tabular">${p.totalSoldUnits || 0}</td>
                           <td class="tabular">${esc(fmtINR(p.totalPaid || 0))}</td>
                           <td class="tabular"><strong>${esc(fmtINR(p.pendingDue || 0))}</strong></td>
-                          <td><button class="text-link" data-action="open-partner-view" data-id="${esc(p.id)}">Open View →</button></td>
+                          <td><button class="text-link" data-action="open-partner-view" data-id="${esc(p.id)}">${esc(ac.openView)}</button></td>
                         </tr>
                       `).join("")}</tbody>
                     </table></div>
@@ -2696,19 +3697,19 @@
 
               ${state.adminTab === "reviews" ? `
                 <div class="surface-box">
-                  <h3 class="font-display" style="font-size:24px;margin:0 0 14px;color:var(--zp-primary);">Customer Reviews Moderation</h3>
-                  ${state.db.reviews.length === 0 ? `<p style="font-size:13.5px;color:var(--zp-ink-muted);">No reviews submitted yet.</p>` : `
+                  <h3 class="font-display" style="font-size:24px;margin:0 0 14px;color:var(--zp-primary);">${esc(ac.reviewsTitle)}</h3>
+                  ${state.db.reviews.length === 0 ? `<p style="font-size:13.5px;color:var(--zp-ink-muted);">${esc(ac.noReviewsYet)}</p>` : `
                     <div class="divider-y">
                       ${state.db.reviews.map(r => `
                         <div style="padding:14px 0;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
                           <div>
-                            <div style="font-size:12.5px;"><strong>${esc(r.customerName)}</strong> ${r.location ? "· " + esc(r.location) : ""} · <span class="stars">${"★".repeat(Number(r.rating || 5))}</span> · ${r.approved ? "Approved" : "Pending"}${r.featured ? " · Featured" : ""}</div>
+                            <div style="font-size:12.5px;"><strong>${esc(r.customerName)}</strong> ${r.location ? "· " + esc(r.location) : ""} · <span class="stars">${"★".repeat(Number(r.rating || 5))}</span> · ${esc(r.approved ? ac.approvedLabel : ac.pendingLabel)}${r.featured ? " · " + esc(ac.featuredLabel) : ""}</div>
                             <p style="font-size:13.5px;margin:4px 0 0;">“${esc(r.comment)}”</p>
                           </div>
-                          <div style="display:flex;gap:8px;">
-                            <button class="btn btn-primary btn-sm" data-action="rev-approve" data-id="${esc(r.id)}">${r.approved ? "Hide" : "Approve"}</button>
-                            <button class="btn btn-outline btn-sm" data-action="rev-feature" data-id="${esc(r.id)}">${r.featured ? "Unfeature" : "Feature"}</button>
-                            <button class="btn btn-outline btn-sm" data-action="rev-delete" data-id="${esc(r.id)}">Delete</button>
+                          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                            <button class="btn btn-primary btn-sm" data-action="rev-approve" data-id="${esc(r.id)}">${esc(r.approved ? ac.hide : ac.approve)}</button>
+                            <button class="btn btn-outline btn-sm" data-action="rev-feature" data-id="${esc(r.id)}">${esc(r.featured ? ac.unfeature : ac.feature)}</button>
+                            <button class="btn btn-outline btn-sm" data-action="rev-delete" data-id="${esc(r.id)}">${esc(ac.del)}</button>
                           </div>
                         </div>
                       `).join("")}
@@ -2720,32 +3721,32 @@
               ${state.adminTab === "finance" ? `
                 <div class="form-grid-2">
                   <div class="surface-box">
-                    <h3 class="font-display" style="font-size:24px;margin:0 0 14px;color:var(--zp-primary);">Business Expenses</h3>
+                    <h3 class="font-display" style="font-size:24px;margin:0 0 14px;color:var(--zp-primary);">${esc(ac.expensesTitle)}</h3>
                     <form id="expense-form" style="display:grid;gap:10px;padding-bottom:16px;margin-bottom:14px;border-bottom:1px solid var(--zp-border);">
-                      <input class="input" name="title" required placeholder="Expense title" />
+                      <input class="input" name="title" required placeholder="${esc(ac.expensesTitle)}" />
                       <div class="form-grid-2">
                         <select class="select" name="category"><option value="packaging">Packaging</option><option value="delivery">Delivery</option><option value="marketing">Marketing</option><option value="manufacturing">Manufacturing</option><option value="other">Other</option></select>
-                        <input class="input" name="amount" type="number" step="0.01" min="1" required placeholder="Amount ₹" />
+                        <input class="input" name="amount" type="number" step="0.01" min="1" required placeholder="₹" />
                       </div>
                       <input class="input" name="date" type="date" value="${new Date().toISOString().slice(0,10)}" />
-                      <button type="submit" class="btn btn-primary btn-sm">Record Expense</button>
+                      <button type="submit" class="btn btn-primary btn-sm">${esc(ac.recordExpense)}</button>
                     </form>
                     <div class="divider-y">
-                      ${state.db.expenses.map(e => `<div style="padding:8px 0;display:flex;justify-content:space-between;font-size:13px;"><div><strong>${esc(e.title)}</strong><div style="font-size:11.5px;color:var(--zp-ink-muted);">${esc(e.date)} · ${esc(e.category)} · by ${esc(e.adminName)}</div></div><strong class="tabular">${esc(fmtINR(e.amount))}</strong></div>`).join("") || `<p style="font-size:12.5px;color:var(--zp-ink-muted);">No expenses recorded yet.</p>`}
+                      ${state.db.expenses.map(e => `<div style="padding:8px 0;display:flex;justify-content:space-between;font-size:13px;"><div><strong>${esc(e.title)}</strong><div style="font-size:11.5px;color:var(--zp-ink-muted);">${esc(e.date)} · ${esc(e.category)} · ${esc(e.adminName)}</div></div><strong class="tabular">${esc(fmtINR(e.amount))}</strong></div>`).join("") || `<p style="font-size:12.5px;color:var(--zp-ink-muted);">${esc(ac.noExpensesYet)}</p>`}
                     </div>
                   </div>
                   <div class="surface-box">
-                    <h3 class="font-display" style="font-size:24px;margin:0 0 14px;color:var(--zp-primary);">Immutable 3-Admin Audit Log</h3>
+                    <h3 class="font-display" style="font-size:24px;margin:0 0 14px;color:var(--zp-primary);">${esc(ac.auditTitle)}</h3>
                     <div class="divider-y" style="max-height:460px;overflow-y:auto;">
                       ${state.db.auditLogs.map(l => `
                         <div style="padding:10px 0;font-size:12px;">
                           <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-                            <strong style="color:var(--zp-primary);">${esc(l.adminName)} (Admin ${l.adminSlot}) · ${esc(l.action)}</strong>
+                            <strong style="color:var(--zp-primary);">${esc(l.adminName)} (${l.adminSlot}/3) · ${esc(l.action)}</strong>
                             <span style="color:var(--zp-ink-muted);" class="tabular">${new Date(l.createdAt).toLocaleString("en-IN")}</span>
                           </div>
                           <div style="margin-top:2px;">${esc(l.details)}</div>
                         </div>
-                      `).join("") || `<p style="font-size:12.5px;color:var(--zp-ink-muted);">Every admin action is logged permanently here.</p>`}
+                      `).join("") || `<p style="font-size:12.5px;color:var(--zp-ink-muted);">${esc(ac.noAuditYet)}</p>`}
                     </div>
                   </div>
                 </div>
@@ -2753,37 +3754,80 @@
 
               ${state.adminTab === "settings" ? `
                 <div class="surface-box">
-                  <h3 class="font-display" style="font-size:24px;margin:0 0 6px;color:var(--zp-primary);">Checkout Payment Switches</h3>
-                  <p style="font-size:12.5px;color:var(--zp-ink-muted);margin:0 0 14px;">Default launch mode keeps Direct UPI QR and COD hidden to build trust through WhatsApp confirmation.</p>
+                  <h3 class="font-display" style="font-size:24px;margin:0 0 12px;color:var(--zp-primary);">${esc(ac.paymentSwitches)}</h3>
                   <form id="payment-settings-form" style="display:grid;gap:14px;">
                     <div class="form-grid-3">
                       <label style="padding:12px;border:1px solid var(--zp-border);background:var(--zp-bg);display:flex;justify-content:space-between;gap:8px;font-size:13px;cursor:pointer;">
-                        <span><strong>WhatsApp-Only</strong><br/><small style="color:var(--zp-ink-muted);">Hides UPI & COD</small></span>
+                        <span><strong>WhatsApp-Only</strong></span>
                         <input type="checkbox" name="whatsappOnly" ${cfg.whatsappOnly ? "checked" : ""} />
                       </label>
                       <label style="padding:12px;border:1px solid var(--zp-border);background:var(--zp-bg);display:flex;justify-content:space-between;gap:8px;font-size:13px;cursor:pointer;">
-                        <span><strong>Direct GPay / UPI</strong><br/><small style="color:var(--zp-ink-muted);">Shows UPI ID + Copy</small></span>
+                        <span><strong>Direct GPay / UPI</strong></span>
                         <input type="checkbox" name="upiEnabled" ${!cfg.whatsappOnly && cfg.upiEnabled ? "checked" : ""} />
                       </label>
                       <label style="padding:12px;border:1px solid var(--zp-border);background:var(--zp-bg);display:flex;justify-content:space-between;gap:8px;font-size:13px;cursor:pointer;">
-                        <span><strong>Cash on Delivery</strong><br/><small style="color:var(--zp-ink-muted);">Pay at doorstep</small></span>
+                        <span><strong>Cash on Delivery</strong></span>
                         <input type="checkbox" name="codEnabled" ${!cfg.whatsappOnly && cfg.codEnabled ? "checked" : ""} />
                       </label>
                     </div>
                     <div class="form-grid-3">
                       <div><label class="field-label">UPI ID</label><input class="input" name="upiId" value="${esc(cfg.upiId)}" /></div>
                       <div><label class="field-label">GPay Number</label><input class="input" name="gpayNumber" value="${esc(cfg.gpayNumber)}" /></div>
-                      <div><label class="field-label">Order WhatsApp Number</label><input class="input" name="whatsappNumber" value="${esc(cfg.whatsappNumber)}" /></div>
+                      <div><label class="field-label">WhatsApp</label><input class="input" name="whatsappNumber" value="${esc(cfg.whatsappNumber)}" /></div>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-sm" style="justify-self:start;">Save Payment Settings</button>
+                    <button type="submit" class="btn btn-primary btn-sm" style="justify-self:start;">${esc(ac.savePaymentSettings)}</button>
                   </form>
                 </div>
 
                 <div class="surface-box">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;flex-wrap:wrap;gap:12px;">
+                    <div>
+                      <h3 class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);">${esc(state.lang === "en" ? "Seasonal Theme (സീസണൽ തീം)" : ac.animThemeTitle)}</h3>
+                      <p style="font-size:12.5px;color:var(--zp-ink-muted);margin:4px 0 0;">${esc(ac.animThemeSub)}</p>
+                    </div>
+                    <button type="button" class="zp-switch-btn" data-action="toggle-seasonal-anim" role="switch" aria-checked="${cfg.seasonalAnimEnabled !== false ? "true" : "false"}">
+                      <span class="zp-switch-track"><span class="zp-switch-thumb"></span></span>
+                      <span>${esc(cfg.seasonalAnimEnabled !== false ? ac.animToggleOn : ac.animToggleOff)}</span>
+                    </button>
+                  </div>
+                  <div style="margin-bottom:14px;max-width:340px;">
+                    <label class="field-label" for="seasonal-anim-select">${esc(ac.animSelectLabel)}</label>
+                    <select id="seasonal-anim-select" class="select" data-action="seasonal-anim-select">
+                      ${SEASONAL_ANIM_THEMES.map(th => {
+                        const lbl = (state.lang === "en" || state.lang === "ml")
+                          ? (th.en + " (" + th.ml + ")")
+                          : (th[state.lang] || th.en);
+                        return `<option value="${th.id}" ${(cfg.seasonalAnimTheme || "none") === th.id ? "selected" : ""}>${esc(lbl)}</option>`;
+                      }).join("")}
+                    </select>
+                  </div>
+                  <div class="anim-theme-grid" style="margin-bottom:12px;">
+                    ${SEASONAL_ANIM_THEMES.map(th => {
+                      const active = (cfg.seasonalAnimTheme || "none") === th.id;
+                      const primaryLbl = state.lang === "en" ? th.en : (state.lang === "ml" ? th.ml : (th[state.lang] || th.en));
+                      const subLbl = state.lang === "en" ? th.ml : (state.lang === "ml" ? th.descMl : th.descEn);
+                      return `
+                        <button type="button" class="anim-theme-card ${active ? "is-selected" : ""}" data-action="pick-seasonal-anim" data-anim="${th.id}">
+                          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;">
+                            <strong style="font-size:12.5px;line-height:1.3;">${esc(primaryLbl)}</strong>
+                            <span style="display:flex;gap:3px;flex-shrink:0;"><span class="swatch" style="background:${th.swatch1};"></span><span class="swatch" style="background:${th.swatch2};"></span></span>
+                          </div>
+                          <span style="font-size:11px;color:var(--zp-ink-muted);line-height:1.35;">${esc(subLbl)}</span>
+                          ${active ? `<span style="font-size:10.5px;font-weight:700;color:var(--zp-primary);margin-top:2px;">${esc(ac.animActiveBadge)}</span>` : ""}
+                        </button>
+                      `;
+                    }).join("")}
+                  </div>
+                  <div style="font-size:11.5px;color:var(--zp-ink-muted);">
+                    ${esc(state.firebaseStatus === "connected" ? ac.animLiveNote : ac.animLocalNote)}
+                  </div>
+                </div>
+
+                <div class="surface-box">
                   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
-                    <h3 class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);">Seasonal Theme & Offer Switcher</h3>
+                    <h3 class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);">${esc(ac.themeSwitcher)}</h3>
                     <label style="font-size:12.5px;display:inline-flex;gap:6px;align-items:center;cursor:pointer;">
-                      <input type="checkbox" data-action="toggle-banner-enabled" ${cfg.bannerEnabled ? "checked" : ""} /> Show Offer Banner
+                      <input type="checkbox" data-action="toggle-banner-enabled" ${cfg.bannerEnabled ? "checked" : ""} /> ${esc(ac.showBanner)}
                     </label>
                   </div>
                   <div class="theme-grid" style="margin-bottom:16px;">
@@ -2794,32 +3838,32 @@
                           <span style="display:flex;gap:4px;"><span class="swatch" style="background:${th.c1};"></span><span class="swatch" style="background:${th.c2};"></span></span>
                         </div>
                         <div style="font-size:12px;color:var(--zp-ink-muted);">${esc(th.descEn)}</div>
-                        ${cfg.activeTheme === th.id ? `<div style="font-size:11px;font-weight:600;color:var(--zp-primary);margin-top:6px;">Active</div>` : ""}
+                        ${cfg.activeTheme === th.id ? `<div style="font-size:11px;font-weight:600;color:var(--zp-primary);margin-top:6px;">${esc(ac.activeLabel)}</div>` : ""}
                       </button>
                     `).join("")}
                   </div>
                   <form id="offer-text-form" style="display:grid;gap:10px;">
                     <div class="form-grid-2">
-                      <div><label class="field-label">Custom Offer Text (English)</label><input class="input" name="offerEn" value="${esc(cfg.customOfferEn)}" /></div>
-                      <div><label class="field-label">Custom Offer Text (മലയാളം)</label><input class="input" name="offerMl" value="${esc(cfg.customOfferMl)}" /></div>
+                      <div><label class="field-label">English</label><input class="input" name="offerEn" value="${esc(cfg.customOfferEn)}" /></div>
+                      <div><label class="field-label">മലയാളം</label><input class="input" name="offerMl" value="${esc(cfg.customOfferMl)}" /></div>
                     </div>
-                    <button type="submit" class="btn btn-outline-strong btn-sm" style="justify-self:start;">Save Offer Text</button>
+                    <button type="submit" class="btn btn-outline-strong btn-sm" style="justify-self:start;">${esc(ac.saveOfferText)}</button>
                   </form>
                 </div>
 
                 <div class="surface-box">
-                  <h3 class="font-display" style="font-size:24px;margin:0 0 6px;color:var(--zp-primary);">3-Admin Accounts (Hard-Locked)</h3>
-                  <p style="font-size:12.5px;color:var(--zp-ink-muted);margin:0 0 14px;">Strictly locked to <strong>admin_1</strong>, <strong>admin_2</strong>, and <strong>admin_3</strong>. A 4th admin cannot be created. Default login passcode is <strong>456</strong>.</p>
+                  <h3 class="font-display" style="font-size:24px;margin:0 0 6px;color:var(--zp-primary);">${esc(ac.adminAccountsTitle)}</h3>
+                  <p style="font-size:12.5px;color:var(--zp-ink-muted);margin:0 0 14px;">admin_1 · admin_2 · admin_3 (456)</p>
                   <div class="admin-slot-grid">
                     ${state.db.admins.slice(0, 3).map(ad => `
                       <form class="admin-slot-form" data-slot="${ad.slot}" style="padding:14px;border:1px solid var(--zp-border);background:var(--zp-bg);display:grid;gap:10px;">
                         <div style="display:flex;justify-content:space-between;align-items:center;">
                           <strong style="font-size:13.5px;color:var(--zp-primary);">Admin ${ad.slot} (${esc(ad.id)})</strong>
-                          <label style="font-size:12px;"><input type="checkbox" name="active" ${ad.active ? "checked" : ""} /> Active</label>
+                          <label style="font-size:12px;"><input type="checkbox" name="active" ${ad.active ? "checked" : ""} /> ${esc(ac.activeLabel)}</label>
                         </div>
                         <input class="input" name="name" value="${esc(ad.name)}" placeholder="Display Name" required />
-                        <input class="input" name="pin" type="password" inputmode="numeric" placeholder="New PIN (leave blank to keep)" />
-                        <button type="submit" class="btn btn-primary btn-sm">Save Admin ${ad.slot}</button>
+                        <input class="input" name="pin" type="password" inputmode="numeric" placeholder="${esc(ac.pinPh)}" />
+                        <button type="submit" class="btn btn-primary btn-sm">${esc(ac.saveAdmin)} ${ad.slot}</button>
                       </form>
                     `).join("")}
                   </div>
@@ -2827,14 +3871,109 @@
 
                 <div class="surface-box" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
                   <div>
-                    <h3 class="font-display" style="font-size:22px;margin:0;color:var(--zp-primary);">Cloud Database Sync</h3>
-                    <p style="font-size:12.5px;color:var(--zp-ink-muted);margin:4px 0 0;">Push the official 4 products, 4-in-1 combo, secret manufacturing costs, and 3 admin slots to Cloud Firestore. Status: <strong>${state.firebaseStatus === "connected" ? "Connected" : "Local Fallback"}</strong></p>
+                    <h3 class="font-display" style="font-size:22px;margin:0;color:var(--zp-primary);">${esc(ac.cloudSyncTitle)}</h3>
+                    <p style="font-size:12.5px;color:var(--zp-ink-muted);margin:4px 0 0;">${esc(ac.statusLabel)}: <strong>${esc(state.firebaseStatus === "connected" ? ac.connectedLabel : ac.localLabel)}</strong></p>
                   </div>
-                  <button class="btn btn-outline-strong btn-sm" data-action="sync-official">Sync Official Catalog</button>
+                  <button class="btn btn-outline-strong btn-sm" data-action="sync-official">${esc(ac.syncCatalog)}</button>
                 </div>
               ` : ""}
             `}
           </main>
+          ${state.adminUnlocked && state.godownStockModalOpen ? renderGodownStockModal(ac) : ""}
+        `;
+      }
+
+      function renderGodownStockModal(ac) {
+        const LOW_THRESHOLD = 20;
+        const products = state.db.products || [];
+        const total100 = products.reduce((s, p) => s + Math.max(0, Number(p.godownStock100 || 0)), 0);
+        const total200 = products.reduce((s, p) => s + Math.max(0, Number(p.godownStock200 || 0)), 0);
+        const totalAll = total100 + total200;
+        let lowCount = 0;
+        products.forEach(p => {
+          if (Math.max(0, Number(p.godownStock100 || 0)) < LOW_THRESHOLD) lowCount++;
+          if (Math.max(0, Number(p.godownStock200 || 0)) < LOW_THRESHOLD) lowCount++;
+        });
+        return `
+          <div class="overlay overlay-center" data-action="close-godown-stock" role="dialog" aria-modal="true" aria-labelledby="godown-modal-title">
+            <div class="stock-modal-box" data-stop="1">
+              <div class="stock-modal-head">
+                <div>
+                  <h2 id="godown-modal-title" class="font-display" style="font-size:26px;margin:0;color:var(--zp-primary);line-height:1.25;">${esc(ac.stockModalTitle)}</h2>
+                  <p style="font-size:12.5px;color:var(--zp-ink-muted);margin:4px 0 0;">${esc(ac.stockModalSub)}</p>
+                </div>
+                <button type="button" data-action="close-godown-stock" aria-label="${esc(ac.stockCloseBtn)}" style="font-size:24px;line-height:1;padding:2px 6px;color:var(--zp-ink-muted);">×</button>
+              </div>
+              <div class="stock-modal-body">
+                <div class="stock-summary-grid">
+                  <div class="stock-summary-item">
+                    <div class="stock-summary-label">${esc(ac.stockTotalLabel)}</div>
+                    <div class="stock-summary-val tabular">${totalAll} ${esc(ac.bottles)}</div>
+                  </div>
+                  <div class="stock-summary-item">
+                    <div class="stock-summary-label">${esc(ac.stockTotal100)}</div>
+                    <div class="stock-summary-val tabular">${total100}</div>
+                  </div>
+                  <div class="stock-summary-item">
+                    <div class="stock-summary-label">${esc(ac.stockTotal200)}</div>
+                    <div class="stock-summary-val tabular">${total200}</div>
+                  </div>
+                  <div class="stock-summary-item">
+                    <div class="stock-summary-label">${esc(ac.stockLowCount)}</div>
+                    <div class="stock-summary-val tabular ${lowCount > 0 ? "is-warn" : ""}">${lowCount}</div>
+                  </div>
+                </div>
+                ${products.length === 0 ? `
+                  <p style="text-align:center;color:var(--zp-ink-muted);padding:28px 0;font-size:13.5px;">${esc(ac.stockEmpty)}</p>
+                ` : `
+                  <div class="table-wrap">
+                    <table class="zp-table">
+                      <thead>
+                        <tr>
+                          <th>${esc(ac.stockColProduct)}</th>
+                          <th>${esc(ac.stockCol100)}</th>
+                          <th>${esc(ac.stockCol200)}</th>
+                          <th>${esc(ac.stockColTotal)}</th>
+                          <th>${esc(ac.stockColStatus)}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${products.map(p => {
+                          const s100 = Math.max(0, Number(p.godownStock100 || 0));
+                          const s200 = Math.max(0, Number(p.godownStock200 || 0));
+                          const rowTotal = s100 + s200;
+                          const isOut = rowTotal === 0;
+                          const isLow = !isOut && (s100 < LOW_THRESHOLD || s200 < LOW_THRESHOLD);
+                          const badgeCls = isOut ? "stock-badge-out" : (isLow ? "stock-badge-low" : "stock-badge-ok");
+                          const badgeLbl = isOut ? ac.stockStatusOut : (isLow ? ac.stockStatusLow : ac.stockStatusOk);
+                          const c100Cls = s100 === 0 ? "stock-cell-out" : (s100 < LOW_THRESHOLD ? "stock-cell-low" : "");
+                          const c200Cls = s200 === 0 ? "stock-cell-out" : (s200 < LOW_THRESHOLD ? "stock-cell-low" : "");
+                          return `
+                            <tr>
+                              <td style="vertical-align:middle;">
+                                <div style="display:flex;align-items:center;gap:10px;min-width:150px;">
+                                  <img src="${esc(imgFor(p.id))}" alt="${esc(prodText(p, "name"))}" style="width:36px;height:36px;object-fit:cover;background:var(--zp-media-bg);border:1px solid var(--zp-border);flex-shrink:0;" />
+                                  <strong style="font-size:13px;color:var(--zp-ink);">${esc(prodText(p, "name"))}</strong>
+                                </div>
+                              </td>
+                              <td class="tabular ${c100Cls}" style="vertical-align:middle;white-space:nowrap;">${s100}</td>
+                              <td class="tabular ${c200Cls}" style="vertical-align:middle;white-space:nowrap;">${s200}</td>
+                              <td class="tabular" style="vertical-align:middle;font-weight:600;color:var(--zp-primary);white-space:nowrap;">${rowTotal}</td>
+                              <td style="vertical-align:middle;"><span class="stock-badge ${badgeCls}">${esc(badgeLbl)}</span></td>
+                            </tr>
+                          `;
+                        }).join("")}
+                      </tbody>
+                    </table>
+                  </div>
+                `}
+              </div>
+              <div class="stock-modal-foot">
+                <button type="button" class="btn btn-primary btn-sm" data-action="goto-products-stock">${esc(ac.stockEditBtn)}</button>
+                <button type="button" class="btn btn-outline btn-sm" data-action="close-godown-stock">${esc(ac.stockCloseBtn)}</button>
+              </div>
+            </div>
+          </div>
         `;
       }
 
@@ -2888,7 +4027,7 @@
         const btn = ev.target.closest("[data-action]");
         if (!btn) return;
         const action = btn.getAttribute("data-action");
-        if ((action === "close-menu" || action === "close-cart" || action === "close-product") && stop && ev.target !== btn) return;
+        if ((action === "close-menu" || action === "close-cart" || action === "close-product" || action === "close-godown-stock") && stop && ev.target !== btn) return;
 
         if (action === "open-lang") {
           state.menuOpen = false;
@@ -3076,6 +4215,7 @@
           render();
         } else if (action === "admin-logout") {
           state.adminUnlocked = false;
+          state.godownStockModalOpen = false;
           try { sessionStorage.removeItem(SS_ADMIN); } catch (e) {}
           render();
         } else if (action === "toggle-admin-switch") {
@@ -3145,15 +4285,66 @@
           logAudit("SWITCH_THEME", "store_config/public", "Switched seasonal theme to " + th);
           state.adminMsg = "Theme updated live to " + th + ".";
           render();
+        } else if (action === "pick-seasonal-anim") {
+          const anim = btn.getAttribute("data-anim");
+          const next = VALID_ANIM_THEMES.includes(anim) ? anim : "none";
+          state.db.config.seasonalAnimTheme = next;
+          saveLocalDB();
+          fbWrite("store_config", "public", sanitizeConfigForFB(state.db.config));
+          logAudit("SWITCH_ANIM_THEME", "store_config/public", "Switched animated theme to " + next);
+          const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+          state.adminMsg = acNow.animUpdatedMsg;
+          applyThemeAndMode();
+          render();
+        } else if (action === "toggle-seasonal-anim") {
+          state.db.config.seasonalAnimEnabled = !(state.db.config.seasonalAnimEnabled !== false);
+          saveLocalDB();
+          fbWrite("store_config", "public", sanitizeConfigForFB(state.db.config));
+          logAudit("TOGGLE_ANIM_THEME", "store_config/public", "Seasonal animations enabled: " + state.db.config.seasonalAnimEnabled);
+          const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+          state.adminMsg = acNow.animUpdatedMsg;
+          applyThemeAndMode();
+          render();
         } else if (action === "sync-official") {
           syncOfficialCatalogToFirebase().then(render);
+        } else if (action === "print-order") {
+          const ord = state.db.orders.find(x => x.id === btn.getAttribute("data-id"));
+          if (ord) printOrdersPdf([ord]);
+        } else if (action === "print-all-orders") {
+          if (state.db.orders.length) printOrdersPdf(state.db.orders);
+        } else if (action === "open-godown-stock") {
+          state.godownStockModalOpen = true;
+          render();
+        } else if (action === "close-godown-stock") {
+          state.godownStockModalOpen = false;
+          render();
+        } else if (action === "goto-products-stock") {
+          state.godownStockModalOpen = false;
+          state.adminTab = "products";
+          state.adminMsg = "";
+          state.adminErr = "";
+          render();
+        }
+      });
+
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape" && state.godownStockModalOpen) {
+          state.godownStockModalOpen = false;
+          render();
         }
       });
 
       document.addEventListener("change", async function (ev) {
         const el = ev.target;
         const action = el.getAttribute("data-action");
-        if (action === "pay-method") {
+        if (action === "admin-lang-select") {
+          const nextLang = VALID_LANGS.includes(el.value) ? el.value : "en";
+          state.lang = nextLang;
+          state.hasChosenLang = true;
+          try { localStorage.setItem(LS_LANG, nextLang); } catch (e) {}
+          applyThemeAndMode();
+          render();
+        } else if (action === "pay-method") {
           state.checkoutMethod = el.value;
           render();
         } else if (action === "order-status") {
@@ -3169,6 +4360,16 @@
           saveLocalDB();
           fbWrite("store_config", "public", sanitizeConfigForFB(state.db.config));
           logAudit("TOGGLE_BANNER", "store_config/public", "Banner enabled: " + el.checked);
+        } else if (action === "seasonal-anim-select") {
+          const next = VALID_ANIM_THEMES.includes(el.value) ? el.value : "none";
+          state.db.config.seasonalAnimTheme = next;
+          saveLocalDB();
+          fbWrite("store_config", "public", sanitizeConfigForFB(state.db.config));
+          logAudit("SWITCH_ANIM_THEME", "store_config/public", "Switched animated theme to " + next);
+          const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+          state.adminMsg = acNow.animUpdatedMsg;
+          applyThemeAndMode();
+          render();
         } else if (action === "upload-photo") {
           const file = el.files && el.files[0];
           if (!file) return;
@@ -3323,7 +4524,7 @@
         } else if (form.id === "admin-login-form") {
           const pass = String(fd.get("passcode") || "").trim();
           if (pass !== ADMIN_PASSCODE) {
-            state.adminLoginErr = "Incorrect passcode. Please try again.";
+            state.adminLoginErr = (ADMIN_COPY[state.lang] || ADMIN_COPY.en).wrongPasscode;
             render();
             return;
           }
@@ -3600,7 +4801,7 @@
     try {
       const { initializeApp } = await import("https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js");
       const {
-        initializeFirestore, getFirestore, doc, getDoc, getDocFromServer, getDocs, setDoc, updateDoc, deleteDoc, collection, query, where, limit, serverTimestamp
+        initializeFirestore, getFirestore, doc, getDoc, getDocFromServer, getDocs, setDoc, updateDoc, deleteDoc, collection, query, where, limit, serverTimestamp, onSnapshot
       } = await import("https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js");
 
       const firebaseConfig = {
@@ -3720,6 +4921,15 @@
           },
           async deleteDoc(col, id) {
             await deleteDoc(doc(db, col, id));
+          },
+          watchPublicConfig(cb) {
+            try {
+              return onSnapshot(doc(db, "store_config", "public"), snap => {
+                if (snap.exists()) cb(snap.data());
+              }, err => console.warn("Config live listener paused:", err));
+            } catch (e) {
+              return null;
+            }
           }
         });
       }
