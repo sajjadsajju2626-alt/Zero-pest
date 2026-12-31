@@ -991,6 +991,21 @@
         }
       };
 
+      const PRODUCT_CATEGORIES = {
+        fly_remover:       { en: "HOUSEFLIES",   ml: "ഈച്ച",          hi: "मक्खी",      ta: "ஈ",          kn: "ನೊಣ",        ur: "مکھی" },
+        cockroach_remover: { en: "COCKROACHES",  ml: "കൂറ",           hi: "कॉकरोच",     ta: "கரப்பான்",   kn: "ಜಿರಳೆ",      ur: "کاکروچ" },
+        termite_remover:   { en: "TERMITES",     ml: "ചിതൽ",         hi: "दीमक",       ta: "கரையான்",    kn: "ಗೆದ್ದಲು",    ur: "دیمک" },
+        ant_remover:       { en: "ANTS",         ml: "ഉറുമ്പ്",       hi: "चींटी",      ta: "எறும்பு",    kn: "ಇರುವೆ",      ur: "چیونٹی" },
+        combo_pack:        { en: "COMPLETE SET", ml: "സമ്പൂർണ്ണ സെറ്റ്", hi: "संपूर्ण सेट", ta: "முழு தொகுப்பு", kn: "ಸಂಪೂರ್ಣ ಸೆಟ್", ur: "مکمل سیٹ" }
+      };
+
+      const ML_FULL_NAMES = {
+        fly_remover: "ഈച്ച റിമൂവർ",
+        cockroach_remover: "കൂറ റിമൂവർ",
+        termite_remover: "ചിതൽ റിമൂവർ",
+        ant_remover: "ഉറുമ്പ് റിമൂവർ"
+      };
+
       const DEFAULT_CONFIG = {
         brandName: "ZERO PEST",
         activeTheme: "classic",
@@ -1011,7 +1026,7 @@
         {
           id: "fly_remover",
           nameEn: "Fly Remover",
-          nameMl: "ഈച്ച",
+          nameMl: "ഈച്ച റിമൂവർ",
           taglineEn: "Fast botanical control for houseflies and kitchen moths.",
           taglineMl: "ഈച്ചകളെയും അടുക്കളയിലെ ശലഭങ്ങളെയും മിനിറ്റുകൾക്കുള്ളിൽ അകറ്റുന്നു.",
           ingredients: "Hemidesmus indicus, Glycyrrhiza glabra, Withania somnifera, Persea macrantha, Natrum Sulphuricum, Food Colour, Water.",
@@ -1025,7 +1040,7 @@
         {
           id: "cockroach_remover",
           nameEn: "Cockroach Remover",
-          nameMl: "കൂറ",
+          nameMl: "കൂറ റിമൂവർ",
           taglineEn: "Deep corner protection with neem, betel leaf, and camphor basil.",
           taglineMl: "വേപ്പ്, വെറ്റില, തുളസി സത്തുകളാൽ കൂറകൾക്ക് ഉത്തമ പരിഹാരം.",
           ingredients: "Allium sativum, Piper betle, Azadirachta indica, Ocimum kilimandscharicum, Aegle marmelos, Food Colour, Water, Sugar.",
@@ -1039,7 +1054,7 @@
         {
           id: "termite_remover",
           nameEn: "Termite Remover",
-          nameMl: "ചിതൽ",
+          nameMl: "ചിതൽ റിമൂവർ",
           taglineEn: "Targeted herbal shield for wood, furniture, and termite nests.",
           taglineMl: "തടി, ഫർണിച്ചർ, ചിതൽ കൂടുകൾ എന്നിവയ്ക്കായി ശക്തമായ പ്രകൃതിദത്ത സംരക്ഷണം.",
           ingredients: "Carteria lacca, Tectona grandis, Piper longum, Coscinium fenestratum, Azadirachta indica, Ferula foetida, Hydnocarpus pentandra, Water.",
@@ -1053,7 +1068,7 @@
         {
           id: "ant_remover",
           nameEn: "Ant Remover",
-          nameMl: "ഉറുമ്പ്",
+          nameMl: "ഉറുമ്പ് റിമൂവർ",
           taglineEn: "Refreshing mint, ginger, and guava botanical defense for ants.",
           taglineMl: "പുതിന, ഇഞ്ചി, പേരയില എന്നിവയാൽ ഉറുമ്പുകളെ സുരക്ഷിതമായി അകറ്റുന്നു.",
           ingredients: "Psidium guajava, Zingiber officinale, Sodium Chloride, Mentha arvensis, Murraya koenigii, Withania somnifera, Food Colour, Water.",
@@ -1117,7 +1132,19 @@
           subtotal: "Total Amount", checkoutDetails: "Delivery Details", paymentMethod: "Order Confirmation Method",
           placeOrder: "Place Order on WhatsApp", orderConfirmed: "Order Saved", orderConfirmedSub: "Your order is saved and ready to confirm on WhatsApp.",
           openWhatsApp: "Open WhatsApp Message", close: "Close", mfdBy: "Marketed by:", mfgLic: "Mfg Lic", customerCare: "Customer Care & WhatsApp",
-          language: "Language", themeMode: "Theme Mode", lightMode: "Light Mode", darkMode: "Dark Mode", remove: "Remove", waText: "WhatsApp"
+          language: "Language", themeMode: "Theme Mode", lightMode: "Light Mode", darkMode: "Dark Mode", remove: "Remove", waText: "WhatsApp",
+          botanicalFormula: "Zero Pest Botanical Formula", tradeOps: "Trade & Operations", orderId: "Order ID",
+          phName: "Your Name", phLocation: "City / District (optional)", phComment: "Share your experience...",
+          star5: "5 Stars — Excellent", star4: "4 Stars — Good", star3: "3 Stars — Average", star2: "2 Stars — Fair", star1: "1 Star — Poor",
+          phFullName: "Full Name", phPhone: "Phone / WhatsApp Number", phAddress: "Full Delivery Address", phPin: "PIN Code", phNotes: "Note (optional)",
+          payWaLabel: "Direct WhatsApp Order & Confirmation", payUpiLabel: "Google Pay / UPI QR", payCodLabel: "Cash on Delivery (COD)",
+          copyBtn: "Copy", copiedBtn: "Copied", rightsReserved: "All rights reserved.",
+          waHeroMsg: "Hello Zero Pest Kerala, I would like guidance on your organic sprays.",
+          waFloatMsg: "Hello Zero Pest Kerala, I would like to place an order or ask a question.",
+          waProductMsg: "Hello Zero Pest Kerala, I have a question about {name} ({size} - {price}).",
+          waModalMsg: "Hello Zero Pest Kerala, tell me more about {name} ({size}).",
+          waOrderTitle: "ZERO PEST KERALA — NEW ORDER", waOrderItems: "Items", waOrderTotal: "Total", waOrderPayment: "Payment",
+          waOrderPayWa: "WhatsApp Confirmation", waOrderPayCod: "Cash on Delivery", waOrderCustomer: "Customer", waOrderPhone: "Phone", waOrderAddress: "Address", waOrderNote: "Note"
         },
         ml: {
           navCollection: "ഉൽപ്പന്നങ്ങൾ", navFormulas: "ചേരുവകൾ", navReviews: "അഭിപ്രായങ്ങൾ", navAbout: "ഞങ്ങളെക്കുറിച്ച്", bag: "ബാഗ്",
@@ -1138,7 +1165,19 @@
           subtotal: "ആകെ തുക", checkoutDetails: "വിലാസ വിവരങ്ങൾ", paymentMethod: "പേയ്‌മെന്റ് & ഓർഡർ രീതി",
           placeOrder: "വാട്ട്‌സ്ആപ്പിൽ ഓർഡർ നൽകുക", orderConfirmed: "ഓർഡർ രജിസ്റ്റർ ചെയ്തു", orderConfirmedSub: "നിങ്ങളുടെ ഓർഡർ സേവ് ചെയ്തു. വാട്ട്‌സ്ആപ്പിൽ സ്ഥിരീകരിക്കാം.",
           openWhatsApp: "വാട്ട്‌സ്ആപ്പ് സന്ദേശം തുറക്കുക", close: "അടയ്ക്കുക", mfdBy: "വിപണനം ചെയ്യുന്നത്:", mfgLic: "ലൈസൻസ് നമ്പർ", customerCare: "കസ്റ്റമർ കെയർ & വാട്ട്‌സ്ആപ്പ്",
-          language: "ഭാഷ", themeMode: "തീം മോഡ്", lightMode: "ലൈറ്റ് മോഡ്", darkMode: "ഡാർക്ക് മോഡ്", remove: "നീക്കം", waText: "WhatsApp"
+          language: "ഭാഷ", themeMode: "തീം മോഡ്", lightMode: "ലൈറ്റ് മോഡ്", darkMode: "ഡാർക്ക് മോഡ്", remove: "നീക്കം", waText: "വാട്ട്‌സ്ആപ്പ്",
+          botanicalFormula: "സീറോ പെസ്റ്റ് പ്രകൃതിദത്ത ഫോർമുല", tradeOps: "വിതരണവും നിയന്ത്രണവും", orderId: "ഓർഡർ നമ്പർ",
+          phName: "നിങ്ങളുടെ പേര്", phLocation: "സ്ഥലം / ജില്ല (നിർബന്ധമില്ല)", phComment: "നിങ്ങളുടെ അനുഭവം എഴുതുക...",
+          star5: "5 നക്ഷത്രം — മികച്ചത്", star4: "4 നക്ഷത്രം — നല്ലത്", star3: "3 നക്ഷത്രം — ശരാശരി", star2: "2 നക്ഷത്രം — തൃപ്തികരം", star1: "1 നക്ഷത്രം — പോര",
+          phFullName: "മുഴുവൻ പേര്", phPhone: "ഫോൺ / വാട്ട്‌സ്ആപ്പ് നമ്പർ", phAddress: "പൂർണ്ണ വിലാസം", phPin: "പിൻ കോഡ്", phNotes: "കുറിപ്പ് (നിർബന്ധമില്ല)",
+          payWaLabel: "നേരിട്ട് വാട്ട്‌സ്ആപ്പ് ഓർഡർ", payUpiLabel: "ഗൂഗിൾ പേ / UPI QR", payCodLabel: "ക്യാഷ് ഓൺ ഡെലിവറി (COD)",
+          copyBtn: "കോപ്പി", copiedBtn: "കോപ്പി ചെയ്തു", rightsReserved: "എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.",
+          waHeroMsg: "നമസ്കാരം സീറോ പെസ്റ്റ് കേരള, നിങ്ങളുടെ ഓർഗാനിക് സ്പ്രേകളെ കുറിച്ച് അറിയാൻ ആഗ്രഹിക്കുന്നു.",
+          waFloatMsg: "നമസ്കാരം സീറോ പെസ്റ്റ് കേരള, എനിക്ക് ഓർഡർ നൽകാനോ വിവരങ്ങൾ അറിയാനോ ആഗ്രഹമുണ്ട്.",
+          waProductMsg: "നമസ്കാരം സീറോ പെസ്റ്റ് കേരള, {name} ({size} - {price}) എന്ന ഉൽപ്പന്നത്തെ കുറിച്ച് ചോദിക്കാനുണ്ട്.",
+          waModalMsg: "നമസ്കാരം സീറോ പെസ്റ്റ് കേരള, {name} ({size}) എന്ന ഉൽപ്പന്നത്തിന്റെ കൂടുതൽ വിവരങ്ങൾ നൽകാമോ?",
+          waOrderTitle: "സീറോ പെസ്റ്റ് കേരള — പുതിയ ഓർഡർ", waOrderItems: "ഉൽപ്പന്നങ്ങൾ", waOrderTotal: "ആകെ തുക", waOrderPayment: "പേയ്‌മെന്റ്",
+          waOrderPayWa: "വാട്ട്‌സ്ആപ്പ് സ്ഥിരീകരണം", waOrderPayCod: "ക്യാഷ് ഓൺ ഡെലിവറി", waOrderCustomer: "ഉപഭോക്താവ്", waOrderPhone: "ഫോൺ", waOrderAddress: "വിലാസം", waOrderNote: "കുറിപ്പ്"
         },
         hi: {
           navCollection: "उत्पाद", navFormulas: "फ़ॉर्मूला", navReviews: "समीक्षाएँ", navAbout: "हमारे बारे में", bag: "बैग",
@@ -1159,7 +1198,19 @@
           subtotal: "कुल राशि", checkoutDetails: "डिलीवरी विवरण", paymentMethod: "ऑर्डर पुष्टि विधि",
           placeOrder: "व्हाट्सऐप पर ऑर्डर करें", orderConfirmed: "ऑर्डर सहेजा गया", orderConfirmedSub: "आपका ऑर्डर सहेजा गया है, व्हाट्सऐप पर पुष्टि करें।",
           openWhatsApp: "व्हाट्सऐप संदेश खोलें", close: "बंद करें", mfdBy: "मार्केटिंग / विपणनकर्ता:", mfgLic: "लाइसेंस नंबर", customerCare: "कस्टमर केयर और व्हाट्सऐप",
-          language: "भाषा", themeMode: "थीम मोड", lightMode: "लाइट मोड", darkMode: "डार्क मोड", remove: "हटाएँ", waText: "WhatsApp"
+          language: "भाषा", themeMode: "थीम मोड", lightMode: "लाइट मोड", darkMode: "डार्क मोड", remove: "हटाएँ", waText: "व्हाट्सऐप",
+          botanicalFormula: "ज़ीरो पेस्ट प्राकृतिक फ़ॉर्मूला", tradeOps: "व्यापार और संचालन", orderId: "ऑर्डर आईडी",
+          phName: "आपका नाम", phLocation: "शहर / ज़िला (वैकल्पिक)", phComment: "अपना अनुभव लिखें...",
+          star5: "5 स्टार — उत्कृष्ट", star4: "4 स्टार — अच्छा", star3: "3 स्टार — औसत", star2: "2 स्टार — ठीक", star1: "1 स्टार — खराब",
+          phFullName: "पूरा नाम", phPhone: "फ़ोन / व्हाट्सऐप नंबर", phAddress: "पूरा डिलीवरी पता", phPin: "पिन कोड", phNotes: "नोट (वैकल्पिक)",
+          payWaLabel: "सीधे व्हाट्सऐप ऑर्डर और पुष्टि", payUpiLabel: "गूगल पे / UPI QR", payCodLabel: "कैश ऑन डिलीवरी (COD)",
+          copyBtn: "कॉपी", copiedBtn: "कॉपी हो गया", rightsReserved: "सर्वाधिकार सुरक्षित।",
+          waHeroMsg: "नमस्ते ज़ीरो पेस्ट केरल, मुझे आपके ऑर्गेनिक स्प्रे के बारे में जानकारी चाहिए।",
+          waFloatMsg: "नमस्ते ज़ीरो पेस्ट केरल, मैं ऑर्डर देना चाहता/चाहती हूँ या जानकारी पूछना चाहता/चाहती हूँ।",
+          waProductMsg: "नमस्ते ज़ीरो पेस्ट केरल, मुझे {name} ({size} - {price}) के बारे में प्रश्न पूछना है।",
+          waModalMsg: "नमस्ते ज़ीरो पेस्ट केरल, कृपया {name} ({size}) के बारे में अधिक जानकारी दें।",
+          waOrderTitle: "ज़ीरो पेस्ट केरल — नया ऑर्डर", waOrderItems: "उत्पाद", waOrderTotal: "कुल राशि", waOrderPayment: "भुगतान",
+          waOrderPayWa: "व्हाट्सऐप पुष्टि", waOrderPayCod: "कैश ऑन डिलीवरी", waOrderCustomer: "ग्राहक", waOrderPhone: "फ़ोन", waOrderAddress: "पता", waOrderNote: "नोट"
         },
         ta: {
           navCollection: "தயாரிப்புகள்", navFormulas: "மூலப்பொருட்கள்", navReviews: "கருத்துகள்", navAbout: "எங்களைப் பற்றி", bag: "பை",
@@ -1180,7 +1231,19 @@
           subtotal: "மொத்த தொகை", checkoutDetails: "டெலிவரி விவரங்கள்", paymentMethod: "ஆர்டர் உறுதிப்படுத்தல் முறை",
           placeOrder: "வாட்ஸ்அப்பில் ஆர்டர் செய்ய", orderConfirmed: "ஆர்டர் சேமிக்கப்பட்டது", orderConfirmedSub: "வாட்ஸ்அப்பில் உங்கள் ஆர்டரை உறுதிப்படுத்தலாம்.",
           openWhatsApp: "வாட்ஸ்அப் செய்தியைத் திற", close: "மூடு", mfdBy: "விற்பனையாளர்:", mfgLic: "உரிமம் எண்", customerCare: "வாடிக்கையாளர் சேவை & வாட்ஸ்அப்",
-          language: "மொழி", themeMode: "தீம்", lightMode: "வெளிச்சம்", darkMode: "இருள்", remove: "நீக்கு", waText: "WhatsApp"
+          language: "மொழி", themeMode: "தீம்", lightMode: "வெளிச்சம்", darkMode: "இருள்", remove: "நீக்கு", waText: "வாட்ஸ்அப்",
+          botanicalFormula: "ஜீரோ பெஸ்ட் இயற்கை ஃபார்முலா", tradeOps: "வர்த்தகம் & செயல்பாடுகள்", orderId: "ஆர்டர் எண்",
+          phName: "உங்கள் பெயர்", phLocation: "நகரம் / மாவட்டம் (விருப்பமானது)", phComment: "உங்கள் அனுபவத்தைப் பகிரவும்...",
+          star5: "5 நட்சத்திரம் — சிறந்தது", star4: "4 நட்சத்திரம் — நல்லது", star3: "3 நட்சத்திரம் — சராசரி", star2: "2 நட்சத்திரம் — சுமார்", star1: "1 நட்சத்திரம் — குறைவு",
+          phFullName: "முழு பெயர்", phPhone: "தொலைபேசி / வாட்ஸ்அப் எண்", phAddress: "முழு டெலிவரி முகவரி", phPin: "பின் கோட்", phNotes: "குறிப்பு (விருப்பமானது)",
+          payWaLabel: "நேரடி வாட்ஸ்அப் ஆர்டர்", payUpiLabel: "கூகுள் பே / UPI QR", payCodLabel: "கேஷ் ஆன் டெலிவரி (COD)",
+          copyBtn: "நகலெடு", copiedBtn: "நகலெடுக்கப்பட்டது", rightsReserved: "அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.",
+          waHeroMsg: "வணக்கம் ஜீரோ பெஸ்ட் கேரளா, உங்கள் ஆர்கானிக் ஸ்ப்ரேக்கள் பற்றி அறிய விரும்புகிறேன்.",
+          waFloatMsg: "வணக்கம் ஜீரோ பெஸ்ட் கேரளா, ஆர்டர் செய்ய அல்லது கேள்வி கேட்க விரும்புகிறேன்.",
+          waProductMsg: "வணக்கம் ஜீரோ பெஸ்ட் கேரளா, {name} ({size} - {price}) பற்றி கேட்க விரும்புகிறேன்.",
+          waModalMsg: "வணக்கம் ஜீரோ பெஸ்ட் கேரளா, {name} ({size}) பற்றி மேலும் தகவல் தர முடியுமா?",
+          waOrderTitle: "ஜீரோ பெஸ்ட் கேரளா — புதிய ஆர்டர்", waOrderItems: "பொருட்கள்", waOrderTotal: "மொத்த தொகை", waOrderPayment: "கட்டணம்",
+          waOrderPayWa: "வாட்ஸ்அப் உறுதிப்படுத்தல்", waOrderPayCod: "கேஷ் ஆன் டெலிவரி", waOrderCustomer: "வாடிக்கையாளர்", waOrderPhone: "தொலைபேசி", waOrderAddress: "முகவரி", waOrderNote: "குறிப்பு"
         },
         kn: {
           navCollection: "ಉತ್ಪನ್ನಗಳು", navFormulas: "ಸೂತ್ರಗಳು", navReviews: "ವಿಮರ್ಶೆಗಳು", navAbout: "ನಮ್ಮ ಬಗ್ಗೆ", bag: "ಚೀಲ",
@@ -1201,7 +1264,19 @@
           subtotal: "ಒಟ್ಟು ಮೊತ್ತ", checkoutDetails: "ಡೆಲಿವರಿ ವಿವರಗಳು", paymentMethod: "ಆರ್ಡರ್ ದೃಢೀಕರಣ ವಿಧಾನ",
           placeOrder: "ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಆರ್ಡರ್ ಮಾಡಿ", orderConfirmed: "ಆರ್ಡರ್ ಉಳಿಸಲಾಗಿದೆ", orderConfirmedSub: "ನಿಮ್ಮ ಆರ್ಡರ್ ಅನ್ನು ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ದೃಢೀಕರಿಸಿ.",
           openWhatsApp: "ವಾಟ್ಸಾಪ್ ಸಂದೇಶ ತೆರೆಯಿರಿ", close: "ಮುಚ್ಚಿ", mfdBy: "ಮಾರುಕಟ್ಟೆ ಮಾಡುವವರು:", mfgLic: "ಪರವಾನಗಿ ಸಂಖ್ಯೆ", customerCare: "ಗ್ರಾಹಕ ಸೇವೆ ಮತ್ತು ವಾಟ್ಸಾಪ್",
-          language: "ಭಾಷೆ", themeMode: "ಥೀಮ್", lightMode: "ಲೈಟ್ ಮೋಡ್", darkMode: "ಡಾರ್ಕ್ ಮೋಡ್", remove: "ತೆಗೆದುಹಾಕಿ", waText: "WhatsApp"
+          language: "ಭಾಷೆ", themeMode: "ಥೀಮ್", lightMode: "ಲೈಟ್ ಮೋಡ್", darkMode: "ಡಾರ್ಕ್ ಮೋಡ್", remove: "ತೆಗೆದುಹಾಕಿ", waText: "ವಾಟ್ಸಾಪ್",
+          botanicalFormula: "ಝೀರೋ ಪೆಸ್ಟ್ ನೈಸರ್ಗಿಕ ಸೂತ್ರ", tradeOps: "ವ್ಯಾಪಾರ ಮತ್ತು ಕಾರ್ಯಾಚರಣೆ", orderId: "ಆರ್ಡರ್ ಸಂಖ್ಯೆ",
+          phName: "ನಿಮ್ಮ ಹೆಸರು", phLocation: "ನಗರ / ಜಿಲ್ಲೆ (ಐಚ್ಛಿಕ)", phComment: "ನಿಮ್ಮ ಅನುಭವ ಹಂಚಿಕೊಳ್ಳಿ...",
+          star5: "5 ನಕ್ಷತ್ರ — ಅತ್ಯುತ್ತಮ", star4: "4 ನಕ್ಷತ್ರ — ಉತ್ತಮ", star3: "3 ನಕ್ಷತ್ರ — ಸಾಧಾರಣ", star2: "2 ನಕ್ಷತ್ರ — ಪರವಾಗಿಲ್ಲ", star1: "1 ನಕ್ಷತ್ರ — ಕಳಪೆ",
+          phFullName: "ಪೂರ್ಣ ಹೆಸರು", phPhone: "ಫೋನ್ / ವಾಟ್ಸಾಪ್ ಸಂಖ್ಯೆ", phAddress: "ಪೂರ್ಣ ಡೆಲಿವರಿ ವಿಳಾಸ", phPin: "ಪಿನ್ ಕೋಡ್", phNotes: "ಟಿಪ್ಪಣಿ (ಐಚ್ಛಿಕ)",
+          payWaLabel: "ನೇರ ವಾಟ್ಸಾಪ್ ಆರ್ಡರ್", payUpiLabel: "ಗೂಗಲ್ ಪೇ / UPI QR", payCodLabel: "ಕ್ಯಾಶ್ ಆನ್ ಡೆಲಿವರಿ (COD)",
+          copyBtn: "ಕಾಪಿ", copiedBtn: "ಕಾಪಿ ಆಯಿತು", rightsReserved: "ಎಲ್ಲಾ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.",
+          waHeroMsg: "ನಮಸ್ಕಾರ ಝೀರೋ ಪೆಸ್ಟ್ ಕೇರಳ, ನಿಮ್ಮ ಸಾವಯವ ಸ್ಪ್ರೇಗಳ ಬಗ್ಗೆ ಮಾಹಿತಿ ಬೇಕಾಗಿದೆ.",
+          waFloatMsg: "ನಮಸ್ಕಾರ ಝೀರೋ ಪೆಸ್ಟ್ ಕೇರಳ, ನಾನು ಆರ್ಡರ್ ಮಾಡಲು ಅಥವಾ ಪ್ರಶ್ನೆ ಕೇಳಲು ಬಯಸುತ್ತೇನೆ.",
+          waProductMsg: "ನಮಸ್ಕಾರ ಝೀರೋ ಪೆಸ್ಟ್ ಕೇರಳ, {name} ({size} - {price}) ಬಗ್ಗೆ ಮಾಹಿತಿ ಬೇಕು.",
+          waModalMsg: "ನಮಸ್ಕಾರ ಝೀರೋ ಪೆಸ್ಟ್ ಕೇರಳ, {name} ({size}) ಬಗ್ಗೆ ಹೆಚ್ಚಿನ ವಿವರಗಳನ್ನು ನೀಡಿ.",
+          waOrderTitle: "ಝೀರೋ ಪೆಸ್ಟ್ ಕೇರಳ — ಹೊಸ ಆರ್ಡರ್", waOrderItems: "ಉತ್ಪನ್ನಗಳು", waOrderTotal: "ಒಟ್ಟು ಮೊತ್ತ", waOrderPayment: "ಪಾವತಿ",
+          waOrderPayWa: "ವಾಟ್ಸಾಪ್ ದೃಢೀಕರಣ", waOrderPayCod: "ಕ್ಯಾಶ್ ಆನ್ ಡೆಲಿವರಿ", waOrderCustomer: "ಗ್ರಾಹಕ", waOrderPhone: "ಫೋನ್", waOrderAddress: "ವಿಳಾಸ", waOrderNote: "ಟಿಪ್ಪಣಿ"
         },
         ur: {
           navCollection: "مصنوعات", navFormulas: "اجزاء", navReviews: "آراء", navAbout: "ہمارے بارے میں", bag: "بیگ",
@@ -1222,7 +1297,19 @@
           subtotal: "کل رقم", checkoutDetails: "ڈیلیوری کی تفصیلات", paymentMethod: "آرڈر کی تصدیق کا طریقہ",
           placeOrder: "واٹس ایپ پر آرڈر کریں", orderConfirmed: "آرڈر محفوظ ہوگیا", orderConfirmedSub: "اپنا آرڈر واٹس ایپ پر تصدیق کریں۔",
           openWhatsApp: "واٹس ایپ پیغام کھولیں", close: "بند کریں", mfdBy: "مارکیٹنگ:", mfgLic: "لائسنس نمبر", customerCare: "کسٹمر کیئر اور واٹس ایپ",
-          language: "زبان", themeMode: "تھیم موڈ", lightMode: "لائٹ موڈ", darkMode: "ڈارک موڈ", remove: "ہٹائیں", waText: "WhatsApp"
+          language: "زبان", themeMode: "تھیم موڈ", lightMode: "لائٹ موڈ", darkMode: "ڈارک موڈ", remove: "ہٹائیں", waText: "واٹس ایپ",
+          botanicalFormula: "زیرو پیسٹ قدرتی فارمولا", tradeOps: "کاروبار اور انتظام", orderId: "آرڈر آئی ڈی",
+          phName: "آپ کا نام", phLocation: "شہر / ضلع (اختیاری)", phComment: "اپنا تجربہ تحریر کریں...",
+          star5: "5 ستارے — بہترین", star4: "4 ستارے — اچھا", star3: "3 ستارے — اوسط", star2: "2 ستارے — مناسب", star1: "1 ستارہ — کمزور",
+          phFullName: "پورا نام", phPhone: "فون / واٹس ایپ نمبر", phAddress: "مکمل ڈیلیوری پتہ", phPin: "پن کوڈ", phNotes: "نوٹ (اختیاری)",
+          payWaLabel: "براہِ راست واٹس ایپ آرڈر", payUpiLabel: "گوگل پے / UPI QR", payCodLabel: "کیش آن ڈیلیوری (COD)",
+          copyBtn: "کاپی", copiedBtn: "کاپی ہوگیا", rightsReserved: "جملہ حقوق محفوظ ہیں۔",
+          waHeroMsg: "السلام علیکم زیرو پیسٹ کیرالہ، مجھے آپ کے آرگینک اسپرے کے بارے میں رہنمائی چاہیے۔",
+          waFloatMsg: "السلام علیکم زیرو پیسٹ کیرالہ، میں آرڈر کرنا چاہتا/چاہتی ہوں یا سوال پوچھنا چاہتا/چاہتی ہوں۔",
+          waProductMsg: "السلام علیکم زیرو پیسٹ کیرالہ، مجھے {name} ({size} - {price}) کے بارے میں پوچھنا ہے۔",
+          waModalMsg: "السلام علیکم زیرو پیسٹ کیرالہ، برائے مہربانی {name} ({size}) کی مزید تفصیل بتائیں۔",
+          waOrderTitle: "زیرو پیسٹ کیرالہ — نیا آرڈر", waOrderItems: "اشیاء", waOrderTotal: "کل رقم", waOrderPayment: "ادائیگی",
+          waOrderPayWa: "واٹس ایپ تصدیق", waOrderPayCod: "کیش آن ڈیلیوری", waOrderCustomer: "صارف", waOrderPhone: "فون", waOrderAddress: "پتہ", waOrderNote: "نوٹ"
         }
       };
 
@@ -1463,7 +1550,8 @@
       function prodText(p, field) {
         const lang = state.lang;
         if (lang === "ml") {
-          return field === "name" ? (p.nameMl || p.nameEn) : field === "tagline" ? (p.taglineMl || p.taglineEn) : (p.usageMl || p.usageEn);
+          if (field === "name") return ML_FULL_NAMES[p.id] || p.nameMl || p.nameEn;
+          return field === "tagline" ? (p.taglineMl || p.taglineEn) : (p.usageMl || p.usageEn);
         }
         if (lang === "en") {
           return field === "name" ? p.nameEn : field === "tagline" ? p.taglineEn : p.usageEn;
@@ -1472,8 +1560,12 @@
         if (t && t[field]) return t[field];
         return field === "name" ? p.nameEn : field === "tagline" ? p.taglineEn : p.usageEn;
       }
-      function prodSubName(p) {
-        return state.lang === "en" ? (p.nameMl || "") : (p.nameEn || "");
+      function prodCategory(p) {
+        const cat = PRODUCT_CATEGORIES[p.id];
+        return cat ? (cat[state.lang] || cat.en || "") : "";
+      }
+      function fmtMsg(tpl, vars) {
+        return String(tpl || "").replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? String(vars[k]) : ""));
       }
       function themeBanner(themeMeta, cfg) {
         const l = state.lang;
@@ -1733,7 +1825,7 @@
                     <p class="hero-sub">${esc(c.heroSubtitle)}</p>
                     <div class="hero-ctas">
                       <a href="#collection" class="btn btn-primary btn-hero">${esc(c.heroPrimaryCta)}</a>
-                      <a href="https://wa.me/${esc(waDigits)}?text=${encodeURIComponent("Hello Zero Pest Kerala, I would like guidance on your organic sprays.")}" target="_blank" rel="noreferrer" class="btn btn-outline-strong btn-hero">
+                      <a href="https://wa.me/${esc(waDigits)}?text=${encodeURIComponent(c.waHeroMsg)}" target="_blank" rel="noreferrer" class="btn btn-outline-strong btn-hero">
                         <svg class="wa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                           <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
                           <path d="M9.5 9.2c.2-.3.5-.3.7-.3h.3c.2 0 .4.1.5.3l.6 1.3c.1.2 0 .4-.1.6l-.4.4c-.1.1-.1.3 0 .4.4.7 1.1 1.4 1.8 1.8.2.1.3.1.5 0l.5-.5c.2-.1.4-.2.6-.1l1.2.6c.2.1.3.3.3.5 0 .6-.4 1.2-1 1.4-.5.2-1.2.2-2.2-.2a7.2 7.2 0 0 1-3.4-3.4c-.5-1.1-.5-1.8-.3-2.3.1-.3.3-.4.4-.5z" fill="currentColor" stroke="none"/>
@@ -1768,16 +1860,18 @@
                   ${coreProducts.map(p => {
                     const sz = state.selectedSizes[p.id] || "100ml";
                     const price = sz === "100ml" ? p.mrp100 : p.mrp200;
-                    const waQ = `Hello Zero Pest Kerala, I have a question about ${p.nameEn} (${sz} - ${fmtINR(price)}).`;
+                    const pName = prodText(p, "name");
+                    const pCat = prodCategory(p);
+                    const waQ = fmtMsg(c.waProductMsg, { name: pName, size: sz === "100ml" ? "100 ml" : "200 ml", price: fmtINR(price) });
                     return `
                       <article class="card card-hover">
                         <button class="card-media" data-action="view-product" data-id="${esc(p.id)}">
-                          <img src="${esc(imgFor(p.id))}" alt="${esc(p.nameEn)}" />
+                          <img src="${esc(imgFor(p.id))}" alt="${esc(pName)}" />
                         </button>
                         <div class="card-body">
                           <div>
-                            <p class="card-meta">${esc(prodSubName(p))}</p>
-                            <h3 class="card-title">${esc(prodText(p, "name"))}</h3>
+                            ${pCat ? `<p class="card-meta">${esc(pCat)}</p>` : ""}
+                            <h3 class="card-title">${esc(pName)}</h3>
                             <p class="card-desc">${esc(prodText(p, "tagline"))}</p>
                           </div>
                           <div class="card-footer">
@@ -1793,7 +1887,7 @@
                             </button>
                             <div class="card-links">
                               <button class="text-link" data-action="view-product" data-id="${esc(p.id)}">${esc(c.viewDetails)}</button>
-                              <a href="https://wa.me/${esc(waDigits)}?text=${encodeURIComponent(waQ)}" target="_blank" rel="noreferrer" style="color:var(--zp-primary);font-weight:500;">WhatsApp</a>
+                              <a href="https://wa.me/${esc(waDigits)}?text=${encodeURIComponent(waQ)}" target="_blank" rel="noreferrer" style="color:var(--zp-primary);font-weight:500;">${esc(c.waText)}</a>
                             </div>
                           </div>
                         </div>
@@ -1875,22 +1969,22 @@
                 ${state.reviewFormOpen ? `
                   <form id="review-form" class="surface-box" style="max-width:680px;">
                     <div class="form-grid-2" style="margin-bottom:12px;">
-                      <input class="input" name="rName" required placeholder="Your Name" />
-                      <input class="input" name="rLocation" placeholder="City / District (optional)" />
+                      <input class="input" name="rName" required placeholder="${esc(c.phName)}" />
+                      <input class="input" name="rLocation" placeholder="${esc(c.phLocation)}" />
                     </div>
                     <div class="form-grid-2" style="margin-bottom:12px;">
                       <select class="select" name="rProduct">
                         ${state.db.products.map(p => `<option value="${esc(p.id)}">${esc(prodText(p, "name"))}</option>`).join("")}
                       </select>
                       <select class="select" name="rRating">
-                        <option value="5">5 Stars — Excellent</option>
-                        <option value="4">4 Stars — Good</option>
-                        <option value="3">3 Stars — Average</option>
-                        <option value="2">2 Stars — Fair</option>
-                        <option value="1">1 Star — Poor</option>
+                        <option value="5">${esc(c.star5)}</option>
+                        <option value="4">${esc(c.star4)}</option>
+                        <option value="3">${esc(c.star3)}</option>
+                        <option value="2">${esc(c.star2)}</option>
+                        <option value="1">${esc(c.star1)}</option>
                       </select>
                     </div>
-                    <textarea class="textarea" name="rComment" rows="3" required placeholder="Share your experience..." style="margin-bottom:12px;"></textarea>
+                    <textarea class="textarea" name="rComment" rows="3" required placeholder="${esc(c.phComment)}" style="margin-bottom:12px;"></textarea>
                     ${state.reviewErr ? `<div class="alert alert-error">${esc(state.reviewErr)}</div>` : ""}
                     <button type="submit" class="btn btn-primary btn-sm">${esc(c.submitReview)}</button>
                   </form>
@@ -1929,7 +2023,7 @@
                 </div>
                 <div style="display:flex;flex-direction:column;gap:8px;font-size:13.5px;">
                   <div style="font-size:12px;color:var(--zp-accent);font-weight:600;">${esc(c.customerCare)}</div>
-                  <a href="https://wa.me/${esc(waDigits)}" target="_blank" rel="noreferrer" class="footer-muted">WhatsApp: ${esc(BRAND.phoneDisplay)}</a>
+                  <a href="https://wa.me/${esc(waDigits)}" target="_blank" rel="noreferrer" class="footer-muted">${esc(c.waText)}: ${esc(BRAND.phoneDisplay)}</a>
                   <a href="mailto:${esc(BRAND.email)}" class="footer-muted">${esc(BRAND.email)}</a>
                   <a href="${esc(BRAND.instagramUrl)}" target="_blank" rel="noreferrer" class="footer-muted">Instagram: ${esc(BRAND.instagram)}</a>
                   <div class="footer-muted">${esc(BRAND.website)}</div>
@@ -1939,16 +2033,16 @@
                   <button class="text-link" style="color:rgba(250,248,244,0.85);" data-action="go-admin">${esc(c.adminLogin)}</button>
                 </div>
               </div>
-              <div class="footer-bottom">© ${new Date().getFullYear()} ${esc(BRAND.fullName)}. All rights reserved.</div>
+              <div class="footer-bottom">© ${new Date().getFullYear()} ${esc(BRAND.fullName)}. ${esc(c.rightsReserved)}</div>
             </div>
           </footer>
 
-          <a class="wa-float" href="https://wa.me/${esc(waDigits)}?text=${encodeURIComponent("Hello Zero Pest Kerala, I would like to place an order or ask a question.")}" target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp">
+          <a class="wa-float" href="https://wa.me/${esc(waDigits)}?text=${encodeURIComponent(c.waFloatMsg)}" target="_blank" rel="noreferrer" aria-label="${esc(c.waText)}">
             <svg class="wa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
               <path d="M9.5 9.2c.2-.3.5-.3.7-.3h.3c.2 0 .4.1.5.3l.6 1.3c.1.2 0 .4-.1.6l-.4.4c-.1.1-.1.3 0 .4.4.7 1.1 1.4 1.8 1.8.2.1.3.1.5 0l.5-.5c.2-.1.4-.2.6-.1l1.2.6c.2.1.3.3.3.5 0 .6-.4 1.2-1 1.4-.5.2-1.2.2-2.2-.2a7.2 7.2 0 0 1-3.4-3.4c-.5-1.1-.5-1.8-.3-2.3.1-.3.3-.4.4-.5z" fill="currentColor" stroke="none"/>
             </svg>
-            <span>WhatsApp</span>
+            <span>${esc(c.waText)}</span>
           </a>
         `;
       }
@@ -1989,7 +2083,7 @@
                     </a>
                   </div>
                   <div style="border-top:1px solid var(--zp-border);padding-top:16px;display:flex;flex-direction:column;gap:8px;">
-                    <div style="font-size:11.5px;color:var(--zp-ink-muted);">Trade & Operations</div>
+                    <div style="font-size:11.5px;color:var(--zp-ink-muted);">${esc(c.tradeOps)}</div>
                     <button class="btn btn-outline btn-full" style="justify-content:space-between;" data-action="go-partner">
                       <span>${esc(c.partnerLogin)}</span><span>→</span>
                     </button>
@@ -2019,9 +2113,9 @@
                     <div>
                       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
                         <div>
-                          <div style="font-size:11.5px;color:var(--zp-accent);font-weight:600;">${esc(p.isCombo ? c.comboKicker : "Zero Pest Botanical Formula")}</div>
+                          <div style="font-size:11.5px;color:var(--zp-accent);font-weight:600;">${esc(p.isCombo ? c.comboKicker : c.botanicalFormula)}</div>
                           <h2 class="font-display" style="font-size:30px;margin:2px 0;color:var(--zp-primary);">${esc(prodText(p, "name"))}</h2>
-                          <div style="font-size:13px;color:var(--zp-ink-muted);">${esc(prodSubName(p))}</div>
+                          ${prodCategory(p) ? `<div style="font-size:12px;letter-spacing:0.08em;color:var(--zp-ink-muted);">${esc(prodCategory(p))}</div>` : ""}
                         </div>
                         <button data-action="close-product" style="font-size:24px;line-height:1;">×</button>
                       </div>
@@ -2040,7 +2134,7 @@
                     </div>
                     <div style="display:flex;gap:10px;flex-wrap:wrap;">
                       <button class="btn btn-primary" style="flex:1;" data-action="add-cart-modal" data-id="${esc(p.id)}">${esc(c.addToBag)} — ${esc(fmtINR(price))}</button>
-                      <a class="btn btn-outline" href="https://wa.me/${esc(waDigits)}?text=${encodeURIComponent(`Hello Zero Pest Kerala, tell me more about ${p.nameEn} (${sz}).`)}" target="_blank" rel="noreferrer">WhatsApp</a>
+                      <a class="btn btn-outline" href="https://wa.me/${esc(waDigits)}?text=${encodeURIComponent(fmtMsg(c.waModalMsg, { name: prodText(p, "name"), size: sz === "100ml" ? "100 ml" : "200 ml" }))}" target="_blank" rel="noreferrer">${esc(c.waText)}</a>
                     </div>
                   </div>
                 </div>
@@ -2069,7 +2163,7 @@
                 <div class="drawer-body">
                   ${state.checkoutReceipt ? `
                     <div class="surface-box" style="text-align:center;">
-                      <div style="font-size:12px;color:var(--zp-ink-muted);">Order ID</div>
+                      <div style="font-size:12px;color:var(--zp-ink-muted);">${esc(c.orderId)}</div>
                       <div class="tabular" style="font-size:24px;font-weight:700;color:var(--zp-primary);margin:6px 0;">#${esc(state.checkoutReceipt.orderNumber)}</div>
                       <p style="font-size:13.5px;color:var(--zp-ink-muted);margin:0 0 18px;">${esc(c.orderConfirmedSub)}</p>
                       <div style="padding:12px 0;border-top:1px solid var(--zp-border);border-bottom:1px solid var(--zp-border);display:flex;justify-content:space-between;font-size:14px;margin-bottom:18px;">
@@ -2104,24 +2198,24 @@
                     </div>
                     <form id="checkout-form" style="display:grid;gap:10px;">
                       <h3 style="font-size:14px;margin:0 0 4px;">${esc(c.checkoutDetails)}</h3>
-                      <input class="input" name="cName" required placeholder="Full Name" />
-                      <input class="input" name="cPhone" type="tel" required placeholder="Phone / WhatsApp Number" />
-                      <textarea class="textarea" name="cAddress" rows="2" required placeholder="Full Delivery Address"></textarea>
+                      <input class="input" name="cName" required placeholder="${esc(c.phFullName)}" />
+                      <input class="input" name="cPhone" type="tel" required placeholder="${esc(c.phPhone)}" />
+                      <textarea class="textarea" name="cAddress" rows="2" required placeholder="${esc(c.phAddress)}"></textarea>
                       <div class="form-grid-2">
-                        <input class="input" name="cPin" placeholder="PIN Code" />
-                        <input class="input" name="cNotes" placeholder="Note (optional)" />
+                        <input class="input" name="cPin" placeholder="${esc(c.phPin)}" />
+                        <input class="input" name="cNotes" placeholder="${esc(c.phNotes)}" />
                       </div>
                       <h3 style="font-size:14px;margin:10px 0 4px;">${esc(c.paymentMethod)}</h3>
                       ${methods.map(m => `
                         <label style="display:block;padding:12px;border:1px solid ${state.checkoutMethod === m ? "var(--zp-primary)" : "var(--zp-border)"};background:var(--zp-surface);cursor:pointer;">
                           <div style="display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600;">
                             <input type="radio" name="payMethod" value="${m}" ${state.checkoutMethod === m ? "checked" : ""} data-action="pay-method" />
-                            <span>${m === "whatsapp" ? "Direct WhatsApp Order & Confirmation" : m === "upi" ? "Google Pay / UPI QR" : "Cash on Delivery (COD)"}</span>
+                            <span>${esc(m === "whatsapp" ? c.payWaLabel : m === "upi" ? c.payUpiLabel : c.payCodLabel)}</span>
                           </div>
                           ${m === "upi" && state.checkoutMethod === "upi" ? `
                             <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--zp-border);font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
                               <span style="font-family:monospace;">${esc(cfg.upiId)}</span>
-                              <button type="button" class="btn btn-outline btn-sm" data-action="copy-upi" data-upi="${esc(cfg.upiId)}">Copy</button>
+                              <button type="button" class="btn btn-outline btn-sm" data-action="copy-upi" data-upi="${esc(cfg.upiId)}">${esc(c.copyBtn)}</button>
                             </div>
                           ` : ""}
                         </label>
@@ -2893,8 +2987,9 @@
         } else if (action === "copy-upi") {
           const upi = btn.getAttribute("data-upi");
           if (navigator.clipboard) navigator.clipboard.writeText(upi).catch(() => {});
-          btn.textContent = "Copied";
-          setTimeout(() => { btn.textContent = "Copy"; }, 1400);
+          const lc = COPY[state.lang] || COPY.en;
+          btn.textContent = lc.copiedBtn;
+          setTimeout(() => { btn.textContent = lc.copyBtn; }, 1400);
         } else if (action === "toggle-review-form") {
           state.reviewFormOpen = !state.reviewFormOpen;
           state.reviewMsg = "";
@@ -3174,19 +3269,20 @@
             notes: order.notes
           });
           const waDigits = String(state.db.config.whatsappNumber || BRAND.whatsappDigits).replace(/\D/g, "");
+          const lc = COPY[state.lang] || COPY.en;
           const lines = [
-            "*ZERO PEST KERALA — NEW ORDER*",
-            "Order ID: *#" + num + "*",
+            "*" + lc.waOrderTitle + "*",
+            lc.orderId + ": *#" + num + "*",
             "",
-            "*Items:*",
-            ...order.items.map(i => "• " + i.nameEn + " (" + i.size + ") × " + i.qty + " = " + fmtINR(i.unitPrice * i.qty)),
+            "*" + lc.waOrderItems + ":*",
+            ...state.cart.map(i => "• " + prodText({ id: i.productId, nameEn: i.nameEn, nameMl: i.nameMl }, "name") + " (" + (i.size === "100ml" ? "100 ml" : "200 ml") + ") × " + i.qty + " = " + fmtINR(i.unitPrice * i.qty)),
             "",
-            "*Total:* " + fmtINR(total),
-            "*Payment:* " + (order.paymentMethod === "whatsapp" ? "WhatsApp Confirmation" : order.paymentMethod === "upi" ? "UPI (" + state.db.config.upiId + ")" : "Cash on Delivery"),
-            "*Customer:* " + name,
-            "*Phone:* " + phone,
-            "*Address:* " + addr + (pin ? " - " + pin : ""),
-            notes ? "*Note:* " + notes : ""
+            "*" + lc.waOrderTotal + ":* " + fmtINR(total),
+            "*" + lc.waOrderPayment + ":* " + (order.paymentMethod === "whatsapp" ? lc.waOrderPayWa : order.paymentMethod === "upi" ? "UPI (" + state.db.config.upiId + ")" : lc.waOrderPayCod),
+            "*" + lc.waOrderCustomer + ":* " + name,
+            "*" + lc.waOrderPhone + ":* " + phone,
+            "*" + lc.waOrderAddress + ":* " + addr + (pin ? " - " + pin : ""),
+            notes ? "*" + lc.waOrderNote + ":* " + notes : ""
           ].filter(Boolean);
           state.checkoutReceipt = { orderNumber: num, totalAmount: total, whatsappUrl: "https://wa.me/" + waDigits + "?text=" + encodeURIComponent(lines.join("\n")) };
           state.cart = [];
