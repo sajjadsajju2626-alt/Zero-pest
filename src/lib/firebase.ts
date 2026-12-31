@@ -20,7 +20,7 @@ function createDb() {
 }
 export const db = createDb();
 try {
-  setLogLevel('error');
+  setLogLevel('silent');
 } catch {
   // Ignore if log level cannot be adjusted in this environment.
 }
@@ -80,15 +80,31 @@ export function handleFirestoreError(
 }
 
 export async function testConnection(): Promise<boolean> {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return false;
+  let timer: ReturnType<typeof setTimeout> | null = null;
   try {
-    await getDocFromServer(doc(db, 'test', 'connection'));
+    await Promise.race([
+      getDocFromServer(doc(db, 'test', 'connection')),
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error('unavailable: connection timeout')), 8000);
+      }),
+    ]);
     return true;
   } catch (error) {
-    if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.error('Please check your Firebase configuration.');
+    const code = (error as { code?: string })?.code ?? '';
+    const msg = error instanceof Error ? error.message : String(error);
+    if (
+      code === 'unavailable' ||
+      msg.includes('the client is offline') ||
+      msg.includes('unavailable') ||
+      msg.includes('timeout')
+    ) {
+      console.warn('Firestore backend unreachable; using local fallback mode.');
       return false;
     }
     return true;
+  } finally {
+    if (timer) clearTimeout(timer);
   }
 }
 

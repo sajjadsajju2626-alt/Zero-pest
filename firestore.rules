@@ -56,7 +56,8 @@ service cloud.firestore {
         && data.keys().hasOnly([
           'brandName', 'activeTheme', 'customOfferEn', 'customOfferMl', 'bannerEnabled',
           'whatsappOnly', 'upiEnabled', 'codEnabled', 'upiId', 'gpayNumber', 'whatsappNumber',
-          'logoUrl', 'bulkPhotoUrl', 'seasonalAnimTheme', 'seasonalAnimEnabled', 'updatedAt'
+          'logoUrl', 'bulkPhotoUrl', 'seasonalAnimTheme', 'seasonalAnimEnabled',
+          'videoAdsEnabled', 'videoAds', 'updatedAt'
         ])
         && data.brandName is string && data.brandName.size() >= 1 && data.brandName.size() <= 80
         && data.activeTheme in ['classic', 'ramadan_eid', 'kerala_piravi', 'monsoon', 'mega_sale', 'custom']
@@ -65,6 +66,8 @@ service cloud.firestore {
         && (!('bannerEnabled' in data) || data.bannerEnabled is bool)
         && (!('seasonalAnimTheme' in data) || data.seasonalAnimTheme in ['none', 'monsoon', 'winter', 'summer', 'festive'])
         && (!('seasonalAnimEnabled' in data) || data.seasonalAnimEnabled is bool)
+        && (!('videoAdsEnabled' in data) || data.videoAdsEnabled is bool)
+        && (!('videoAds' in data) || (data.videoAds is list && data.videoAds.size() <= 20))
         && data.whatsappOnly is bool
         && data.upiEnabled is bool
         && data.codEnabled is bool
@@ -123,7 +126,7 @@ service cloud.firestore {
 
     function isValidReview(data) {
       return data.keys().hasAll(['productId', 'customerName', 'rating', 'comment', 'approved', 'featured', 'createdAt'])
-        && data.keys().hasOnly(['productId', 'productName', 'customerName', 'location', 'rating', 'comment', 'approved', 'featured', 'createdAt'])
+        && data.keys().hasOnly(['productId', 'productName', 'customerName', 'location', 'rating', 'comment', 'approved', 'visible', 'featured', 'createdAt'])
         && isValidId(data.productId)
         && isOptionalString(data, 'productName', 100)
         && data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 80
@@ -131,6 +134,7 @@ service cloud.firestore {
         && data.rating is number && data.rating >= 1 && data.rating <= 5
         && data.comment is string && data.comment.size() >= 3 && data.comment.size() <= 600
         && data.approved is bool
+        && (!('visible' in data) || data.visible is bool)
         && data.featured is bool
         && data.createdAt is timestamp;
     }
@@ -315,6 +319,44 @@ service cloud.firestore {
         && data.createdAt is timestamp;
     }
 
+    function isValidSaleBill(data) {
+      return data.keys().hasAll([
+          'invoiceNumber', 'date', 'customerName', 'customerPhone', 'customerAddress',
+          'items', 'subtotal', 'additionalCharges', 'billDiscount', 'billDiscountType',
+          'totalAmount', 'paymentMode', 'paymentStatus', 'receivedAmount', 'balanceDue',
+          'adminSlot', 'adminName', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'invoiceNumber', 'date', 'customerId', 'customerType', 'customerName',
+          'customerPhone', 'customerAddress', 'items', 'subtotal', 'additionalCharges',
+          'billDiscount', 'billDiscountType', 'totalAmount', 'paymentMode', 'paymentStatus',
+          'receivedAmount', 'balanceDue', 'notes', 'adminSlot', 'adminName',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.invoiceNumber)
+        && data.date is string && data.date.size() >= 4 && data.date.size() <= 20
+        && isOptionalString(data, 'customerId', 128)
+        && (!('customerType' in data) || data.customerType in ['customer', 'partner', 'walkin', 'new'])
+        && data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 120
+        && data.customerPhone is string && data.customerPhone.size() <= 25
+        && data.customerAddress is string && data.customerAddress.size() <= 400
+        && data.items is list && data.items.size() >= 1 && data.items.size() <= 40 && data.items[0] is map
+        && data.subtotal is number && data.subtotal >= 0 && data.subtotal <= 10000000
+        && data.additionalCharges is number && data.additionalCharges >= 0 && data.additionalCharges <= 1000000
+        && data.billDiscount is number && data.billDiscount >= 0 && data.billDiscount <= 10000000
+        && data.billDiscountType in ['flat', 'pct']
+        && data.totalAmount is number && data.totalAmount >= 0 && data.totalAmount <= 10000000
+        && data.paymentMode in ['unpaid', 'cash', 'online']
+        && data.paymentStatus in ['paid', 'unpaid']
+        && data.receivedAmount is number && data.receivedAmount >= 0 && data.receivedAmount <= 10000000
+        && data.balanceDue is number && data.balanceDue >= 0 && data.balanceDue <= 10000000
+        && isOptionalString(data, 'notes', 300)
+        && data.adminSlot in [1, 2, 3]
+        && data.adminName is string && data.adminName.size() >= 1 && data.adminName.size() <= 80
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
     // ---- Startup Connection Test ----
     match /test/connection {
       allow get: if true;
@@ -346,20 +388,22 @@ service cloud.firestore {
       allow delete: if isAdmin() && isValidId(mediaId);
     }
 
-    // ---- Unified Reviews (Moderated Public Feed) ----
+    // ---- Unified Reviews (Instant Public Feed + Admin Moderation) ----
     match /reviews/{reviewId} {
       allow get: if isValidId(reviewId) && (existing().approved == true || isAdmin());
       allow list: if existing().approved == true || isAdmin();
       allow create: if isValidId(reviewId)
         && isValidReview(incoming())
-        && incoming().approved == false
+        && incoming().approved == true
+        && (!('visible' in incoming()) || incoming().visible == true)
         && incoming().featured == false
         && incoming().createdAt == request.time;
       allow update: if isAdmin()
         && isValidId(reviewId)
         && isValidReview(incoming())
         && incoming().createdAt == existing().createdAt
-        && incoming().diff(existing()).affectedKeys().hasOnly(['approved', 'featured', 'comment']);
+        && incoming().diff(existing()).affectedKeys().hasOnly(['approved', 'visible', 'featured', 'comment'])
+        && (!('visible' in incoming()) || incoming().visible == incoming().approved);
       allow delete: if isAdmin() && isValidId(reviewId);
     }
 
@@ -518,6 +562,24 @@ service cloud.firestore {
         && isValidAuditLog(incoming())
         && incoming().createdAt == request.time;
       allow update, delete: if false;
+    }
+
+    // ---- Admin POS / Billing Sale Invoices ----
+    match /sale_bills/{billId} {
+      allow get: if isValidId(billId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && isValidId(billId)
+        && isValidSaleBill(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(billId)
+        && isValidSaleBill(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['paymentMode', 'paymentStatus', 'receivedAmount', 'balanceDue', 'notes', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(billId);
     }
   }
 }

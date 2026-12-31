@@ -21,6 +21,17 @@
         "whatsappNumber": { "type": "string", "maxLength": 25 },
         "logoUrl": { "type": "string", "maxLength": 260 },
         "bulkPhotoUrl": { "type": "string", "maxLength": 260 },
+        "seasonalAnimTheme": {
+          "type": "string",
+          "enum": ["none", "monsoon", "winter", "summer", "festive"]
+        },
+        "seasonalAnimEnabled": { "type": "boolean" },
+        "videoAdsEnabled": { "type": "boolean" },
+        "videoAds": {
+          "type": "array",
+          "maxItems": 20,
+          "description": "Ordered promo video playlist items ({ id, url, title, productId, enabled })."
+        },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["brandName", "activeTheme", "whatsappOnly", "upiEnabled", "codEnabled", "whatsappNumber", "updatedAt"]
@@ -69,7 +80,7 @@
     },
     "Review": {
       "title": "Review",
-      "description": "Customer review synced across web and mobile app, moderated by admins.",
+      "description": "Customer review published immediately by default (visible/approved = true), moderated (hide/show/delete) by admins.",
       "type": "object",
       "properties": {
         "productId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
@@ -79,6 +90,7 @@
         "rating": { "type": "number" },
         "comment": { "type": "string", "maxLength": 600 },
         "approved": { "type": "boolean" },
+        "visible": { "type": "boolean" },
         "featured": { "type": "boolean" },
         "createdAt": { "type": "string", "format": "date-time" }
       },
@@ -263,6 +275,41 @@
         "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["adminSlot", "adminName", "action", "entity", "details", "createdAt"]
+    },
+    "SaleBill": {
+      "title": "SaleBill",
+      "description": "POS / Khatabook-style sale invoice created in the Admin Billing tab.",
+      "type": "object",
+      "properties": {
+        "invoiceNumber": { "type": "string", "maxLength": 40 },
+        "date": { "type": "string", "maxLength": 20 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerType": { "type": "string", "enum": ["customer", "partner", "walkin", "new"] },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerPhone": { "type": "string", "maxLength": 25 },
+        "customerAddress": { "type": "string", "maxLength": 400 },
+        "items": { "type": "array", "maxItems": 40 },
+        "subtotal": { "type": "number" },
+        "additionalCharges": { "type": "number" },
+        "billDiscount": { "type": "number" },
+        "billDiscountType": { "type": "string", "enum": ["flat", "pct"] },
+        "totalAmount": { "type": "number" },
+        "paymentMode": { "type": "string", "enum": ["unpaid", "cash", "online"] },
+        "paymentStatus": { "type": "string", "enum": ["paid", "unpaid"] },
+        "receivedAmount": { "type": "number" },
+        "balanceDue": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 300 },
+        "adminSlot": { "type": "number" },
+        "adminName": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "invoiceNumber", "date", "customerName", "customerPhone", "customerAddress",
+        "items", "subtotal", "additionalCharges", "billDiscount", "billDiscountType",
+        "totalAmount", "paymentMode", "paymentStatus", "receivedAmount", "balanceDue",
+        "adminSlot", "adminName", "createdAt", "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -321,6 +368,10 @@
     "/audit_logs/{logId}": {
       "schema": { "$ref": "#/entities/AuditLog" },
       "description": "Immutable 3-admin audit trail."
+    },
+    "/sale_bills/{billId}": {
+      "schema": { "$ref": "#/entities/SaleBill" },
+      "description": "Admin POS / Billing sale invoices with itemized rates, discounts, and payment status."
     }
   }
 }
