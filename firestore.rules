@@ -57,7 +57,7 @@ service cloud.firestore {
           'brandName', 'activeTheme', 'customOfferEn', 'customOfferMl', 'bannerEnabled',
           'whatsappOnly', 'upiEnabled', 'codEnabled', 'upiId', 'gpayNumber', 'whatsappNumber',
           'logoUrl', 'bulkPhotoUrl', 'seasonalAnimTheme', 'seasonalAnimEnabled',
-          'videoAdsEnabled', 'videoAds', 'updatedAt'
+          'videoAdsEnabled', 'videoAds', 'gstin', 'updatedAt'
         ])
         && data.brandName is string && data.brandName.size() >= 1 && data.brandName.size() <= 80
         && data.activeTheme in ['classic', 'ramadan_eid', 'kerala_piravi', 'monsoon', 'mega_sale', 'custom']
@@ -68,6 +68,7 @@ service cloud.firestore {
         && (!('seasonalAnimEnabled' in data) || data.seasonalAnimEnabled is bool)
         && (!('videoAdsEnabled' in data) || data.videoAdsEnabled is bool)
         && (!('videoAds' in data) || (data.videoAds is list && data.videoAds.size() <= 20))
+        && isOptionalString(data, 'gstin', 24)
         && data.whatsappOnly is bool
         && data.upiEnabled is bool
         && data.codEnabled is bool
@@ -148,7 +149,7 @@ service cloud.firestore {
         && data.keys().hasOnly([
           'orderNumber', 'customerName', 'phone', 'address', 'pincode', 'items',
           'totalAmount', 'totalUnits', 'paymentMethod', 'status', 'channel',
-          'notes', 'createdAt', 'updatedAt'
+          'notes', 'verificationCode', 'linkedBillId', 'createdAt', 'updatedAt'
         ])
         && isValidId(data.orderNumber)
         && data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 100
@@ -159,10 +160,20 @@ service cloud.firestore {
         && data.totalAmount is number && data.totalAmount > 0 && data.totalAmount <= 500000
         && data.totalUnits is number && data.totalUnits >= 1 && data.totalUnits <= 5000
         && data.paymentMethod in ['whatsapp', 'upi', 'cod']
-        && data.status in ['pending', 'confirmed', 'dispatched', 'delivered', 'cancelled']
+        && data.status in ['pending', 'confirmed', 'billed', 'dispatched', 'delivered', 'cancelled']
         && data.channel == 'direct'
         && isOptionalString(data, 'notes', 300)
+        && isOptionalString(data, 'verificationCode', 8)
+        && isOptionalString(data, 'linkedBillId', 40)
         && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOrderStatus(data) {
+      return data.keys().hasAll(['orderNumber', 'status', 'updatedAt'])
+        && data.keys().hasOnly(['orderNumber', 'status', 'updatedAt'])
+        && isValidId(data.orderNumber)
+        && data.status in ['pending', 'confirmed', 'billed', 'dispatched', 'delivered', 'cancelled']
         && data.updatedAt is timestamp;
     }
 
@@ -330,8 +341,9 @@ service cloud.firestore {
           'invoiceNumber', 'date', 'customerId', 'customerType', 'customerName',
           'customerPhone', 'customerAddress', 'items', 'subtotal', 'additionalCharges',
           'billDiscount', 'billDiscountType', 'totalAmount', 'paymentMode', 'paymentStatus',
-          'receivedAmount', 'balanceDue', 'notes', 'adminSlot', 'adminName',
-          'createdAt', 'updatedAt'
+          'receivedAmount', 'balanceDue', 'notes',
+          'gstin', 'gstEnabled', 'gstRate', 'gstTaxableValue', 'gstCgst', 'gstSgst', 'gstTotal',
+          'showStatusStamp', 'linkedOrderId', 'adminSlot', 'adminName', 'createdAt', 'updatedAt'
         ])
         && isValidId(data.invoiceNumber)
         && data.date is string && data.date.size() >= 4 && data.date.size() <= 20
@@ -351,6 +363,15 @@ service cloud.firestore {
         && data.receivedAmount is number && data.receivedAmount >= 0 && data.receivedAmount <= 10000000
         && data.balanceDue is number && data.balanceDue >= 0 && data.balanceDue <= 10000000
         && isOptionalString(data, 'notes', 300)
+        && isOptionalString(data, 'gstin', 24)
+        && (!('gstEnabled' in data) || data.gstEnabled is bool)
+        && (!('gstRate' in data) || (data.gstRate is number && data.gstRate >= 0 && data.gstRate <= 28))
+        && (!('gstTaxableValue' in data) || (data.gstTaxableValue is number && data.gstTaxableValue >= 0 && data.gstTaxableValue <= 10000000))
+        && (!('gstCgst' in data) || (data.gstCgst is number && data.gstCgst >= 0 && data.gstCgst <= 10000000))
+        && (!('gstSgst' in data) || (data.gstSgst is number && data.gstSgst >= 0 && data.gstSgst <= 10000000))
+        && (!('gstTotal' in data) || (data.gstTotal is number && data.gstTotal >= 0 && data.gstTotal <= 10000000))
+        && (!('showStatusStamp' in data) || data.showStatusStamp is bool)
+        && isOptionalString(data, 'linkedOrderId', 32)
         && data.adminSlot in [1, 2, 3]
         && data.adminName is string && data.adminName.size() >= 1 && data.adminName.size() <= 80
         && data.createdAt is timestamp
@@ -422,7 +443,22 @@ service cloud.firestore {
         && isValidOrder(incoming())
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time
-        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'updatedAt']);
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'linkedBillId', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(orderId);
+    }
+
+    // ---- PII-free Order Status Lookup (exact order ID only) ----
+    match /order_statuses/{orderId} {
+      allow get: if isValidId(orderId);
+      allow list: if false;
+      allow create: if isValidId(orderId)
+        && isValidOrderStatus(incoming())
+        && incoming().status == 'pending'
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(orderId)
+        && isValidOrderStatus(incoming())
+        && incoming().updatedAt == request.time;
       allow delete: if isAdmin() && isValidId(orderId);
     }
 

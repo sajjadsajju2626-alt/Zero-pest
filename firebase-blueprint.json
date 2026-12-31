@@ -32,6 +32,7 @@
           "maxItems": 20,
           "description": "Ordered promo video playlist items ({ id, url, title, productId, enabled })."
         },
+        "gstin": { "type": "string", "maxLength": 24 },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["brandName", "activeTheme", "whatsappOnly", "upiEnabled", "codEnabled", "whatsappNumber", "updatedAt"]
@@ -110,13 +111,26 @@
         "totalAmount": { "type": "number" },
         "totalUnits": { "type": "number" },
         "paymentMethod": { "type": "string", "enum": ["whatsapp", "upi", "cod"] },
-        "status": { "type": "string", "enum": ["pending", "confirmed", "dispatched", "delivered", "cancelled"] },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "billed", "dispatched", "delivered", "cancelled"] },
         "channel": { "type": "string", "enum": ["direct"] },
         "notes": { "type": "string", "maxLength": 300 },
+        "verificationCode": { "type": "string", "maxLength": 8 },
+        "linkedBillId": { "type": "string", "maxLength": 40 },
         "createdAt": { "type": "string", "format": "date-time" },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["orderNumber", "customerName", "phone", "address", "items", "totalAmount", "totalUnits", "paymentMethod", "status", "channel", "createdAt", "updatedAt"]
+    },
+    "OrderStatus": {
+      "title": "OrderStatus",
+      "description": "PII-free public-by-exact-ID order status mirror so customers can see live status updates in My Orders.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "billed", "dispatched", "delivered", "cancelled"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "status", "updatedAt"]
     },
     "AdminAccount": {
       "title": "AdminAccount",
@@ -299,6 +313,15 @@
         "receivedAmount": { "type": "number" },
         "balanceDue": { "type": "number" },
         "notes": { "type": "string", "maxLength": 300 },
+        "gstin": { "type": "string", "maxLength": 24 },
+        "gstEnabled": { "type": "boolean" },
+        "gstRate": { "type": "number" },
+        "gstTaxableValue": { "type": "number" },
+        "gstCgst": { "type": "number" },
+        "gstSgst": { "type": "number" },
+        "gstTotal": { "type": "number" },
+        "showStatusStamp": { "type": "boolean" },
+        "linkedOrderId": { "type": "string", "maxLength": 32 },
         "adminSlot": { "type": "number" },
         "adminName": { "type": "string", "maxLength": 80 },
         "createdAt": { "type": "string", "format": "date-time" },
@@ -332,6 +355,10 @@
     "/orders/{orderId}": {
       "schema": { "$ref": "#/entities/Order" },
       "description": "Direct customer orders placed via storefront."
+    },
+    "/order_statuses/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderStatus" },
+      "description": "PII-free order status lookup by exact order ID for My Orders live status sync."
     },
     "/admins/{adminId}": {
       "schema": { "$ref": "#/entities/AdminAccount" },

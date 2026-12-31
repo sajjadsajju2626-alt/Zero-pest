@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manjari:wght@400;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif+Malayalam:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
   <style>
     :root {
       --font-display: "Cormorant Garamond", "Noto Serif Malayalam", Georgia, serif;
@@ -235,6 +236,94 @@
       flex-shrink: 0;
     }
     .icon-btn:hover { background: var(--zp-surface-muted); }
+    .lang-code-short { display: none; }
+    .lang-name-full { display: inline; }
+    .nav-bag-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav-bag-ico { display: none; width: 13px; height: 13px; flex-shrink: 0; }
+    .nav-bag-count-badge { display: inline; }
+    @media (max-width: 640px) {
+      .site-header {
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .header-inner {
+        height: auto;
+        min-height: 58px;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding: 10px 12px;
+      }
+      .header-inner .brand-link {
+        flex-shrink: 1;
+        min-width: 0;
+        gap: 6px;
+      }
+      .header-inner .brand-wordmark {
+        font-size: 14px;
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+      }
+      .header-inner .brand-logo-img {
+        height: 26px;
+        max-width: 108px;
+      }
+      .header-inner .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex-shrink: 0;
+      }
+      .header-actions .lang-nav-btn {
+        height: 28px;
+        padding: 0 6px;
+        font-size: 11px;
+        gap: 3px;
+        max-width: 78px;
+      }
+      .header-actions .lang-nav-btn svg { width: 12px; height: 12px; flex-shrink: 0; }
+      .header-actions .lang-name-full { display: none; }
+      .header-actions .lang-code-short { display: inline; letter-spacing: 0.04em; }
+      .header-actions .icon-btn {
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        font-size: 13px;
+      }
+      .header-actions .nav-bag-btn {
+        height: 28px;
+        padding: 5px 8px;
+        font-size: 12px;
+        gap: 4px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+    }
+    @media (max-width: 380px) {
+      .header-inner .brand-wordmark {
+        font-size: 13.5px;
+        letter-spacing: 0.06em;
+      }
+      .header-actions .nav-bag-btn .nav-bag-label,
+      .header-actions .nav-bag-btn .nav-bag-parens { display: none; }
+      .header-actions .nav-bag-btn .nav-bag-ico { display: inline-block; }
+      .header-actions .nav-bag-btn {
+        padding: 4px 7px;
+        gap: 3px;
+        font-size: 11.5px;
+      }
+    }
 
     /* Buttons */
     .btn {
@@ -1417,16 +1506,19 @@
     .pos-edit-btn:hover { border-color: var(--zp-accent); background: var(--zp-surface-muted); }
     .pos-pay-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 6px;
       background: var(--zp-bg);
       padding: 5px;
       border: 1px solid var(--zp-border);
       border-radius: 10px;
     }
+    @media (min-width: 560px) {
+      .pos-pay-tabs { grid-template-columns: repeat(4, 1fr); }
+    }
     .pos-pay-tab {
       padding: 9px 8px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       border-radius: 7px;
       color: var(--zp-ink-muted);
@@ -1436,6 +1528,238 @@
     .pos-pay-tab.is-active[data-mode="unpaid"] { background: #9B2C2C; color: #FFFFFF; }
     .pos-pay-tab.is-active[data-mode="cash"] { background: #14532D; color: #FFFFFF; }
     .pos-pay-tab.is-active[data-mode="online"] { background: #0F4C5C; color: #FFFFFF; }
+    .pos-pay-tab.is-active[data-mode="none"] { background: #4B5563; color: #FFFFFF; }
+    .pos-stamp-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      border: 1px solid var(--zp-border);
+      border-radius: 10px;
+      background: var(--zp-surface);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--zp-primary);
+    }
+    [data-mode="dark"] .pos-stamp-bar {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: var(--zp-ink);
+    }
+    .zp-otp-box {
+      margin: 0 0 16px;
+      padding: 12px 14px;
+      border: 1.5px solid #C59B3F;
+      background: #FBF7EC;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .zp-otp-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #8A6A1E;
+    }
+    .zp-otp-code {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.24em;
+      color: #143326;
+      margin: 4px 0 2px;
+      padding-inline-start: 0.24em;
+    }
+    .zp-otp-hint {
+      font-size: 11.5px;
+      color: #5A645D;
+      line-height: 1.4;
+    }
+    [data-mode="dark"] .zp-otp-box {
+      background: rgba(197, 155, 63, 0.12);
+      border-color: rgba(197, 155, 63, 0.65);
+    }
+    [data-mode="dark"] .zp-otp-label { color: #EBD293; }
+    [data-mode="dark"] .zp-otp-code { color: #FAF8F4; }
+    [data-mode="dark"] .zp-otp-hint { color: #D4CEBF; }
+    .zp-otp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border: 1px solid #C59B3F;
+      background: #FBF7EC;
+      color: #143326;
+    }
+    [data-mode="dark"] .zp-otp-pill {
+      background: rgba(197, 155, 63, 0.18);
+      color: #F7EAD0;
+    }
+    .mo-card {
+      padding: 14px;
+      border: 1px solid var(--zp-border);
+      background: var(--zp-surface);
+      border-radius: 10px;
+      display: grid;
+      gap: 10px;
+    }
+    .mo-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .mo-status-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .mo-status-badge.is-pending { background: #FEF3C7; color: #92400E; }
+    .mo-status-badge.is-confirmed { background: #DBEAFE; color: #1E40AF; }
+    .mo-status-badge.is-billed { background: #ECFDF5; color: #065F46; }
+    .mo-status-badge.is-dispatched { background: #E0E7FF; color: #3730A3; }
+    .mo-status-badge.is-delivered { background: #DCFCE7; color: #166534; }
+    .mo-status-badge.is-cancelled { background: #FEE2E2; color: #991B1B; }
+    [data-mode="dark"] .mo-status-badge.is-billed { background: #064E3B; color: #A7F3D0; }
+
+    /* Admin Order Cards */
+    .adm-order-list {
+      display: grid;
+      gap: 14px;
+    }
+    .adm-order-card {
+      border: 1px solid var(--zp-border);
+      border-radius: 12px;
+      background: var(--zp-surface);
+      padding: 14px 16px;
+      display: grid;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(6, 51, 37, 0.04);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .adm-order-card.is-pending { border-inline-start: 4px solid #D97706; }
+    .adm-order-card.is-confirmed { border-inline-start: 4px solid #2563EB; }
+    .adm-order-card.is-billed { border-inline-start: 4px solid #059669; }
+    .adm-order-card.is-dispatched { border-inline-start: 4px solid #4F46E5; }
+    .adm-order-card.is-delivered { border-inline-start: 4px solid #16A34A; }
+    .adm-order-card.is-cancelled { border-inline-start: 4px solid #DC2626; opacity: 0.85; }
+    .adm-order-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--zp-border);
+    }
+    .adm-order-id-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .adm-order-bill-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--zp-accent-soft);
+      border: 1px solid var(--zp-accent);
+      color: var(--zp-primary);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .adm-order-bill-pill:hover { opacity: 0.88; }
+    .adm-order-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.4fr) auto;
+      gap: 12px 18px;
+      align-items: start;
+    }
+    .adm-order-total {
+      text-align: end;
+      min-width: 96px;
+    }
+    @media (max-width: 780px) {
+      .adm-order-body { grid-template-columns: 1fr; gap: 10px; }
+      .adm-order-total { text-align: start; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    }
+    .adm-order-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--zp-border);
+    }
+    .adm-order-btns {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .btn-confirm-order {
+      background: #0F5132;
+      color: #FFFFFF;
+      border: 1px solid #0F5132;
+    }
+    .btn-confirm-order:hover { background: #0B3E26; }
+    .btn-bill-order {
+      background: var(--zp-accent-soft);
+      color: var(--zp-primary);
+      border: 1px solid var(--zp-accent);
+      font-weight: 700;
+    }
+    .btn-bill-order:hover { background: var(--zp-accent); color: #0B2D22; }
+    .pos-linked-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--zp-accent);
+      background: var(--zp-accent-soft);
+      color: var(--zp-primary);
+      font-size: 13px;
+    }
+    .pos-linked-banner strong { font-weight: 700; }
+    .mo-items {
+      font-size: 12.5px;
+      color: var(--zp-ink-muted);
+      line-height: 1.5;
+      border-top: 1px dashed var(--zp-border);
+      border-bottom: 1px dashed var(--zp-border);
+      padding: 8px 0;
+    }
+    .mo-count-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--zp-accent);
+      color: #143326;
+      font-size: 11px;
+      font-weight: 800;
+    }
     .pos-sum-row {
       display: flex;
       justify-content: space-between;
@@ -1456,6 +1780,84 @@
       border-top: 2px solid var(--zp-primary);
       border-bottom: 1px solid var(--zp-border);
       margin-top: 4px;
+    }
+    .pos-gst-box {
+      padding: 11px 12px;
+      border: 1px solid var(--zp-border);
+      border-radius: 10px;
+      background: var(--zp-bg);
+      display: grid;
+      gap: 9px;
+    }
+    .pos-gst-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .pos-gst-rates {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pos-gst-rate-btn {
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid var(--zp-border);
+      background: var(--zp-surface);
+      color: var(--zp-ink);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .pos-gst-rate-btn.is-active {
+      background: var(--zp-primary);
+      border-color: var(--zp-primary);
+      color: #FAF8F4;
+    }
+    .pos-gst-breakdown {
+      border-top: 1px dashed var(--zp-border);
+      padding-top: 8px;
+      display: grid;
+      gap: 4px;
+      font-size: 12.5px;
+    }
+    .pos-gst-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      color: var(--zp-ink-muted);
+    }
+    .pos-gst-row strong {
+      color: var(--zp-ink);
+      font-weight: 600;
+    }
+    .pos-gst-row.is-total strong {
+      color: var(--zp-primary);
+      font-weight: 700;
+    }
+    .pos-gst-note {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--zp-ink-muted);
+      display: block;
+      margin-top: 2px;
+    }
+    [data-mode="dark"] .pos-gst-box {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    [data-mode="dark"] .pos-gst-rate-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: var(--zp-ink);
+    }
+    [data-mode="dark"] .pos-gst-rate-btn.is-active {
+      background: #C59B3F;
+      border-color: #C59B3F;
+      color: #10241B;
     }
     .pos-generate-btn {
       width: 100%;
@@ -1656,6 +2058,55 @@
     @media (min-width: 640px) {
       .zp-invoice-totals { grid-template-columns: 1.2fr 1fr; align-items: start; }
     }
+    .inv-gst-summary {
+      margin-top: 14px;
+      border: 1px solid #D8CFC0;
+      border-radius: 7px;
+      overflow: hidden;
+      background: #FBF9F5;
+    }
+    .inv-gst-summary-head {
+      background: #143326;
+      color: #FAF8F4;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 7px 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .inv-gst-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+    }
+    @media (min-width: 640px) {
+      .inv-gst-summary-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    .inv-gst-cell {
+      padding: 9px 12px;
+      border-inline-end: 1px solid #E5DFD5;
+      border-top: 1px solid #E5DFD5;
+      display: grid;
+      gap: 2px;
+    }
+    .inv-gst-cell:last-child {
+      border-inline-end: none;
+    }
+    .inv-gst-cell-label {
+      font-size: 11px;
+      color: #6B7280;
+      font-weight: 600;
+    }
+    .inv-gst-cell-val {
+      font-size: 13.5px;
+      color: #143326;
+      font-weight: 700;
+    }
     .inv-stamp {
       position: absolute;
       top: 112px;
@@ -1684,6 +2135,142 @@
       gap: 10px;
       justify-content: center;
     }
+    .zp-bt-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid var(--zp-border);
+      background: var(--zp-surface);
+      color: var(--zp-ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .zp-bt-chip:hover { border-color: var(--zp-primary); color: var(--zp-primary); }
+    .zp-bt-chip.is-connected {
+      background: #E8F5EE;
+      border-color: #166534;
+      color: #14532D;
+    }
+    .zp-bt-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #9CA3AF;
+      flex-shrink: 0;
+    }
+    .zp-bt-chip.is-connected .zp-bt-dot { background: #16A34A; }
+    [data-mode="dark"] .zp-bt-chip {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: var(--zp-ink);
+    }
+    [data-mode="dark"] .zp-bt-chip.is-connected {
+      background: rgba(22, 163, 74, 0.18);
+      border-color: #4ADE80;
+      color: #DCFCE7;
+    }
+    .zp-invoice-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      width: 100%;
+    }
+    /* Off-screen crisp capture wrapper for html2canvas WhatsApp photo sharing */
+    .zp-photo-capture-stage {
+      position: fixed;
+      top: 0;
+      left: -9999px;
+      width: 680px;
+      padding: 18px;
+      background: #FFFFFF;
+      color: #1F2421;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .zp-photo-capture-stage .zp-invoice {
+      box-shadow: none !important;
+      border: 1px solid #D8CFC0 !important;
+      border-top: 6px solid #143326 !important;
+      background: #FFFFFF !important;
+    }
+    /* Strict 58mm (2-inch) black-and-white thermal receipt */
+    .zp-thermal-receipt {
+      width: 58mm;
+      max-width: 58mm;
+      box-sizing: border-box;
+      margin: 0 auto;
+      padding: 2mm 2.2mm 5mm;
+      background: #FFFFFF;
+      color: #000000;
+      font-family: "Courier New", Courier, "Lucida Console", monospace;
+      font-size: 10.5px;
+      line-height: 1.32;
+      direction: ltr;
+      text-align: left;
+    }
+    .zp-th-center { text-align: center; }
+    .zp-th-brand {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.1;
+      margin-bottom: 2px;
+    }
+    .zp-th-sub { font-size: 9.5px; line-height: 1.28; }
+    .zp-th-dash {
+      border: 0;
+      border-top: 1px dashed #000000;
+      margin: 4px 0;
+      height: 0;
+    }
+    .zp-th-kv {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 4px;
+      font-size: 9.8px;
+    }
+    .zp-th-kv > span:last-child { text-align: right; white-space: nowrap; }
+    .zp-th-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2px 0;
+      font-size: 9.5px;
+    }
+    .zp-th-table th, .zp-th-table td {
+      border: 0 !important;
+      padding: 2px 0 !important;
+      background: transparent !important;
+      color: #000000 !important;
+      vertical-align: top;
+    }
+    .zp-th-table thead th {
+      border-bottom: 1px dashed #000000 !important;
+      padding-bottom: 2px !important;
+      font-weight: 700;
+    }
+    .zp-th-num { text-align: right !important; white-space: nowrap; }
+    .zp-th-qty { text-align: center !important; white-space: nowrap; width: 22px; }
+    .zp-th-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 4px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin: 3px 0;
+    }
+    .zp-th-bold { font-weight: 700; }
+    .zp-th-footer {
+      text-align: center;
+      font-size: 9.8px;
+      margin-top: 5px;
+    }
 
     #zp-print-area { display: none; }
     @media print {
@@ -1704,6 +2291,31 @@
       #zp-print-area .zp-invoice { box-shadow: none !important; border: 1px solid #ccc !important; border-top: 6px solid #143326 !important; padding: 24px !important; }
       #zp-print-area .zp-invoice-table th { background: #143326 !important; color: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       #zp-print-area .inv-stamp { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body.zp-print-thermal {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        width: 58mm !important;
+      }
+      body.zp-print-thermal #zp-print-area {
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 58mm !important;
+        max-width: 58mm !important;
+        color: #000000 !important;
+        background: #ffffff !important;
+      }
+      body.zp-print-thermal #zp-print-area table,
+      body.zp-print-thermal #zp-print-area th,
+      body.zp-print-thermal #zp-print-area td {
+        border: 0 !important;
+        background: transparent !important;
+        color: #000000 !important;
+        font-size: 9.5px !important;
+      }
+      body.zp-print-thermal #zp-print-area thead th {
+        border-bottom: 1px dashed #000000 !important;
+      }
     }
     .zp-toast {
       position: fixed;
@@ -2324,6 +2936,7 @@
       const LS_LANG = "zp_kerala_lang_v1";
       const LS_MODE = "zp_kerala_mode_v1";
       const LS_SAVED_ADDR = "zp_saved_addresses";
+      const LS_MY_ORDERS = "zp_my_orders";
       const SS_ADMIN = "zp_kerala_admin_unlocked_v1";
 
       // Embedded original realistic studio botanical spray bottle photos (zero external URLs / GitHub Pages safe)
@@ -2495,7 +3108,8 @@
         seasonalAnimTheme: "none",
         seasonalAnimEnabled: true,
         videoAdsEnabled: false,
-        videoAds: []
+        videoAds: [],
+        gstin: ""
       };
 
       const DEFAULT_PRODUCTS = [
@@ -2610,6 +3224,12 @@
           subtotal: "Total Amount", checkoutDetails: "Delivery Details", paymentMethod: "Order Confirmation Method",
           placeOrder: "Place Order on WhatsApp", orderConfirmed: "Order Saved", orderConfirmedSub: "Your order is saved and ready to confirm on WhatsApp.",
           openWhatsApp: "Open WhatsApp Message", close: "Close", mfdBy: "Marketed by:", mfgLic: "Mfg Lic", customerCare: "Customer Care & WhatsApp",
+          myOrders: "My Orders", viewMyOrders: "View My Orders",
+          myOrdersEmpty: "You have not placed any orders on this device yet.",
+          otpLabel: "Verification Code (OTP)", otpHint: "Share this 4-digit code on WhatsApp so our team can confirm your order.",
+          sendOnWhatsApp: "Send on WhatsApp", refreshStatus: "Refresh Status",
+          orderDateLabel: "Date", statusPending: "Pending", statusConfirmed: "Confirmed",
+          statusShipped: "Shipped", statusDelivered: "Delivered", statusCancelled: "Cancelled", statusBilled: "Billed",
           language: "Language", themeMode: "Theme Mode", lightMode: "Light Mode", darkMode: "Dark Mode", remove: "Remove", waText: "WhatsApp",
           botanicalFormula: "Zero Pest Botanical Formula", tradeOps: "Trade & Operations", orderId: "Order ID",
           phName: "Your Name", phLocation: "City / District (optional)", phComment: "Share your experience...",
@@ -2655,6 +3275,12 @@
           subtotal: "ആകെ തുക", checkoutDetails: "വിലാസ വിവരങ്ങൾ", paymentMethod: "പേയ്‌മെന്റ് & ഓർഡർ രീതി",
           placeOrder: "വാട്ട്‌സ്ആപ്പിൽ ഓർഡർ നൽകുക", orderConfirmed: "ഓർഡർ രജിസ്റ്റർ ചെയ്തു", orderConfirmedSub: "നിങ്ങളുടെ ഓർഡർ സേവ് ചെയ്തു. വാട്ട്‌സ്ആപ്പിൽ സ്ഥിരീകരിക്കാം.",
           openWhatsApp: "വാട്ട്‌സ്ആപ്പ് സന്ദേശം തുറക്കുക", close: "അടയ്ക്കുക", mfdBy: "വിപണനം ചെയ്യുന്നത്:", mfgLic: "ലൈസൻസ് നമ്പർ", customerCare: "കസ്റ്റമർ കെയർ & വാട്ട്‌സ്ആപ്പ്",
+          myOrders: "എന്റെ ഓർഡറുകൾ", viewMyOrders: "എന്റെ ഓർഡറുകൾ കാണുക",
+          myOrdersEmpty: "ഈ ഫോണിൽ നിന്നും ഇതുവരെ ഓർഡറുകൾ ഒന്നും നൽകിയിട്ടില്ല.",
+          otpLabel: "സ്ഥിരീകരണ കോഡ് (OTP)", otpHint: "ഓർഡർ ഉറപ്പിക്കാൻ ഈ 4-അക്ക കോഡ് വാട്ട്‌സ്ആപ്പിൽ അയയ്ക്കുക.",
+          sendOnWhatsApp: "വാട്ട്‌സ്ആപ്പിൽ അയയ്ക്കുക", refreshStatus: "നില പുതുക്കുക",
+          orderDateLabel: "തീയതി", statusPending: "കാത്തിരിപ്പിൽ", statusConfirmed: "സ്ഥിരീകരിച്ചു",
+          statusShipped: "അയച്ചു", statusDelivered: "എത്തിച്ചു", statusCancelled: "റദ്ദാക്കി", statusBilled: "ബില്ല് ചെയ്തു",
           language: "ഭാഷ", themeMode: "തീം മോഡ്", lightMode: "ലൈറ്റ് മോഡ്", darkMode: "ഡാർക്ക് മോഡ്", remove: "നീക്കം", waText: "വാട്ട്‌സ്ആപ്പ്",
           botanicalFormula: "സീറോ പെസ്റ്റ് പ്രകൃതിദത്ത ഫോർമുല", tradeOps: "വിതരണവും നിയന്ത്രണവും", orderId: "ഓർഡർ നമ്പർ",
           phName: "നിങ്ങളുടെ പേര്", phLocation: "സ്ഥലം / ജില്ല (നിർബന്ധമില്ല)", phComment: "നിങ്ങളുടെ അനുഭവം എഴുതുക...",
@@ -2700,6 +3326,12 @@
           subtotal: "कुल राशि", checkoutDetails: "डिलीवरी विवरण", paymentMethod: "ऑर्डर पुष्टि विधि",
           placeOrder: "व्हाट्सऐप पर ऑर्डर करें", orderConfirmed: "ऑर्डर सहेजा गया", orderConfirmedSub: "आपका ऑर्डर सहेजा गया है, व्हाट्सऐप पर पुष्टि करें।",
           openWhatsApp: "व्हाट्सऐप संदेश खोलें", close: "बंद करें", mfdBy: "मार्केटिंग / विपणनकर्ता:", mfgLic: "लाइसेंस नंबर", customerCare: "कस्टमर केयर और व्हाट्सऐप",
+          myOrders: "मेरे ऑर्डर", viewMyOrders: "मेरे ऑर्डर देखें",
+          myOrdersEmpty: "आपने अभी इस डिवाइस से कोई ऑर्डर नहीं दिया है।",
+          otpLabel: "सत्यापन कोड (OTP)", otpHint: "ऑर्डर की पुष्टि के लिए यह 4-अंकों का कोड व्हाट्सऐप पर साझा करें।",
+          sendOnWhatsApp: "व्हाट्सऐप पर भेजें", refreshStatus: "स्थिति ताज़ा करें",
+          orderDateLabel: "तारीख", statusPending: "लंबित", statusConfirmed: "पुष्ट",
+          statusShipped: "भेज दिया गया", statusDelivered: "डिलीवर हुआ", statusCancelled: "रद्द", statusBilled: "बिल बनाया गया",
           language: "भाषा", themeMode: "थीम मोड", lightMode: "लाइट मोड", darkMode: "डार्क मोड", remove: "हटाएँ", waText: "व्हाट्सऐप",
           botanicalFormula: "ज़ीरो पेस्ट प्राकृतिक फ़ॉर्मूला", tradeOps: "व्यापार और संचालन", orderId: "ऑर्डर आईडी",
           phName: "आपका नाम", phLocation: "शहर / ज़िला (वैकल्पिक)", phComment: "अपना अनुभव लिखें...",
@@ -2745,6 +3377,12 @@
           subtotal: "மொத்த தொகை", checkoutDetails: "டெலிவரி விவரங்கள்", paymentMethod: "ஆர்டர் உறுதிப்படுத்தல் முறை",
           placeOrder: "வாட்ஸ்அப்பில் ஆர்டர் செய்ய", orderConfirmed: "ஆர்டர் சேமிக்கப்பட்டது", orderConfirmedSub: "வாட்ஸ்அப்பில் உங்கள் ஆர்டரை உறுதிப்படுத்தலாம்.",
           openWhatsApp: "வாட்ஸ்அப் செய்தியைத் திற", close: "மூடு", mfdBy: "விற்பனையாளர்:", mfgLic: "உரிமம் எண்", customerCare: "வாடிக்கையாளர் சேவை & வாட்ஸ்அப்",
+          myOrders: "எனது ஆர்டர்கள்", viewMyOrders: "எனது ஆர்டர்களைப் பார்க்க",
+          myOrdersEmpty: "இந்தச் சாதனத்திலிருந்து இதுவரை எந்த ஆர்டரும் செய்யவில்லை.",
+          otpLabel: "சரிபார்ப்புக் குறியீடு (OTP)", otpHint: "உங்கள் ஆர்டரை உறுதிப்படுத்த இந்த 4-இலக்க குறியீட்டை வாட்ஸ்அப்பில் பகிரவும்.",
+          sendOnWhatsApp: "வாட்ஸ்அப்பில் அனுப்பு", refreshStatus: "நிலையைப் புதுப்பி",
+          orderDateLabel: "தேதி", statusPending: "நிலுவையில்", statusConfirmed: "உறுதிசெய்யப்பட்டது",
+          statusShipped: "அனுப்பப்பட்டது", statusDelivered: "வழங்கப்பட்டது", statusCancelled: "ரத்து", statusBilled: "பில் இடப்பட்டது",
           language: "மொழி", themeMode: "தீம்", lightMode: "வெளிச்சம்", darkMode: "இருள்", remove: "நீக்கு", waText: "வாட்ஸ்அப்",
           botanicalFormula: "ஜீரோ பெஸ்ட் இயற்கை ஃபார்முலா", tradeOps: "வர்த்தகம் & செயல்பாடுகள்", orderId: "ஆர்டர் எண்",
           phName: "உங்கள் பெயர்", phLocation: "நகரம் / மாவட்டம் (விருப்பமானது)", phComment: "உங்கள் அனுபவத்தைப் பகிரவும்...",
@@ -2790,6 +3428,12 @@
           subtotal: "ಒಟ್ಟು ಮೊತ್ತ", checkoutDetails: "ಡೆಲಿವರಿ ವಿವರಗಳು", paymentMethod: "ಆರ್ಡರ್ ದೃಢೀಕರಣ ವಿಧಾನ",
           placeOrder: "ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಆರ್ಡರ್ ಮಾಡಿ", orderConfirmed: "ಆರ್ಡರ್ ಉಳಿಸಲಾಗಿದೆ", orderConfirmedSub: "ನಿಮ್ಮ ಆರ್ಡರ್ ಅನ್ನು ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ದೃಢೀಕರಿಸಿ.",
           openWhatsApp: "ವಾಟ್ಸಾಪ್ ಸಂದೇಶ ತೆರೆಯಿರಿ", close: "ಮುಚ್ಚಿ", mfdBy: "ಮಾರುಕಟ್ಟೆ ಮಾಡುವವರು:", mfgLic: "ಪರವಾನಗಿ ಸಂಖ್ಯೆ", customerCare: "ಗ್ರಾಹಕ ಸೇವೆ ಮತ್ತು ವಾಟ್ಸಾಪ್",
+          myOrders: "ನನ್ನ ಆರ್ಡರ್‌ಗಳು", viewMyOrders: "ನನ್ನ ಆರ್ಡರ್‌ಗಳನ್ನು ನೋಡಿ",
+          myOrdersEmpty: "ಈ ಸಾಧನದಿಂದ ನೀವು ಇನ್ನೂ ಯಾವುದೇ ಆರ್ಡರ್ ನೀಡಿಲ್ಲ.",
+          otpLabel: "ಪರಿಶೀಲನಾ ಕೋಡ್ (OTP)", otpHint: "ನಿಮ್ಮ ಆರ್ಡರ್ ದೃಢೀಕರಿಸಲು ಈ 4-ಅಂಕಿಯ ಕೋಡ್ ಅನ್ನು ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ.",
+          sendOnWhatsApp: "ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕಳುಹಿಸಿ", refreshStatus: "ಸ್ಥಿತಿ ನವೀಕರಿಸಿ",
+          orderDateLabel: "ದಿನಾಂಕ", statusPending: "ಬಾಕಿ", statusConfirmed: "ದೃಢೀಕರಿಸಲಾಗಿದೆ",
+          statusShipped: "ಕಳುಹಿಸಲಾಗಿದೆ", statusDelivered: "ತಲುಪಿಸಲಾಗಿದೆ", statusCancelled: "ರದ್ದು", statusBilled: "ಬಿಲ್ ಮಾಡಲಾಗಿದೆ",
           language: "ಭಾಷೆ", themeMode: "ಥೀಮ್", lightMode: "ಲೈಟ್ ಮೋಡ್", darkMode: "ಡಾರ್ಕ್ ಮೋಡ್", remove: "ತೆಗೆದುಹಾಕಿ", waText: "ವಾಟ್ಸಾಪ್",
           botanicalFormula: "ಝೀರೋ ಪೆಸ್ಟ್ ನೈಸರ್ಗಿಕ ಸೂತ್ರ", tradeOps: "ವ್ಯಾಪಾರ ಮತ್ತು ಕಾರ್ಯಾಚರಣೆ", orderId: "ಆರ್ಡರ್ ಸಂಖ್ಯೆ",
           phName: "ನಿಮ್ಮ ಹೆಸರು", phLocation: "ನಗರ / ಜಿಲ್ಲೆ (ಐಚ್ಛಿಕ)", phComment: "ನಿಮ್ಮ ಅನುಭವ ಹಂಚಿಕೊಳ್ಳಿ...",
@@ -2835,6 +3479,12 @@
           subtotal: "کل رقم", checkoutDetails: "ڈیلیوری کی تفصیلات", paymentMethod: "آرڈر کی تصدیق کا طریقہ",
           placeOrder: "واٹس ایپ پر آرڈر کریں", orderConfirmed: "آرڈر محفوظ ہوگیا", orderConfirmedSub: "اپنا آرڈر واٹس ایپ پر تصدیق کریں۔",
           openWhatsApp: "واٹس ایپ پیغام کھولیں", close: "بند کریں", mfdBy: "مارکیٹنگ:", mfgLic: "لائسنس نمبر", customerCare: "کسٹمر کیئر اور واٹس ایپ",
+          myOrders: "میرے آرڈرز", viewMyOrders: "میرے آرڈرز دیکھیں",
+          myOrdersEmpty: "آپ نے ابھی اس ڈیوائس سے کوئی آرڈر نہیں دیا۔",
+          otpLabel: "تصدیقی کوڈ (OTP)", otpHint: "اپنے آرڈر کی تصدیق کے لیے یہ 4 ہندسوں کا کوڈ واٹس ایپ پر بھیجیں۔",
+          sendOnWhatsApp: "واٹس ایپ پر بھیجیں", refreshStatus: "حیثیت تازہ کریں",
+          orderDateLabel: "تاریخ", statusPending: "زیر التواء", statusConfirmed: "تصدیق شدہ",
+          statusShipped: "بھیج دیا گیا", statusDelivered: "پہنچا دیا گیا", statusCancelled: "منسوخ", statusBilled: "بل بن گیا",
           language: "زبان", themeMode: "تھیم موڈ", lightMode: "لائٹ موڈ", darkMode: "ڈارک موڈ", remove: "ہٹائیں", waText: "واٹس ایپ",
           botanicalFormula: "زیرو پیسٹ قدرتی فارمولا", tradeOps: "کاروبار اور انتظام", orderId: "آرڈر آئی ڈی",
           phName: "آپ کا نام", phLocation: "شہر / ضلع (اختیاری)", phComment: "اپنا تجربہ تحریر کریں...",
@@ -2961,6 +3611,25 @@
           editPricesTitle: "Edit Prices", editPricesSub: "Update secret manufacturing cost and pricing tiers",
           savePricesBtn: "Save Prices", pricesUpdatedToast: "Prices updated successfully",
           mfgCostLabel: "Mfg Cost", dealerRateLabel: "Dealer Rate", shopRateLabel: "Shop Rate", mrpLabel: "MRP",
+          includeGstLabel: "Include GST in Bill", gstRateLabel: "GST Rate",
+          gstInclusiveNote: "GST-inclusive pricing (tax back-calculated)",
+          gstTaxableLabel: "Taxable Value (excl. GST)", gstCgstLabel: "CGST", gstSgstLabel: "SGST",
+          gstTotalLabel: "Total GST Amount", gstinLabel: "GSTIN (Optional)", gstinPh: "e.g. 32ABCDE1234F1Z5",
+          inclusiveOfGstShort: "Inclusive of GST", gstSummaryTitle: "GST Tax Breakdown (Intra-State · Kerala)",
+          thermalPrintBtn: "Thermal Print (58mm)", btConnectBtn: "Bluetooth Connect (58mm)",
+          btConnectedLabel: "BT Connected", btUnsupportedToast: "Bluetooth unavailable — opening 58mm system print",
+          btConnectErrToast: "Could not connect printer — you can use Thermal Print (58mm)",
+          btPrintSentToast: "Receipt sent to Bluetooth thermal printer",
+          btPrintFallbackToast: "Bluetooth print failed — opening 58mm print",
+          sharePhotoBtn: "Share Bill Photo", shareTextBtn: "Share as Text",
+          printA4PdfBtn: "Print A4 / Save PDF", generatingPhotoLabel: "Preparing photo...",
+          preparingShortLabel: "Preparing...",
+          billPhotoDownloadedToast: "Bill image saved! Attach it on WhatsApp.",
+          photoLibraryMissingToast: "Photo export unavailable offline — use Share as Text or Print PDF",
+          hideStampTab: "None / Hide Stamp",
+          showStampToggleLabel: "Show PAID / UNPAID Stamp",
+          stampShownToast: "PAID / UNPAID stamp shown on invoice",
+          stampHiddenToast: "PAID / UNPAID stamp hidden (clean invoice)",
           pendingRestock: "Pending Restock Requests", markFulfilled: "Mark Fulfilled",
           dispatchStock: "Dispatch Stock to Partner", confirmDispatch: "Confirm Dispatch",
           collectPayment: "Collect Partner Payment", recordPayment: "Record Payment",
@@ -3011,7 +3680,13 @@
           expColTitle: "Expense", expColCat: "Category", expColDate: "Date", expColAmt: "Amount", expColBy: "Added By", openFinanceTab: "Open Expenses & Audit",
           soldModalTitle: "Units Sold by Product", soldModalSub: "Total bottles sold across direct website orders and partner sales.",
           soldDirectUnits: "Direct Orders", soldPartnerUnits: "Partner Sales", soldProductsActive: "Products Sold",
-          soldColDirect: "Direct", soldColPartners: "Partners", soldEmpty: "No sales recorded yet."
+          soldColDirect: "Direct", soldColPartners: "Partners", soldEmpty: "No sales recorded yet.",
+          stBilled: "Billed", confirmOrderBtn: "Confirm", orderConfirmedToast: "Order confirmed!",
+          markShippedBtn: "Mark Shipped", orderShippedToast: "Marked as shipped!",
+          convertToBillBtn: "Convert to Bill", viewBillBtn: "View Bill",
+          linkedBillLabel: "Bill", convertedFromOrderBanner: "Converted from Order",
+          backToOrdersBtn: "Back to Orders", orderLoadedIntoBillToast: "Order {id} loaded into Billing!",
+          orderBilledToast: "Bill saved & Order {id} marked as Billed!", clearOrderLinkBtn: "Clear link", otpShortLabel: "OTP"
         },
         ml: {
           storefront: "സ്റ്റോർ", adminControl: "അഡ്മിൻ കൺട്രോൾ", signOut: "ലോഗ് ഔട്ട്",
@@ -3112,6 +3787,25 @@
           editPricesTitle: "വിലകൾ തിരുത്തുക", editPricesSub: "നിർമ്മാണ ചെലവും വിൽപ്പന നിരക്കുകളും അപ്‌ഡേറ്റ് ചെയ്യുക",
           savePricesBtn: "വിലകൾ സേവ് ചെയ്യുക", pricesUpdatedToast: "വിലകൾ വിജയകരമായി അപ്‌ഡേറ്റ് ചെയ്തു",
           mfgCostLabel: "നിർമ്മാണ ചെലവ്", dealerRateLabel: "ഡീലർ നിരക്ക്", shopRateLabel: "ഷോപ്പ് നിരക്ക്", mrpLabel: "MRP",
+          includeGstLabel: "ബില്ലിൽ GST ഉൾപ്പെടുത്തുക", gstRateLabel: "GST നിരക്ക്",
+          gstInclusiveNote: "GST ഉൾപ്പെടുത്തിയ വില (നികുതി തിരിച്ചു കണക്കാക്കും)",
+          gstTaxableLabel: "നികുതി വിധേയ മൂല്യം (GST ഒഴികെ)", gstCgstLabel: "CGST", gstSgstLabel: "SGST",
+          gstTotalLabel: "ആകെ GST തുക", gstinLabel: "GSTIN (നിർബന്ധമില്ല)", gstinPh: "ഉദാ. 32ABCDE1234F1Z5",
+          inclusiveOfGstShort: "GST ഉൾപ്പെടെ", gstSummaryTitle: "GST നികുതി വിവരണം (കേരളം)",
+          thermalPrintBtn: "തെർമൽ പ്രിന്റ് (58mm)", btConnectBtn: "ബ്ലൂടൂത്ത് കണക്ട് (58mm)",
+          btConnectedLabel: "BT കണക്ട് ചെയ്തു", btUnsupportedToast: "ബ്ലൂടൂത്ത് ലഭ്യമല്ല — 58mm സിസ്റ്റം പ്രിന്റ് തുറക്കുന്നു",
+          btConnectErrToast: "പ്രിന്റർ കണക്ട് ചെയ്യാനായില്ല — തെർമൽ പ്രിന്റ് (58mm) ഉപയോഗിക്കാം",
+          btPrintSentToast: "രസീത് ബ്ലൂടൂത്ത് പ്രിന്ററിലേക്ക് അയച്ചു",
+          btPrintFallbackToast: "ബ്ലൂടൂത്ത് പ്രിന്റ് പരാജയപ്പെട്ടു — 58mm പ്രിന്റ് തുറക്കുന്നു",
+          sharePhotoBtn: "ബിൽ ഫോട്ടോ ഷെയർ", shareTextBtn: "ടെക്സ്റ്റായി ഷെയർ",
+          printA4PdfBtn: "A4 പ്രിന്റ് / PDF സേവ്", generatingPhotoLabel: "ഫോട്ടോ തയ്യാറാക്കുന്നു...",
+          preparingShortLabel: "തയ്യാറാക്കുന്നു...",
+          billPhotoDownloadedToast: "ബിൽ ചിത്രം സേവ് ചെയ്തു! വാട്ട്‌സ്ആപ്പിൽ അയയ്ക്കാം.",
+          photoLibraryMissingToast: "ഓഫ്‌ലൈനിൽ ഫോട്ടോ എക്‌സ്‌പോർട്ട് ലഭ്യമല്ല — ടെക്സ്റ്റ് ഷെയർ അല്ലെങ്കിൽ PDF ഉപയോഗിക്കുക",
+          hideStampTab: "സ്റ്റാമ്പ് വേണ്ട",
+          showStampToggleLabel: "PAID / UNPAID സ്റ്റാമ്പ് കാണിക്കുക",
+          stampShownToast: "ഇൻവോയ്‌സിൽ PAID / UNPAID സ്റ്റാമ്പ് കാണിക്കും",
+          stampHiddenToast: "PAID / UNPAID സ്റ്റാമ്പ് മറച്ചു (ക്ലീൻ ഇൻവോയ്‌സ്)",
           pendingRestock: "റീസ്റ്റോക്ക് അഭ്യർത്ഥനകൾ", markFulfilled: "പൂർത്തിയാക്കി",
           dispatchStock: "പാർട്ണർക്ക് സ്റ്റോക്ക് അയയ്ക്കുക", confirmDispatch: "അയയ്ക്കൽ സ്ഥിരീകരിക്കുക",
           collectPayment: "പാർട്ണർ പേയ്‌മെന്റ് രേഖപ്പെടുത്തുക", recordPayment: "പേയ്‌മെന്റ് സേവ് ചെയ്യുക",
@@ -3162,7 +3856,13 @@
           expColTitle: "ചെലവ്", expColCat: "വിഭാഗം", expColDate: "തീയതി", expColAmt: "തുക", expColBy: "ചേർത്തത്", openFinanceTab: "ചെലവുകളും ഓഡിറ്റും തുറക്കുക",
           soldModalTitle: "ഉൽപ്പന്നം തിരിച്ചുള്ള വിൽപ്പന", soldModalSub: "നേരിട്ടുള്ള ഓർഡറുകളിലും പാർട്ണർ വിൽപ്പനയിലുമായി ആകെ വിറ്റ കുപ്പികൾ.",
           soldDirectUnits: "നേരിട്ടുള്ള ഓർഡർ", soldPartnerUnits: "പാർട്ണർ വിൽപ്പന", soldProductsActive: "വിറ്റ ഉൽപ്പന്നങ്ങൾ",
-          soldColDirect: "നേരിട്ട്", soldColPartners: "പാർട്ണർമാർ", soldEmpty: "വിൽപ്പന രേഖപ്പെടുത്തിയിട്ടില്ല."
+          soldColDirect: "നേരിട്ട്", soldColPartners: "പാർട്ണർമാർ", soldEmpty: "വിൽപ്പന രേഖപ്പെടുത്തിയിട്ടില്ല.",
+          stBilled: "ബില്ല് ചെയ്തു", confirmOrderBtn: "കൺഫേം", orderConfirmedToast: "ഓർഡർ കൺഫേം ചെയ്തു!",
+          markShippedBtn: "അയച്ചു", orderShippedToast: "ഓർഡർ അയച്ചതായി മാറ്റി!",
+          convertToBillBtn: "ബില്ലാക്കുക", viewBillBtn: "ബിൽ കാണുക",
+          linkedBillLabel: "ബിൽ", convertedFromOrderBanner: "ഓർഡറിൽ നിന്ന് തയ്യാറാക്കിയ ബിൽ",
+          backToOrdersBtn: "ഓർഡറുകളിലേക്ക്", orderLoadedIntoBillToast: "ഓർഡർ {id} ബില്ലിംഗിലേക്ക് ലോഡ് ചെയ്തു!",
+          orderBilledToast: "ബിൽ സേവ് ചെയ്തു, ഓർഡർ {id} ബില്ല് ചെയ്തതായി മാറ്റി!", clearOrderLinkBtn: "ലിങ്ക് നീക്കുക", otpShortLabel: "OTP"
         },
         hi: {
           storefront: "स्टोरफ्रंट", adminControl: "एडमिन कंट्रोल", signOut: "साइन आउट",
@@ -3263,6 +3963,25 @@
           editPricesTitle: "कीमतें संपादित करें", editPricesSub: "गुप्त निर्माण लागत और मूल्य स्तर अपडेट करें",
           savePricesBtn: "कीमतें सहेजें", pricesUpdatedToast: "कीमतें सफलतापूर्वक अपडेट की गईं",
           mfgCostLabel: "निर्माण लागत", dealerRateLabel: "डीलर दर", shopRateLabel: "शॉप दर", mrpLabel: "MRP",
+          includeGstLabel: "बिल में GST शामिल करें", gstRateLabel: "GST दर",
+          gstInclusiveNote: "GST-सहित मूल्य (कर अंदर से निकाला जाता है)",
+          gstTaxableLabel: "करयोग्य मूल्य (GST बिना)", gstCgstLabel: "CGST", gstSgstLabel: "SGST",
+          gstTotalLabel: "कुल GST राशि", gstinLabel: "GSTIN (वैकल्पिक)", gstinPh: "उदा. 32ABCDE1234F1Z5",
+          inclusiveOfGstShort: "GST सहित", gstSummaryTitle: "GST कर विवरण (अंतर-राज्य · केरल)",
+          thermalPrintBtn: "थर्मल प्रिंट (58mm)", btConnectBtn: "ब्लूटूथ कनेक्ट (58mm)",
+          btConnectedLabel: "BT जुड़ा है", btUnsupportedToast: "ब्लूटूथ उपलब्ध नहीं — 58mm सिस्टम प्रिंट खुल रहा है",
+          btConnectErrToast: "प्रिंटर कनेक्ट नहीं हो सका — थर्मल प्रिंट (58mm) उपयोग करें",
+          btPrintSentToast: "रसीद ब्लूटूथ प्रिंटर पर भेजी गई",
+          btPrintFallbackToast: "ब्लूटूथ प्रिंट विफल — 58mm प्रिंट खुल रहा है",
+          sharePhotoBtn: "बिल फ़ोटो शेयर", shareTextBtn: "टेक्स्ट शेयर",
+          printA4PdfBtn: "A4 प्रिंट / PDF सहेजें", generatingPhotoLabel: "फ़ोटो तैयार हो रही है...",
+          preparingShortLabel: "तैयार हो रहा है...",
+          billPhotoDownloadedToast: "बिल की फ़ोटो सेव हो गई! इसे WhatsApp पर भेजें।",
+          photoLibraryMissingToast: "ऑफ़लाइन फ़ोटो निर्यात उपलब्ध नहीं — टेक्स्ट या PDF उपयोग करें",
+          hideStampTab: "स्टैम्प छिपाएँ",
+          showStampToggleLabel: "PAID / UNPAID स्टैम्प दिखाएँ",
+          stampShownToast: "इनवॉइस पर PAID / UNPAID स्टैम्प चालू है",
+          stampHiddenToast: "PAID / UNPAID स्टैम्प छिपाया गया (साफ़ इनवॉइस)",
           pendingRestock: "लंबित रीस्टॉक अनुरोध", markFulfilled: "पूर्ण चिह्नित करें",
           dispatchStock: "पार्टनर को स्टॉक भेजें", confirmDispatch: "डिस्पैच की पुष्टि करें",
           collectPayment: "पार्टनर भुगतान दर्ज करें", recordPayment: "भुगतान सहेजें",
@@ -3313,7 +4032,13 @@
           expColTitle: "खर्च", expColCat: "श्रेणी", expColDate: "दिनांक", expColAmt: "राशि", expColBy: "दर्ज किया", openFinanceTab: "खर्च और ऑडिट खोलें",
           soldModalTitle: "उत्पाद के अनुसार बिक्री", soldModalSub: "डायरेक्ट ऑर्डर और पार्टनर बिक्री में कुल बिकी बोतलें।",
           soldDirectUnits: "डायरेक्ट ऑर्डर", soldPartnerUnits: "पार्टनर बिक्री", soldProductsActive: "बिके उत्पाद",
-          soldColDirect: "डायरेक्ट", soldColPartners: "पार्टनर", soldEmpty: "अभी कोई बिक्री दर्ज नहीं।"
+          soldColDirect: "डायरेक्ट", soldColPartners: "पार्टनर", soldEmpty: "अभी कोई बिक्री दर्ज नहीं।",
+          stBilled: "बिल बना", confirmOrderBtn: "कन्फर्म", orderConfirmedToast: "ऑर्डर कन्फर्म हो गया!",
+          markShippedBtn: "भेजा गया", orderShippedToast: "ऑर्डर भेजा गया मार्क हुआ!",
+          convertToBillBtn: "बिल बनाएं", viewBillBtn: "बिल देखें",
+          linkedBillLabel: "बिल", convertedFromOrderBanner: "ऑर्डर से तैयार बिल",
+          backToOrdersBtn: "ऑर्डर पर वापस", orderLoadedIntoBillToast: "ऑर्डर {id} बिलिंग में लोड हो गया!",
+          orderBilledToast: "बिल सेव हुआ और ऑर्डर {id} बिल किया गया!", clearOrderLinkBtn: "लिंक हटाएं", otpShortLabel: "OTP"
         },
         ta: {
           storefront: "கடை", adminControl: "அட்மின் கண்ட்ரோல்", signOut: "வெளியேறு",
@@ -3414,6 +4139,25 @@
           editPricesTitle: "விலைகளைத் திருத்து", editPricesSub: "தயாரிப்பு செலவு மற்றும் விற்பனை விலைகளைப் புதுப்பிக்கவும்",
           savePricesBtn: "விலைகளைச் சேமி", pricesUpdatedToast: "விலைகள் வெற்றிகரமாகப் புதுப்பிக்கப்பட்டன",
           mfgCostLabel: "தயாரிப்பு செலவு", dealerRateLabel: "டீலர் விலை", shopRateLabel: "கடை விலை", mrpLabel: "MRP",
+          includeGstLabel: "பில்லில் GST சேர்க்கவும்", gstRateLabel: "GST விகிதம்",
+          gstInclusiveNote: "GST உள்ளடக்கிய விலை (வரி பின்னோக்கி கணக்கிடப்படும்)",
+          gstTaxableLabel: "வரிக்குட்பட்ட மதிப்பு (GST நீங்கலாக)", gstCgstLabel: "CGST", gstSgstLabel: "SGST",
+          gstTotalLabel: "மொத்த GST தொகை", gstinLabel: "GSTIN (விருப்பமானது)", gstinPh: "எ.கா. 32ABCDE1234F1Z5",
+          inclusiveOfGstShort: "GST உட்பட", gstSummaryTitle: "GST வரி விவரம் (கேரளா)",
+          thermalPrintBtn: "தெர்மல் பிரிண்ட் (58mm)", btConnectBtn: "ப்ளூடூத் இணைப்பு (58mm)",
+          btConnectedLabel: "BT இணைந்தது", btUnsupportedToast: "ப்ளூடூத் கிடைக்கவில்லை — 58mm சிஸ்டம் பிரிண்ட் திறக்கிறது",
+          btConnectErrToast: "பிரிண்டர் இணைக்க முடியவில்லை — தெர்மல் பிரிண்ட் (58mm) பயன்படுத்தவும்",
+          btPrintSentToast: "ரசீது ப்ளூடூத் பிரிண்டருக்கு அனுப்பப்பட்டது",
+          btPrintFallbackToast: "ப்ளூடூத் பிரிண்ட் தோல்வி — 58mm பிரிண்ட் திறக்கிறது",
+          sharePhotoBtn: "பில் புகைப்படம் பகிர்", shareTextBtn: "உரையாகப் பகிர்",
+          printA4PdfBtn: "A4 பிரிண்ட் / PDF சேமி", generatingPhotoLabel: "புகைப்படம் தயாராகிறது...",
+          preparingShortLabel: "தயாராகிறது...",
+          billPhotoDownloadedToast: "பில் படம் சேமிக்கப்பட்டது! WhatsApp-இல் இணைக்கவும்.",
+          photoLibraryMissingToast: "ஆஃப்லைனில் புகைப்பட ஏற்றுமதி இல்லை — உரை அல்லது PDF பயன்படுத்தவும்",
+          hideStampTab: "முத்திரை வேண்டாம்",
+          showStampToggleLabel: "PAID / UNPAID முத்திரை காட்டு",
+          stampShownToast: "விலைப்பட்டியலில் PAID / UNPAID முத்திரை காட்டப்படும்",
+          stampHiddenToast: "PAID / UNPAID முத்திரை மறைக்கப்பட்டது",
           pendingRestock: "மீள் இருப்பு கோரிக்கைகள்", markFulfilled: "முடிந்தது எனக் குறி",
           dispatchStock: "பங்குதாரருக்கு இருப்பு அனுப்பு", confirmDispatch: "அனுப்ப உறுதி செய்",
           collectPayment: "பங்குதாரர் கட்டணம் பதிவு", recordPayment: "கட்டணம் சேமி",
@@ -3464,7 +4208,13 @@
           expColTitle: "செலவு", expColCat: "பிரிவு", expColDate: "தேதி", expColAmt: "தொகை", expColBy: "சேர்த்தவர்", openFinanceTab: "செலவுகள் & தணிக்கை திற",
           soldModalTitle: "தயாரிப்பு வாரியான விற்பனை", soldModalSub: "நேரடி ஆர்டர் மற்றும் பங்குதாரர் விற்பனையில் மொத்த பாட்டில்கள்.",
           soldDirectUnits: "நேரடி ஆர்டர்", soldPartnerUnits: "பங்குதாரர் விற்பனை", soldProductsActive: "விற்ற தயாரிப்புகள்",
-          soldColDirect: "நேரடி", soldColPartners: "பங்குதாரர்", soldEmpty: "விற்பனை பதிவு இல்லை."
+          soldColDirect: "நேரடி", soldColPartners: "பங்குதாரர்", soldEmpty: "விற்பனை பதிவு இல்லை.",
+          stBilled: "பில் இடப்பட்டது", confirmOrderBtn: "உறுதி செய்", orderConfirmedToast: "ஆர்டர் உறுதிசெய்யப்பட்டது!",
+          markShippedBtn: "அனுப்பப்பட்டது", orderShippedToast: "அனுப்பப்பட்டதாக மாற்றப்பட்டது!",
+          convertToBillBtn: "பில் ஆக்கு", viewBillBtn: "பில் பார்",
+          linkedBillLabel: "பில்", convertedFromOrderBanner: "ஆர்டரிலிருந்து மாற்றப்பட்ட பில்",
+          backToOrdersBtn: "ஆர்டர்களுக்கு திரும்பு", orderLoadedIntoBillToast: "ஆர்டர் {id} பில்லிங்கில் ஏற்றப்பட்டது!",
+          orderBilledToast: "பில் சேமிக்கப்பட்டு ஆர்டர் {id} பில் இடப்பட்டது!", clearOrderLinkBtn: "இணைப்பை நீக்கு", otpShortLabel: "OTP"
         },
         kn: {
           storefront: "ಸ್ಟೋರ್", adminControl: "ಅಡ್ಮಿನ್ ಕಂಟ್ರೋಲ್", signOut: "ಸೈನ್ ಔಟ್",
@@ -3565,6 +4315,25 @@
           editPricesTitle: "ಬೆಲೆಗಳನ್ನು ತಿದ್ದಿ", editPricesSub: "ರಹಸ್ಯ ತಯಾರಿಕಾ ವೆಚ್ಚ ಮತ್ತು ಬೆಲೆ ಶ್ರೇಣಿಗಳನ್ನು ನವೀಕರಿಸಿ",
           savePricesBtn: "ಬೆಲೆಗಳನ್ನು ಉಳಿಸಿ", pricesUpdatedToast: "ಬೆಲೆಗಳು ಯಶಸ್ವಿಯಾಗಿ ನವೀಕರಿಸಲ್ಪಟ್ಟಿವೆ",
           mfgCostLabel: "ತಯಾರಿಕಾ ವೆಚ್ಚ", dealerRateLabel: "ಡೀಲರ್ ದರ", shopRateLabel: "ಅಂಗಡಿ ದರ", mrpLabel: "MRP",
+          includeGstLabel: "ಬಿಲ್‌ನಲ್ಲಿ GST ಸೇರಿಸಿ", gstRateLabel: "GST ದರ",
+          gstInclusiveNote: "GST ಒಳಗೊಂಡ ಬೆಲೆ (ತೆರಿಗೆ ಹಿಮ್ಮುಖವಾಗಿ ಲೆಕ್ಕಹಾಕಲಾಗಿದೆ)",
+          gstTaxableLabel: "ತೆರಿಗೆಗೆ ಒಳಪಟ್ಟ ಮೌಲ್ಯ (GST ರಹಿತ)", gstCgstLabel: "CGST", gstSgstLabel: "SGST",
+          gstTotalLabel: "ಒಟ್ಟು GST ಮೊತ್ತ", gstinLabel: "GSTIN (ಐಚ್ಛಿಕ)", gstinPh: "ಉದಾ. 32ABCDE1234F1Z5",
+          inclusiveOfGstShort: "GST ಒಳಗೊಂಡು", gstSummaryTitle: "GST ತೆರಿಗೆ ವಿವರ (ಕೇರಳ)",
+          thermalPrintBtn: "ಥರ್ಮಲ್ ಪ್ರಿಂಟ್ (58mm)", btConnectBtn: "ಬ್ಲೂಟೂತ್ ಕನೆಕ್ಟ್ (58mm)",
+          btConnectedLabel: "BT ಸಂಪರ್ಕವಾಗಿದೆ", btUnsupportedToast: "ಬ್ಲೂಟೂತ್ ಲಭ್ಯವಿಲ್ಲ — 58mm ಸಿಸ್ಟಮ್ ಪ್ರಿಂಟ್ ತೆರೆಯುತ್ತಿದೆ",
+          btConnectErrToast: "ಪ್ರಿಂಟರ್ ಸಂಪರ್ಕಿಸಲಾಗಲಿಲ್ಲ — ಥರ್ಮಲ್ ಪ್ರಿಂಟ್ (58mm) ಬಳಸಿ",
+          btPrintSentToast: "ರಸೀದಿಯನ್ನು ಬ್ಲೂಟೂತ್ ಪ್ರಿಂಟರ್‌ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ",
+          btPrintFallbackToast: "ಬ್ಲೂಟೂತ್ ಪ್ರಿಂಟ್ ವಿಫಲ — 58mm ಪ್ರಿಂಟ್ ತೆರೆಯುತ್ತಿದೆ",
+          sharePhotoBtn: "ಬಿಲ್ ಫೋಟೋ ಹಂಚಿಕೊಳ್ಳಿ", shareTextBtn: "ಪಠ್ಯವಾಗಿ ಹಂಚಿಕೊಳ್ಳಿ",
+          printA4PdfBtn: "A4 ಪ್ರಿಂಟ್ / PDF ಉಳಿಸಿ", generatingPhotoLabel: "ಫೋಟೋ ಸಿದ್ಧವಾಗುತ್ತಿದೆ...",
+          preparingShortLabel: "ಸಿದ್ಧವಾಗುತ್ತಿದೆ...",
+          billPhotoDownloadedToast: "ಬಿಲ್ ಚಿತ್ರ ಉಳಿಸಲಾಗಿದೆ! WhatsApp ನಲ್ಲಿ ಕಳುಹಿಸಿ.",
+          photoLibraryMissingToast: "ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಫೋಟೋ ಲಭ್ಯವಿಲ್ಲ — ಪಠ್ಯ ಅಥವಾ PDF ಬಳಸಿ",
+          hideStampTab: "ಸ್ಟ್ಯಾಂಪ್ ಬೇಡ",
+          showStampToggleLabel: "PAID / UNPAID ಸ್ಟ್ಯಾಂಪ್ ತೋರಿಸಿ",
+          stampShownToast: "ಇನ್‌ವಾಯ್ಸ್‌ನಲ್ಲಿ PAID / UNPAID ಸ್ಟ್ಯಾಂಪ್ ತೋರಿಸಲಾಗುತ್ತದೆ",
+          stampHiddenToast: "PAID / UNPAID ಸ್ಟ್ಯಾಂಪ್ ಮರೆಮಾಡಲಾಗಿದೆ",
           pendingRestock: "ರೀಸ್ಟಾಕ್ ವಿನಂತಿಗಳು", markFulfilled: "ಪೂರ್ಣಗೊಂಡಿದೆ",
           dispatchStock: "ಪಾಲುದಾರರಿಗೆ ಸ್ಟಾಕ್ ಕಳುಹಿಸಿ", confirmDispatch: "ರವಾನೆ ದೃಢೀಕರಿಸಿ",
           collectPayment: "ಪಾಲುದಾರ ಪಾವತಿ ದಾಖಲಿಸಿ", recordPayment: "ಪಾವತಿ ಉಳಿಸಿ",
@@ -3615,7 +4384,13 @@
           expColTitle: "ಖರ್ಚು", expColCat: "ವಿಭಾಗ", expColDate: "ದಿನಾಂಕ", expColAmt: "ಮೊತ್ತ", expColBy: "ಸೇರಿಸಿದವರು", openFinanceTab: "ಖರ್ಚು & ಆಡಿಟ್ ತೆರೆಯಿರಿ",
           soldModalTitle: "ಉತ್ಪನ್ನವಾರು ಮಾರಾಟ", soldModalSub: "ನೇರ ಆರ್ಡರ್ ಮತ್ತು ಪಾಲುದಾರ ಮಾರಾಟದಲ್ಲಿ ಒಟ್ಟು ಮಾರಾಟವಾದ ಬಾಟಲಿಗಳು.",
           soldDirectUnits: "ನೇರ ಆರ್ಡರ್", soldPartnerUnits: "ಪಾಲುದಾರ ಮಾರಾಟ", soldProductsActive: "ಮಾರಾಟವಾದ ಉತ್ಪನ್ನಗಳು",
-          soldColDirect: "ನೇರ", soldColPartners: "ಪಾಲುದಾರರು", soldEmpty: "ಯಾವುದೇ ಮಾರಾಟ ದಾಖಲಾಗಿಲ್ಲ."
+          soldColDirect: "ನೇರ", soldColPartners: "ಪಾಲುದಾರರು", soldEmpty: "ಯಾವುದೇ ಮಾರಾಟ ದಾಖಲಾಗಿಲ್ಲ.",
+          stBilled: "ಬಿಲ್ ಆಗಿದೆ", confirmOrderBtn: "ದೃಢೀಕರಿಸಿ", orderConfirmedToast: "ಆರ್ಡರ್ ದೃಢೀಕರಿಸಲಾಗಿದೆ!",
+          markShippedBtn: "ರವಾನೆ ಆಯಿತು", orderShippedToast: "ರವಾನೆಯಾಗಿದೆ ಎಂದು ಗುರುತಿಸಲಾಗಿದೆ!",
+          convertToBillBtn: "ಬಿಲ್ ಮಾಡಿ", viewBillBtn: "ಬಿಲ್ ನೋಡಿ",
+          linkedBillLabel: "ಬಿಲ್", convertedFromOrderBanner: "ಆರ್ಡರ್‌ನಿಂದ ತಂದ ಬಿಲ್",
+          backToOrdersBtn: "ಆರ್ಡರ್‌ಗಳಿಗೆ ಹಿಂತಿರುಗಿ", orderLoadedIntoBillToast: "ಆರ್ಡರ್ {id} ಬಿಲ್ಲಿಂಗ್‌ಗೆ ಲೋಡ್ ಆಗಿದೆ!",
+          orderBilledToast: "ಬಿಲ್ ಉಳಿಸಿ ಆರ್ಡರ್ {id} ಬಿಲ್ ಆಗಿದೆ ಎಂದು ಗುರುತಿಸಲಾಗಿದೆ!", clearOrderLinkBtn: "ಲಿಂಕ್ ತೆರವುಗೊಳಿಸಿ", otpShortLabel: "OTP"
         },
         ur: {
           storefront: "اسٹور فرنٹ", adminControl: "ایڈمن کنٹرول", signOut: "سائن آؤٹ",
@@ -3716,6 +4491,25 @@
           editPricesTitle: "قیمتوں میں ترمیم", editPricesSub: "خفیہ لاگت اور فروخت کی قیمتیں اپ ڈیٹ کریں",
           savePricesBtn: "قیمتیں محفوظ کریں", pricesUpdatedToast: "قیمتیں کامیابی سے اپ ڈیٹ ہو گئیں",
           mfgCostLabel: "تیاری کی لاگت", dealerRateLabel: "ڈیلر ریٹ", shopRateLabel: "شاپ ریٹ", mrpLabel: "MRP",
+          includeGstLabel: "بل میں GST شامل کریں", gstRateLabel: "GST شرح",
+          gstInclusiveNote: "GST سمیت قیمت (ٹیکس اندر سے شمار ہوگا)",
+          gstTaxableLabel: "قابل ٹیکس مالیت (GST کے بغیر)", gstCgstLabel: "CGST", gstSgstLabel: "SGST",
+          gstTotalLabel: "کل GST رقم", gstinLabel: "GSTIN (اختیاری)", gstinPh: "مثلاً 32ABCDE1234F1Z5",
+          inclusiveOfGstShort: "GST سمیت", gstSummaryTitle: "GST ٹیکس تفصیل (کیرالہ)",
+          thermalPrintBtn: "تھرمل پرنٹ (58mm)", btConnectBtn: "بلوٹوتھ کنیکٹ (58mm)",
+          btConnectedLabel: "BT منسلک ہے", btUnsupportedToast: "بلوٹوتھ دستیاب نہیں — 58mm سسٹم پرنٹ کھل رہا ہے",
+          btConnectErrToast: "پرنٹر منسلک نہیں ہو سکا — تھرمل پرنٹ (58mm) استعمال کریں",
+          btPrintSentToast: "رسید بلوٹوتھ پرنٹر پر بھیج دی گئی",
+          btPrintFallbackToast: "بلوٹوتھ پرنٹ ناکام — 58mm پرنٹ کھل رہا ہے",
+          sharePhotoBtn: "بل تصویر شیئر کریں", shareTextBtn: "بطور ٹیکسٹ شیئر کریں",
+          printA4PdfBtn: "A4 پرنٹ / PDF محفوظ کریں", generatingPhotoLabel: "تصویر تیار ہو رہی ہے...",
+          preparingShortLabel: "تیار ہو رہا ہے...",
+          billPhotoDownloadedToast: "بل کی تصویر محفوظ ہو گئی! اسے WhatsApp پر بھیجیں۔",
+          photoLibraryMissingToast: "آف لائن تصویر برآمد دستیاب نہیں — ٹیکسٹ یا PDF استعمال کریں",
+          hideStampTab: "اسٹیمپ چھپائیں",
+          showStampToggleLabel: "PAID / UNPAID اسٹیمپ دکھائیں",
+          stampShownToast: "انوائس پر PAID / UNPAID اسٹیمپ فعال ہے",
+          stampHiddenToast: "PAID / UNPAID اسٹیمپ چھپا دیا گیا",
           pendingRestock: "ری اسٹاک درخواستیں", markFulfilled: "مکمل نشان زد کریں",
           dispatchStock: "پارٹنر کو اسٹاک بھیجیں", confirmDispatch: "ترسیل کی تصدیق",
           collectPayment: "پارٹنر ادائیگی درج کریں", recordPayment: "ادائیگی محفوظ کریں",
@@ -3766,16 +4560,93 @@
           expColTitle: "خرچ", expColCat: "قسم", expColDate: "تاریخ", expColAmt: "رقم", expColBy: "درج کنندہ", openFinanceTab: "اخراجات اور آڈٹ کھولیں",
           soldModalTitle: "پروڈکٹ کے لحاظ سے فروخت", soldModalSub: "ویب آرڈرز اور پارٹنر فروخت میں کل فروخت شدہ بوتلیں۔",
           soldDirectUnits: "ویب آرڈرز", soldPartnerUnits: "پارٹنر فروخت", soldProductsActive: "فروخت شدہ اشیاء",
-          soldColDirect: "ویب", soldColPartners: "پارٹنرز", soldEmpty: "ابھی کوئی فروخت درج نہیں۔"
+          soldColDirect: "ویب", soldColPartners: "پارٹنرز", soldEmpty: "ابھی کوئی فروخت درج نہیں۔",
+          stBilled: "بل بن گیا", confirmOrderBtn: "تصدیق کریں", orderConfirmedToast: "آرڈر کی تصدیق ہو گئی!",
+          markShippedBtn: "روانہ کریں", orderShippedToast: "آرڈر روانہ نشان زد ہو گیا!",
+          convertToBillBtn: "بل بنائیں", viewBillBtn: "بل دیکھیں",
+          linkedBillLabel: "بل", convertedFromOrderBanner: "آرڈر سے بنایا گیا بل",
+          backToOrdersBtn: "آرڈرز پر واپس", orderLoadedIntoBillToast: "آرڈر {id} بلنگ میں لوڈ ہو گیا!",
+          orderBilledToast: "بل محفوظ ہوا اور آرڈر {id} بل شدہ نشان زد ہو گیا!", clearOrderLinkBtn: "لنک ہٹائیں", otpShortLabel: "OTP"
         }
       };
 
       function adminOrderStatusLabel(st, ac) {
         if (st === "confirmed") return ac.stConfirmed;
+        if (st === "billed") return ac.stBilled;
         if (st === "dispatched") return ac.stDispatched;
         if (st === "delivered") return ac.stDelivered;
         if (st === "cancelled") return ac.stCancelled;
         return ac.stPending;
+      }
+
+      function setOrderStatus(o, nextStatus, extraPatch) {
+        if (!o) return;
+        o.status = nextStatus;
+        if (extraPatch && extraPatch.linkedBillId !== undefined) {
+          o.linkedBillId = String(extraPatch.linkedBillId || "").slice(0, 40);
+        }
+        const orderKey = o.orderNumber || o.id;
+        const myMatch = (state.myOrders || []).find(x => x.orderNumber === orderKey);
+        if (myMatch) {
+          myMatch.status = nextStatus;
+          saveMyOrders();
+        }
+        saveLocalDB();
+        const fbPatch = { status: nextStatus, notes: String(o.notes || "").slice(0, 300) };
+        if (o.linkedBillId) fbPatch.linkedBillId = String(o.linkedBillId).slice(0, 40);
+        fbUpdate("orders", o.id, fbPatch);
+        fbWrite("order_statuses", orderKey, { orderNumber: orderKey, status: nextStatus });
+        logAudit("ORDER_STATUS", "orders/" + o.id, "Order #" + orderKey + " -> " + nextStatus + (o.linkedBillId ? " (Bill #" + o.linkedBillId + ")" : ""));
+      }
+
+      function convertOrderToBill(ord) {
+        if (!ord) return;
+        const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+        const orderNum = String(ord.orderNumber || ord.id || "");
+        const b = ensureBillingDraft();
+        b.activeInvoiceId = null;
+        b.invoiceNo = nextInvoiceNumber();
+        b.date = new Date().toISOString().slice(0, 10);
+        b.customerMode = "new";
+        b.partySearch = "";
+        b.showPartyDropdown = false;
+        b.selectedCustomerId = safeId(orderNum || "customer");
+        b.selectedCustomerType = "customer";
+        b.customerName = String(ord.customerName || "").trim();
+        b.customerPhone = String(ord.phone || "").trim();
+        b.customerAddress = formatOrderFullAddress(ord);
+        b.linkedOrderId = ord.id;
+        b.linkedOrderNumber = orderNum;
+        b.items = (ord.items || []).map(i => {
+          const prod = (state.db.products || []).find(p => p.id === i.productId);
+          const sz = i.size === "200ml" ? "200ml" : "100ml";
+          const baseRate = prod ? getTierRate(prod, sz, "retail") : (Number(i.unitPrice) || 0);
+          return {
+            uid: uid("bi"),
+            productId: prod ? prod.id : safeId(i.productId || "product"),
+            nameEn: prod ? prod.nameEn : (i.nameEn || "Product"),
+            nameMl: prod ? prod.nameMl : (i.nameMl || i.nameEn || "Product"),
+            size: sz,
+            qty: Math.max(1, parseInt(i.qty, 10) || 1),
+            tier: "retail",
+            baseRate,
+            customRate: baseRate,
+            discType: "flat",
+            discVal: 0
+          };
+        });
+        b.additionalCharges = 0;
+        b.billDiscountType = "flat";
+        b.billDiscountVal = 0;
+        b.paymentMode = ord.paymentMethod === "upi" ? "online" : "unpaid";
+        b.showStatusStamp = true;
+        b.receivedAmount = null;
+        b.notes = orderNum ? ("Order #" + orderNum) : "";
+        b.err = "";
+        state.adminTab = "billing";
+        showToast(acNow.orderLoadedIntoBillToast.replace("{id}", "#" + orderNum));
+        render();
+        try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (_e) {}
       }
 
       function adminPayMethodLabel(pm, ac) {
@@ -3884,12 +4755,13 @@
         }).join(", ");
         return [
           "Order ID: #" + String(o.orderNumber || ""),
+          o.verificationCode ? ("Verification Code (OTP): " + String(o.verificationCode)) : "",
           "Name: " + String(o.customerName || ""),
           "Phone: " + String(o.phone || ""),
           "Address: " + formatOrderFullAddress(o),
           "Items: " + items,
           "Total: " + fmtINR(o.totalAmount || 0)
-        ].join("\n");
+        ].filter(Boolean).join("\n");
       }
 
       function formatAddressOnlyText(o) {
@@ -4000,7 +4872,8 @@
           seasonalAnimTheme: VALID_ANIM_THEMES.includes(cfg.seasonalAnimTheme) ? cfg.seasonalAnimTheme : "none",
           seasonalAnimEnabled: cfg.seasonalAnimEnabled !== false,
           videoAdsEnabled: Boolean(cfg.videoAdsEnabled),
-          videoAds: sanitizeVideoAdsList(cfg.videoAds)
+          videoAds: sanitizeVideoAdsList(cfg.videoAds),
+          gstin: String(cfg.gstin || "").trim().toUpperCase().slice(0, 24)
         };
       }
       function sanitizeVideoAdsList(list) {
@@ -4203,6 +5076,14 @@
         checkoutMethod: "whatsapp",
         checkoutReceipt: null,
         checkoutErr: "",
+        myOrdersOpen: false,
+        myOrdersSyncing: false,
+        myOrders: (function () {
+          try {
+            const raw = JSON.parse(localStorage.getItem(LS_MY_ORDERS) || "[]");
+            return Array.isArray(raw) ? raw.filter(o => o && typeof o === "object" && o.orderNumber) : [];
+          } catch (e) { return []; }
+        })(),
         savedAddresses: (function () {
           try {
             const raw = JSON.parse(localStorage.getItem(LS_SAVED_ADDR) || "[]");
@@ -4255,7 +5136,10 @@
           additionalCharges: 0,
           billDiscountType: "flat",
           billDiscountVal: 0,
+          gstEnabled: true,
+          gstRate: 18,
           paymentMode: "cash",
+          showStatusStamp: true,
           receivedAmount: null,
           notes: "",
           inventoryModalOpen: false,
@@ -4265,6 +5149,8 @@
           historySearch: "",
           historyFilter: "all",
           showPartyDropdown: false,
+          linkedOrderId: "",
+          linkedOrderNumber: "",
           err: ""
         }
       };
@@ -4610,6 +5496,99 @@
       }
       function saveSavedAddresses() {
         try { localStorage.setItem(LS_SAVED_ADDR, JSON.stringify(state.savedAddresses || [])); } catch (e) {}
+      }
+      function genOrderOtp() {
+        return String(Math.floor(1000 + Math.random() * 9000));
+      }
+      function saveMyOrders() {
+        try { localStorage.setItem(LS_MY_ORDERS, JSON.stringify((state.myOrders || []).slice(0, 60))); } catch (e) {}
+      }
+      function customerOrderStatusLabel(st, lc) {
+        if (st === "confirmed") return lc.statusConfirmed;
+        if (st === "billed") return lc.statusBilled;
+        if (st === "dispatched") return lc.statusShipped;
+        if (st === "delivered") return lc.statusDelivered;
+        if (st === "cancelled") return lc.statusCancelled;
+        return lc.statusPending;
+      }
+      function buildOrderWhatsAppUrl(order, lc) {
+        const waDigits = String((state.db.config && state.db.config.whatsappNumber) || BRAND.whatsappDigits).replace(/\D/g, "");
+        const otp = String(order.verificationCode || "").trim();
+        const itemsList = (order.items || []).map(i => {
+          const sz = i.size === "100ml" ? "100 ml" : "200 ml";
+          return "• " + prodText({ id: i.productId, nameEn: i.nameEn, nameMl: i.nameMl }, "name") + " (" + sz + ") × " + i.qty + " = " + fmtINR(Number(i.unitPrice || 0) * Number(i.qty || 1));
+        });
+        const payLabel = order.paymentMethod === "whatsapp"
+          ? lc.waOrderPayWa
+          : order.paymentMethod === "upi"
+            ? ("UPI (" + String((state.db.config && state.db.config.upiId) || "") + ")")
+            : lc.waOrderPayCod;
+        const lines = [
+          "*" + lc.waOrderTitle + "*",
+          lc.orderId + ": *#" + order.orderNumber + "*",
+          otp ? (lc.otpLabel + ": *" + otp + "*") : "",
+          "",
+          "*" + lc.waOrderItems + ":*",
+          ...itemsList,
+          "",
+          "*" + lc.waOrderTotal + ":* " + fmtINR(order.totalAmount || 0),
+          "*" + lc.waOrderPayment + ":* " + payLabel,
+          "*" + lc.waOrderCustomer + ":* " + String(order.customerName || ""),
+          "*" + lc.waOrderPhone + ":* " + String(order.phone || ""),
+          "*" + lc.waOrderAddress + ":* " + String(order.address || "") + (order.pincode ? " - " + order.pincode : ""),
+          order.notes ? "*" + lc.waOrderNote + ":* " + order.notes : ""
+        ].filter(Boolean);
+        return "https://wa.me/" + waDigits + "?text=" + encodeURIComponent(lines.join("\n"));
+      }
+      function getSyncedOrderStatus(order) {
+        const localMatch = (state.db.orders || []).find(x => (x.orderNumber || x.id) === order.orderNumber);
+        if (localMatch && localMatch.status) return localMatch.status;
+        return order.status || "pending";
+      }
+      async function syncMyOrderStatuses() {
+        const list = state.myOrders || [];
+        if (!list.length) return;
+        let changed = false;
+        // 1. Sync from local state.db.orders immediately
+        list.forEach(o => {
+          const m = (state.db.orders || []).find(x => (x.orderNumber || x.id) === o.orderNumber);
+          if (m && m.status && m.status !== o.status) {
+            o.status = m.status;
+            changed = true;
+          }
+        });
+        // 2. Sync live from PII-free Firestore /order_statuses/{orderId}
+        if (fbApi && typeof fbApi.getOrderStatus === "function") {
+          state.myOrdersSyncing = true;
+          render();
+          try {
+            const results = await Promise.all(list.slice(0, 20).map(async o => {
+              try {
+                const st = await fbApi.getOrderStatus(o.orderNumber);
+                return { id: o.orderNumber, status: st };
+              } catch (_) {
+                return { id: o.orderNumber, status: null };
+              }
+            }));
+            results.forEach(r => {
+              if (!r.status) return;
+              const target = list.find(o => o.orderNumber === r.id);
+              if (target && target.status !== r.status) {
+                target.status = r.status;
+                changed = true;
+              }
+            });
+          } finally {
+            state.myOrdersSyncing = false;
+          }
+        }
+        if (changed) saveMyOrders();
+        render();
+      }
+      function formatMyOrderDate(ts) {
+        const d = new Date(Number(ts) || Date.now());
+        if (isNaN(d.getTime())) return "";
+        return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
       }
       function applySavedAddressToDraft(addr, forEdit) {
         if (!addr) return;
@@ -4980,14 +5959,17 @@
               <div class="header-actions">
                 <button class="lang-nav-btn" data-action="open-lang" title="Change Language" aria-label="Change Language">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                  <span>${esc(curLangMeta.native)}</span>
+                  <span class="lang-name-full">${esc(curLangMeta.native)}</span>
+                  <span class="lang-code-short">${esc(String(curLangMeta.code || "en").toUpperCase())}</span>
                   <span style="font-size:9px;opacity:0.7;">▾</span>
                 </button>
                 <button class="icon-btn" data-action="toggle-mode" title="Toggle Dark/Light Mode" aria-label="Toggle theme mode">
                   ${state.mode === "dark" ? "☀" : "☾"}
                 </button>
-                <button class="btn btn-primary btn-sm" data-action="open-cart">
-                  ${esc(c.bag)} (<span class="tabular">${cartCount}</span>)
+                <button class="btn btn-primary btn-sm nav-bag-btn" data-action="open-cart" aria-label="${esc(c.bag)} (${cartCount})">
+                  <svg class="nav-bag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                  <span class="nav-bag-label">${esc(c.bag)}</span>
+                  <span class="nav-bag-count-badge"><span class="nav-bag-parens">(</span><span class="tabular">${cartCount}</span><span class="nav-bag-parens">)</span></span>
                 </button>
                 <button class="icon-btn" data-action="open-menu" aria-label="Menu">☰</button>
               </div>
@@ -5288,6 +6270,10 @@
                       <a href="#formulas" data-action="close-menu" class="font-display" style="font-size:24px;">${esc(c.navFormulas)}</a>
                       <a href="#reviews" data-action="close-menu" class="font-display" style="font-size:24px;">${esc(c.navReviews)}</a>
                       <a href="#about" data-action="close-menu" class="font-display" style="font-size:24px;">${esc(c.navAbout)}</a>
+                      <button type="button" data-action="open-my-orders" class="font-display" style="font-size:24px;text-align:start;display:inline-flex;align-items:center;gap:10px;color:var(--zp-primary);padding:4px 0;">
+                        <span>${esc(c.myOrders)}</span>
+                        ${(state.myOrders || []).length > 0 ? `<span class="mo-count-pill tabular">${(state.myOrders || []).length}</span>` : ""}
+                      </button>
                     </div>
                     <a href="https://wa.me/${esc(waDigits)}" target="_blank" rel="noreferrer" style="display:block;padding:16px 0;font-size:13px;color:var(--zp-primary);font-weight:600;">
                       ${esc(c.customerCare)}: ${esc(BRAND.phoneDisplay)} →
@@ -5302,6 +6288,54 @@
                       <span>${esc(c.adminLogin)}</span><span>→</span>
                     </button>
                   </div>
+                </div>
+              </aside>
+            </div>
+          `;
+        }
+
+        // My Orders Drawer
+        if (state.myOrdersOpen) {
+          const ordersList = state.myOrders || [];
+          html += `
+            <div class="overlay overlay-end" data-action="close-my-orders">
+              <aside class="drawer" data-stop="1">
+                <div class="drawer-head">
+                  <h2 class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);">${esc(c.myOrders)}</h2>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    ${ordersList.length > 0 ? `<button type="button" class="btn btn-outline btn-sm" data-action="refresh-my-orders" ${state.myOrdersSyncing ? "disabled" : ""}>${esc(c.refreshStatus)}</button>` : ""}
+                    <button data-action="close-my-orders" style="font-size:24px;">×</button>
+                  </div>
+                </div>
+                <div class="drawer-body" style="display:grid;gap:12px;align-content:start;">
+                  ${ordersList.length === 0 ? `
+                    <div style="text-align:center;padding:48px 16px;color:var(--zp-ink-muted);font-size:14px;">${esc(c.myOrdersEmpty)}</div>
+                  ` : ordersList.map(o => {
+                    const liveSt = getSyncedOrderStatus(o);
+                    const waUrl = buildOrderWhatsAppUrl(o, c);
+                    const itemsText = (o.items || []).map(i => `${prodText({ id: i.productId, nameEn: i.nameEn, nameMl: i.nameMl }, "name")} (${i.size === "100ml" ? "100 ml" : "200 ml"}) × ${i.qty}`).join(", ");
+                    return `
+                      <div class="mo-card">
+                        <div class="mo-head">
+                          <div>
+                            <div class="tabular" style="font-size:16px;font-weight:700;color:var(--zp-primary);">#${esc(o.orderNumber)}</div>
+                            <div class="tabular" style="font-size:11.5px;color:var(--zp-ink-muted);margin-top:2px;">${esc(c.orderDateLabel)}: ${esc(formatMyOrderDate(o.createdAt))}</div>
+                          </div>
+                          <span class="mo-status-badge is-${esc(liveSt)}">${esc(customerOrderStatusLabel(liveSt, c))}</span>
+                        </div>
+                        ${o.verificationCode ? `
+                          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                            <span class="zp-otp-pill tabular">${esc(c.otpLabel)}: <strong>${esc(o.verificationCode)}</strong></span>
+                          </div>
+                        ` : ""}
+                        <div class="mo-items">${esc(itemsText)}</div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                          <strong class="tabular" style="font-size:16px;color:var(--zp-primary);">${esc(fmtINR(o.totalAmount))}</strong>
+                          <a href="${esc(waUrl)}" target="_blank" rel="noreferrer" class="btn btn-primary btn-sm">${esc(c.sendOnWhatsApp)}</a>
+                        </div>
+                      </div>
+                    `;
+                  }).join("")}
                 </div>
               </aside>
             </div>
@@ -5376,11 +6410,21 @@
                     <div class="surface-box" style="text-align:center;">
                       <div style="font-size:12px;color:var(--zp-ink-muted);">${esc(c.orderId)}</div>
                       <div class="tabular" style="font-size:24px;font-weight:700;color:var(--zp-primary);margin:6px 0;">#${esc(state.checkoutReceipt.orderNumber)}</div>
+                      ${state.checkoutReceipt.verificationCode ? `
+                        <div class="zp-otp-box">
+                          <div class="zp-otp-label">${esc(c.otpLabel)}</div>
+                          <div class="zp-otp-code tabular">${esc(state.checkoutReceipt.verificationCode)}</div>
+                          <div class="zp-otp-hint">${esc(c.otpHint)}</div>
+                        </div>
+                      ` : ""}
                       <p style="font-size:13.5px;color:var(--zp-ink-muted);margin:0 0 18px;">${esc(c.orderConfirmedSub)}</p>
                       <div style="padding:12px 0;border-top:1px solid var(--zp-border);border-bottom:1px solid var(--zp-border);display:flex;justify-content:space-between;font-size:14px;margin-bottom:18px;">
                         <span>${esc(c.subtotal)}</span><strong class="tabular">${esc(fmtINR(state.checkoutReceipt.totalAmount))}</strong>
                       </div>
-                      <a href="${esc(state.checkoutReceipt.whatsappUrl)}" target="_blank" rel="noreferrer" class="btn btn-primary btn-full">${esc(c.openWhatsApp)}</a>
+                      <div style="display:grid;gap:8px;">
+                        <a href="${esc(state.checkoutReceipt.whatsappUrl)}" target="_blank" rel="noreferrer" class="btn btn-primary btn-full">${esc(c.openWhatsApp)}</a>
+                        <button type="button" class="btn btn-outline-strong btn-full" data-action="open-my-orders">${esc(c.viewMyOrders)}</button>
+                      </div>
                     </div>
                   ` : state.cart.length === 0 ? `
                     <p style="text-align:center;color:var(--zp-ink-muted);padding:48px 0;font-size:14px;">${esc(c.cartEmpty)}</p>
@@ -5902,34 +6946,64 @@
 
               ${state.adminTab === "orders" ? `
                 <div class="surface-box">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
                     <h3 class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);">${esc(ac.ordersTitle)}</h3>
                     ${state.db.orders.length > 0 ? `<button type="button" class="btn btn-outline-strong btn-sm" data-action="share-all-orders" style="gap:6px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>${esc(ac.shareAllOrders)}</button>` : ""}
                   </div>
                   ${state.db.orders.length === 0 ? `<p style="font-size:13.5px;color:var(--zp-ink-muted);">${esc(ac.ordersEmpty)}</p>` : `
-                    <div class="table-wrap"><table class="zp-table">
-                      <thead><tr><th>${esc(ac.colOrderId)}</th><th>${esc(ac.colCustomer)}</th><th>${esc(ac.colItems)}</th><th>${esc(ac.colMethod)}</th><th>${esc(ac.colTotal)}</th><th>${esc(ac.colStatus)}</th><th>${esc(ac.colAction)}</th></tr></thead>
-                      <tbody>${state.db.orders.map(o => `
-                        <tr>
-                          <td class="tabular"><strong>#${esc(o.orderNumber)}</strong></td>
-                          <td><div><strong>${esc(o.customerName)}</strong></div><div style="font-size:12px;color:var(--zp-ink-muted);">${esc(o.phone)} · ${esc(o.address)}</div></td>
-                          <td style="font-size:12px;">${esc((o.items || []).map(i => `${prodText({ id: i.productId, nameEn: i.nameEn, nameMl: i.nameMl }, "name")} (${i.size}) × ${i.qty}`).join(", "))}</td>
-                          <td style="font-size:12px;">${esc(adminPayMethodLabel(o.paymentMethod, ac))}</td>
-                          <td class="tabular"><strong>${esc(fmtINR(o.totalAmount))}</strong></td>
-                          <td>
-                            <select class="select" style="width:auto;padding:5px 8px;font-size:12px;" data-action="order-status" data-id="${esc(o.id)}">
-                              ${["pending","confirmed","dispatched","delivered","cancelled"].map(st => `<option value="${st}" ${o.status === st ? "selected" : ""}>${esc(adminOrderStatusLabel(st, ac))}</option>`).join("")}
-                            </select>
-                          </td>
-                          <td>
-                            <div class="order-actions">
-                              <button type="button" class="btn btn-primary btn-sm" style="white-space:nowrap;gap:5px;padding:6px 10px;" data-action="share-order" data-id="${esc(o.id)}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>${esc(ac.shareOrder)}</button>
-                              <button type="button" class="btn btn-outline btn-sm" style="white-space:nowrap;gap:5px;padding:6px 10px;" data-action="copy-address" data-id="${esc(o.id)}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>${esc(ac.copyAddress)}</button>
+                    <div class="adm-order-list">
+                      ${state.db.orders.map(o => {
+                        const st = ["pending","confirmed","billed","dispatched","delivered","cancelled"].includes(o.status) ? o.status : "pending";
+                        const hasLinkedBill = Boolean(o.linkedBillId);
+                        return `
+                          <article class="adm-order-card is-${esc(st)}">
+                            <div class="adm-order-head">
+                              <div class="adm-order-id-group">
+                                <strong class="tabular" style="font-size:15px;color:var(--zp-primary);">#${esc(o.orderNumber)}</strong>
+                                <span class="mo-status-badge is-${esc(st)}">${esc(adminOrderStatusLabel(st, ac))}</span>
+                                ${o.verificationCode ? `<span class="zp-otp-pill tabular">${esc(ac.otpShortLabel)}: ${esc(o.verificationCode)}</span>` : ""}
+                                ${hasLinkedBill ? `<button type="button" class="adm-order-bill-pill tabular" data-action="pos-view-order-bill" data-bill-id="${esc(o.linkedBillId)}">${esc(ac.linkedBillLabel)} #${esc(o.linkedBillId)}</button>` : ""}
+                              </div>
+                              <div style="font-size:12px;color:var(--zp-ink-muted);font-weight:600;">${esc(adminPayMethodLabel(o.paymentMethod, ac))}</div>
                             </div>
-                          </td>
-                        </tr>
-                      `).join("")}</tbody>
-                    </table></div>
+                            <div class="adm-order-body">
+                              <div style="display:grid;gap:3px;">
+                                <strong style="font-size:14px;color:var(--zp-ink);">${esc(o.customerName)}</strong>
+                                <div class="tabular" style="font-size:12.5px;color:var(--zp-ink-muted);font-weight:600;">${esc(o.phone)}</div>
+                                <div style="font-size:12.5px;color:var(--zp-ink-muted);line-height:1.45;">${esc(formatOrderFullAddress(o))}</div>
+                              </div>
+                              <div style="font-size:12.5px;color:var(--zp-ink);line-height:1.55;">
+                                ${(o.items || []).map(i => `<div>• <strong>${esc(prodText({ id: i.productId, nameEn: i.nameEn, nameMl: i.nameMl }, "name"))}</strong> <span style="color:var(--zp-ink-muted);">(${esc(i.size === "100ml" ? "100 ml" : "200 ml")})</span> × <strong class="tabular">${esc(i.qty)}</strong></div>`).join("")}
+                                ${o.notes ? `<div style="margin-top:4px;font-size:11.5px;color:var(--zp-ink-muted);font-style:italic;">“${esc(o.notes)}”</div>` : ""}
+                              </div>
+                              <div class="adm-order-total">
+                                <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--zp-ink-muted);">${esc(ac.colTotal)}</div>
+                                <strong class="tabular" style="font-size:19px;color:var(--zp-primary);">${esc(fmtINR(o.totalAmount))}</strong>
+                              </div>
+                            </div>
+                            <div class="adm-order-foot">
+                              <select class="select" style="width:auto;min-width:132px;padding:6px 10px;font-size:12px;" data-action="order-status" data-id="${esc(o.id)}" aria-label="${esc(ac.colStatus)}">
+                                ${["pending","confirmed","billed","dispatched","delivered","cancelled"].map(opt => `<option value="${opt}" ${st === opt ? "selected" : ""}>${esc(adminOrderStatusLabel(opt, ac))}</option>`).join("")}
+                              </select>
+                              <div class="adm-order-btns">
+                                ${st === "pending" ? `
+                                  <button type="button" class="btn btn-confirm-order btn-sm" style="white-space:nowrap;gap:5px;padding:6px 11px;" data-action="confirm-order" data-id="${esc(o.id)}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>${esc(ac.confirmOrderBtn)}</button>
+                                ` : (st === "confirmed" || st === "billed") ? `
+                                  <button type="button" class="btn btn-outline-strong btn-sm" style="white-space:nowrap;gap:5px;padding:6px 10px;" data-action="ship-order" data-id="${esc(o.id)}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>${esc(ac.markShippedBtn)}</button>
+                                ` : ""}
+                                <button type="button" class="btn btn-outline btn-sm" style="white-space:nowrap;gap:5px;padding:6px 10px;" data-action="copy-address" data-id="${esc(o.id)}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>${esc(ac.copyAddress)}</button>
+                                ${hasLinkedBill ? `
+                                  <button type="button" class="btn btn-bill-order btn-sm" style="white-space:nowrap;gap:5px;padding:6px 11px;" data-action="pos-view-order-bill" data-bill-id="${esc(o.linkedBillId)}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>${esc(ac.viewBillBtn)}</button>
+                                ` : `
+                                  <button type="button" class="btn btn-bill-order btn-sm" style="white-space:nowrap;gap:5px;padding:6px 11px;" data-action="convert-order-to-bill" data-id="${esc(o.id)}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="11" x2="12" y2="17"></line><line x1="9" y1="14" x2="15" y2="14"></line></svg>${esc(ac.convertToBillBtn)}</button>
+                                `}
+                                <button type="button" class="btn btn-primary btn-sm" style="white-space:nowrap;gap:5px;padding:6px 10px;" data-action="share-order" data-id="${esc(o.id)}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>${esc(ac.shareOrder)}</button>
+                              </div>
+                            </div>
+                          </article>
+                        `;
+                      }).join("")}
+                    </div>
                   `}
                 </div>
               ` : ""}
@@ -6214,6 +7288,10 @@
                       <div><label class="field-label">UPI ID</label><input class="input" name="upiId" value="${esc(cfg.upiId)}" /></div>
                       <div><label class="field-label">GPay Number</label><input class="input" name="gpayNumber" value="${esc(cfg.gpayNumber)}" /></div>
                       <div><label class="field-label">WhatsApp</label><input class="input" name="whatsappNumber" value="${esc(cfg.whatsappNumber)}" /></div>
+                    </div>
+                    <div style="max-width:340px;">
+                      <label class="field-label">${esc(ac.gstinLabel)}</label>
+                      <input class="input tabular" name="gstin" value="${esc(cfg.gstin || "")}" placeholder="${esc(ac.gstinPh)}" maxlength="24" style="text-transform:uppercase;" />
                     </div>
                     <button type="submit" class="btn btn-primary btn-sm" style="justify-self:start;">${esc(ac.savePaymentSettings)}</button>
                   </form>
@@ -6572,6 +7650,9 @@
         const b = state.billing;
         if (!b.invoiceNo) b.invoiceNo = nextInvoiceNumber();
         if (!b.date) b.date = new Date().toISOString().slice(0, 10);
+        if (typeof b.gstEnabled !== "boolean") b.gstEnabled = true;
+        if (!GST_RATES.includes(Number(b.gstRate))) b.gstRate = 18;
+        if (typeof b.showStatusStamp !== "boolean") b.showStatusStamp = true;
         return b;
       }
 
@@ -6618,6 +7699,72 @@
         return Math.round((Number(n) || 0) * 100) / 100;
       }
 
+      const GST_RATES = [0, 5, 12, 18, 28];
+
+      function fmtINR2(n) {
+        return "₹" + (Number(n) || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function fmtGstRatePct(r) {
+        const n = Number(r) || 0;
+        return (Number.isInteger(n) ? String(n) : String(round2(n))) + "%";
+      }
+
+      function calcGstInclusive(total, enabled, rate) {
+        const gross = Math.max(0, round2(total));
+        const isOn = Boolean(enabled);
+        const validRate = GST_RATES.includes(Number(rate)) ? Number(rate) : 18;
+        const gstRate = isOn ? validRate : 0;
+        if (!isOn || gstRate <= 0 || gross <= 0) {
+          return {
+            gstEnabled: isOn,
+            gstRate,
+            gstTaxableValue: gross,
+            gstCgst: 0,
+            gstSgst: 0,
+            gstTotal: 0
+          };
+        }
+        const gstTaxableValue = round2(gross / (1 + gstRate / 100));
+        const gstTotal = round2(gross - gstTaxableValue);
+        const gstCgst = round2(gstTotal / 2);
+        const gstSgst = round2(gstTotal - gstCgst);
+        return {
+          gstEnabled: true,
+          gstRate,
+          gstTaxableValue,
+          gstCgst,
+          gstSgst,
+          gstTotal
+        };
+      }
+
+      function getBillGstInfo(bill) {
+        const isOn = Boolean(bill && bill.gstEnabled);
+        const rate = Number(bill && bill.gstRate);
+        if (!isOn || !(rate > 0)) {
+          return { active: false, rate: 0, halfRate: 0, taxable: round2(bill && bill.totalAmount), cgst: 0, sgst: 0, total: 0 };
+        }
+        const hasSaved = typeof bill.gstTaxableValue === "number" && typeof bill.gstTotal === "number";
+        const g = hasSaved
+          ? {
+              gstTaxableValue: round2(bill.gstTaxableValue),
+              gstCgst: round2(bill.gstCgst),
+              gstSgst: round2(bill.gstSgst),
+              gstTotal: round2(bill.gstTotal)
+            }
+          : calcGstInclusive(bill.totalAmount, true, rate);
+        return {
+          active: true,
+          rate,
+          halfRate: round2(rate / 2),
+          taxable: g.gstTaxableValue,
+          cgst: g.gstCgst,
+          sgst: g.gstSgst,
+          total: g.gstTotal
+        };
+      }
+
       function calcBillingTotals(b) {
         let subtotal = 0;
         let itemDiscTotal = 0;
@@ -6633,6 +7780,7 @@
           ? Math.min(subtotal, (subtotal * Math.min(100, bDiscVal)) / 100)
           : Math.min(subtotal + extra, bDiscVal);
         const total = Math.max(0, round2(subtotal + extra - bDiscAmt));
+        const gst = calcGstInclusive(total, b.gstEnabled, b.gstRate);
         let received = 0;
         if (b.paymentMode === "unpaid") {
           received = b.receivedAmount === null ? 0 : Math.min(total, Math.max(0, Number(b.receivedAmount) || 0));
@@ -6648,7 +7796,8 @@
           billDiscAmt: round2(bDiscAmt),
           total,
           received,
-          balance
+          balance,
+          ...gst
         };
       }
 
@@ -6742,15 +7891,23 @@
         `).join("");
       }
 
+      function shouldShowBillStamp(bill) {
+        return !bill || bill.showStatusStamp !== false;
+      }
+
       function formatSaleBillPlainText(bill) {
         const lines = [];
+        const gst = getBillGstInfo(bill);
+        const gstinStr = String(bill.gstin || "").trim();
+        const showStamp = shouldShowBillStamp(bill);
         const statusTxt = bill.paymentStatus === "paid"
           ? "PAID (" + (bill.paymentMode === "online" ? "Online" : "Cash") + ")"
           : "UNPAID";
-        lines.push("ZERO PEST - Sale Bill");
+        lines.push("ZERO PEST - Sale Bill" + (gst.active ? " (Tax Invoice)" : ""));
+        if (gstinStr) lines.push("GSTIN: " + gstinStr);
         lines.push("Invoice: #" + bill.invoiceNumber);
         lines.push("Date: " + bill.date);
-        lines.push("Status: " + statusTxt);
+        if (showStamp) lines.push("Status: " + statusTxt);
         lines.push("");
         lines.push("Customer: " + bill.customerName);
         if (bill.customerPhone) lines.push("Phone: " + bill.customerPhone);
@@ -6766,7 +7923,15 @@
         lines.push("Subtotal: " + fmtINR(bill.subtotal));
         if (Number(bill.additionalCharges || 0) > 0) lines.push("Extra Charges: " + fmtINR(bill.additionalCharges));
         if (Number(bill.billDiscount || 0) > 0) lines.push("Bill Discount: -" + fmtINR(bill.billDiscount));
-        lines.push("Total Amount: " + fmtINR(bill.totalAmount));
+        if (gst.active) {
+          lines.push("Taxable Value (excl. GST): " + fmtINR2(gst.taxable));
+          lines.push("CGST (" + fmtGstRatePct(gst.halfRate) + "): " + fmtINR2(gst.cgst));
+          lines.push("SGST (" + fmtGstRatePct(gst.halfRate) + "): " + fmtINR2(gst.sgst));
+          lines.push("Total GST (" + fmtGstRatePct(gst.rate) + "): " + fmtINR2(gst.total));
+          lines.push("Total Amount (Inclusive of GST): " + fmtINR2(bill.totalAmount));
+        } else {
+          lines.push("Total Amount: " + fmtINR(bill.totalAmount));
+        }
         lines.push("Received: " + fmtINR(bill.receivedAmount));
         lines.push("Balance Due: " + fmtINR(bill.balanceDue));
         lines.push("");
@@ -6775,27 +7940,33 @@
         lines.push("");
         lines.push(BRAND.marketedBy);
         lines.push(BRAND.marketedAddress);
+        if (gstinStr) lines.push("GSTIN: " + gstinStr);
         lines.push(BRAND.phoneDisplay);
         return lines.join("\n");
       }
 
       function renderInvoiceCardMarkup(bill, ac) {
         const isPaid = bill.paymentStatus === "paid";
+        const showStamp = shouldShowBillStamp(bill);
         const stampText = isPaid ? ac.statusPaid : ac.statusUnpaid;
         const payModeLabel = bill.paymentMode === "online" ? ac.payOnline : bill.paymentMode === "cash" ? ac.payCash : ac.payUnpaid;
+        const gst = getBillGstInfo(bill);
+        const gstinStr = String(bill.gstin || "").trim();
         return `
           <div class="zp-invoice">
-            <div class="inv-stamp ${isPaid ? "is-paid" : "is-unpaid"}">${esc(stampText)}</div>
+            ${showStamp ? `<div class="inv-stamp ${isPaid ? "is-paid" : "is-unpaid"}">${esc(stampText)}</div>` : ""}
             <div class="zp-invoice-head">
               <div>
                 <div class="font-display" style="font-size:30px;font-weight:700;color:#143326;line-height:1.05;letter-spacing:0.04em;">ZERO PEST</div>
                 <div style="font-size:12.5px;color:#4B5563;margin-top:4px;">${esc(BRAND.marketedAddress)}</div>
+                ${gstinStr ? `<div class="tabular" style="font-size:12px;color:#143326;font-weight:700;margin-top:2px;">GSTIN: ${esc(gstinStr)}</div>` : ""}
                 <div class="tabular" style="font-size:12.5px;color:#143326;font-weight:600;margin-top:2px;">${esc(BRAND.phoneDisplay)} · ${esc(BRAND.email)}</div>
               </div>
               <div style="text-align:end;">
-                <div style="font-size:12px;font-weight:700;letter-spacing:0.14em;color:#B69352;">${esc(ac.invoiceTitle)}</div>
+                <div style="font-size:12px;font-weight:700;letter-spacing:0.14em;color:#B69352;">${esc(ac.invoiceTitle)}${gst.active ? " · GST" : ""}</div>
                 <div class="tabular" style="font-size:19px;font-weight:700;color:#143326;margin-top:2px;">#${esc(bill.invoiceNumber)}</div>
                 <div class="tabular" style="font-size:12.5px;color:#4B5563;margin-top:2px;">${esc(ac.billDate)}: ${esc(bill.date)}</div>
+                ${bill.linkedOrderId ? `<div class="tabular" style="font-size:11.5px;color:#065F46;font-weight:700;margin-top:2px;">${esc(ac.colOrderId)}: #${esc(bill.linkedOrderId)}</div>` : ""}
               </div>
             </div>
 
@@ -6804,6 +7975,7 @@
                 <div style="font-size:11px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:0.06em;">${esc(ac.billFromLabel)}</div>
                 <div style="font-weight:700;color:#143326;margin-top:3px;">${esc(BRAND.marketedBy)}</div>
                 <div style="color:#374151;margin-top:2px;">${esc(BRAND.marketedAddress)}</div>
+                ${gstinStr ? `<div class="tabular" style="color:#143326;font-weight:600;margin-top:2px;">GSTIN: ${esc(gstinStr)}</div>` : ""}
                 <div class="tabular" style="color:#374151;">${esc(BRAND.phoneDisplay)}</div>
               </div>
               <div>
@@ -6848,22 +8020,59 @@
               </table>
             </div>
 
+            ${gst.active ? `
+              <div class="inv-gst-summary">
+                <div class="inv-gst-summary-head">
+                  <span>${esc(ac.gstSummaryTitle)}</span>
+                  <span class="tabular">${esc(ac.gstRateLabel)}: ${esc(fmtGstRatePct(gst.rate))} (${esc(ac.inclusiveOfGstShort)})</span>
+                </div>
+                <div class="inv-gst-summary-grid">
+                  <div class="inv-gst-cell">
+                    <span class="inv-gst-cell-label">${esc(ac.gstTaxableLabel)}</span>
+                    <span class="inv-gst-cell-val tabular">${esc(fmtINR2(gst.taxable))}</span>
+                  </div>
+                  <div class="inv-gst-cell">
+                    <span class="inv-gst-cell-label">${esc(ac.gstCgstLabel)} (${esc(fmtGstRatePct(gst.halfRate))})</span>
+                    <span class="inv-gst-cell-val tabular">${esc(fmtINR2(gst.cgst))}</span>
+                  </div>
+                  <div class="inv-gst-cell">
+                    <span class="inv-gst-cell-label">${esc(ac.gstSgstLabel)} (${esc(fmtGstRatePct(gst.halfRate))})</span>
+                    <span class="inv-gst-cell-val tabular">${esc(fmtINR2(gst.sgst))}</span>
+                  </div>
+                  <div class="inv-gst-cell">
+                    <span class="inv-gst-cell-label">${esc(ac.gstTotalLabel)}</span>
+                    <span class="inv-gst-cell-val tabular">${esc(fmtINR2(gst.total))}</span>
+                  </div>
+                </div>
+              </div>
+            ` : ""}
+
             <div class="zp-invoice-totals">
               <div style="font-size:12.5px;display:grid;gap:8px;">
                 <div style="padding:10px 12px;background:#F8F6F1;border:1px solid #E5DFD5;border-radius:6px;">
                   <div style="font-size:11px;font-weight:700;color:#6B7280;text-transform:uppercase;">${esc(ac.amountInWordsLabel)}</div>
                   <div style="font-weight:600;color:#143326;margin-top:3px;">${esc(amountToWordsINR(bill.totalAmount))}</div>
                 </div>
-                <div style="color:#4B5563;"><strong>${esc(ac.colMethod)}:</strong> ${esc(payModeLabel)} · <strong>${isPaid ? esc(ac.statusFullyPaid) : esc(ac.statusUnpaid)}</strong></div>
+                ${showStamp
+                  ? `<div style="color:#4B5563;"><strong>${esc(ac.colMethod)}:</strong> ${esc(payModeLabel)} · <strong>${isPaid ? esc(ac.statusFullyPaid) : esc(ac.statusUnpaid)}</strong></div>`
+                  : (bill.paymentMode !== "unpaid" ? `<div style="color:#4B5563;"><strong>${esc(ac.colMethod)}:</strong> ${esc(payModeLabel)}</div>` : "")}
                 ${bill.notes ? `<div style="color:#4B5563;"><em>${esc(bill.notes)}</em></div>` : ""}
               </div>
               <div style="display:grid;gap:6px;font-size:13px;">
                 <div class="pos-sum-row"><span>${esc(ac.subtotalLabel)}</span><strong class="tabular">${esc(fmtINR(bill.subtotal))}</strong></div>
                 ${Number(bill.additionalCharges || 0) > 0 ? `<div class="pos-sum-row"><span>${esc(ac.extraChargesLabel)}</span><strong class="tabular">${esc(fmtINR(bill.additionalCharges))}</strong></div>` : ""}
                 ${Number(bill.billDiscount || 0) > 0 ? `<div class="pos-sum-row" style="color:#9B2C2C;"><span>${esc(ac.billDiscountLabel)}</span><strong class="tabular">-${esc(fmtINR(bill.billDiscount))}</strong></div>` : ""}
+                ${gst.active ? `
+                  <div class="pos-sum-row" style="color:#4B5563;"><span>${esc(ac.gstTaxableLabel)}</span><strong class="tabular">${esc(fmtINR2(gst.taxable))}</strong></div>
+                  <div class="pos-sum-row" style="color:#4B5563;"><span>${esc(ac.gstCgstLabel)} (${esc(fmtGstRatePct(gst.halfRate))})</span><strong class="tabular">${esc(fmtINR2(gst.cgst))}</strong></div>
+                  <div class="pos-sum-row" style="color:#4B5563;"><span>${esc(ac.gstSgstLabel)} (${esc(fmtGstRatePct(gst.halfRate))})</span><strong class="tabular">${esc(fmtINR2(gst.sgst))}</strong></div>
+                ` : ""}
                 <div style="display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:800;color:#143326;padding:8px 0;border-top:2px solid #143326;border-bottom:1px solid #D8CFC0;">
-                  <span>${esc(ac.grandTotalLabel)}</span>
-                  <span class="tabular">${esc(fmtINR(bill.totalAmount))}</span>
+                  <div>
+                    <div>${esc(ac.grandTotalLabel)}</div>
+                    ${gst.active ? `<div style="font-size:11px;font-weight:600;color:#6B7280;margin-top:1px;">(${esc(ac.inclusiveOfGstShort)})</div>` : ""}
+                  </div>
+                  <span class="tabular">${esc(gst.active ? fmtINR2(bill.totalAmount) : fmtINR(bill.totalAmount))}</span>
                 </div>
                 <div class="pos-sum-row"><span>${esc(ac.receivedAmtLabel)}</span><strong class="tabular" style="color:#166534;">${esc(fmtINR(bill.receivedAmount))}</strong></div>
                 <div class="pos-sum-row"><span>${esc(ac.balanceDueLabel)}</span><strong class="tabular" style="color:${Number(bill.balanceDue || 0) > 0 ? "#9B2C2C" : "#166534"};">${esc(fmtINR(bill.balanceDue))}</strong></div>
@@ -6877,10 +8086,383 @@
         `;
       }
 
+      let btPrinterDevice = null;
+      let btPrinterChar = null;
+      let btPrinterName = "";
+      let photoShareBusy = false;
+      let photoShareBusyId = "";
+
+      function getBillTimeString(bill) {
+        const ts = bill && bill.createdAt;
+        const d = ts ? new Date(typeof ts === "number" ? ts : (ts.seconds ? ts.seconds * 1000 : ts)) : new Date();
+        if (isNaN(d.getTime())) return "";
+        return d.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true });
+      }
+
+      function cleanupThermalPrintMode() {
+        document.body.classList.remove("zp-print-thermal");
+        const st = document.getElementById("zp-thermal-page-style");
+        if (st) st.remove();
+      }
+
+      function renderThermalReceiptMarkup(bill) {
+        const gst = getBillGstInfo(bill);
+        const gstinStr = String(bill.gstin || "").trim();
+        const isPaid = bill.paymentStatus === "paid";
+        const showStamp = shouldShowBillStamp(bill);
+        const modeTxt = bill.paymentMode === "online" ? "Online" : bill.paymentMode === "cash" ? "Cash" : "Unpaid";
+        const statusTxt = isPaid ? ("PAID - " + modeTxt) : "UNPAID";
+        const timeStr = getBillTimeString(bill);
+        const rowsHtml = (bill.items || []).map(it => {
+          const sz = it.size === "200ml" ? "200ml" : "100ml";
+          const label = String(it.nameEn || "Item") + " (" + sz + ")";
+          const discTxt = Number(it.lineDisc || 0) > 0 ? `<div style="font-size:8.5px;">  Disc: -${esc(fmtINR2(it.lineDisc))}</div>` : "";
+          return `
+            <tr>
+              <td style="padding-right:3px;">${esc(label)}${discTxt}</td>
+              <td class="zp-th-qty">${Number(it.qty) || 1}</td>
+              <td class="zp-th-num" style="padding-right:3px;">${esc(round2(it.rate).toFixed(0))}</td>
+              <td class="zp-th-num zp-th-bold">${esc(round2(it.lineTotal).toFixed(2))}</td>
+            </tr>
+          `;
+        }).join("");
+        return `
+          <div class="zp-thermal-receipt">
+            <div class="zp-th-center">
+              <div class="zp-th-brand">ZERO PEST</div>
+              <div class="zp-th-sub">#6A, Madhur, Kasaragod - 671 124</div>
+              <div class="zp-th-sub">Phone: ${esc(BRAND.phoneDisplay)}</div>
+              ${gstinStr ? `<div class="zp-th-sub zp-th-bold">GSTIN: ${esc(gstinStr)}</div>` : ""}
+            </div>
+            <hr class="zp-th-dash" />
+            <div class="zp-th-kv"><span>Bill No:</span><span class="zp-th-bold">#${esc(bill.invoiceNumber)}</span></div>
+            <div class="zp-th-kv"><span>Date: ${esc(bill.date)}</span><span>${esc(timeStr)}</span></div>
+            <div class="zp-th-kv"><span>Customer:</span><span style="white-space:normal;">${esc(bill.customerName)}</span></div>
+            ${bill.customerPhone ? `<div class="zp-th-kv"><span>Phone:</span><span>${esc(bill.customerPhone)}</span></div>` : ""}
+            <hr class="zp-th-dash" />
+            <table class="zp-th-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th class="zp-th-qty">Qty</th>
+                  <th class="zp-th-num" style="padding-right:3px;">Rate</th>
+                  <th class="zp-th-num">Amt</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+            <hr class="zp-th-dash" />
+            <div class="zp-th-kv"><span>Subtotal</span><span>${esc(fmtINR2(bill.subtotal))}</span></div>
+            ${Number(bill.additionalCharges || 0) > 0 ? `<div class="zp-th-kv"><span>Extra Charges</span><span>${esc(fmtINR2(bill.additionalCharges))}</span></div>` : ""}
+            ${Number(bill.billDiscount || 0) > 0 ? `<div class="zp-th-kv"><span>Bill Discount</span><span>-${esc(fmtINR2(bill.billDiscount))}</span></div>` : ""}
+            ${gst.active ? `
+              <hr class="zp-th-dash" />
+              <div class="zp-th-kv"><span>Taxable Value</span><span>${esc(fmtINR2(gst.taxable))}</span></div>
+              <div class="zp-th-kv"><span>CGST (${esc(fmtGstRatePct(gst.halfRate))})</span><span>${esc(fmtINR2(gst.cgst))}</span></div>
+              <div class="zp-th-kv"><span>SGST (${esc(fmtGstRatePct(gst.halfRate))})</span><span>${esc(fmtINR2(gst.sgst))}</span></div>
+              <div class="zp-th-kv zp-th-bold"><span>Total GST (${esc(fmtGstRatePct(gst.rate))})</span><span>${esc(fmtINR2(gst.total))}</span></div>
+            ` : ""}
+            <hr class="zp-th-dash" />
+            <div class="zp-th-total">
+              <span>GRAND TOTAL</span>
+              <span>${esc(fmtINR2(bill.totalAmount))}</span>
+            </div>
+            ${gst.active ? `<div class="zp-th-sub zp-th-center" style="margin-bottom:2px;">(Inclusive of GST)</div>` : ""}
+            ${showStamp ? `<div class="zp-th-kv zp-th-bold"><span>Status:</span><span>${esc(statusTxt)}</span></div>` : ""}
+            <div class="zp-th-kv"><span>Received:</span><span>${esc(fmtINR2(bill.receivedAmount))}</span></div>
+            ${Number(bill.balanceDue || 0) > 0 ? `<div class="zp-th-kv zp-th-bold"><span>Balance Due:</span><span>${esc(fmtINR2(bill.balanceDue))}</span></div>` : ""}
+            <hr class="zp-th-dash" />
+            <div class="zp-th-footer">
+              <div>Thank you for your business!</div>
+              <div style="font-size:8.5px;margin-top:2px;">Organic Home Protection · Kerala</div>
+            </div>
+          </div>
+        `;
+      }
+
+      function printThermal58mmSystem(bill) {
+        const area = document.getElementById("zp-print-area");
+        if (!area || !bill) return;
+        cleanupThermalPrintMode();
+        const styleEl = document.createElement("style");
+        styleEl.id = "zp-thermal-page-style";
+        styleEl.textContent = "@media print { @page { size: 58mm auto; margin: 0; } }";
+        document.head.appendChild(styleEl);
+        document.body.classList.add("zp-print-thermal");
+        area.innerHTML = renderThermalReceiptMarkup(bill);
+        const onAfter = () => {
+          cleanupThermalPrintMode();
+          window.removeEventListener("afterprint", onAfter);
+        };
+        window.addEventListener("afterprint", onAfter);
+        setTimeout(() => {
+          window.print();
+          setTimeout(cleanupThermalPrintMode, 1800);
+        }, 100);
+      }
+
+      function escPosMoney(n) {
+        return "Rs." + (Number(n) || 0).toFixed(2);
+      }
+
+      function escPosRow(left, right, width) {
+        const w = width || 32;
+        const l = String(left || "");
+        const r = String(right || "");
+        const gap = Math.max(1, w - l.length - r.length);
+        return (l.slice(0, Math.max(0, w - r.length - 1)) + " ".repeat(gap) + r).slice(0, w);
+      }
+
+      function escPosToAscii(s) {
+        return String(s || "").replace(/[^\x20-\x7E]/g, "").trim();
+      }
+
+      function buildEscPosBytes(bill) {
+        const bytes = [];
+        const enc = new TextEncoder();
+        const push = (...arr) => bytes.push(...arr);
+        const line = (txt) => {
+          const clean = String(txt || "").replace(/[^\x20-\x7E]/g, "");
+          bytes.push(...enc.encode(clean + "\n"));
+        };
+        const dash = "--------------------------------";
+        const gst = getBillGstInfo(bill);
+        const gstinStr = escPosToAscii(bill.gstin || "");
+        const isPaid = bill.paymentStatus === "paid";
+        const modeTxt = bill.paymentMode === "online" ? "Online" : bill.paymentMode === "cash" ? "Cash" : "Unpaid";
+        const statusTxt = isPaid ? ("PAID - " + modeTxt) : "UNPAID";
+        const timeStr = escPosToAscii(getBillTimeString(bill));
+
+        // ESC @ Init
+        push(0x1b, 0x40);
+        // Center header
+        push(0x1b, 0x61, 0x01);
+        push(0x1b, 0x45, 0x01);
+        push(0x1d, 0x21, 0x11); // Double height & width
+        line("ZERO PEST");
+        push(0x1d, 0x21, 0x00); // Normal size
+        push(0x1b, 0x45, 0x00);
+        line("#6A, Madhur, Kasaragod - 671 124");
+        line("Phone: " + escPosToAscii(BRAND.phoneDisplay));
+        if (gstinStr) line("GSTIN: " + gstinStr);
+        line(dash);
+
+        // Left align meta
+        push(0x1b, 0x61, 0x00);
+        line(escPosRow("Bill: #" + escPosToAscii(bill.invoiceNumber), escPosToAscii(bill.date)));
+        if (timeStr) line(escPosRow("Time:", timeStr));
+        line("Customer: " + escPosToAscii(bill.customerName).slice(0, 22));
+        if (bill.customerPhone) line("Phone: " + escPosToAscii(bill.customerPhone));
+        line(dash);
+
+        // Item columns (32 chars total)
+        push(0x1b, 0x45, 0x01);
+        line("Item            Qty Rate     Amt");
+        push(0x1b, 0x45, 0x00);
+        line(dash);
+        (bill.items || []).forEach(it => {
+          const sz = it.size === "200ml" ? "200ml" : "100ml";
+          const name = escPosToAscii((it.nameEn || "Item") + " " + sz);
+          const qtyStr = String(Number(it.qty) || 1).padStart(3, " ");
+          const rateStr = round2(it.rate).toFixed(0).padStart(5, " ");
+          const amtStr = round2(it.lineTotal).toFixed(2).padStart(8, " ");
+          const rightPart = qtyStr + rateStr + amtStr;
+          if (name.length > 15) {
+            line(name.slice(0, 32));
+            line(" ".repeat(16) + rightPart);
+          } else {
+            line(name.padEnd(16, " ") + rightPart);
+          }
+          if (Number(it.lineDisc || 0) > 0) {
+            line("  Disc: -" + escPosMoney(it.lineDisc));
+          }
+        });
+        line(dash);
+
+        line(escPosRow("Subtotal", escPosMoney(bill.subtotal)));
+        if (Number(bill.additionalCharges || 0) > 0) line(escPosRow("Extra Charges", escPosMoney(bill.additionalCharges)));
+        if (Number(bill.billDiscount || 0) > 0) line(escPosRow("Bill Discount", "-" + escPosMoney(bill.billDiscount)));
+        if (gst.active) {
+          line(dash);
+          line(escPosRow("Taxable Value", escPosMoney(gst.taxable)));
+          line(escPosRow("CGST (" + fmtGstRatePct(gst.halfRate) + ")", escPosMoney(gst.cgst)));
+          line(escPosRow("SGST (" + fmtGstRatePct(gst.halfRate) + ")", escPosMoney(gst.sgst)));
+          push(0x1b, 0x45, 0x01);
+          line(escPosRow("Total GST (" + fmtGstRatePct(gst.rate) + ")", escPosMoney(gst.total)));
+          push(0x1b, 0x45, 0x00);
+        }
+        line(dash);
+        push(0x1b, 0x45, 0x01);
+        line(escPosRow("GRAND TOTAL", escPosMoney(bill.totalAmount)));
+        push(0x1b, 0x45, 0x00);
+        if (gst.active) {
+          push(0x1b, 0x61, 0x01);
+          line("(Inclusive of GST)");
+          push(0x1b, 0x61, 0x00);
+        }
+        if (shouldShowBillStamp(bill)) line(escPosRow("Payment:", statusTxt));
+        line(escPosRow("Received:", escPosMoney(bill.receivedAmount)));
+        if (Number(bill.balanceDue || 0) > 0) line(escPosRow("Balance Due:", escPosMoney(bill.balanceDue)));
+        line(dash);
+
+        push(0x1b, 0x61, 0x01);
+        line("Thank you for your business!");
+        line("ZERO PEST Kerala");
+        push(0x0a, 0x0a, 0x0a, 0x0a);
+        // Partial paper cut (ignored safely on tear-bar printers)
+        push(0x1d, 0x56, 0x42, 0x00);
+        return new Uint8Array(bytes);
+      }
+
+      async function connectBluetoothThermal() {
+        const ac = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+        if (!navigator.bluetooth || typeof navigator.bluetooth.requestDevice !== "function") {
+          showToast(ac.btUnsupportedToast);
+          return false;
+        }
+        try {
+          const serviceUuids = [
+            "000018f0-0000-1000-8000-00805f9b34fb",
+            "0000ffe0-0000-1000-8000-00805f9b34fb",
+            "49535343-fe7d-4ae5-8fa9-9fafd205e455",
+            "e7810a71-73ae-499d-8c15-faa9aef0c3f2",
+            "0000ff00-0000-1000-8000-00805f9b34fb"
+          ];
+          const device = await navigator.bluetooth.requestDevice({
+            acceptAllDevices: true,
+            optionalServices: serviceUuids
+          });
+          if (!device || !device.gatt) return false;
+          const server = await device.gatt.connect();
+          const services = await server.getPrimaryServices();
+          let foundChar = null;
+          for (const svc of services) {
+            try {
+              const chars = await svc.getCharacteristics();
+              for (const ch of chars) {
+                if (ch.properties && (ch.properties.write || ch.properties.writeWithoutResponse)) {
+                  foundChar = ch;
+                  break;
+                }
+              }
+            } catch (_) {}
+            if (foundChar) break;
+          }
+          if (!foundChar) {
+            showToast(ac.btConnectErrToast);
+            return false;
+          }
+          btPrinterDevice = device;
+          btPrinterChar = foundChar;
+          btPrinterName = device.name || "58mm Printer";
+          device.addEventListener("gattserverdisconnected", () => {
+            btPrinterChar = null;
+            btPrinterName = "";
+            render();
+          });
+          showToast(ac.btConnectedLabel + ": " + btPrinterName);
+          render();
+          return true;
+        } catch (err) {
+          if (!err || err.name !== "NotFoundError") {
+            showToast(ac.btConnectErrToast);
+          }
+          return false;
+        }
+      }
+
+      async function printThermal58mm(bill) {
+        const ac = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+        if (!bill) return;
+        if (btPrinterChar && btPrinterDevice && btPrinterDevice.gatt && btPrinterDevice.gatt.connected) {
+          try {
+            const payload = buildEscPosBytes(bill);
+            const chunkSize = 100;
+            for (let i = 0; i < payload.length; i += chunkSize) {
+              const slice = payload.slice(i, i + chunkSize);
+              if (btPrinterChar.properties.writeWithoutResponse && typeof btPrinterChar.writeValueWithoutResponse === "function") {
+                await btPrinterChar.writeValueWithoutResponse(slice);
+              } else {
+                await btPrinterChar.writeValue(slice);
+              }
+              await new Promise(r => setTimeout(r, 25));
+            }
+            showToast(ac.btPrintSentToast);
+            return;
+          } catch (_) {
+            showToast(ac.btPrintFallbackToast);
+          }
+        }
+        printThermal58mmSystem(bill);
+      }
+
+      async function shareSaleBillPhoto(bill) {
+        const ac = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+        if (!bill || photoShareBusy) return;
+        if (typeof window.html2canvas !== "function") {
+          showToast(ac.photoLibraryMissingToast);
+          return;
+        }
+        photoShareBusy = true;
+        photoShareBusyId = String(bill.id || bill.invoiceNumber || "");
+        render();
+        let stage = null;
+        try {
+          // Let the browser paint the "Preparing..." button state before html2canvas runs
+          await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 30)));
+          stage = document.createElement("div");
+          stage.className = "zp-photo-capture-stage";
+          stage.setAttribute("dir", state.lang === "ur" ? "rtl" : "ltr");
+          stage.innerHTML = renderInvoiceCardMarkup(bill, ac);
+          document.body.appendChild(stage);
+          const target = stage.querySelector(".zp-invoice") || stage;
+          const canvas = await window.html2canvas(target, {
+            scale: 2.5,
+            backgroundColor: "#FFFFFF",
+            useCORS: true,
+            allowTaint: true,
+            logging: false
+          });
+          const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png", 1.0));
+          if (!blob) throw new Error("Canvas export empty");
+          const fileName = "ZERO-PEST-Bill-" + safeId(bill.invoiceNumber) + ".png";
+          const file = new File([blob], fileName, { type: "image/png" });
+          if (navigator.canShare && navigator.canShare({ files: [file] }) && typeof navigator.share === "function") {
+            try {
+              await navigator.share({
+                files: [file],
+                title: "ZERO PEST Bill #" + bill.invoiceNumber
+              });
+              return;
+            } catch (shareErr) {
+              if (shareErr && shareErr.name === "AbortError") return;
+            }
+          }
+          // Clean desktop/unsupported fallback: download crisp PNG
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          showToast(ac.billPhotoDownloadedToast);
+        } catch (_) {
+          showToast(ac.photoLibraryMissingToast);
+        } finally {
+          if (stage) stage.remove();
+          photoShareBusy = false;
+          photoShareBusyId = "";
+          render();
+        }
+      }
+
       function printSaleBillPdf(bill) {
         const ac = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
         const area = document.getElementById("zp-print-area");
         if (!area || !bill) return;
+        cleanupThermalPrintMode();
         area.innerHTML = renderInvoiceCardMarkup(bill, ac);
         setTimeout(() => { window.print(); }, 90);
       }
@@ -6895,13 +8477,16 @@
           if (!q) return true;
           return String(x.invoiceNumber || "").toLowerCase().includes(q)
             || String(x.customerName || "").toLowerCase().includes(q)
-            || String(x.customerPhone || "").toLowerCase().includes(q);
+            || String(x.customerPhone || "").toLowerCase().includes(q)
+            || String(x.linkedOrderId || "").toLowerCase().includes(q);
         });
         if (!bills.length) {
           return `<div style="text-align:center;padding:28px 12px;color:var(--zp-ink-muted);font-size:13.5px;">${esc(ac.noBillsYet)}</div>`;
         }
         return bills.map(bill => {
+          const bid = String(bill.id || bill.invoiceNumber || "");
           const isPaid = bill.paymentStatus === "paid";
+          const isSharingThis = photoShareBusy && photoShareBusyId === bid;
           const itemCnt = (bill.items || []).reduce((s, i) => s + (Number(i.qty) || 0), 0);
           return `
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--zp-border);background:var(--zp-bg);border-radius:10px;">
@@ -6909,16 +8494,17 @@
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                   <strong class="tabular" style="color:var(--zp-primary);font-size:14px;">#${esc(bill.invoiceNumber)}</strong>
                   <span class="${isPaid ? "pos-badge-paid" : "pos-badge-unpaid"}">${esc(isPaid ? ac.statusFullyPaid : ac.statusUnpaid)}</span>
+                  ${bill.linkedOrderId ? `<span class="zp-otp-pill tabular">#${esc(bill.linkedOrderId)}</span>` : ""}
                 </div>
                 <div style="font-size:13px;font-weight:600;margin-top:3px;">${esc(bill.customerName)}${bill.customerPhone ? ` · <span class="tabular" style="font-weight:400;color:var(--zp-ink-muted);">${esc(bill.customerPhone)}</span>` : ""}</div>
                 <div class="tabular" style="font-size:11.5px;color:var(--zp-ink-muted);margin-top:2px;">${esc(bill.date)} · ${itemCnt} ${esc(ac.billItemsCount)} · ${esc(bill.paymentMode === "online" ? ac.payOnline : bill.paymentMode === "cash" ? ac.payCash : ac.payUnpaid)}</div>
               </div>
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 <strong class="tabular" style="font-size:16px;color:var(--zp-primary);margin-inline-end:6px;">${esc(fmtINR(bill.totalAmount))}</strong>
-                <button type="button" class="btn btn-outline-strong btn-sm" data-action="pos-view-bill" data-id="${esc(bill.id || bill.invoiceNumber)}">${esc(ac.viewInvoiceBtn)}</button>
-                <button type="button" class="btn btn-outline btn-sm" data-action="pos-toggle-bill-status" data-id="${esc(bill.id || bill.invoiceNumber)}">${esc(isPaid ? ac.markUnpaidBtn : ac.markPaidBtn)}</button>
-                <button type="button" class="btn btn-outline btn-sm" data-action="pos-share-bill" data-id="${esc(bill.id || bill.invoiceNumber)}">${esc(ac.shareOrder)}</button>
-                <button type="button" class="btn btn-outline btn-sm" style="color:var(--zp-danger);border-color:var(--zp-danger-border);" data-action="pos-delete-bill" data-id="${esc(bill.id || bill.invoiceNumber)}">${esc(ac.deleteBillBtn)}</button>
+                <button type="button" class="btn btn-outline-strong btn-sm" data-action="pos-view-bill" data-id="${esc(bid)}">${esc(ac.viewInvoiceBtn)}</button>
+                <button type="button" class="btn btn-outline btn-sm" data-action="pos-toggle-bill-status" data-id="${esc(bid)}">${esc(isPaid ? ac.markUnpaidBtn : ac.markPaidBtn)}</button>
+                <button type="button" class="btn btn-primary btn-sm" data-action="pos-share-photo" data-id="${esc(bid)}" ${photoShareBusy ? "disabled" : ""} style="gap:5px;white-space:nowrap;">${isSharingThis ? esc(ac.preparingShortLabel) : `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>${esc(ac.shareOrder)}`}</button>
+                <button type="button" class="btn btn-outline btn-sm" style="color:var(--zp-danger);border-color:var(--zp-danger-border);" data-action="pos-delete-bill" data-id="${esc(bid)}">${esc(ac.deleteBillBtn)}</button>
               </div>
             </div>
           `;
@@ -7057,14 +8643,31 @@
           const bill = (state.db.saleBills || []).find(x => (x.id || x.invoiceNumber) === b.activeInvoiceId);
           if (bill) {
             const isPaid = bill.paymentStatus === "paid";
+            const showStamp = shouldShowBillStamp(bill);
             return `
               <div class="zp-invoice-wrap">
+                <div class="pos-stamp-bar">
+                  <span>${esc(ac.showStampToggleLabel)}</span>
+                  <button type="button" class="zp-switch-btn" data-action="pos-toggle-stamp" data-id="${esc(bill.id || bill.invoiceNumber)}" role="switch" aria-checked="${showStamp ? "true" : "false"}">
+                    <span class="zp-switch-track"><span class="zp-switch-thumb"></span></span>
+                  </button>
+                </div>
                 ${renderInvoiceCardMarkup(bill, ac)}
                 <div class="zp-invoice-actions">
-                  <button type="button" class="btn btn-primary" data-action="pos-print-bill" data-id="${esc(bill.id || bill.invoiceNumber)}">${esc(ac.downloadPrintPdf)}</button>
-                  <button type="button" class="btn btn-outline-strong" data-action="pos-share-bill" data-id="${esc(bill.id || bill.invoiceNumber)}">${esc(ac.shareWhatsApp)}</button>
-                  <button type="button" class="btn btn-outline" data-action="pos-toggle-bill-status" data-id="${esc(bill.id || bill.invoiceNumber)}">${esc(isPaid ? ac.markUnpaidBtn : ac.markPaidBtn)}</button>
-                  <button type="button" class="btn btn-outline" data-action="pos-new-bill">${esc(ac.createNewBill)}</button>
+                  <div class="zp-invoice-actions-row">
+                    <button type="button" class="btn btn-primary" data-action="pos-share-photo" data-id="${esc(bill.id || bill.invoiceNumber)}" ${photoShareBusy ? "disabled" : ""}>${esc(photoShareBusy ? ac.generatingPhotoLabel : ac.sharePhotoBtn)}</button>
+                    <button type="button" class="btn btn-outline-strong" data-action="pos-thermal-print" data-id="${esc(bill.id || bill.invoiceNumber)}">${esc(ac.thermalPrintBtn)}</button>
+                    <button type="button" class="zp-bt-chip ${btPrinterChar ? "is-connected" : ""}" data-action="pos-bt-connect">
+                      <span class="zp-bt-dot"></span>
+                      <span>${esc(btPrinterChar ? (ac.btConnectedLabel + ": " + btPrinterName) : ac.btConnectBtn)}</span>
+                    </button>
+                  </div>
+                  <div class="zp-invoice-actions-row">
+                    <button type="button" class="btn btn-outline btn-sm" data-action="pos-print-bill" data-id="${esc(bill.id || bill.invoiceNumber)}">${esc(ac.printA4PdfBtn)}</button>
+                    <button type="button" class="btn btn-outline btn-sm" data-action="pos-share-bill" data-id="${esc(bill.id || bill.invoiceNumber)}">${esc(ac.shareTextBtn)}</button>
+                    <button type="button" class="btn btn-outline btn-sm" data-action="pos-toggle-bill-status" data-id="${esc(bill.id || bill.invoiceNumber)}">${esc(isPaid ? ac.markUnpaidBtn : ac.markPaidBtn)}</button>
+                    <button type="button" class="btn btn-outline btn-sm" data-action="pos-new-bill">${esc(ac.createNewBill)}</button>
+                  </div>
                 </div>
               </div>
             `;
@@ -7082,6 +8685,16 @@
               </div>
               <div class="tabular" style="font-size:12.5px;font-weight:700;padding:6px 12px;border:1px solid var(--zp-accent);background:var(--zp-accent-soft);border-radius:8px;color:var(--zp-primary);">#${esc(b.invoiceNo)}</div>
             </div>
+
+            ${b.linkedOrderNumber ? `
+              <div class="pos-linked-banner">
+                <span>${esc(ac.convertedFromOrderBanner)}: <strong class="tabular">#${esc(b.linkedOrderNumber)}</strong></span>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-outline btn-sm" data-action="pos-back-to-orders">${esc(ac.backToOrdersBtn)}</button>
+                  <button type="button" class="text-link" style="font-size:12px;color:var(--zp-danger);" data-action="pos-clear-order-link">${esc(ac.clearOrderLinkBtn)}</button>
+                </div>
+              </div>
+            ` : ""}
 
             ${b.err ? `<div class="alert alert-error" style="margin:0;">${esc(b.err)}</div>` : ""}
 
@@ -7207,16 +8820,60 @@
                   </div>
                 </div>
 
+                <div class="pos-gst-box">
+                  <div class="pos-gst-head">
+                    <div>
+                      <div style="font-size:13px;font-weight:700;color:var(--zp-primary);">${esc(ac.includeGstLabel)}</div>
+                      <div style="font-size:11px;color:var(--zp-ink-muted);margin-top:1px;">${esc(ac.gstInclusiveNote)}</div>
+                    </div>
+                    <button type="button" class="zp-switch-btn" data-action="pos-gst-toggle" role="switch" aria-checked="${t.gstEnabled ? "true" : "false"}">
+                      <span class="zp-switch-track"><span class="zp-switch-thumb"></span></span>
+                    </button>
+                  </div>
+                  ${t.gstEnabled ? `
+                    <div style="display:grid;gap:6px;">
+                      <span class="field-label" style="margin:0;">${esc(ac.gstRateLabel)}</span>
+                      <div class="pos-gst-rates">
+                        ${GST_RATES.map(r => `<button type="button" class="pos-gst-rate-btn tabular ${Number(t.gstRate) === r ? "is-active" : ""}" data-action="pos-gst-rate" data-rate="${r}">${r}%</button>`).join("")}
+                      </div>
+                    </div>
+                    ${t.gstRate > 0 ? `
+                      <div class="pos-gst-breakdown">
+                        <div class="pos-gst-row">
+                          <span>${esc(ac.gstTaxableLabel)}</span>
+                          <strong class="tabular" data-pos-out="gst-taxable">${esc(fmtINR2(t.gstTaxableValue))}</strong>
+                        </div>
+                        <div class="pos-gst-row">
+                          <span>${esc(ac.gstCgstLabel)} (${esc(fmtGstRatePct(round2(t.gstRate / 2)))})</span>
+                          <strong class="tabular" data-pos-out="gst-cgst">${esc(fmtINR2(t.gstCgst))}</strong>
+                        </div>
+                        <div class="pos-gst-row">
+                          <span>${esc(ac.gstSgstLabel)} (${esc(fmtGstRatePct(round2(t.gstRate / 2)))})</span>
+                          <strong class="tabular" data-pos-out="gst-sgst">${esc(fmtINR2(t.gstSgst))}</strong>
+                        </div>
+                        <div class="pos-gst-row is-total" style="padding-top:4px;border-top:1px solid var(--zp-border);">
+                          <span>${esc(ac.gstTotalLabel)} (${esc(fmtGstRatePct(t.gstRate))})</span>
+                          <strong class="tabular" data-pos-out="gst-total">${esc(fmtINR2(t.gstTotal))}</strong>
+                        </div>
+                      </div>
+                    ` : ""}
+                  ` : ""}
+                </div>
+
                 <div class="pos-sum-total">
-                  <span>${esc(ac.grandTotalLabel)}</span>
+                  <div>
+                    <span>${esc(ac.grandTotalLabel)}</span>
+                    ${t.gstEnabled && t.gstRate > 0 ? `<span class="pos-gst-note">(${esc(ac.inclusiveOfGstShort)})</span>` : ""}
+                  </div>
                   <span class="tabular" data-pos-out="grand-total">${esc(fmtINR(t.total))}</span>
                 </div>
 
                 <div>
                   <div class="pos-pay-tabs">
-                    <button type="button" class="pos-pay-tab ${b.paymentMode === "unpaid" ? "is-active" : ""}" data-mode="unpaid" data-action="pos-pay-mode">${esc(ac.payUnpaid)}</button>
-                    <button type="button" class="pos-pay-tab ${b.paymentMode === "cash" ? "is-active" : ""}" data-mode="cash" data-action="pos-pay-mode">${esc(ac.payCash)}</button>
-                    <button type="button" class="pos-pay-tab ${b.paymentMode === "online" ? "is-active" : ""}" data-mode="online" data-action="pos-pay-mode">${esc(ac.payOnline)}</button>
+                    <button type="button" class="pos-pay-tab ${b.showStatusStamp && b.paymentMode === "unpaid" ? "is-active" : ""}" data-mode="unpaid" data-action="pos-pay-mode">${esc(ac.payUnpaid)}</button>
+                    <button type="button" class="pos-pay-tab ${b.showStatusStamp && b.paymentMode === "cash" ? "is-active" : ""}" data-mode="cash" data-action="pos-pay-mode">${esc(ac.payCash)}</button>
+                    <button type="button" class="pos-pay-tab ${b.showStatusStamp && b.paymentMode === "online" ? "is-active" : ""}" data-mode="online" data-action="pos-pay-mode">${esc(ac.payOnline)}</button>
+                    <button type="button" class="pos-pay-tab ${!b.showStatusStamp ? "is-active" : ""}" data-mode="none" data-action="pos-pay-mode">${esc(ac.hideStampTab)}</button>
                   </div>
                 </div>
 
@@ -7270,6 +8927,10 @@
           if (el) el.textContent = v;
         };
         setTxt("subtotal", fmtINR(t.subtotal));
+        setTxt("gst-taxable", fmtINR2(t.gstTaxableValue));
+        setTxt("gst-cgst", fmtINR2(t.gstCgst));
+        setTxt("gst-sgst", fmtINR2(t.gstSgst));
+        setTxt("gst-total", fmtINR2(t.gstTotal));
         setTxt("grand-total", fmtINR(t.total));
         setTxt("balance-due", fmtINR(t.balance));
         setTxt("gen-btn-label", ac.generateBillBtn + " " + fmtINR(t.total));
@@ -7287,6 +8948,8 @@
       }
 
       function sanitizeSaleBillForFB(bill) {
+        const isGstOn = Boolean(bill.gstEnabled);
+        const gstRate = isGstOn && GST_RATES.includes(Number(bill.gstRate)) ? Number(bill.gstRate) : 0;
         return {
           invoiceNumber: safeId(bill.invoiceNumber),
           date: String(bill.date || "").slice(0, 20),
@@ -7320,6 +8983,15 @@
           receivedAmount: round2(bill.receivedAmount),
           balanceDue: round2(bill.balanceDue),
           notes: String(bill.notes || "").slice(0, 300),
+          gstin: String(bill.gstin || "").trim().toUpperCase().slice(0, 24),
+          gstEnabled: isGstOn,
+          gstRate,
+          gstTaxableValue: round2(bill.gstTaxableValue != null ? bill.gstTaxableValue : bill.totalAmount),
+          gstCgst: round2(bill.gstCgst || 0),
+          gstSgst: round2(bill.gstSgst || 0),
+          gstTotal: round2(bill.gstTotal || 0),
+          showStatusStamp: bill.showStatusStamp !== false,
+          linkedOrderId: bill.linkedOrderId ? String(bill.linkedOrderId).slice(0, 32) : "",
           adminSlot: [1, 2, 3].includes(Number(bill.adminSlot)) ? Number(bill.adminSlot) : 1,
           adminName: String(bill.adminName || "Owner").slice(0, 80)
         };
@@ -7965,6 +9637,18 @@
           state.checkoutReceipt = null;
           state.confirmDeleteAddrId = null;
           render();
+        } else if (action === "open-my-orders") {
+          state.menuOpen = false;
+          state.cartOpen = false;
+          state.checkoutReceipt = null;
+          state.myOrdersOpen = true;
+          render();
+          syncMyOrderStatuses();
+        } else if (action === "close-my-orders") {
+          state.myOrdersOpen = false;
+          render();
+        } else if (action === "refresh-my-orders") {
+          syncMyOrderStatuses();
         } else if (action === "vid-toggle-mute") {
           state.videoAdMuted = !(state.videoAdMuted !== false);
           const muted = state.videoAdMuted;
@@ -8416,6 +10100,40 @@
             const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
             copyPlainText(formatAddressOnlyText(ord)).then(() => showToast(acNow.addressCopiedToast));
           }
+        } else if (action === "confirm-order") {
+          const ord = state.db.orders.find(x => x.id === btn.getAttribute("data-id"));
+          if (ord) {
+            const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+            setOrderStatus(ord, "confirmed");
+            showToast(acNow.orderConfirmedToast);
+            render();
+          }
+        } else if (action === "ship-order") {
+          const ord = state.db.orders.find(x => x.id === btn.getAttribute("data-id"));
+          if (ord) {
+            const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+            setOrderStatus(ord, "dispatched");
+            showToast(acNow.orderShippedToast);
+            render();
+          }
+        } else if (action === "convert-order-to-bill") {
+          const ord = state.db.orders.find(x => x.id === btn.getAttribute("data-id"));
+          if (ord) convertOrderToBill(ord);
+        } else if (action === "pos-view-order-bill") {
+          const billId = btn.getAttribute("data-bill-id");
+          if (billId) {
+            state.adminTab = "billing";
+            state.billing.activeInvoiceId = billId;
+            render();
+            try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (_e) {}
+          }
+        } else if (action === "pos-clear-order-link") {
+          state.billing.linkedOrderId = "";
+          state.billing.linkedOrderNumber = "";
+          render();
+        } else if (action === "pos-back-to-orders") {
+          state.adminTab = "orders";
+          render();
         } else if (action === "share-all-orders") {
           const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
           const pending = state.db.orders.filter(o => o.status === "pending");
@@ -8595,11 +10313,40 @@
         } else if (action === "pos-bill-disctype") {
           state.billing.billDiscountType = btn.getAttribute("data-type") === "pct" ? "pct" : "flat";
           render();
+        } else if (action === "pos-gst-toggle") {
+          state.billing.gstEnabled = !state.billing.gstEnabled;
+          if (state.billing.gstEnabled && !GST_RATES.includes(Number(state.billing.gstRate))) {
+            state.billing.gstRate = 18;
+          }
+          render();
+        } else if (action === "pos-gst-rate") {
+          const r = Number(btn.getAttribute("data-rate"));
+          if (GST_RATES.includes(r)) {
+            state.billing.gstEnabled = true;
+            state.billing.gstRate = r;
+            render();
+          }
         } else if (action === "pos-pay-mode") {
           const nextMode = btn.getAttribute("data-mode");
-          if (nextMode === "unpaid" || nextMode === "cash" || nextMode === "online") {
+          if (nextMode === "none") {
+            state.billing.showStatusStamp = false;
+            render();
+          } else if (nextMode === "unpaid" || nextMode === "cash" || nextMode === "online") {
+            state.billing.showStatusStamp = true;
             state.billing.paymentMode = nextMode;
             state.billing.receivedAmount = null;
+            render();
+          }
+        } else if (action === "pos-toggle-stamp") {
+          const bid = btn.getAttribute("data-id");
+          const bill = (state.db.saleBills || []).find(x => (x.id || x.invoiceNumber) === bid);
+          if (bill) {
+            const nextShow = bill.showStatusStamp === false;
+            bill.showStatusStamp = nextShow;
+            saveLocalDB();
+            fbUpdate("sale_bills", bill.invoiceNumber, { showStatusStamp: nextShow });
+            const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+            showToast(nextShow ? acNow.stampShownToast : acNow.stampHiddenToast);
             render();
           }
         } else if (action === "pos-generate-bill") {
@@ -8657,6 +10404,15 @@
             receivedAmount: t.received,
             balanceDue: t.balance,
             notes: String(b.notes || "").trim().slice(0, 300),
+            gstin: String((state.db.config && state.db.config.gstin) || "").trim().toUpperCase().slice(0, 24),
+            gstEnabled: t.gstEnabled,
+            gstRate: t.gstRate,
+            gstTaxableValue: t.gstTaxableValue,
+            gstCgst: t.gstCgst,
+            gstSgst: t.gstSgst,
+            gstTotal: t.gstTotal,
+            showStatusStamp: b.showStatusStamp !== false,
+            linkedOrderId: String(b.linkedOrderNumber || "").trim().slice(0, 32),
             adminSlot: adm.slot,
             adminName: adm.name,
             createdAt: Date.now()
@@ -8672,9 +10428,16 @@
           });
           if (!Array.isArray(state.db.saleBills)) state.db.saleBills = [];
           state.db.saleBills.unshift(bill);
-          saveLocalDB();
+          const linkedOrdId = b.linkedOrderId || "";
+          const linkedOrdNum = b.linkedOrderNumber || "";
+          const linkedOrd = linkedOrdId ? (state.db.orders || []).find(o => o.id === linkedOrdId || o.orderNumber === linkedOrdNum) : null;
+          if (linkedOrd) {
+            setOrderStatus(linkedOrd, "billed", { linkedBillId: bill.invoiceNumber });
+          } else {
+            saveLocalDB();
+          }
           fbWrite("sale_bills", bill.invoiceNumber, sanitizeSaleBillForFB(bill));
-          logAudit("CREATE_BILL", "sale_bills/" + bill.invoiceNumber, "Generated #" + bill.invoiceNumber + " (" + fmtINR(bill.totalAmount) + ") for " + bill.customerName);
+          logAudit("CREATE_BILL", "sale_bills/" + bill.invoiceNumber, "Generated #" + bill.invoiceNumber + " (" + fmtINR(bill.totalAmount) + ") for " + bill.customerName + (linkedOrd ? " [Order #" + linkedOrd.orderNumber + "]" : ""));
           // Reset draft for next bill & show invoice preview
           state.billing.invoiceNo = nextInvoiceNumber();
           state.billing.items = [];
@@ -8682,9 +10445,11 @@
           state.billing.billDiscountVal = 0;
           state.billing.receivedAmount = null;
           state.billing.notes = "";
+          state.billing.linkedOrderId = "";
+          state.billing.linkedOrderNumber = "";
           state.billing.err = "";
           state.billing.activeInvoiceId = bill.id;
-          showToast(acNow.billSavedToast);
+          showToast(linkedOrd ? acNow.orderBilledToast.replace("{id}", "#" + (linkedOrd.orderNumber || linkedOrd.id)) : acNow.billSavedToast);
           render();
         } else if (action === "pos-new-bill") {
           state.billing.activeInvoiceId = null;
@@ -8704,6 +10469,8 @@
           state.billing.paymentMode = "cash";
           state.billing.receivedAmount = null;
           state.billing.notes = "";
+          state.billing.linkedOrderId = "";
+          state.billing.linkedOrderNumber = "";
           state.billing.err = "";
           render();
         } else if (action === "pos-view-bill") {
@@ -8713,6 +10480,23 @@
           const bid = btn.getAttribute("data-id");
           const bill = (state.db.saleBills || []).find(x => (x.id || x.invoiceNumber) === bid);
           if (bill) printSaleBillPdf(bill);
+        } else if (action === "pos-thermal-print") {
+          const bid = btn.getAttribute("data-id");
+          const bill = (state.db.saleBills || []).find(x => (x.id || x.invoiceNumber) === bid);
+          if (bill) printThermal58mm(bill);
+        } else if (action === "pos-bt-connect") {
+          if (btPrinterChar && btPrinterDevice && btPrinterDevice.gatt && btPrinterDevice.gatt.connected) {
+            try { btPrinterDevice.gatt.disconnect(); } catch (_) {}
+            btPrinterChar = null;
+            btPrinterName = "";
+            render();
+          } else {
+            connectBluetoothThermal();
+          }
+        } else if (action === "pos-share-photo") {
+          const bid = btn.getAttribute("data-id");
+          const bill = (state.db.saleBills || []).find(x => (x.id || x.invoiceNumber) === bid);
+          if (bill) shareSaleBillPhoto(bill);
         } else if (action === "pos-share-bill") {
           const bid = btn.getAttribute("data-id");
           const bill = (state.db.saleBills || []).find(x => (x.id || x.invoiceNumber) === bid);
@@ -8853,10 +10637,8 @@
         } else if (action === "order-status") {
           const o = state.db.orders.find(x => x.id === el.getAttribute("data-id"));
           if (o) {
-            o.status = el.value;
-            saveLocalDB();
-            fbUpdate("orders", o.id, { status: el.value, notes: String(o.notes || "").slice(0, 300) });
-            logAudit("ORDER_STATUS", "orders/" + o.id, "Order #" + o.orderNumber + " -> " + el.value);
+            setOrderStatus(o, el.value);
+            render();
           }
         } else if (action === "toggle-banner-enabled") {
           state.db.config.bannerEnabled = el.checked;
@@ -8959,15 +10741,19 @@
             if (saved) showToast(saved.updated ? lc.addrUpdatedToast : lc.addrSavedToast);
           }
           const num = orderNum();
+          const otp = genOrderOtp();
           const total = state.cart.reduce((s, i) => s + i.unitPrice * i.qty, 0);
           const units = state.cart.reduce((s, i) => s + i.qty, 0);
           const order = {
-            id: num, orderNumber: num, customerName: name.slice(0, 100), phone: phone.slice(0, 20), address: addr.slice(0, 400), pincode: pin, notes,
-            items: state.cart.map(i => ({ productId: i.productId, nameEn: i.nameEn, size: i.size, qty: i.qty, unitPrice: i.unitPrice })),
+            id: num, orderNumber: num, verificationCode: otp, customerName: name.slice(0, 100), phone: phone.slice(0, 20), address: addr.slice(0, 400), pincode: pin, notes,
+            items: state.cart.map(i => ({ productId: i.productId, nameEn: i.nameEn, nameMl: i.nameMl, size: i.size, qty: i.qty, unitPrice: i.unitPrice })),
             totalAmount: Number(total.toFixed(2)), totalUnits: units, paymentMethod: state.checkoutMethod, status: "pending", channel: "direct", createdAt: Date.now()
           };
           state.db.orders.unshift(order);
           saveLocalDB();
+          if (!Array.isArray(state.myOrders)) state.myOrders = [];
+          state.myOrders.unshift(clone(order));
+          saveMyOrders();
           fbWrite("orders", num, {
             orderNumber: order.orderNumber,
             customerName: order.customerName,
@@ -8980,24 +10766,12 @@
             paymentMethod: order.paymentMethod,
             status: "pending",
             channel: "direct",
-            notes: order.notes
+            notes: order.notes,
+            verificationCode: otp
           });
-          const waDigits = String(state.db.config.whatsappNumber || BRAND.whatsappDigits).replace(/\D/g, "");
-          const lines = [
-            "*" + lc.waOrderTitle + "*",
-            lc.orderId + ": *#" + num + "*",
-            "",
-            "*" + lc.waOrderItems + ":*",
-            ...state.cart.map(i => "• " + prodText({ id: i.productId, nameEn: i.nameEn, nameMl: i.nameMl }, "name") + " (" + (i.size === "100ml" ? "100 ml" : "200 ml") + ") × " + i.qty + " = " + fmtINR(i.unitPrice * i.qty)),
-            "",
-            "*" + lc.waOrderTotal + ":* " + fmtINR(total),
-            "*" + lc.waOrderPayment + ":* " + (order.paymentMethod === "whatsapp" ? lc.waOrderPayWa : order.paymentMethod === "upi" ? "UPI (" + state.db.config.upiId + ")" : lc.waOrderPayCod),
-            "*" + lc.waOrderCustomer + ":* " + name,
-            "*" + lc.waOrderPhone + ":* " + phone,
-            "*" + lc.waOrderAddress + ":* " + addr + (pin ? " - " + pin : ""),
-            notes ? "*" + lc.waOrderNote + ":* " + notes : ""
-          ].filter(Boolean);
-          state.checkoutReceipt = { orderNumber: num, totalAmount: total, whatsappUrl: "https://wa.me/" + waDigits + "?text=" + encodeURIComponent(lines.join("\n")) };
+          fbWrite("order_statuses", num, { orderNumber: num, status: "pending" });
+          const waUrl = buildOrderWhatsAppUrl(order, lc);
+          state.checkoutReceipt = { orderNumber: num, totalAmount: total, verificationCode: otp, whatsappUrl: waUrl };
           state.cart = [];
           saveCart();
           state.checkoutErr = "";
@@ -9280,10 +11054,11 @@
           state.db.config.upiId = String(fd.get("upiId") || "").trim();
           state.db.config.gpayNumber = String(fd.get("gpayNumber") || "").trim();
           state.db.config.whatsappNumber = String(fd.get("whatsappNumber") || BRAND.whatsappDigits).trim();
+          state.db.config.gstin = String(fd.get("gstin") || "").trim().toUpperCase().slice(0, 24);
           saveLocalDB();
           fbWrite("store_config", "public", sanitizeConfigForFB(state.db.config));
-          logAudit("UPDATE_PAYMENTS", "store_config/public", "Updated checkout payment switches");
-          state.adminMsg = "Payment settings updated live.";
+          logAudit("UPDATE_PAYMENTS", "store_config/public", "Updated checkout payment & GSTIN settings");
+          state.adminMsg = "Payment & GST settings updated live.";
           render();
         } else if (form.id === "offer-text-form") {
           state.db.config.customOfferEn = String(fd.get("offerEn") || "").trim();
@@ -9488,17 +11263,21 @@
             if (col === "orders" || col === "reviews" || col === "partners" || col === "partner_sales" || col === "partner_dispatches" || col === "partner_payments" || col === "restock_requests" || col === "expenses" || col === "audit_logs" || col === "sale_bills") {
               clean.createdAt = serverTimestamp();
             }
-            if (col === "store_config" || col === "products" || col === "media" || col === "orders" || col === "admins" || col === "admin_secrets" || col === "partners" || col === "restock_requests" || col === "sale_bills") {
+            if (col === "store_config" || col === "products" || col === "media" || col === "orders" || col === "order_statuses" || col === "admins" || col === "admin_secrets" || col === "partners" || col === "restock_requests" || col === "sale_bills") {
               clean.updatedAt = serverTimestamp();
             }
             await setDoc(doc(db, col, id), clean);
           },
           async updateFields(col, id, patch) {
             const clean = Object.assign({}, patch);
-            if (col === "orders" || col === "partners" || col === "restock_requests" || col === "admins" || col === "products" || col === "store_config" || col === "sale_bills") {
+            if (col === "orders" || col === "order_statuses" || col === "partners" || col === "restock_requests" || col === "admins" || col === "products" || col === "store_config" || col === "sale_bills") {
               clean.updatedAt = serverTimestamp();
             }
             await updateDoc(doc(db, col, id), clean);
+          },
+          async getOrderStatus(orderId) {
+            const snap = await getDoc(doc(db, "order_statuses", orderId));
+            return snap.exists() ? String((snap.data() || {}).status || "") : null;
           },
           async deleteDoc(col, id) {
             await deleteDoc(doc(db, col, id));
