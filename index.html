@@ -927,23 +927,133 @@
     .file-btn input { display: none; }
     .divider-y > * + * { border-top: 1px solid var(--zp-border); }
 
-    .admin-lang-select {
+    .admin-lang-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .admin-lang-trigger {
       height: 34px;
-      padding: 0 8px;
+      padding: 0 11px 0 10px;
+      border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
+      letter-spacing: 0.02em;
       font-family: var(--font-sans);
-      background: var(--zp-surface);
-      color: var(--zp-ink);
-      border: 1px solid var(--zp-border);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       cursor: pointer;
-      outline: none;
+      color: var(--zp-primary);
+      background: rgba(20, 51, 38, 0.06);
+      border: 1px solid rgba(182, 147, 82, 0.56);
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
     }
-    .admin-lang-select:hover, .admin-lang-select:focus { border-color: var(--zp-primary); }
+    .admin-lang-trigger:hover,
+    .admin-lang-trigger:focus-visible,
+    .admin-lang-trigger[aria-expanded="true"] {
+      outline: none;
+      border-color: #c59b3f;
+      background: rgba(20, 51, 38, 0.11);
+      box-shadow: 0 0 0 3px rgba(197, 155, 63, 0.16), 0 4px 12px rgba(20, 51, 38, 0.10);
+    }
+    [data-mode="dark"] .admin-lang-trigger {
+      color: #f3ede0;
+      background: rgba(14, 34, 25, 0.58);
+      border-color: rgba(212, 177, 106, 0.48);
+    }
+    [data-mode="dark"] .admin-lang-trigger:hover,
+    [data-mode="dark"] .admin-lang-trigger:focus-visible,
+    [data-mode="dark"] .admin-lang-trigger[aria-expanded="true"] {
+      border-color: #d4b16a;
+      background: rgba(18, 46, 34, 0.85);
+      box-shadow: 0 0 0 3px rgba(212, 177, 106, 0.18), 0 4px 14px rgba(0, 0, 0, 0.32);
+    }
+    .admin-lang-chevron {
+      transition: transform 0.2s ease;
+      opacity: 0.78;
+      flex-shrink: 0;
+    }
+    .admin-lang-trigger[aria-expanded="true"] .admin-lang-chevron {
+      transform: rotate(180deg);
+    }
+    @keyframes zpLangPop {
+      from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .admin-lang-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 192px;
+      padding: 6px;
+      border-radius: 14px;
+      z-index: 60;
+      background: rgba(251, 248, 241, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(182, 147, 82, 0.46);
+      box-shadow: 0 14px 36px rgba(10, 26, 19, 0.16), 0 2px 8px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transform-origin: top right;
+      animation: zpLangPop 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    [data-mode="dark"] .admin-lang-menu {
+      background: rgba(13, 32, 24, 0.92);
+      border-color: rgba(212, 177, 106, 0.42);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.46), 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+    [dir="rtl"] .admin-lang-menu {
+      right: auto;
+      left: 0;
+      transform-origin: top left;
+    }
+    .admin-lang-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--zp-ink);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    [data-mode="dark"] .admin-lang-item { color: #f3ede0; }
+    [dir="rtl"] .admin-lang-item { text-align: right; }
+    .admin-lang-item:hover {
+      background: rgba(182, 147, 82, 0.12);
+    }
+    .admin-lang-item.is-active {
+      background: rgba(197, 155, 63, 0.18);
+      border-color: rgba(197, 155, 63, 0.36);
+      color: #143326;
+      font-weight: 700;
+    }
+    [data-mode="dark"] .admin-lang-item.is-active {
+      background: rgba(212, 177, 106, 0.18);
+      border-color: rgba(212, 177, 106, 0.38);
+      color: #f4d896;
+    }
+    .admin-lang-check {
+      color: #b69352;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+    }
+    [data-mode="dark"] .admin-lang-check { color: #d4b16a; }
     @media (max-width: 640px) {
       .panel-header-inner { height: auto; min-height: 60px; padding: 10px 0; flex-wrap: wrap; }
     }
-    [dir="rtl"] .panel-header-inner table, [dir="rtl"] .admin-lang-select { text-align: right; }
+    [dir="rtl"] .panel-header-inner table { text-align: right; }
 
     #zp-print-area { display: none; }
     @media print {
@@ -2336,7 +2446,8 @@
         showAddProduct: false,
         showAdminSwitch: false,
         godownStockModalOpen: false,
-        activeKpiModal: null
+        activeKpiModal: null,
+        adminLangMenuOpen: false
       };
 
       let fbApi = null; // Populated by ESM module loader below if Firebase succeeds
@@ -3544,9 +3655,32 @@
                 <h1 class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);">${esc(ac.adminControl)}</h1>
               </div>
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
-                <select class="admin-lang-select" data-action="admin-lang-select" aria-label="Language" title="Language">
-                  ${LANGUAGES.map(l => `<option value="${l.code}" ${state.lang === l.code ? "selected" : ""}>${esc(l.native)}</option>`).join("")}
-                </select>
+                <div class="admin-lang-wrap">
+                  <button type="button" class="admin-lang-trigger" data-action="toggle-admin-lang-menu" aria-haspopup="listbox" aria-expanded="${state.adminLangMenuOpen ? "true" : "false"}" aria-label="Language" title="Language">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity:0.88;flex-shrink:0;">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <path d="M2 12h20"></path>
+                      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                    <span>${esc(state.lang === "en" ? "EN" : langMeta(state.lang).native)}</span>
+                    <svg class="admin-lang-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </button>
+                  ${state.adminLangMenuOpen ? `
+                    <div class="admin-lang-menu" role="listbox" aria-label="Select Language">
+                      ${LANGUAGES.map(l => {
+                        const isSel = state.lang === l.code;
+                        return `
+                          <button type="button" class="admin-lang-item ${isSel ? "is-active" : ""}" role="option" aria-selected="${isSel ? "true" : "false"}" data-action="pick-admin-lang" data-lang="${l.code}">
+                            <span dir="${l.dir}" style="font-family:${l.font};line-height:1.45;">${esc(l.native)}</span>
+                            ${isSel ? `<span class="admin-lang-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>` : ""}
+                          </button>
+                        `;
+                      }).join("")}
+                    </div>
+                  ` : ""}
+                </div>
                 <button class="icon-btn" data-action="toggle-mode" title="Toggle Dark/Light">${state.mode === "dark" ? "☀" : "☾"}</button>
                 ${state.adminUnlocked ? `
                   <button class="btn btn-outline btn-sm" data-action="toggle-admin-switch">${esc(adm.name)} (${adm.slot}/3)</button>
@@ -4501,6 +4635,10 @@
       document.addEventListener("click", function (ev) {
         const stop = ev.target.closest("[data-stop]");
         const btn = ev.target.closest("[data-action]");
+        if (state.adminLangMenuOpen && !ev.target.closest(".admin-lang-wrap")) {
+          state.adminLangMenuOpen = false;
+          if (!btn) { render(); return; }
+        }
         if (!btn) return;
         const action = btn.getAttribute("data-action");
         if ((action === "close-menu" || action === "close-cart" || action === "close-product" || action === "close-godown-stock" || action === "close-kpi-modal") && stop && ev.target !== btn) return;
@@ -4816,13 +4954,25 @@
           state.adminMsg = "";
           state.adminErr = "";
           render();
+        } else if (action === "toggle-admin-lang-menu") {
+          state.adminLangMenuOpen = !state.adminLangMenuOpen;
+          render();
+        } else if (action === "pick-admin-lang") {
+          const nextLang = VALID_LANGS.includes(btn.getAttribute("data-lang")) ? btn.getAttribute("data-lang") : "en";
+          state.lang = nextLang;
+          state.hasChosenLang = true;
+          state.adminLangMenuOpen = false;
+          try { localStorage.setItem(LS_LANG, nextLang); } catch (e) {}
+          applyThemeAndMode();
+          render();
         }
       });
 
       document.addEventListener("keydown", function (ev) {
-        if (ev.key === "Escape" && (state.godownStockModalOpen || state.activeKpiModal)) {
+        if (ev.key === "Escape" && (state.godownStockModalOpen || state.activeKpiModal || state.adminLangMenuOpen)) {
           state.godownStockModalOpen = false;
           state.activeKpiModal = null;
+          state.adminLangMenuOpen = false;
           render();
         }
       });
@@ -4830,14 +4980,7 @@
       document.addEventListener("change", async function (ev) {
         const el = ev.target;
         const action = el.getAttribute("data-action");
-        if (action === "admin-lang-select") {
-          const nextLang = VALID_LANGS.includes(el.value) ? el.value : "en";
-          state.lang = nextLang;
-          state.hasChosenLang = true;
-          try { localStorage.setItem(LS_LANG, nextLang); } catch (e) {}
-          applyThemeAndMode();
-          render();
-        } else if (action === "pay-method") {
+        if (action === "pay-method") {
           state.checkoutMethod = el.value;
           render();
         } else if (action === "order-status") {
