@@ -1319,6 +1319,84 @@
       border-color: #f87171;
       color: #f87171;
     }
+    .stock-qty-helper {
+      font-size: 11.5px;
+      color: var(--zp-ink-muted);
+      margin: 2px 0 0;
+      font-weight: 500;
+    }
+    .stock-stepper-row {
+      display: grid;
+      grid-template-columns: 48px 1fr 48px;
+      gap: 8px;
+      align-items: stretch;
+      margin-top: 6px;
+    }
+    .stock-step-btn {
+      min-height: 48px;
+      border-radius: 10px;
+      border: 1.5px solid var(--zp-border);
+      background: var(--zp-surface);
+      color: var(--zp-primary);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .stock-step-btn.is-dec {
+      border-color: rgba(185, 28, 28, 0.32);
+      color: #b91c1c;
+    }
+    .stock-step-btn.is-inc {
+      border-color: rgba(20, 83, 45, 0.36);
+      color: var(--zp-primary);
+    }
+    .stock-step-btn:active { transform: scale(0.93); }
+    .stock-step-btn.is-dec:hover { background: rgba(185, 28, 28, 0.08); }
+    .stock-step-btn.is-inc:hover { background: rgba(20, 83, 45, 0.1); }
+    [data-mode="dark"] .stock-step-btn.is-dec { border-color: rgba(248, 113, 113, 0.4); color: #f87171; }
+    [data-mode="dark"] .stock-step-btn.is-inc { border-color: rgba(134, 239, 172, 0.42); color: #86efac; }
+    .stock-stepper-input {
+      min-height: 48px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 800;
+      padding: 6px 8px;
+      border-radius: 10px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+      -moz-appearance: textfield;
+    }
+    .stock-stepper-input::-webkit-outer-spin-button,
+    .stock-stepper-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .stock-stepper-input.is-highlighted {
+      border-color: var(--zp-primary) !important;
+      background: rgba(20, 83, 45, 0.06);
+      box-shadow: 0 0 0 3px rgba(20, 83, 45, 0.22);
+    }
+    .stock-stepper-input.is-highlighted.is-reduce-hl {
+      border-color: #b91c1c !important;
+      background: rgba(185, 28, 28, 0.05);
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.2);
+    }
+    [data-mode="dark"] .stock-stepper-input.is-highlighted {
+      border-color: #86efac !important;
+      background: rgba(134, 239, 172, 0.1);
+      box-shadow: 0 0 0 3px rgba(134, 239, 172, 0.24);
+    }
+    [data-mode="dark"] .stock-stepper-input.is-highlighted.is-reduce-hl {
+      border-color: #f87171 !important;
+      background: rgba(248, 113, 113, 0.1);
+      box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.24);
+    }
     .stock-preview-bar {
       padding: 9px 12px;
       border-radius: 8px;
@@ -2382,6 +2460,9 @@
     .zp-invoice-wrap { max-width: 780px; margin: 0 auto; display: grid; gap: 16px; }
     .zp-invoice {
       position: relative;
+      direction: ltr;
+      text-align: left;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: #FFFFFF;
       color: #161816;
       border: 1px solid #D8CFC0;
@@ -2489,7 +2570,8 @@
     .inv-stamp {
       position: absolute;
       top: 112px;
-      inset-inline-end: 28px;
+      right: 28px;
+      direction: ltr;
       width: 96px;
       height: 96px;
       border-radius: 50%;
@@ -4063,6 +4145,9 @@
           addStockMode: "+ Add Stock", reduceStockMode: "− Reduce Stock",
           stockQtyLabel: "Quantity (bottles)", updateStockBtn: "Update Stock",
           stockUpdatedToast: "Stock updated! (100 ml: {s100}, 200 ml: {s200})",
+          stockQtyHelper: "Tap + / - or type bottles below",
+          stockZeroToast: "Please enter or tap + to add quantity first!",
+          stockDecAria: "Decrease quantity", stockIncAria: "Increase quantity",
           editPricesTitle: "Edit Prices", editPricesSub: "Update secret manufacturing cost and pricing tiers",
           savePricesBtn: "Save Prices", pricesUpdatedToast: "Prices updated successfully",
           editProdBtn: "Edit Product",
@@ -4363,6 +4448,9 @@
           addStockMode: "+ സ്റ്റോക്ക് ചേർക്കുക", reduceStockMode: "− സ്റ്റോക്ക് കുറയ്ക്കുക",
           stockQtyLabel: "എണ്ണം (കുപ്പികൾ)", updateStockBtn: "സ്റ്റോക്ക് അപ്‌ഡേറ്റ് ചെയ്യുക",
           stockUpdatedToast: "സ്റ്റോക്ക് അപ്‌ഡേറ്റ് ചെയ്തു! (100 ml: {s100}, 200 ml: {s200})",
+          stockQtyHelper: "താഴെ + / - ടാപ്പ് ചെയ്യുക അല്ലെങ്കിൽ എണ്ണം ടൈപ്പ് ചെയ്യുക",
+          stockZeroToast: "ആദ്യം എണ്ണം നൽകുക അല്ലെങ്കിൽ + ടാപ്പ് ചെയ്യുക!",
+          stockDecAria: "എണ്ണം കുറയ്ക്കുക", stockIncAria: "എണ്ണം കൂട്ടുക",
           editPricesTitle: "വിലകൾ തിരുത്തുക", editPricesSub: "നിർമ്മാണ ചെലവും വിൽപ്പന നിരക്കുകളും അപ്‌ഡേറ്റ് ചെയ്യുക",
           savePricesBtn: "വിലകൾ സേവ് ചെയ്യുക", pricesUpdatedToast: "വിലകൾ വിജയകരമായി അപ്‌ഡേറ്റ് ചെയ്തു",
           editProdBtn: "എഡിറ്റ്",
@@ -4663,6 +4751,9 @@
           addStockMode: "+ स्टॉक जोड़ें", reduceStockMode: "− स्टॉक घटाएँ",
           stockQtyLabel: "मात्रा (बोतलें)", updateStockBtn: "स्टॉक अपडेट करें",
           stockUpdatedToast: "स्टॉक अपडेट हुआ! (100 ml: {s100}, 200 ml: {s200})",
+          stockQtyHelper: "नीचे + / - दबाएँ या बोतलों की संख्या लिखें",
+          stockZeroToast: "कृपया पहले संख्या लिखें या + दबाएँ!",
+          stockDecAria: "संख्या घटाएँ", stockIncAria: "संख्या बढ़ाएँ",
           editPricesTitle: "कीमतें संपादित करें", editPricesSub: "गुप्त निर्माण लागत और मूल्य स्तर अपडेट करें",
           savePricesBtn: "कीमतें सहेजें", pricesUpdatedToast: "कीमतें सफलतापूर्वक अपडेट की गईं",
           editProdBtn: "संपादित करें",
@@ -4963,6 +5054,9 @@
           addStockMode: "+ இருப்பு சேர்", reduceStockMode: "− இருப்பு குறை",
           stockQtyLabel: "அளவு (குப்பிகள்)", updateStockBtn: "இருப்பைப் புதுப்பி",
           stockUpdatedToast: "இருப்பு புதுப்பிக்கப்பட்டது! (100 ml: {s100}, 200 ml: {s200})",
+          stockQtyHelper: "கீழே + / - தட்டவும் அல்லது எண்ணிக்கையை தட்டச்சு செய்யவும்",
+          stockZeroToast: "முதலில் எண்ணிக்கையை உள்ளிடவும் அல்லது + தட்டவும்!",
+          stockDecAria: "எண்ணிக்கையைக் குறை", stockIncAria: "எண்ணிக்கையைக் கூட்டு",
           editPricesTitle: "விலைகளைத் திருத்து", editPricesSub: "தயாரிப்பு செலவு மற்றும் விற்பனை விலைகளைப் புதுப்பிக்கவும்",
           savePricesBtn: "விலைகளைச் சேமி", pricesUpdatedToast: "விலைகள் வெற்றிகரமாகப் புதுப்பிக்கப்பட்டன",
           editProdBtn: "திருத்து",
@@ -5263,6 +5357,9 @@
           addStockMode: "+ ಸ್ಟಾಕ್ ಸೇರಿಸಿ", reduceStockMode: "− ಸ್ಟಾಕ್ ಕಡಿಮೆ ಮಾಡಿ",
           stockQtyLabel: "ಪ್ರಮಾಣ (ಬಾಟಲ್‌ಗಳು)", updateStockBtn: "ಸ್ಟಾಕ್ ನವೀಕರಿಸಿ",
           stockUpdatedToast: "ಸ್ಟಾಕ್ ನವೀಕರಿಸಲಾಗಿದೆ! (100 ml: {s100}, 200 ml: {s200})",
+          stockQtyHelper: "ಕೆಳಗೆ + / - ಟ್ಯಾಪ್ ಮಾಡಿ ಅಥವಾ ಬಾಟಲ್ ಸಂಖ್ಯೆಯನ್ನು ಟೈಪ್ ಮಾಡಿ",
+          stockZeroToast: "ದಯವಿಟ್ಟು ಮೊದಲು ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ ಅಥವಾ + ಟ್ಯಾಪ್ ಮಾಡಿ!",
+          stockDecAria: "ಸಂಖ್ಯೆಯನ್ನು ಕಡಿಮೆ ಮಾಡಿ", stockIncAria: "ಸಂಖ್ಯೆಯನ್ನು ಹೆಚ್ಚಿಸಿ",
           editPricesTitle: "ಬೆಲೆಗಳನ್ನು ತಿದ್ದಿ", editPricesSub: "ರಹಸ್ಯ ತಯಾರಿಕಾ ವೆಚ್ಚ ಮತ್ತು ಬೆಲೆ ಶ್ರೇಣಿಗಳನ್ನು ನವೀಕರಿಸಿ",
           savePricesBtn: "ಬೆಲೆಗಳನ್ನು ಉಳಿಸಿ", pricesUpdatedToast: "ಬೆಲೆಗಳು ಯಶಸ್ವಿಯಾಗಿ ನವೀಕರಿಸಲ್ಪಟ್ಟಿವೆ",
           editProdBtn: "ತಿದ್ದಿ",
@@ -5563,6 +5660,9 @@
           addStockMode: "+ اسٹاک شامل کریں", reduceStockMode: "− اسٹاک کم کریں",
           stockQtyLabel: "مقدار (بوتلیں)", updateStockBtn: "اسٹاک اپ ڈیٹ کریں",
           stockUpdatedToast: "اسٹاک اپ ڈیٹ ہوگیا! (100 ml: {s100}, 200 ml: {s200})",
+          stockQtyHelper: "نیچے + / - دبائیں یا بوتلوں کی تعداد لکھیں",
+          stockZeroToast: "براہ کرم پہلے تعداد درج کریں یا + دبائیں!",
+          stockDecAria: "تعداد کم کریں", stockIncAria: "تعداد بڑھائیں",
           editPricesTitle: "قیمتوں میں ترمیم", editPricesSub: "خفیہ لاگت اور فروخت کی قیمتیں اپ ڈیٹ کریں",
           savePricesBtn: "قیمتیں محفوظ کریں", pricesUpdatedToast: "قیمتیں کامیابی سے اپ ڈیٹ ہو گئیں",
           editProdBtn: "ترمیم کریں",
@@ -9635,47 +9735,61 @@
         return lines.join("\n");
       }
 
-      function renderInvoiceCardMarkup(bill, ac) {
+      function billItemNameEn(it) {
+        if (it && it.nameEn && String(it.nameEn).trim()) return String(it.nameEn).trim();
+        const pid = it && it.productId ? String(it.productId) : "";
+        if (pid) {
+          const live = (state.db.products || []).find(x => String(x.id) === pid);
+          if (live && live.nameEn) return String(live.nameEn).trim();
+          const def = (typeof DEFAULT_PRODUCTS !== "undefined" ? DEFAULT_PRODUCTS : []).find(x => String(x.id) === pid);
+          if (def && def.nameEn) return String(def.nameEn).trim();
+        }
+        return "Item";
+      }
+
+      // Sale Invoice / Bill is ALWAYS rendered strictly in English (LTR), ignoring active UI language.
+      function renderInvoiceCardMarkup(bill) {
+        const invAc = ADMIN_COPY.en;
         const isPaid = bill.paymentStatus === "paid";
         const showStamp = shouldShowBillStamp(bill);
-        const stampText = isPaid ? ac.statusPaid : ac.statusUnpaid;
-        const payModeLabel = bill.paymentMode === "online" ? ac.payOnline : bill.paymentMode === "cash" ? ac.payCash : ac.payUnpaid;
+        const stampText = isPaid ? "PAID" : "UNPAID";
+        const payModeLabel = bill.paymentMode === "online" ? "Online / UPI" : bill.paymentMode === "cash" ? "Cash" : "Unpaid";
         const gst = getBillGstInfo(bill);
         const gstinStr = String(bill.gstin || "").trim();
         const isWs = isWholesaleBill(bill);
-        const invHeading = isWs ? ac.wholesaleInvoiceTitle : ac.invoiceTitle;
+        const invHeading = isWs ? "WHOLESALE INVOICE" : "SALE INVOICE";
         const retCredit = getBillReturnCreditTotal(bill);
         const origTotal = getBillOriginalTotal(bill);
         const refundDue = getBillRefundDue(bill);
         const retList = Array.isArray(bill.returns) ? bill.returns.filter(Boolean) : [];
         return `
-          <div class="zp-invoice">
+          <div class="zp-invoice" dir="ltr" lang="en" style="direction:ltr;text-align:left;">
             ${showStamp ? `<div class="inv-stamp ${isPaid ? "is-paid" : "is-unpaid"}">${esc(stampText)}</div>` : ""}
             <div class="zp-invoice-head">
-              <div>
+              <div style="text-align:left;">
                 <div class="font-display" style="font-size:30px;font-weight:700;color:#143326;line-height:1.05;letter-spacing:0.04em;">ZERO PEST</div>
                 <div style="font-size:12.5px;color:#4B5563;margin-top:4px;">${esc(BRAND.marketedAddress)}</div>
                 ${gstinStr ? `<div class="tabular" style="font-size:12px;color:#143326;font-weight:700;margin-top:2px;">GSTIN: ${esc(gstinStr)}</div>` : ""}
                 <div class="tabular" style="font-size:12.5px;color:#143326;font-weight:600;margin-top:2px;">${esc(BRAND.phoneDisplay)} · ${esc(BRAND.email)}</div>
               </div>
-              <div style="text-align:end;">
+              <div style="text-align:right;">
                 <div style="font-size:12px;font-weight:700;letter-spacing:0.14em;color:#B69352;">${esc(invHeading)}${gst.active ? " · GST" : ""}</div>
                 <div class="tabular" style="font-size:19px;font-weight:700;color:#143326;margin-top:2px;">#${esc(bill.invoiceNumber)}</div>
-                <div class="tabular" style="font-size:12.5px;color:#4B5563;margin-top:2px;">${esc(ac.billDate)}: ${esc(bill.date)}</div>
-                ${!isWs && bill.linkedOrderId ? `<div class="tabular" style="font-size:11.5px;color:#065F46;font-weight:700;margin-top:2px;">${esc(ac.colOrderId)}: #${esc(bill.linkedOrderId)}</div>` : ""}
+                <div class="tabular" style="font-size:12.5px;color:#4B5563;margin-top:2px;">Date: ${esc(bill.date)}</div>
+                ${!isWs && bill.linkedOrderId ? `<div class="tabular" style="font-size:11.5px;color:#065F46;font-weight:700;margin-top:2px;">Order ID: #${esc(bill.linkedOrderId)}</div>` : ""}
               </div>
             </div>
 
-            <div class="zp-invoice-meta">
+            <div class="zp-invoice-meta" style="text-align:left;">
               <div>
-                <div style="font-size:11px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:0.06em;">${esc(ac.billFromLabel)}</div>
+                <div style="font-size:11px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:0.06em;">Bill From</div>
                 <div style="font-weight:700;color:#143326;margin-top:3px;">${esc(BRAND.marketedBy)}</div>
                 <div style="color:#374151;margin-top:2px;">${esc(BRAND.marketedAddress)}</div>
                 ${gstinStr ? `<div class="tabular" style="color:#143326;font-weight:600;margin-top:2px;">GSTIN: ${esc(gstinStr)}</div>` : ""}
                 <div class="tabular" style="color:#374151;">${esc(BRAND.phoneDisplay)}</div>
               </div>
               <div>
-                <div style="font-size:11px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:0.06em;">${esc(ac.billToLabel)}</div>
+                <div style="font-size:11px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:0.06em;">Bill To</div>
                 <div style="font-weight:700;color:#143326;margin-top:3px;">${esc(bill.customerName)}</div>
                 ${bill.customerPhone ? `<div class="tabular" style="color:#374151;margin-top:2px;">${esc(bill.customerPhone)}</div>` : ""}
                 ${bill.customerAddress ? `<div style="color:#374151;margin-top:2px;">${esc(bill.customerAddress)}</div>` : ""}
@@ -9683,33 +9797,33 @@
             </div>
 
             <div style="overflow-x:auto;">
-              <table class="zp-invoice-table">
+              <table class="zp-invoice-table" dir="ltr" style="direction:ltr;text-align:left;">
                 <thead>
                   <tr>
-                    <th>#</th>
-                    <th>${esc(ac.colItem)}</th>
-                    <th style="text-align:center;">${esc(ac.colQty)}</th>
-                    <th style="text-align:end;">${esc(ac.colRate)}</th>
-                    <th style="text-align:end;">${esc(ac.colDiscount)}</th>
-                    <th style="text-align:end;">${esc(ac.colAmt)}</th>
+                    <th style="text-align:left;">#</th>
+                    <th style="text-align:left;">Item</th>
+                    <th style="text-align:center;">Qty</th>
+                    <th style="text-align:right;">Rate</th>
+                    <th style="text-align:right;">Discount</th>
+                    <th style="text-align:right;">Amount</th>
                   </tr>
                 </thead>
                 <tbody>
                   ${(bill.items || []).map((it, idx) => {
                     const sz = it.size === "200ml" ? "200 ml" : "100 ml";
-                    const pName = prodText({ id: it.productId, nameEn: it.nameEn, nameMl: it.nameMl }, "name");
+                    const pName = billItemNameEn(it);
                     const discTxt = Number(it.unitDisc || 0) > 0
                       ? (it.discType === "pct" ? `${it.discVal}% (-${fmtINR(it.lineDisc)})` : `-${fmtINR(it.lineDisc)}`)
                       : "—";
                     const retQty = getBillReturnedQtyByIndex(bill, idx);
                     return `
                       <tr>
-                        <td class="tabular">${idx + 1}</td>
-                        <td><strong>${esc(pName)}</strong><div style="font-size:11.5px;color:#6B7280;">${sz} · ${esc(tierLabel(it.tier, ac))}${retQty > 0 ? ` · <span style="color:#991B1B;font-weight:700;">${esc(ac.retReturnedLabel)}: ${retQty}</span>` : ""}</div></td>
+                        <td class="tabular" style="text-align:left;">${idx + 1}</td>
+                        <td style="text-align:left;"><strong>${esc(pName)}</strong><div style="font-size:11.5px;color:#6B7280;">${sz} · ${esc(tierLabel(it.tier, invAc))}${retQty > 0 ? ` · <span style="color:#991B1B;font-weight:700;">Returned: ${retQty}</span>` : ""}</div></td>
                         <td class="tabular" style="text-align:center;font-weight:600;">${it.qty}${retQty > 0 ? `<div style="font-size:10px;color:#991B1B;font-weight:700;">(${Math.max(0, it.qty - retQty)} net)</div>` : ""}</td>
-                        <td class="tabular" style="text-align:end;">${esc(fmtINR(it.rate))}</td>
-                        <td class="tabular" style="text-align:end;color:#9B2C2C;">${esc(discTxt)}</td>
-                        <td class="tabular" style="text-align:end;font-weight:700;">${esc(fmtINR(it.lineTotal))}</td>
+                        <td class="tabular" style="text-align:right;">${esc(fmtINR(it.rate))}</td>
+                        <td class="tabular" style="text-align:right;color:#9B2C2C;">${esc(discTxt)}</td>
+                        <td class="tabular" style="text-align:right;font-weight:700;">${esc(fmtINR(it.lineTotal))}</td>
                       </tr>
                     `;
                   }).join("")}
@@ -9718,17 +9832,17 @@
             </div>
 
             ${retList.length ? `
-              <div class="inv-return-log">
+              <div class="inv-return-log" dir="ltr" style="text-align:left;">
                 <div class="inv-return-log-head">
-                  <span>${esc(ac.retLessLineLabel)}</span>
+                  <span>LESS: SALES RETURN / CREDIT</span>
                   <span class="tabular">−${esc(fmtINR2(retCredit))}</span>
                 </div>
                 ${retList.map(r => {
-                  const rName = prodText({ id: r.productId, nameEn: r.nameEn, nameMl: r.nameMl }, "name");
+                  const rName = billItemNameEn(r);
                   const rSz = r.size === "200ml" ? "200 ml" : "100 ml";
                   return `
                     <div class="inv-return-log-row">
-                      <span>${esc(r.date || "")} · <strong>${esc(rName)}</strong> (${rSz}) × ${r.qty} · ${esc(returnReasonLabel(r.reason, ac))}${r.restocked ? ` · <span style="color:#065F46;font-weight:700;">${esc(ac.retRestockedBadge)}</span>` : ""}</span>
+                      <span>${esc(r.date || "")} · <strong>${esc(rName)}</strong> (${rSz}) × ${r.qty} · ${esc(returnReasonEnLabel(r.reason))}${r.restocked ? ` · <span style="color:#065F46;font-weight:700;">Restocked</span>` : ""}</span>
                       <strong class="tabular" style="white-space:nowrap;">−${esc(fmtINR2(r.lineCredit))}</strong>
                     </div>
                   `;
@@ -9737,72 +9851,72 @@
             ` : ""}
 
             ${gst.active ? `
-              <div class="inv-gst-summary">
+              <div class="inv-gst-summary" dir="ltr" style="text-align:left;">
                 <div class="inv-gst-summary-head">
-                  <span>${esc(ac.gstSummaryTitle)}</span>
-                  <span class="tabular">${esc(ac.gstRateLabel)}: ${esc(fmtGstRatePct(gst.rate))} (${esc(ac.inclusiveOfGstShort)})</span>
+                  <span>GST Tax Summary (Kerala)</span>
+                  <span class="tabular">GST Rate: ${esc(fmtGstRatePct(gst.rate))} (Inclusive)</span>
                 </div>
                 <div class="inv-gst-summary-grid">
                   <div class="inv-gst-cell">
-                    <span class="inv-gst-cell-label">${esc(ac.gstTaxableLabel)}</span>
+                    <span class="inv-gst-cell-label">Taxable Value (Excl. GST)</span>
                     <span class="inv-gst-cell-val tabular">${esc(fmtINR2(gst.taxable))}</span>
                   </div>
                   <div class="inv-gst-cell">
-                    <span class="inv-gst-cell-label">${esc(ac.gstCgstLabel)} (${esc(fmtGstRatePct(gst.halfRate))})</span>
+                    <span class="inv-gst-cell-label">CGST (${esc(fmtGstRatePct(gst.halfRate))})</span>
                     <span class="inv-gst-cell-val tabular">${esc(fmtINR2(gst.cgst))}</span>
                   </div>
                   <div class="inv-gst-cell">
-                    <span class="inv-gst-cell-label">${esc(ac.gstSgstLabel)} (${esc(fmtGstRatePct(gst.halfRate))})</span>
+                    <span class="inv-gst-cell-label">SGST (${esc(fmtGstRatePct(gst.halfRate))})</span>
                     <span class="inv-gst-cell-val tabular">${esc(fmtINR2(gst.sgst))}</span>
                   </div>
                   <div class="inv-gst-cell">
-                    <span class="inv-gst-cell-label">${esc(ac.gstTotalLabel)}</span>
+                    <span class="inv-gst-cell-label">Total GST</span>
                     <span class="inv-gst-cell-val tabular">${esc(fmtINR2(gst.total))}</span>
                   </div>
                 </div>
               </div>
             ` : ""}
 
-            <div class="zp-invoice-totals">
+            <div class="zp-invoice-totals" dir="ltr" style="text-align:left;">
               <div style="font-size:12.5px;display:grid;gap:8px;">
                 <div style="padding:10px 12px;background:#F8F6F1;border:1px solid #E5DFD5;border-radius:6px;">
-                  <div style="font-size:11px;font-weight:700;color:#6B7280;text-transform:uppercase;">${esc(ac.amountInWordsLabel)}</div>
+                  <div style="font-size:11px;font-weight:700;color:#6B7280;text-transform:uppercase;">Amount in Words</div>
                   <div style="font-weight:600;color:#143326;margin-top:3px;">${esc(amountToWordsINR(bill.totalAmount))}</div>
                 </div>
                 ${showStamp
-                  ? `<div style="color:#4B5563;"><strong>${esc(ac.colMethod)}:</strong> ${esc(payModeLabel)} · <strong>${isPaid ? esc(ac.statusFullyPaid) : esc(ac.statusUnpaid)}</strong></div>`
-                  : (bill.paymentMode !== "unpaid" ? `<div style="color:#4B5563;"><strong>${esc(ac.colMethod)}:</strong> ${esc(payModeLabel)}</div>` : "")}
+                  ? `<div style="color:#4B5563;"><strong>Payment Method:</strong> ${esc(payModeLabel)} · <strong>${isPaid ? "Fully Paid" : "UNPAID"}</strong></div>`
+                  : (bill.paymentMode !== "unpaid" ? `<div style="color:#4B5563;"><strong>Payment Method:</strong> ${esc(payModeLabel)}</div>` : "")}
                 ${bill.notes ? `<div style="color:#4B5563;"><em>${esc(bill.notes)}</em></div>` : ""}
               </div>
               <div style="display:grid;gap:6px;font-size:13px;">
-                <div class="pos-sum-row"><span>${esc(ac.subtotalLabel)}</span><strong class="tabular">${esc(fmtINR(bill.subtotal))}</strong></div>
-                ${Number(bill.additionalCharges || 0) > 0 ? `<div class="pos-sum-row"><span>${esc(ac.extraChargesLabel)}</span><strong class="tabular">${esc(fmtINR(bill.additionalCharges))}</strong></div>` : ""}
-                ${Number(bill.billDiscount || 0) > 0 ? `<div class="pos-sum-row" style="color:#9B2C2C;"><span>${esc(ac.billDiscountLabel)}</span><strong class="tabular">-${esc(fmtINR(bill.billDiscount))}</strong></div>` : ""}
+                <div class="pos-sum-row"><span>Subtotal</span><strong class="tabular">${esc(fmtINR(bill.subtotal))}</strong></div>
+                ${Number(bill.additionalCharges || 0) > 0 ? `<div class="pos-sum-row"><span>Additional Charges</span><strong class="tabular">${esc(fmtINR(bill.additionalCharges))}</strong></div>` : ""}
+                ${Number(bill.billDiscount || 0) > 0 ? `<div class="pos-sum-row" style="color:#9B2C2C;"><span>Bill Discount</span><strong class="tabular">-${esc(fmtINR(bill.billDiscount))}</strong></div>` : ""}
                 ${retCredit > 0 ? `
-                  <div class="pos-sum-row" style="color:#4B5563;"><span>${esc(ac.retOriginalTotalLabel)}</span><strong class="tabular">${esc(gst.active ? fmtINR2(origTotal) : fmtINR(origTotal))}</strong></div>
-                  <div class="pos-sum-row" style="color:#991B1B;font-weight:700;"><span>${esc(ac.retLessLineLabel)}</span><strong class="tabular">−${esc(fmtINR2(retCredit))}</strong></div>
+                  <div class="pos-sum-row" style="color:#4B5563;"><span>Original Total</span><strong class="tabular">${esc(gst.active ? fmtINR2(origTotal) : fmtINR(origTotal))}</strong></div>
+                  <div class="pos-sum-row" style="color:#991B1B;font-weight:700;"><span>LESS: SALES RETURN / CREDIT</span><strong class="tabular">−${esc(fmtINR2(retCredit))}</strong></div>
                 ` : ""}
                 ${gst.active ? `
-                  <div class="pos-sum-row" style="color:#4B5563;"><span>${esc(ac.gstTaxableLabel)}</span><strong class="tabular">${esc(fmtINR2(gst.taxable))}</strong></div>
-                  <div class="pos-sum-row" style="color:#4B5563;"><span>${esc(ac.gstCgstLabel)} (${esc(fmtGstRatePct(gst.halfRate))})</span><strong class="tabular">${esc(fmtINR2(gst.cgst))}</strong></div>
-                  <div class="pos-sum-row" style="color:#4B5563;"><span>${esc(ac.gstSgstLabel)} (${esc(fmtGstRatePct(gst.halfRate))})</span><strong class="tabular">${esc(fmtINR2(gst.sgst))}</strong></div>
+                  <div class="pos-sum-row" style="color:#4B5563;"><span>Taxable Value (Excl. GST)</span><strong class="tabular">${esc(fmtINR2(gst.taxable))}</strong></div>
+                  <div class="pos-sum-row" style="color:#4B5563;"><span>CGST (${esc(fmtGstRatePct(gst.halfRate))})</span><strong class="tabular">${esc(fmtINR2(gst.cgst))}</strong></div>
+                  <div class="pos-sum-row" style="color:#4B5563;"><span>SGST (${esc(fmtGstRatePct(gst.halfRate))})</span><strong class="tabular">${esc(fmtINR2(gst.sgst))}</strong></div>
                 ` : ""}
                 <div style="display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:800;color:#143326;padding:8px 0;border-top:2px solid #143326;border-bottom:1px solid #D8CFC0;">
                   <div>
-                    <div>${esc(retCredit > 0 ? ac.retNetTotalLabel : ac.grandTotalLabel)}</div>
-                    ${gst.active ? `<div style="font-size:11px;font-weight:600;color:#6B7280;margin-top:1px;">(${esc(ac.inclusiveOfGstShort)})</div>` : ""}
+                    <div>${retCredit > 0 ? "NET TOTAL" : "GRAND TOTAL"}</div>
+                    ${gst.active ? `<div style="font-size:11px;font-weight:600;color:#6B7280;margin-top:1px;">(Inclusive of GST)</div>` : ""}
                   </div>
                   <span class="tabular">${esc(gst.active ? fmtINR2(bill.totalAmount) : fmtINR(bill.totalAmount))}</span>
                 </div>
-                <div class="pos-sum-row"><span>${esc(ac.receivedAmtLabel)}</span><strong class="tabular" style="color:#166534;">${esc(fmtINR(bill.receivedAmount))}</strong></div>
+                <div class="pos-sum-row"><span>Received</span><strong class="tabular" style="color:#166534;">${esc(fmtINR(bill.receivedAmount))}</strong></div>
                 ${refundDue > 0
-                  ? `<div class="pos-sum-row" style="color:#065F46;font-weight:700;"><span>${esc(ac.retRefundDueLabel)}</span><strong class="tabular">${esc(fmtINR2(refundDue))}</strong></div>`
-                  : `<div class="pos-sum-row"><span>${esc(ac.balanceDueLabel)}</span><strong class="tabular" style="color:${Number(bill.balanceDue || 0) > 0 ? "#9B2C2C" : "#166534"};">${esc(fmtINR(bill.balanceDue))}</strong></div>`}
+                  ? `<div class="pos-sum-row" style="color:#065F46;font-weight:700;"><span>Credit / Refund Due</span><strong class="tabular">${esc(fmtINR2(refundDue))}</strong></div>`
+                  : `<div class="pos-sum-row"><span>Balance Due</span><strong class="tabular" style="color:${Number(bill.balanceDue || 0) > 0 ? "#9B2C2C" : "#166534"};">${esc(fmtINR(bill.balanceDue))}</strong></div>`}
               </div>
             </div>
 
             <div style="margin-top:22px;padding-top:12px;border-top:1px dashed #D8CFC0;text-align:center;font-size:12px;color:#6B7280;">
-              ${esc(ac.thankYouNote)}
+              Thank you for your business!
             </div>
           </div>
         `;
@@ -9839,7 +9953,7 @@
         const timeStr = getBillTimeString(bill);
         const rowsHtml = (bill.items || []).map((it, idx) => {
           const sz = it.size === "200ml" ? "200ml" : "100ml";
-          const label = String(it.nameEn || "Item") + " (" + sz + ")";
+          const label = billItemNameEn(it) + " (" + sz + ")";
           const discTxt = Number(it.lineDisc || 0) > 0 ? `<div style="font-size:8.5px;">  Disc: -${esc(fmtINR2(it.lineDisc))}</div>` : "";
           const retQty = getBillReturnedQtyByIndex(bill, idx);
           const retTxt = retQty > 0 ? `<div style="font-size:8.5px;font-weight:700;">  Ret: -${retQty} qty</div>` : "";
@@ -9857,7 +9971,7 @@
         const origTotal = getBillOriginalTotal(bill);
         const refundDue = getBillRefundDue(bill);
         return `
-          <div class="zp-thermal-receipt">
+          <div class="zp-thermal-receipt" dir="ltr" lang="en" style="direction:ltr;text-align:left;">
             <div class="zp-th-center">
               <div class="zp-th-brand">ZERO PEST</div>
               ${isWs ? `<div class="zp-th-sub zp-th-bold" style="letter-spacing:0.06em;">WHOLESALE INVOICE</div>` : ""}
@@ -9927,6 +10041,10 @@
         styleEl.textContent = "@media print { @page { size: 58mm auto; margin: 0; } }";
         document.head.appendChild(styleEl);
         document.body.classList.add("zp-print-thermal");
+        area.setAttribute("dir", "ltr");
+        area.setAttribute("lang", "en");
+        area.style.direction = "ltr";
+        area.style.textAlign = "left";
         area.innerHTML = renderThermalReceiptMarkup(bill);
         const onAfter = () => {
           cleanupThermalPrintMode();
@@ -10349,6 +10467,10 @@
           await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 30)));
           stage = document.createElement("div");
           stage.className = "zp-th-capture-384";
+          stage.setAttribute("dir", "ltr");
+          stage.setAttribute("lang", "en");
+          stage.style.direction = "ltr";
+          stage.style.textAlign = "left";
           stage.innerHTML = renderThermalReceiptMarkup(bill);
           document.body.appendChild(stage);
           const canvas = await window.html2canvas(stage, {
@@ -10482,8 +10604,11 @@
           await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 30)));
           stage = document.createElement("div");
           stage.className = "zp-photo-capture-stage";
-          stage.setAttribute("dir", state.lang === "ur" ? "rtl" : "ltr");
-          stage.innerHTML = renderInvoiceCardMarkup(bill, ac);
+          stage.setAttribute("dir", "ltr");
+          stage.setAttribute("lang", "en");
+          stage.style.direction = "ltr";
+          stage.style.textAlign = "left";
+          stage.innerHTML = renderInvoiceCardMarkup(bill);
           document.body.appendChild(stage);
           const target = stage.querySelector(".zp-invoice") || stage;
           const canvas = await window.html2canvas(target, {
@@ -10529,11 +10654,14 @@
       }
 
       function printSaleBillPdf(bill) {
-        const ac = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
         const area = document.getElementById("zp-print-area");
         if (!area || !bill) return;
         cleanupThermalPrintMode();
-        area.innerHTML = renderInvoiceCardMarkup(bill, ac);
+        area.setAttribute("dir", "ltr");
+        area.setAttribute("lang", "en");
+        area.style.direction = "ltr";
+        area.style.textAlign = "left";
+        area.innerHTML = renderInvoiceCardMarkup(bill);
         setTimeout(() => { window.print(); }, 90);
       }
 
@@ -10860,7 +10988,7 @@
                     <span class="zp-switch-track"><span class="zp-switch-thumb"></span></span>
                   </button>
                 </div>
-                ${renderInvoiceCardMarkup(bill, ac)}
+                ${renderInvoiceCardMarkup(bill)}
                 <div class="zp-invoice-actions">
                   <div class="zp-invoice-actions-row">
                     <button type="button" class="btn btn-primary" data-action="pos-share-photo" data-id="${esc(bill.id || bill.invoiceNumber)}" ${photoShareBusy ? "disabled" : ""}>${esc(photoShareBusy ? ac.generatingPhotoLabel : ac.sharePhotoBtn)}</button>
@@ -11559,12 +11687,24 @@
         const raw = String(el.value == null ? "" : el.value).trim();
         const qty = raw === "" ? 0 : Math.max(0, parseInt(raw, 10) || 0);
         state.stockDraft[stockKey] = raw === "" ? "" : String(qty);
+        if (qty > 0 && el.classList) {
+          el.classList.remove("is-highlighted", "is-reduce-hl");
+        }
         if (normalizeEl) {
           const nextVal = String(qty);
           if (el.value !== nextVal) el.value = nextVal;
           state.stockDraft[stockKey] = nextVal;
         }
         syncStockPreviewDOM(sizeKey);
+      }
+      function highlightStockQtyInput(sz, mode) {
+        const sizeKey = sz === "200" ? "200" : "100";
+        const inp = document.querySelector(`#manage-stock-form [data-stock-input="q${sizeKey}"]`);
+        if (!inp || !inp.classList) return;
+        inp.classList.remove("is-highlighted", "is-reduce-hl");
+        void inp.offsetWidth;
+        inp.classList.add("is-highlighted");
+        if (mode === "reduce") inp.classList.add("is-reduce-hl");
       }
       window.__zpOnStockQty = function (el, sz, normalizeEl) {
         applyStockQtyInput(el, sz, Boolean(normalizeEl));
@@ -11629,10 +11769,15 @@
                             <button type="button" class="stock-mode-btn is-add${mode === "add" ? " is-active" : ""}" data-action="stock-mode-toggle" data-sz="${sz}" data-mode="add" aria-pressed="${mode === "add" ? "true" : "false"}">${esc(ac.addStockMode)}</button>
                             <button type="button" class="stock-mode-btn is-reduce${mode === "reduce" ? " is-active" : ""}" data-action="stock-mode-toggle" data-sz="${sz}" data-mode="reduce" aria-pressed="${mode === "reduce" ? "true" : "false"}">${esc(ac.reduceStockMode)}</button>
                           </div>
-                          <label class="field-label" style="margin:0;">
-                            ${esc(ac.stockQtyLabel)}
-                            <input class="input tabular" style="margin-top:5px;" name="q${sz}" data-stock-input="q${sz}" type="number" min="0" step="1" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="window.__zpOnStockQty(this,'${sz}',false)" onchange="window.__zpOnStockQty(this,'${sz}',true)" value="${esc(displayVal)}" />
-                          </label>
+                          <div style="margin:0;">
+                            <label class="field-label" style="margin:0;display:block;" for="stock-qty-input-${sz}">${esc(ac.stockQtyLabel)}</label>
+                            <div class="stock-qty-helper">${esc(ac.stockQtyHelper)}</div>
+                            <div class="stock-stepper-row">
+                              <button type="button" class="stock-step-btn is-dec" data-action="stock-qty-step" data-sz="${sz}" data-delta="-1" aria-label="${esc(ac.stockDecAria)}">−</button>
+                              <input id="stock-qty-input-${sz}" class="input tabular stock-stepper-input" name="q${sz}" data-stock-input="q${sz}" type="number" min="0" step="1" inputmode="numeric" placeholder="0" onfocus="this.select()" oninput="window.__zpOnStockQty(this,'${sz}',false)" onchange="window.__zpOnStockQty(this,'${sz}',true)" value="${esc(displayVal)}" />
+                              <button type="button" class="stock-step-btn is-inc" data-action="stock-qty-step" data-sz="${sz}" data-delta="1" aria-label="${esc(ac.stockIncAria)}">+</button>
+                            </div>
+                          </div>
                           <div id="stock-preview-${sz}" class="stock-preview-bar tabular${pv.cls ? " " + pv.cls : ""}">
                             <span>${esc(ac.currentStockLabel)}: <strong>${pv.cur}</strong></span>
                             <span>${arrow}</span>
@@ -12593,6 +12738,7 @@
           const sz = btn.getAttribute("data-sz") === "200" ? "200" : "100";
           const mode = btn.getAttribute("data-mode") === "reduce" ? "reduce" : "add";
           state.stockDraft["m" + sz] = mode;
+          state.stockDraft["q" + sz] = "";
           const group = btn.closest(".stock-mode-toggle");
           if (group) {
             group.querySelectorAll(".stock-mode-btn").forEach(b => {
@@ -12600,6 +12746,22 @@
               b.classList.toggle("is-active", active);
               b.setAttribute("aria-pressed", active ? "true" : "false");
             });
+          }
+          const inp = document.querySelector(`#manage-stock-form [data-stock-input="q${sz}"]`);
+          if (inp) inp.value = "";
+          highlightStockQtyInput(sz, mode);
+          syncStockPreviewDOM(sz);
+        } else if (action === "stock-qty-step") {
+          const sz = btn.getAttribute("data-sz") === "200" ? "200" : "100";
+          const delta = parseInt(btn.getAttribute("data-delta") || "0", 10) || 0;
+          const inp = document.querySelector(`#manage-stock-form [data-stock-input="q${sz}"]`);
+          const curRaw = inp ? inp.value : state.stockDraft["q" + sz];
+          const curQty = Math.max(0, parseInt(curRaw, 10) || 0);
+          const nextQty = Math.max(0, curQty + delta);
+          state.stockDraft["q" + sz] = String(nextQty);
+          if (inp) {
+            inp.value = String(nextQty);
+            if (nextQty > 0 && inp.classList) inp.classList.remove("is-highlighted", "is-reduce-hl");
           }
           syncStockPreviewDOM(sz);
         } else if (action === "open-edit-prices") {
@@ -13949,14 +14111,23 @@
           const id = String(form.getAttribute("data-id") || "");
           const p = (state.db.products || []).find(x => String(x.id) === id);
           if (!p || p.isCombo) return;
+          const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
           const prev100 = Math.max(0, parseInt(p.godownStock100, 10) || 0);
           const prev200 = Math.max(0, parseInt(p.godownStock200, 10) || 0);
           const raw100 = fd.get("q100") !== null ? fd.get("q100") : state.stockDraft.q100;
           const raw200 = fd.get("q200") !== null ? fd.get("q200") : state.stockDraft.q200;
+          const qty100 = Math.max(0, parseInt(raw100, 10) || 0);
+          const qty200 = Math.max(0, parseInt(raw200, 10) || 0);
           const mode100 = state.stockDraft.m100 === "reduce" ? "reduce" : "add";
           const mode200 = state.stockDraft.m200 === "reduce" ? "reduce" : "add";
-          const pv100 = calcStockAdjPreview(prev100, mode100, raw100);
-          const pv200 = calcStockAdjPreview(prev200, mode200, raw200);
+          if (qty100 === 0 && qty200 === 0) {
+            highlightStockQtyInput("100", mode100);
+            highlightStockQtyInput("200", mode200);
+            showToast(acNow.stockZeroToast);
+            return;
+          }
+          const pv100 = calcStockAdjPreview(prev100, mode100, qty100);
+          const pv200 = calcStockAdjPreview(prev200, mode200, qty200);
           p.godownStock100 = pv100.next;
           p.godownStock200 = pv200.next;
           saveLocalDB();
@@ -13964,7 +14135,6 @@
           logAudit("UPDATE_STOCK", "products/" + p.id, (p.nameEn || p.id) + " 100ml: " + prev100 + "->" + pv100.next + ", 200ml: " + prev200 + "->" + pv200.next);
           state.stockModalProdId = null;
           state.stockDraft = { m100: "add", q100: "0", m200: "add", q200: "0" };
-          const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
           const msg = fmtMsg(acNow.stockUpdatedToast, { s100: pv100.next, s200: pv200.next });
           state.adminMsg = msg;
           showToast(msg);
