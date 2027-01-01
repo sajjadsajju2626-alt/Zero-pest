@@ -322,6 +322,8 @@
         "gstTotal": { "type": "number" },
         "showStatusStamp": { "type": "boolean" },
         "linkedOrderId": { "type": "string", "maxLength": 32 },
+        "billType": { "type": "string", "enum": ["retail", "wholesale"] },
+        "wholesaleTier": { "type": "string", "enum": ["shop", "dealer"] },
         "adminSlot": { "type": "number" },
         "adminName": { "type": "string", "maxLength": 80 },
         "createdAt": { "type": "string", "format": "date-time" },

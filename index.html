@@ -1739,6 +1739,69 @@
       font-size: 13px;
     }
     .pos-linked-banner strong { font-weight: 700; }
+    .pos-billtype-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 540px) {
+      .pos-billtype-bar { grid-template-columns: 1fr; }
+    }
+    .pos-billtype-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--zp-border);
+      background: var(--zp-surface);
+      color: var(--zp-ink);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .pos-billtype-btn:hover { border-color: var(--zp-accent); }
+    .pos-billtype-btn.is-active {
+      background: var(--zp-primary);
+      border-color: var(--zp-primary);
+      color: #FFFFFF;
+    }
+    .pos-ws-tier-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--zp-accent);
+      background: var(--zp-accent-soft);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--zp-primary);
+    }
+    .pos-type-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .pos-type-pill.is-retail {
+      background: #E0F2FE;
+      color: #0369A1;
+    }
+    .pos-type-pill.is-wholesale {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+    [data-mode="dark"] .pos-type-pill.is-retail { background: #0C4A6E; color: #BAE6FD; }
+    [data-mode="dark"] .pos-type-pill.is-wholesale { background: #78350F; color: #FDE68A; }
     .mo-items {
       font-size: 12.5px;
       color: var(--zp-ink-muted);
@@ -3687,7 +3750,17 @@
           convertToBillBtn: "Convert to Bill", viewBillBtn: "View Bill",
           linkedBillLabel: "Bill", convertedFromOrderBanner: "Converted from Order",
           backToOrdersBtn: "Back to Orders", orderLoadedIntoBillToast: "Order {id} loaded into Billing!",
-          orderBilledToast: "Bill saved & Order {id} marked as Billed!", clearOrderLinkBtn: "Clear link", otpShortLabel: "OTP"
+          orderBilledToast: "Bill saved & Order {id} marked as Billed!", clearOrderLinkBtn: "Clear link", otpShortLabel: "OTP",
+          billTypeRetail: "Retail / Delivery Order", billTypeWholesale: "Shop / Wholesale Bill",
+          wholesaleInvoiceTitle: "WHOLESALE INVOICE", wholesaleTierLabel: "Default Wholesale Rate",
+          filterRetail: "Retail", filterWholesale: "Shop / Wholesale",
+          badgeRetail: "Retail", badgeWholesale: "Wholesale",
+          partyShopNamePh: "Shop / Dealer / Business Name",
+          ordersSubActive: "Active", ordersSubDelivered: "Delivered",
+          ordersActiveEmpty: "No active orders right now. New checkout orders will appear here.",
+          ordersDeliveredEmpty: "No delivered orders yet. Orders marked Delivered move here automatically.",
+          orderMovedDeliveredToast: "Moved to Delivered Orders!",
+          orderMovedActiveToast: "Moved back to Active Orders!"
         },
         ml: {
           storefront: "സ്റ്റോർ", adminControl: "അഡ്മിൻ കൺട്രോൾ", signOut: "ലോഗ് ഔട്ട്",
@@ -3863,7 +3936,17 @@
           convertToBillBtn: "ബില്ലാക്കുക", viewBillBtn: "ബിൽ കാണുക",
           linkedBillLabel: "ബിൽ", convertedFromOrderBanner: "ഓർഡറിൽ നിന്ന് തയ്യാറാക്കിയ ബിൽ",
           backToOrdersBtn: "ഓർഡറുകളിലേക്ക്", orderLoadedIntoBillToast: "ഓർഡർ {id} ബില്ലിംഗിലേക്ക് ലോഡ് ചെയ്തു!",
-          orderBilledToast: "ബിൽ സേവ് ചെയ്തു, ഓർഡർ {id} ബില്ല് ചെയ്തതായി മാറ്റി!", clearOrderLinkBtn: "ലിങ്ക് നീക്കുക", otpShortLabel: "OTP"
+          orderBilledToast: "ബിൽ സേവ് ചെയ്തു, ഓർഡർ {id} ബില്ല് ചെയ്തതായി മാറ്റി!", clearOrderLinkBtn: "ലിങ്ക് നീക്കുക", otpShortLabel: "OTP",
+          billTypeRetail: "റീട്ടെയിൽ / ഡെലിവറി ഓർഡർ", billTypeWholesale: "ഷോപ്പ് / ഹോൾസെയിൽ ബിൽ",
+          wholesaleInvoiceTitle: "ഹോൾസെയിൽ ഇൻവോയ്‌സ്", wholesaleTierLabel: "ഹോൾസെയിൽ റേറ്റ് ടയർ",
+          filterRetail: "റീട്ടെയിൽ", filterWholesale: "ഷോപ്പ് / ഹോൾസെയിൽ",
+          badgeRetail: "റീട്ടെയിൽ", badgeWholesale: "ഹോൾസെയിൽ",
+          partyShopNamePh: "കടയുടെ / ഡീലറുടെ പേര്",
+          ordersSubActive: "സജീവ ഓർഡറുകൾ", ordersSubDelivered: "എത്തിച്ചവ",
+          ordersActiveEmpty: "നിലവിൽ സജീവ ഓർഡറുകളില്ല. പുതിയ ചെക്കൗട്ട് ഓർഡറുകൾ ഇവിടെ കാണാം.",
+          ordersDeliveredEmpty: "എത്തിച്ച ഓർഡറുകൾ ഇതുവരെ ഇല്ല. ഡെലിവേർഡ് ആക്കിയ ഓർഡറുകൾ ഇവിടെ കാണാം.",
+          orderMovedDeliveredToast: "എത്തിച്ച ഓർഡറുകളിലേക്ക് മാറ്റി!",
+          orderMovedActiveToast: "സജീവ ഓർഡറുകളിലേക്ക് തിരികെ മാറ്റി!"
         },
         hi: {
           storefront: "स्टोरफ्रंट", adminControl: "एडमिन कंट्रोल", signOut: "साइन आउट",
@@ -4039,7 +4122,17 @@
           convertToBillBtn: "बिल बनाएं", viewBillBtn: "बिल देखें",
           linkedBillLabel: "बिल", convertedFromOrderBanner: "ऑर्डर से तैयार बिल",
           backToOrdersBtn: "ऑर्डर पर वापस", orderLoadedIntoBillToast: "ऑर्डर {id} बिलिंग में लोड हो गया!",
-          orderBilledToast: "बिल सेव हुआ और ऑर्डर {id} बिल किया गया!", clearOrderLinkBtn: "लिंक हटाएं", otpShortLabel: "OTP"
+          orderBilledToast: "बिल सेव हुआ और ऑर्डर {id} बिल किया गया!", clearOrderLinkBtn: "लिंक हटाएं", otpShortLabel: "OTP",
+          billTypeRetail: "रिटेल / डिलीवरी ऑर्डर", billTypeWholesale: "शॉप / होलसेल बिल",
+          wholesaleInvoiceTitle: "होलसेल इनवॉइस", wholesaleTierLabel: "डिफ़ॉल्ट होलसेल रेट",
+          filterRetail: "रिटेल", filterWholesale: "शॉप / होलसेल",
+          badgeRetail: "रिटेल", badgeWholesale: "होलसेल",
+          partyShopNamePh: "दुकान / डीलर / व्यापार का नाम",
+          ordersSubActive: "सक्रिय", ordersSubDelivered: "डिलीवर हुए",
+          ordersActiveEmpty: "अभी कोई सक्रिय ऑर्डर नहीं है। नए ऑर्डर यहाँ दिखाई देंगे।",
+          ordersDeliveredEmpty: "अभी कोई डिलीवर हुआ ऑर्डर नहीं है। डिलीवर मार्क किए गए ऑर्डर यहाँ दिखेंगे।",
+          orderMovedDeliveredToast: "डिलीवर हुए ऑर्डर में भेज दिया गया!",
+          orderMovedActiveToast: "सक्रिय ऑर्डर में वापस भेज दिया गया!"
         },
         ta: {
           storefront: "கடை", adminControl: "அட்மின் கண்ட்ரோல்", signOut: "வெளியேறு",
@@ -4215,7 +4308,17 @@
           convertToBillBtn: "பில் ஆக்கு", viewBillBtn: "பில் பார்",
           linkedBillLabel: "பில்", convertedFromOrderBanner: "ஆர்டரிலிருந்து மாற்றப்பட்ட பில்",
           backToOrdersBtn: "ஆர்டர்களுக்கு திரும்பு", orderLoadedIntoBillToast: "ஆர்டர் {id} பில்லிங்கில் ஏற்றப்பட்டது!",
-          orderBilledToast: "பில் சேமிக்கப்பட்டு ஆர்டர் {id} பில் இடப்பட்டது!", clearOrderLinkBtn: "இணைப்பை நீக்கு", otpShortLabel: "OTP"
+          orderBilledToast: "பில் சேமிக்கப்பட்டு ஆர்டர் {id} பில் இடப்பட்டது!", clearOrderLinkBtn: "இணைப்பை நீக்கு", otpShortLabel: "OTP",
+          billTypeRetail: "சில்லறை / டெலிவரி ஆர்டர்", billTypeWholesale: "கடை / மொத்த பில்",
+          wholesaleInvoiceTitle: "மொத்த விலை இன்வாய்ஸ்", wholesaleTierLabel: "மொத்த விலை வகை",
+          filterRetail: "சில்லறை", filterWholesale: "கடை / மொத்த",
+          badgeRetail: "சில்லறை", badgeWholesale: "மொத்த விலை",
+          partyShopNamePh: "கடை / டீலர் / வணிகப் பெயர்",
+          ordersSubActive: "செயலில்", ordersSubDelivered: "வழங்கப்பட்டவை",
+          ordersActiveEmpty: "தற்போது செயலில் உள்ள ஆர்டர்கள் இல்லை. புதிய ஆர்டர்கள் இங்கே தோன்றும்.",
+          ordersDeliveredEmpty: "வழங்கப்பட்ட ஆர்டர்கள் இன்னும் இல்லை. வழங்கப்பட்டதாக குறித்தவை இங்கே நகரும்.",
+          orderMovedDeliveredToast: "வழங்கப்பட்ட ஆர்டர்களுக்கு மாற்றப்பட்டது!",
+          orderMovedActiveToast: "செயலில் உள்ள ஆர்டர்களுக்கு மாற்றப்பட்டது!"
         },
         kn: {
           storefront: "ಸ್ಟೋರ್", adminControl: "ಅಡ್ಮಿನ್ ಕಂಟ್ರೋಲ್", signOut: "ಸೈನ್ ಔಟ್",
@@ -4391,7 +4494,17 @@
           convertToBillBtn: "ಬಿಲ್ ಮಾಡಿ", viewBillBtn: "ಬಿಲ್ ನೋಡಿ",
           linkedBillLabel: "ಬಿಲ್", convertedFromOrderBanner: "ಆರ್ಡರ್‌ನಿಂದ ತಂದ ಬಿಲ್",
           backToOrdersBtn: "ಆರ್ಡರ್‌ಗಳಿಗೆ ಹಿಂತಿರುಗಿ", orderLoadedIntoBillToast: "ಆರ್ಡರ್ {id} ಬಿಲ್ಲಿಂಗ್‌ಗೆ ಲೋಡ್ ಆಗಿದೆ!",
-          orderBilledToast: "ಬಿಲ್ ಉಳಿಸಿ ಆರ್ಡರ್ {id} ಬಿಲ್ ಆಗಿದೆ ಎಂದು ಗುರುತಿಸಲಾಗಿದೆ!", clearOrderLinkBtn: "ಲಿಂಕ್ ತೆರವುಗೊಳಿಸಿ", otpShortLabel: "OTP"
+          orderBilledToast: "ಬಿಲ್ ಉಳಿಸಿ ಆರ್ಡರ್ {id} ಬಿಲ್ ಆಗಿದೆ ಎಂದು ಗುರುತಿಸಲಾಗಿದೆ!", clearOrderLinkBtn: "ಲಿಂಕ್ ತೆರವುಗೊಳಿಸಿ", otpShortLabel: "OTP",
+          billTypeRetail: "ರಿಟೇಲ್ / ಡೆಲಿವರಿ ಆರ್ಡರ್", billTypeWholesale: "ಶಾಪ್ / ಹೋಲ್‌ಸೇಲ್ ಬಿಲ್",
+          wholesaleInvoiceTitle: "ಹೋಲ್‌ಸೇಲ್ ಇನ್‌ವಾಯ್ಸ್", wholesaleTierLabel: "ಹೋಲ್‌ಸೇಲ್ ದರ ಹಂತ",
+          filterRetail: "ರಿಟೇಲ್", filterWholesale: "ಶಾಪ್ / ಹೋಲ್‌ಸೇಲ್",
+          badgeRetail: "ರಿಟೇಲ್", badgeWholesale: "ಹೋಲ್‌ಸೇಲ್",
+          partyShopNamePh: "ಅಂಗಡಿ / ಡೀಲರ್ / ವ್ಯಾಪಾರದ ಹೆಸರು",
+          ordersSubActive: "ಸಕ್ರಿಯ", ordersSubDelivered: "ತಲುಪಿಸಿದವು",
+          ordersActiveEmpty: "ಪ್ರಸ್ತುತ ಸಕ್ರಿಯ ಆರ್ಡರ್‌ಗಳಿಲ್ಲ. ಹೊಸ ಆರ್ಡರ್‌ಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",
+          ordersDeliveredEmpty: "ತಲುಪಿಸಿದ ಆರ್ಡರ್‌ಗಳು ಇನ್ನೂ ಇಲ್ಲ. ತಲುಪಿಸಿದವು ಎಂದು ಗುರುತಿಸಿದ ಆರ್ಡರ್‌ಗಳು ಇಲ್ಲಿಗೆ ಬರುತ್ತವೆ.",
+          orderMovedDeliveredToast: "ತಲುಪಿಸಿದ ಆರ್ಡರ್‌ಗಳಿಗೆ ಸರಿಸಲಾಗಿದೆ!",
+          orderMovedActiveToast: "ಸಕ್ರಿಯ ಆರ್ಡರ್‌ಗಳಿಗೆ ಹಿಂತಿರುಗಿಸಲಾಗಿದೆ!"
         },
         ur: {
           storefront: "اسٹور فرنٹ", adminControl: "ایڈمن کنٹرول", signOut: "سائن آؤٹ",
@@ -4567,7 +4680,17 @@
           convertToBillBtn: "بل بنائیں", viewBillBtn: "بل دیکھیں",
           linkedBillLabel: "بل", convertedFromOrderBanner: "آرڈر سے بنایا گیا بل",
           backToOrdersBtn: "آرڈرز پر واپس", orderLoadedIntoBillToast: "آرڈر {id} بلنگ میں لوڈ ہو گیا!",
-          orderBilledToast: "بل محفوظ ہوا اور آرڈر {id} بل شدہ نشان زد ہو گیا!", clearOrderLinkBtn: "لنک ہٹائیں", otpShortLabel: "OTP"
+          orderBilledToast: "بل محفوظ ہوا اور آرڈر {id} بل شدہ نشان زد ہو گیا!", clearOrderLinkBtn: "لنک ہٹائیں", otpShortLabel: "OTP",
+          billTypeRetail: "ریٹیل / ڈیلیوری آرڈر", billTypeWholesale: "شاپ / ہول سیل بل",
+          wholesaleInvoiceTitle: "ہول سیل انوائس", wholesaleTierLabel: "ہول سیل ریٹ ٹئیر",
+          filterRetail: "ریٹیل", filterWholesale: "شاپ / ہول سیل",
+          badgeRetail: "ریٹیل", badgeWholesale: "ہول سیل",
+          partyShopNamePh: "دکان / ڈیلر / کاروبار کا نام",
+          ordersSubActive: "فعال", ordersSubDelivered: "ڈیلیور شدہ",
+          ordersActiveEmpty: "اس وقت کوئی فعال آرڈر نہیں۔ نئے آرڈرز یہاں ظاہر ہوں گے۔",
+          ordersDeliveredEmpty: "ابھی تک کوئی ڈیلیور شدہ آرڈر نہیں۔ ڈیلیور نشان زد آرڈرز یہاں آئیں گے۔",
+          orderMovedDeliveredToast: "ڈیلیور شدہ آرڈرز میں منتقل کر دیا گیا!",
+          orderMovedActiveToast: "فعال آرڈرز میں واپس منتقل کر دیا گیا!"
         }
       };
 
@@ -4606,7 +4729,8 @@
         const orderNum = String(ord.orderNumber || ord.id || "");
         const b = ensureBillingDraft();
         b.activeInvoiceId = null;
-        b.invoiceNo = nextInvoiceNumber();
+        b.billType = "retail";
+        b.invoiceNo = nextInvoiceNumber("retail");
         b.date = new Date().toISOString().slice(0, 10);
         b.customerMode = "new";
         b.partySearch = "";
@@ -5104,6 +5228,7 @@
         // Admin state
         adminUnlocked: (function () { try { return sessionStorage.getItem(SS_ADMIN) === "1"; } catch (e) { return false; } })(),
         adminTab: "overview",
+        ordersSubTab: "active",
         adminSlot: 1,
         adminMsg: "",
         adminErr: "",
@@ -5124,6 +5249,8 @@
         videoAdConfirmDelId: null,
         videoAdErr: "",
         billing: {
+          billType: "retail",
+          wholesaleTier: "shop",
           invoiceNo: "",
           date: new Date().toISOString().slice(0, 10),
           customerMode: "search",
@@ -5149,6 +5276,7 @@
           activeInvoiceId: null,
           historySearch: "",
           historyFilter: "all",
+          historyTypeFilter: "all",
           showPartyDropdown: false,
           linkedOrderId: "",
           linkedOrderNumber: "",
@@ -6860,7 +6988,7 @@
                 ${[
                   ["overview", ac.tabOverview],
                   ["billing", ac.tabBilling],
-                  ["orders", ac.tabOrders + " (" + state.db.orders.length + ")"],
+                  ["orders", ac.tabOrders + " (" + state.db.orders.filter(o => o.status !== "delivered").length + ")"],
                   ["products", ac.tabProducts],
                   ["partners", ac.tabPartners + " (" + state.db.partners.length + ")"],
                   ["reviews", ac.tabReviews + " (" + state.db.reviews.length + ")"],
@@ -6945,15 +7073,24 @@
 
               ${state.adminTab === "billing" ? renderBillingTab(ac) : ""}
 
-              ${state.adminTab === "orders" ? `
+              ${state.adminTab === "orders" ? (() => {
+                const subTab = state.ordersSubTab === "delivered" ? "delivered" : "active";
+                const activeOrders = state.db.orders.filter(o => o.status !== "delivered");
+                const deliveredOrders = state.db.orders.filter(o => o.status === "delivered");
+                const shownOrders = subTab === "delivered" ? deliveredOrders : activeOrders;
+                return `
                 <div class="surface-box">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
                     <h3 class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);">${esc(ac.ordersTitle)}</h3>
-                    ${state.db.orders.length > 0 ? `<button type="button" class="btn btn-outline-strong btn-sm" data-action="share-all-orders" style="gap:6px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>${esc(ac.shareAllOrders)}</button>` : ""}
+                    ${subTab === "active" && activeOrders.length > 0 ? `<button type="button" class="btn btn-outline-strong btn-sm" data-action="share-all-orders" style="gap:6px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>${esc(ac.shareAllOrders)}</button>` : ""}
                   </div>
-                  ${state.db.orders.length === 0 ? `<p style="font-size:13.5px;color:var(--zp-ink-muted);">${esc(ac.ordersEmpty)}</p>` : `
+                  <div class="pos-billtype-bar" role="tablist" style="margin-bottom:16px;">
+                    <button type="button" role="tab" aria-selected="${subTab === "active" ? "true" : "false"}" class="pos-billtype-btn ${subTab === "active" ? "is-active" : ""}" data-action="orders-subtab" data-subtab="active">${esc(ac.ordersSubActive)} <span class="tabular">(${activeOrders.length})</span></button>
+                    <button type="button" role="tab" aria-selected="${subTab === "delivered" ? "true" : "false"}" class="pos-billtype-btn ${subTab === "delivered" ? "is-active" : ""}" data-action="orders-subtab" data-subtab="delivered">${esc(ac.ordersSubDelivered)} <span class="tabular">(${deliveredOrders.length})</span></button>
+                  </div>
+                  ${shownOrders.length === 0 ? `<p style="font-size:13.5px;color:var(--zp-ink-muted);padding:12px 0;">${esc(subTab === "delivered" ? ac.ordersDeliveredEmpty : ac.ordersActiveEmpty)}</p>` : `
                     <div class="adm-order-list">
-                      ${state.db.orders.map(o => {
+                      ${shownOrders.map(o => {
                         const st = ["pending","confirmed","billed","dispatched","delivered","cancelled"].includes(o.status) ? o.status : "pending";
                         const hasLinkedBill = Boolean(o.linkedBillId);
                         return `
@@ -7007,7 +7144,8 @@
                     </div>
                   `}
                 </div>
-              ` : ""}
+              `;
+              })() : ""}
 
               ${state.adminTab === "products" ? `
                 <div class="surface-box">
@@ -7634,27 +7772,53 @@
       // ============================================================
       // BILLING / POS HELPERS (Khatabook-style fast invoicing)
       // ============================================================
-      function nextInvoiceNumber() {
+      function isWholesaleBill(bill) {
+        if (!bill) return false;
+        if (bill.billType === "wholesale") return true;
+        if (bill.billType === "retail") return false;
+        return /^ZP-WS-/i.test(String(bill.invoiceNumber || bill.id || ""));
+      }
+
+      function nextInvoiceNumber(billType) {
+        const isWs = billType === "wholesale";
+        const prefix = isWs ? "ZP-WS-" : "ZP-INV-";
+        const re = isWs ? /ZP-WS-(\d+)/i : /ZP-INV-(\d+)/i;
         const list = state.db.saleBills || [];
         let maxNum = 0;
         for (const b of list) {
-          const m = String(b.invoiceNumber || b.id || "").match(/ZP-INV-(\d+)/i);
+          const m = String(b.invoiceNumber || b.id || "").match(re);
           if (m) {
             const n = parseInt(m[1], 10);
             if (n > maxNum) maxNum = n;
           }
         }
-        return "ZP-INV-" + String(maxNum + 1).padStart(3, "0");
+        return prefix + String(maxNum + 1).padStart(3, "0");
       }
 
       function ensureBillingDraft() {
         const b = state.billing;
-        if (!b.invoiceNo) b.invoiceNo = nextInvoiceNumber();
+        if (b.billType !== "wholesale") b.billType = "retail";
+        if (b.wholesaleTier !== "dealer") b.wholesaleTier = "shop";
+        if (!b.historyTypeFilter) b.historyTypeFilter = "all";
+        if (!b.invoiceNo) b.invoiceNo = nextInvoiceNumber(b.billType);
         if (!b.date) b.date = new Date().toISOString().slice(0, 10);
         if (typeof b.gstEnabled !== "boolean") b.gstEnabled = true;
         if (!GST_RATES.includes(Number(b.gstRate))) b.gstRate = 18;
         if (typeof b.showStatusStamp !== "boolean") b.showStatusStamp = true;
         return b;
+      }
+
+      function repriceBillingItemsForTier(tier) {
+        const b = state.billing;
+        if (!Array.isArray(b.items)) return;
+        b.items.forEach(it => {
+          const prod = (state.db.products || []).find(p => p.id === it.productId);
+          if (!prod) return;
+          const r = getTierRate(prod, it.size, tier);
+          it.tier = tier;
+          it.baseRate = r;
+          it.customRate = r;
+        });
       }
 
       function getTierRate(prod, size, tier) {
@@ -7901,12 +8065,14 @@
         const gst = getBillGstInfo(bill);
         const gstinStr = String(bill.gstin || "").trim();
         const showStamp = shouldShowBillStamp(bill);
+        const isWs = isWholesaleBill(bill);
         const statusTxt = bill.paymentStatus === "paid"
           ? "PAID (" + (bill.paymentMode === "online" ? "Online" : "Cash") + ")"
           : "UNPAID";
-        lines.push("ZERO PEST - Sale Bill" + (gst.active ? " (Tax Invoice)" : ""));
+        lines.push("ZERO PEST - " + (isWs ? "Wholesale Invoice" : "Sale Bill") + (gst.active ? " (Tax Invoice)" : ""));
         if (gstinStr) lines.push("GSTIN: " + gstinStr);
         lines.push("Invoice: #" + bill.invoiceNumber);
+        if (!isWs && bill.linkedOrderId) lines.push("Order ID: #" + bill.linkedOrderId);
         lines.push("Date: " + bill.date);
         if (showStamp) lines.push("Status: " + statusTxt);
         lines.push("");
@@ -7953,6 +8119,8 @@
         const payModeLabel = bill.paymentMode === "online" ? ac.payOnline : bill.paymentMode === "cash" ? ac.payCash : ac.payUnpaid;
         const gst = getBillGstInfo(bill);
         const gstinStr = String(bill.gstin || "").trim();
+        const isWs = isWholesaleBill(bill);
+        const invHeading = isWs ? ac.wholesaleInvoiceTitle : ac.invoiceTitle;
         return `
           <div class="zp-invoice">
             ${showStamp ? `<div class="inv-stamp ${isPaid ? "is-paid" : "is-unpaid"}">${esc(stampText)}</div>` : ""}
@@ -7964,10 +8132,10 @@
                 <div class="tabular" style="font-size:12.5px;color:#143326;font-weight:600;margin-top:2px;">${esc(BRAND.phoneDisplay)} · ${esc(BRAND.email)}</div>
               </div>
               <div style="text-align:end;">
-                <div style="font-size:12px;font-weight:700;letter-spacing:0.14em;color:#B69352;">${esc(ac.invoiceTitle)}${gst.active ? " · GST" : ""}</div>
+                <div style="font-size:12px;font-weight:700;letter-spacing:0.14em;color:#B69352;">${esc(invHeading)}${gst.active ? " · GST" : ""}</div>
                 <div class="tabular" style="font-size:19px;font-weight:700;color:#143326;margin-top:2px;">#${esc(bill.invoiceNumber)}</div>
                 <div class="tabular" style="font-size:12.5px;color:#4B5563;margin-top:2px;">${esc(ac.billDate)}: ${esc(bill.date)}</div>
-                ${bill.linkedOrderId ? `<div class="tabular" style="font-size:11.5px;color:#065F46;font-weight:700;margin-top:2px;">${esc(ac.colOrderId)}: #${esc(bill.linkedOrderId)}</div>` : ""}
+                ${!isWs && bill.linkedOrderId ? `<div class="tabular" style="font-size:11.5px;color:#065F46;font-weight:700;margin-top:2px;">${esc(ac.colOrderId)}: #${esc(bill.linkedOrderId)}</div>` : ""}
               </div>
             </div>
 
@@ -8127,18 +8295,21 @@
             </tr>
           `;
         }).join("");
+        const isWs = isWholesaleBill(bill);
         return `
           <div class="zp-thermal-receipt">
             <div class="zp-th-center">
               <div class="zp-th-brand">ZERO PEST</div>
+              ${isWs ? `<div class="zp-th-sub zp-th-bold" style="letter-spacing:0.06em;">WHOLESALE INVOICE</div>` : ""}
               <div class="zp-th-sub">#6A, Madhur, Kasaragod - 671 124</div>
               <div class="zp-th-sub">Phone: ${esc(BRAND.phoneDisplay)}</div>
               ${gstinStr ? `<div class="zp-th-sub zp-th-bold">GSTIN: ${esc(gstinStr)}</div>` : ""}
             </div>
             <hr class="zp-th-dash" />
-            <div class="zp-th-kv"><span>Bill No:</span><span class="zp-th-bold">#${esc(bill.invoiceNumber)}</span></div>
+            <div class="zp-th-kv"><span>${isWs ? "Invoice:" : "Bill No:"}</span><span class="zp-th-bold">#${esc(bill.invoiceNumber)}</span></div>
+            ${!isWs && bill.linkedOrderId ? `<div class="zp-th-kv"><span>Order No:</span><span>#${esc(bill.linkedOrderId)}</span></div>` : ""}
             <div class="zp-th-kv"><span>Date: ${esc(bill.date)}</span><span>${esc(timeStr)}</span></div>
-            <div class="zp-th-kv"><span>Customer:</span><span style="white-space:normal;">${esc(bill.customerName)}</span></div>
+            <div class="zp-th-kv"><span>${isWs ? "Party:" : "Customer:"}</span><span style="white-space:normal;">${esc(bill.customerName)}</span></div>
             ${bill.customerPhone ? `<div class="zp-th-kv"><span>Phone:</span><span>${esc(bill.customerPhone)}</span></div>` : ""}
             <hr class="zp-th-dash" />
             <table class="zp-th-table">
@@ -8239,10 +8410,12 @@
         // Center header
         push(0x1b, 0x61, 0x01);
         push(0x1b, 0x45, 0x01);
+        const isWs = isWholesaleBill(bill);
         push(0x1d, 0x21, 0x11); // Double height & width
         line("ZERO PEST");
         push(0x1d, 0x21, 0x00); // Normal size
         push(0x1b, 0x45, 0x00);
+        if (isWs) line("WHOLESALE INVOICE");
         line("#6A, Madhur, Kasaragod - 671 124");
         line("Phone: " + escPosToAscii(BRAND.phoneDisplay));
         if (gstinStr) line("GSTIN: " + gstinStr);
@@ -8250,9 +8423,10 @@
 
         // Left align meta
         push(0x1b, 0x61, 0x00);
-        line(escPosRow("Bill: #" + escPosToAscii(bill.invoiceNumber), escPosToAscii(bill.date)));
+        line(escPosRow((isWs ? "Inv: #" : "Bill: #") + escPosToAscii(bill.invoiceNumber), escPosToAscii(bill.date)));
+        if (!isWs && bill.linkedOrderId) line("Order: #" + escPosToAscii(bill.linkedOrderId));
         if (timeStr) line(escPosRow("Time:", timeStr));
-        line("Customer: " + escPosToAscii(bill.customerName).slice(0, 22));
+        line((isWs ? "Party: " : "Customer: ") + escPosToAscii(bill.customerName).slice(0, 22));
         if (bill.customerPhone) line("Phone: " + escPosToAscii(bill.customerPhone));
         line(dash);
 
@@ -8472,14 +8646,18 @@
         const b = state.billing;
         const q = String(b.historySearch || "").trim().toLowerCase();
         const f = b.historyFilter || "all";
+        const tf = b.historyTypeFilter || "all";
         const bills = (state.db.saleBills || []).filter(x => {
+          const isWs = isWholesaleBill(x);
+          if (tf === "retail" && isWs) return false;
+          if (tf === "wholesale" && !isWs) return false;
           if (f === "paid" && x.paymentStatus !== "paid") return false;
           if (f === "unpaid" && x.paymentStatus !== "unpaid") return false;
           if (!q) return true;
           return String(x.invoiceNumber || "").toLowerCase().includes(q)
             || String(x.customerName || "").toLowerCase().includes(q)
             || String(x.customerPhone || "").toLowerCase().includes(q)
-            || String(x.linkedOrderId || "").toLowerCase().includes(q);
+            || (!isWs && String(x.linkedOrderId || "").toLowerCase().includes(q));
         });
         if (!bills.length) {
           return `<div style="text-align:center;padding:28px 12px;color:var(--zp-ink-muted);font-size:13.5px;">${esc(ac.noBillsYet)}</div>`;
@@ -8487,6 +8665,7 @@
         return bills.map(bill => {
           const bid = String(bill.id || bill.invoiceNumber || "");
           const isPaid = bill.paymentStatus === "paid";
+          const isWs = isWholesaleBill(bill);
           const isSharingThis = photoShareBusy && photoShareBusyId === bid;
           const itemCnt = (bill.items || []).reduce((s, i) => s + (Number(i.qty) || 0), 0);
           return `
@@ -8494,8 +8673,9 @@
               <div style="min-width:180px;">
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                   <strong class="tabular" style="color:var(--zp-primary);font-size:14px;">#${esc(bill.invoiceNumber)}</strong>
+                  <span class="pos-type-pill ${isWs ? "is-wholesale" : "is-retail"}">${esc(isWs ? ac.badgeWholesale : ac.badgeRetail)}</span>
                   <span class="${isPaid ? "pos-badge-paid" : "pos-badge-unpaid"}">${esc(isPaid ? ac.statusFullyPaid : ac.statusUnpaid)}</span>
-                  ${bill.linkedOrderId ? `<span class="zp-otp-pill tabular">#${esc(bill.linkedOrderId)}</span>` : ""}
+                  ${!isWs && bill.linkedOrderId ? `<span class="zp-otp-pill tabular">#${esc(bill.linkedOrderId)}</span>` : ""}
                 </div>
                 <div style="font-size:13px;font-weight:600;margin-top:3px;">${esc(bill.customerName)}${bill.customerPhone ? ` · <span class="tabular" style="font-weight:400;color:var(--zp-ink-muted);">${esc(bill.customerPhone)}</span>` : ""}</div>
                 <div class="tabular" style="font-size:11.5px;color:var(--zp-ink-muted);margin-top:2px;">${esc(bill.date)} · ${itemCnt} ${esc(ac.billItemsCount)} · ${esc(bill.paymentMode === "online" ? ac.payOnline : bill.paymentMode === "cash" ? ac.payCash : ac.payUnpaid)}</div>
@@ -8687,7 +8867,22 @@
               <div class="tabular" style="font-size:12.5px;font-weight:700;padding:6px 12px;border:1px solid var(--zp-accent);background:var(--zp-accent-soft);border-radius:8px;color:var(--zp-primary);">#${esc(b.invoiceNo)}</div>
             </div>
 
-            ${b.linkedOrderNumber ? `
+            <div class="pos-billtype-bar" role="tablist">
+              <button type="button" role="tab" aria-selected="${b.billType !== "wholesale" ? "true" : "false"}" class="pos-billtype-btn ${b.billType !== "wholesale" ? "is-active" : ""}" data-action="pos-bill-type" data-type="retail">${esc(ac.billTypeRetail)}</button>
+              <button type="button" role="tab" aria-selected="${b.billType === "wholesale" ? "true" : "false"}" class="pos-billtype-btn ${b.billType === "wholesale" ? "is-active" : ""}" data-action="pos-bill-type" data-type="wholesale">${esc(ac.billTypeWholesale)}</button>
+            </div>
+
+            ${b.billType === "wholesale" ? `
+              <div class="pos-ws-tier-bar">
+                <span>${esc(ac.wholesaleTierLabel)}</span>
+                <div class="seg-toggle">
+                  <button type="button" class="${b.wholesaleTier !== "dealer" ? "active" : ""}" data-action="pos-ws-tier" data-tier="shop">${esc(ac.tierShop)}</button>
+                  <button type="button" class="${b.wholesaleTier === "dealer" ? "active" : ""}" data-action="pos-ws-tier" data-tier="dealer">${esc(ac.tierDealer)}</button>
+                </div>
+              </div>
+            ` : ""}
+
+            ${b.billType !== "wholesale" && b.linkedOrderNumber ? `
               <div class="pos-linked-banner">
                 <span>${esc(ac.convertedFromOrderBanner)}: <strong class="tabular">#${esc(b.linkedOrderNumber)}</strong></span>
                 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
@@ -8905,6 +9100,11 @@
                 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                   <input type="text" class="input" style="max-width:240px;padding:7px 10px;font-size:12.5px;" data-pos-input="history-search" value="${esc(b.historySearch)}" placeholder="${esc(ac.searchBillsPh)}" />
                   <div class="seg-toggle">
+                    <button type="button" class="${(b.historyTypeFilter || "all") === "all" ? "active" : ""}" data-action="pos-hist-type" data-type="all">${esc(ac.filterAll)}</button>
+                    <button type="button" class="${b.historyTypeFilter === "retail" ? "active" : ""}" data-action="pos-hist-type" data-type="retail">${esc(ac.filterRetail)}</button>
+                    <button type="button" class="${b.historyTypeFilter === "wholesale" ? "active" : ""}" data-action="pos-hist-type" data-type="wholesale">${esc(ac.filterWholesale)}</button>
+                  </div>
+                  <div class="seg-toggle">
                     <button type="button" class="${b.historyFilter === "all" ? "active" : ""}" data-action="pos-hist-filter" data-filter="all">${esc(ac.filterAll)}</button>
                     <button type="button" class="${b.historyFilter === "paid" ? "active" : ""}" data-action="pos-hist-filter" data-filter="paid">${esc(ac.filterPaid)}</button>
                     <button type="button" class="${b.historyFilter === "unpaid" ? "active" : ""}" data-action="pos-hist-filter" data-filter="unpaid">${esc(ac.filterUnpaid)}</button>
@@ -8992,7 +9192,9 @@
           gstSgst: round2(bill.gstSgst || 0),
           gstTotal: round2(bill.gstTotal || 0),
           showStatusStamp: bill.showStatusStamp !== false,
-          linkedOrderId: bill.linkedOrderId ? String(bill.linkedOrderId).slice(0, 32) : "",
+          billType: isWholesaleBill(bill) ? "wholesale" : "retail",
+          wholesaleTier: bill.wholesaleTier === "dealer" ? "dealer" : "shop",
+          linkedOrderId: isWholesaleBill(bill) ? "" : (bill.linkedOrderId ? String(bill.linkedOrderId).slice(0, 32) : ""),
           adminSlot: [1, 2, 3].includes(Number(bill.adminSlot)) ? Number(bill.adminSlot) : 1,
           adminName: String(bill.adminName || "Owner").slice(0, 80)
         };
@@ -10101,6 +10303,9 @@
             const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
             copyPlainText(formatAddressOnlyText(ord)).then(() => showToast(acNow.addressCopiedToast));
           }
+        } else if (action === "orders-subtab") {
+          state.ordersSubTab = btn.getAttribute("data-subtab") === "delivered" ? "delivered" : "active";
+          render();
         } else if (action === "confirm-order") {
           const ord = state.db.orders.find(x => x.id === btn.getAttribute("data-id"));
           if (ord) {
@@ -10249,7 +10454,10 @@
             if (existing) {
               existing.qty = (Number(existing.qty) || 1) + 1;
             } else {
-              const tier = state.billing.selectedCustomerType === "partner" ? "dealer" : "retail";
+              const isWs = state.billing.billType === "wholesale";
+              const tier = isWs
+                ? (state.billing.wholesaleTier === "dealer" ? "dealer" : "shop")
+                : (state.billing.selectedCustomerType === "partner" ? "dealer" : "retail");
               const baseRate = getTierRate(prod, sz, tier);
               state.billing.items.push({
                 uid: uid("bi"),
@@ -10413,7 +10621,9 @@
             gstSgst: t.gstSgst,
             gstTotal: t.gstTotal,
             showStatusStamp: b.showStatusStamp !== false,
-            linkedOrderId: String(b.linkedOrderNumber || "").trim().slice(0, 32),
+            billType: b.billType === "wholesale" ? "wholesale" : "retail",
+            wholesaleTier: b.wholesaleTier === "dealer" ? "dealer" : "shop",
+            linkedOrderId: b.billType === "wholesale" ? "" : String(b.linkedOrderNumber || "").trim().slice(0, 32),
             adminSlot: adm.slot,
             adminName: adm.name,
             createdAt: Date.now()
@@ -10429,8 +10639,8 @@
           });
           if (!Array.isArray(state.db.saleBills)) state.db.saleBills = [];
           state.db.saleBills.unshift(bill);
-          const linkedOrdId = b.linkedOrderId || "";
-          const linkedOrdNum = b.linkedOrderNumber || "";
+          const linkedOrdId = b.billType === "wholesale" ? "" : (b.linkedOrderId || "");
+          const linkedOrdNum = b.billType === "wholesale" ? "" : (b.linkedOrderNumber || "");
           const linkedOrd = linkedOrdId ? (state.db.orders || []).find(o => o.id === linkedOrdId || o.orderNumber === linkedOrdNum) : null;
           if (linkedOrd) {
             setOrderStatus(linkedOrd, "billed", { linkedBillId: bill.invoiceNumber });
@@ -10440,7 +10650,7 @@
           fbWrite("sale_bills", bill.invoiceNumber, sanitizeSaleBillForFB(bill));
           logAudit("CREATE_BILL", "sale_bills/" + bill.invoiceNumber, "Generated #" + bill.invoiceNumber + " (" + fmtINR(bill.totalAmount) + ") for " + bill.customerName + (linkedOrd ? " [Order #" + linkedOrd.orderNumber + "]" : ""));
           // Reset draft for next bill & show invoice preview
-          state.billing.invoiceNo = nextInvoiceNumber();
+          state.billing.invoiceNo = nextInvoiceNumber(state.billing.billType);
           state.billing.items = [];
           state.billing.additionalCharges = 0;
           state.billing.billDiscountVal = 0;
@@ -10454,7 +10664,7 @@
           render();
         } else if (action === "pos-new-bill") {
           state.billing.activeInvoiceId = null;
-          state.billing.invoiceNo = nextInvoiceNumber();
+          state.billing.invoiceNo = nextInvoiceNumber(state.billing.billType);
           state.billing.date = new Date().toISOString().slice(0, 10);
           state.billing.customerMode = "search";
           state.billing.partySearch = "";
@@ -10533,6 +10743,32 @@
             showToast((ADMIN_COPY[state.lang] || ADMIN_COPY.en).billDeletedToast);
             render();
           }
+        } else if (action === "pos-bill-type") {
+          const nextType = btn.getAttribute("data-type") === "wholesale" ? "wholesale" : "retail";
+          if (state.billing.billType !== nextType) {
+            state.billing.billType = nextType;
+            state.billing.invoiceNo = nextInvoiceNumber(nextType);
+            if (nextType === "wholesale") {
+              state.billing.linkedOrderId = "";
+              state.billing.linkedOrderNumber = "";
+              if (/^Order\s*#/i.test(String(state.billing.notes || ""))) state.billing.notes = "";
+              repriceBillingItemsForTier(state.billing.wholesaleTier === "dealer" ? "dealer" : "shop");
+            } else {
+              repriceBillingItemsForTier("retail");
+            }
+            state.billing.err = "";
+            render();
+          }
+        } else if (action === "pos-ws-tier") {
+          const nextTier = btn.getAttribute("data-tier") === "dealer" ? "dealer" : "shop";
+          state.billing.wholesaleTier = nextTier;
+          if (state.billing.billType === "wholesale") {
+            repriceBillingItemsForTier(nextTier);
+          }
+          render();
+        } else if (action === "pos-hist-type") {
+          state.billing.historyTypeFilter = btn.getAttribute("data-type") || "all";
+          render();
         } else if (action === "pos-hist-filter") {
           state.billing.historyFilter = btn.getAttribute("data-filter") || "all";
           render();
@@ -10638,7 +10874,15 @@
         } else if (action === "order-status") {
           const o = state.db.orders.find(x => x.id === el.getAttribute("data-id"));
           if (o) {
-            setOrderStatus(o, el.value);
+            const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+            const prevStatus = o.status;
+            const nextStatus = el.value;
+            setOrderStatus(o, nextStatus);
+            if (prevStatus !== "delivered" && nextStatus === "delivered") {
+              showToast(acNow.orderMovedDeliveredToast);
+            } else if (prevStatus === "delivered" && nextStatus !== "delivered") {
+              showToast(acNow.orderMovedActiveToast);
+            }
             render();
           }
         } else if (action === "toggle-banner-enabled") {

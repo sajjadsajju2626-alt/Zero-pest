@@ -343,7 +343,7 @@ service cloud.firestore {
           'billDiscount', 'billDiscountType', 'totalAmount', 'paymentMode', 'paymentStatus',
           'receivedAmount', 'balanceDue', 'notes',
           'gstin', 'gstEnabled', 'gstRate', 'gstTaxableValue', 'gstCgst', 'gstSgst', 'gstTotal',
-          'showStatusStamp', 'linkedOrderId', 'adminSlot', 'adminName', 'createdAt', 'updatedAt'
+          'showStatusStamp', 'linkedOrderId', 'billType', 'wholesaleTier', 'adminSlot', 'adminName', 'createdAt', 'updatedAt'
         ])
         && isValidId(data.invoiceNumber)
         && data.date is string && data.date.size() >= 4 && data.date.size() <= 20
@@ -372,6 +372,8 @@ service cloud.firestore {
         && (!('gstTotal' in data) || (data.gstTotal is number && data.gstTotal >= 0 && data.gstTotal <= 10000000))
         && (!('showStatusStamp' in data) || data.showStatusStamp is bool)
         && isOptionalString(data, 'linkedOrderId', 32)
+        && (!('billType' in data) || data.billType in ['retail', 'wholesale'])
+        && (!('wholesaleTier' in data) || data.wholesaleTier in ['shop', 'dealer'])
         && data.adminSlot in [1, 2, 3]
         && data.adminName is string && data.adminName.size() >= 1 && data.adminName.size() <= 80
         && data.createdAt is timestamp
