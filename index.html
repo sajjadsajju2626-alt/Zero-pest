@@ -1907,6 +1907,181 @@
     }
     [data-mode="dark"] .pos-type-pill.is-retail { background: #0C4A6E; color: #BAE6FD; }
     [data-mode="dark"] .pos-type-pill.is-wholesale { background: #78350F; color: #FDE68A; }
+    .ret-badge-adjusted {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--zp-danger-bg);
+      color: var(--zp-danger);
+      border: 1px solid var(--zp-danger-border);
+      white-space: nowrap;
+    }
+    .ret-item-card {
+      border: 1px solid var(--zp-border);
+      background: var(--zp-bg);
+      border-radius: 8px;
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+    }
+    .ret-item-card.is-selected {
+      border-color: var(--zp-primary);
+      background: var(--zp-surface);
+    }
+    .ret-item-card.is-disabled {
+      opacity: 0.62;
+    }
+    .ret-qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--zp-border-strong);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--zp-surface);
+    }
+    .ret-qty-stepper button {
+      width: 30px;
+      height: 32px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--zp-primary);
+      background: var(--zp-surface-muted);
+      cursor: pointer;
+    }
+    .ret-qty-stepper button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .ret-qty-stepper input {
+      width: 48px;
+      height: 32px;
+      text-align: center;
+      border: 0;
+      border-inline-start: 1px solid var(--zp-border);
+      border-inline-end: 1px solid var(--zp-border);
+      background: var(--zp-surface);
+      color: var(--zp-ink);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 0 4px;
+    }
+    .ret-summary-box {
+      border: 1px solid var(--zp-border-strong);
+      background: var(--zp-surface-muted);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: grid;
+      gap: 6px;
+      font-size: 13px;
+    }
+    .inv-return-log {
+      margin-top: 14px;
+      padding: 10px 12px;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-radius: 6px;
+      font-size: 12px;
+      color: #7F1D1D;
+    }
+    .inv-return-log-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      padding-bottom: 5px;
+      border-bottom: 1px dashed #FCA5A5;
+    }
+    .inv-return-log-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 2px 0;
+    }
+    .th-preview-pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      line-height: 1.35;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1px dashed #9CA3AF;
+      border-radius: 6px;
+      padding: 12px 10px;
+      margin: 0 auto;
+      white-space: pre;
+      overflow-x: auto;
+      max-width: 100%;
+      width: fit-content;
+      direction: ltr;
+      text-align: left;
+    }
+    .th-option-card {
+      border: 1px solid var(--zp-border);
+      background: var(--zp-bg);
+      border-radius: 8px;
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+    }
+    .th-chunk-toggle {
+      display: inline-flex;
+      border: 1px solid var(--zp-border-strong);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--zp-surface);
+    }
+    .th-chunk-toggle button {
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--zp-ink-muted);
+      cursor: pointer;
+    }
+    .th-chunk-toggle button.is-active {
+      background: var(--zp-primary);
+      color: #FFFFFF;
+    }
+    .zp-th-capture-384 {
+      position: fixed;
+      left: -9999px;
+      top: 0;
+      width: 384px;
+      background: #FFFFFF !important;
+      color: #000000 !important;
+      padding: 14px 16px;
+      box-sizing: border-box;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.38;
+      z-index: -1;
+      direction: ltr;
+      text-align: left;
+    }
+    .zp-th-capture-384 * {
+      color: #000000 !important;
+      background: transparent !important;
+    }
+    .zp-th-capture-384 .zp-th-dash {
+      border: 0;
+      border-top: 2px dashed #000000;
+      margin: 6px 0;
+    }
+    .zp-th-capture-384 .zp-th-brand {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+    }
+    .zp-th-capture-384 .zp-th-sub { font-size: 12px; font-weight: 600; }
+    .zp-th-capture-384 .zp-th-bold { font-weight: 800; }
+    .zp-th-capture-384 .zp-th-total { font-size: 16px; font-weight: 900; }
+    .zp-th-capture-384 .zp-th-table { font-size: 12px; }
     .mo-items {
       font-size: 12.5px;
       color: var(--zp-ink-muted);
@@ -3829,6 +4004,14 @@
           stockUpdatedToast: "Stock updated successfully",
           editPricesTitle: "Edit Prices", editPricesSub: "Update secret manufacturing cost and pricing tiers",
           savePricesBtn: "Save Prices", pricesUpdatedToast: "Prices updated successfully",
+          editProdBtn: "Edit Product",
+          editProdModalTitle: "Edit Product",
+          editProdModalSub: "Update product name, description & photo",
+          saveEditProdBtn: "Save Changes",
+          prodUpdatedToast: "{name} updated successfully",
+          prodPhotoOptionalChange: "Replace Photo (optional)",
+          resetPhotoBtn: "Reset to Current",
+          newPhotoReadyHint: "New photo ready — click Save Changes",
           addProdModalTitle: "Add New Product",
           addProdModalSub: "Add a 5th, 6th, or more sprays with pricing, stock & photo",
           prodNameLabel: "Product Name *",
@@ -3866,7 +4049,25 @@
           btConnectedLabel: "BT Connected", btUnsupportedToast: "Bluetooth unavailable — opening 58mm system print",
           btConnectErrToast: "Could not connect printer — you can use Thermal Print (58mm)",
           btPrintSentToast: "Receipt sent to Bluetooth thermal printer",
-          btPrintFallbackToast: "Bluetooth print failed — opening 58mm print",
+          btPrintFallbackToast: "Bluetooth print failed — try RawBT or 384px Receipt Image",
+          thermalModalTitle: "58mm Thermal Receipt Print",
+          thermalModalSub: "Send directly to Bluetooth printer, RawBT, or any print app",
+          btDirectBleBtn: "Send to BLE Printer (ESC/POS)",
+          btPairAndPrintBtn: "Pair & Print (Web Bluetooth)",
+          btChunkSafeLabel: "20B Safe",
+          btChunkFastLabel: "100B Fast",
+          btChunkHint: "Use 20B Safe for older printers that skip letters.",
+          rawbtPrintBtn: "Print via RawBT",
+          rawbtSubHint: "Best for Classic Bluetooth SPP printers on Android",
+          rawbtTextFallbackBtn: "RawBT Text Fallback",
+          rawbtLaunchedToast: "Opening RawBT printer bridge...",
+          receiptImg384Btn: "Save / Share 58mm Receipt Image",
+          receiptImg384Hint: "Crisp 384px B&W image for any Android printer app",
+          receiptImgSavedToast: "58mm receipt image saved! Share it to your printer app.",
+          systemPrint58Btn: "System Print (58mm)",
+          btReconnectingToast: "Reconnecting to paired printer...",
+          btNotPairedStatus: "No BLE printer paired yet",
+          btDisconnectBtn: "Disconnect",
           sharePhotoBtn: "Share Bill Photo", shareTextBtn: "Share as Text",
           printA4PdfBtn: "Print A4 / Save PDF", generatingPhotoLabel: "Preparing photo...",
           preparingShortLabel: "Preparing...",
@@ -3874,6 +4075,43 @@
           photoLibraryMissingToast: "Photo export unavailable offline — use Share as Text or Print PDF",
           hideStampTab: "None / Hide Stamp",
           showStampToggleLabel: "Show PAID / UNPAID Stamp",
+          returnAdjustBtn: "Return / Adjust",
+          returnModalTitle: "Process Return / Adjust Bill",
+          returnModalSub: "Record returned bottles, reason & credit deduction",
+          retReasonComplaint: "Complaint / Quality Issue",
+          retReasonExpired: "Expired Product",
+          retReasonDamaged: "Damaged / Leakage",
+          retReasonUnsold: "Unsold / General Return",
+          retBilledLabel: "Billed",
+          retReturnedLabel: "Returned",
+          retLeftLabel: "Left",
+          retQtyLabel: "Return Qty",
+          retReasonLabel: "Return Reason",
+          retRestockToggle: "Restock to Godown",
+          retAutoOffTag: "Bad stock (OFF)",
+          retAutoOnTag: "Good stock (ON)",
+          retFullyReturnedBadge: "Fully Returned",
+          retNoteLabel: "Return Note (optional)",
+          retNotePh: "e.g., Seal broken during transit, batch replaced...",
+          retSummaryOrigTotal: "Original Bill Total",
+          retSummaryPrevReturns: "Previous Returns",
+          retSummaryThisCredit: "This Return Credit",
+          retSummaryNetTotal: "New Net Total",
+          retSummaryRestockCount: "Restocking to Godown",
+          retNoRestockNote: "0 bottles (bad stock kept out of inventory)",
+          retConfirmBtn: "Apply Return & Adjust Bill",
+          retHistoryTitle: "Previous Returns on This Bill",
+          retRestockedBadge: "Restocked",
+          retNotRestockedBadge: "Not Restocked",
+          retLessLineLabel: "LESS: SALES RETURN / CREDIT",
+          retNetTotalLabel: "Net Total",
+          retOriginalTotalLabel: "Original Total",
+          retRefundDueLabel: "Credit / Refund Due",
+          retAdjustedBadge: "Adjusted",
+          retErrNoneSelected: "Enter a return quantity for at least 1 item.",
+          retSavedToast: "Return of {amt} applied — Net total: {net}",
+          retGstInclNote: "Incl. GST ({taxable} + {tax} tax)",
+          retBottlesUnit: "bottles",
           stampShownToast: "PAID / UNPAID stamp shown on invoice",
           stampHiddenToast: "PAID / UNPAID stamp hidden (clean invoice)",
           pendingRestock: "Pending Restock Requests", markFulfilled: "Mark Fulfilled",
@@ -3938,11 +4176,35 @@
           filterRetail: "Retail", filterWholesale: "Shop / Wholesale",
           badgeRetail: "Retail", badgeWholesale: "Wholesale",
           partyShopNamePh: "Shop / Dealer / Business Name",
-          ordersSubActive: "Active", ordersSubDelivered: "Delivered",
+          ordersSubActive: "Active", ordersSubDelivered: "Delivered", ordersSubCancelled: "Cancelled",
           ordersActiveEmpty: "No active orders right now. New checkout orders will appear here.",
           ordersDeliveredEmpty: "No delivered orders yet. Orders marked Delivered move here automatically.",
+          ordersCancelledEmpty: "No cancelled orders. Cancelled orders and their reasons appear here.",
           orderMovedDeliveredToast: "Moved to Delivered Orders!",
-          orderMovedActiveToast: "Moved back to Active Orders!"
+          orderMovedActiveToast: "Moved back to Active Orders!",
+          cancelModalTitle: "Why is this order being cancelled?",
+          cancelModalSub: "Choose a reason so Godown Stock is handled safely",
+          cancelR_changed_mind: "Customer Changed Mind / Not Needed",
+          cancelR_unreachable: "Customer Unreachable / Fake Order",
+          cancelR_damaged: "Damaged / Broken Bottle",
+          cancelR_packing_mistake: "Packing Mistake / Leakage",
+          cancelR_quality_issue: "Product Complaint / Quality Issue",
+          cancelR_other: "Other Reason",
+          cancelRestockToggle: "Restock items back to Godown Stock",
+          cancelAutoRestockTag: "Auto-restock",
+          cancelNoRestockTag: "Do NOT restock",
+          cancelNoStockNote: "No stock was deducted yet (order was not billed). Godown Stock will stay unchanged.",
+          cancelNoteLabel: "Note (optional)",
+          cancelNotePh: "Add details about the cancellation...",
+          confirmCancelBtn: "Confirm Cancel",
+          badgeRestocked: "Restocked",
+          badgeNotRestocked: "Not Restocked (Damaged/Issue)",
+          badgeNoStockDeducted: "No Stock Deducted",
+          toastCancelledRestocked: "Order cancelled — items restocked to Godown",
+          toastCancelledNoRestock: "Order cancelled — Godown stock left untouched",
+          toastCancelledUnbilled: "Order cancelled (no stock was deducted yet)",
+          toastRestoredRededucted: "Order restored — stock re-deducted from Godown",
+          toastOrderRestored: "Order restored to Active tab"
         },
         ml: {
           storefront: "സ്റ്റോർ", adminControl: "അഡ്മിൻ കൺട്രോൾ", signOut: "ലോഗ് ഔട്ട്",
@@ -4042,6 +4304,14 @@
           stockUpdatedToast: "സ്റ്റോക്ക് വിജയകരമായി അപ്‌ഡേറ്റ് ചെയ്തു",
           editPricesTitle: "വിലകൾ തിരുത്തുക", editPricesSub: "നിർമ്മാണ ചെലവും വിൽപ്പന നിരക്കുകളും അപ്‌ഡേറ്റ് ചെയ്യുക",
           savePricesBtn: "വിലകൾ സേവ് ചെയ്യുക", pricesUpdatedToast: "വിലകൾ വിജയകരമായി അപ്‌ഡേറ്റ് ചെയ്തു",
+          editProdBtn: "എഡിറ്റ്",
+          editProdModalTitle: "പ്രോഡക്ട് തിരുത്തുക",
+          editProdModalSub: "പേര്, വിവരണം, ഫോട്ടോ എന്നിവ അപ്‌ഡേറ്റ് ചെയ്യുക",
+          saveEditProdBtn: "മാറ്റങ്ങൾ സേവ് ചെയ്യുക",
+          prodUpdatedToast: "{name} വിജയകരമായി അപ്‌ഡേറ്റ് ചെയ്തു",
+          prodPhotoOptionalChange: "ഫോട്ടോ മാറ്റുക (നിർബന്ധമില്ല)",
+          resetPhotoBtn: "പഴയത് നിലനിർത്തുക",
+          newPhotoReadyHint: "പുതിയ ഫോട്ടോ തയ്യാർ — സേവ് അമർത്തുക",
           addProdModalTitle: "പുതിയ പ്രോഡക്ട് ചേർക്കുക",
           addProdModalSub: "വില, സ്റ്റോക്ക്, ഫോട്ടോ എന്നിവയോടെ പുതിയ സ്പ്രേ ചേർക്കൂ",
           prodNameLabel: "പ്രോഡക്ട് പേര് *",
@@ -4079,7 +4349,25 @@
           btConnectedLabel: "BT കണക്ട് ചെയ്തു", btUnsupportedToast: "ബ്ലൂടൂത്ത് ലഭ്യമല്ല — 58mm സിസ്റ്റം പ്രിന്റ് തുറക്കുന്നു",
           btConnectErrToast: "പ്രിന്റർ കണക്ട് ചെയ്യാനായില്ല — തെർമൽ പ്രിന്റ് (58mm) ഉപയോഗിക്കാം",
           btPrintSentToast: "രസീത് ബ്ലൂടൂത്ത് പ്രിന്ററിലേക്ക് അയച്ചു",
-          btPrintFallbackToast: "ബ്ലൂടൂത്ത് പ്രിന്റ് പരാജയപ്പെട്ടു — 58mm പ്രിന്റ് തുറക്കുന്നു",
+          btPrintFallbackToast: "ബ്ലൂടൂത്ത് പ്രിന്റ് പരാജയപ്പെട്ടു — RawBT അല്ലെങ്കിൽ 384px ചിത്രം ഉപയോഗിക്കുക",
+          thermalModalTitle: "58mm തെർമൽ പ്രിന്റ്",
+          thermalModalSub: "ബ്ലൂടൂത്ത് പ്രിന്റർ, RawBT അല്ലെങ്കിൽ ഏത് പ്രിന്റ് ആപ്പിലേക്കും അയയ്ക്കാം",
+          btDirectBleBtn: "BLE പ്രിന്ററിലേക്ക് അയയ്ക്കുക (ESC/POS)",
+          btPairAndPrintBtn: "പെയർ ചെയ്ത് പ്രിന്റ് ചെയ്യുക (BLE)",
+          btChunkSafeLabel: "20B സേഫ്",
+          btChunkFastLabel: "100B ഫാസ്റ്റ്",
+          btChunkHint: "അക്ഷരങ്ങൾ വിട്ടുപോകുന്ന പഴയ പ്രിന്ററുകൾക്ക് 20B സേഫ് ഉപയോഗിക്കുക.",
+          rawbtPrintBtn: "RawBT വഴി പ്രിന്റ്",
+          rawbtSubHint: "ആൻഡ്രോയിഡിലെ Classic Bluetooth പ്രിന്ററുകൾക്ക് ഉത്തമം",
+          rawbtTextFallbackBtn: "RawBT ടെക്സ്റ്റ് ഫോൾബാക്ക്",
+          rawbtLaunchedToast: "RawBT പ്രിന്റർ ആപ്പ് തുറക്കുന്നു...",
+          receiptImg384Btn: "58mm രസീത് ചിത്രം സേവ് / ഷെയർ",
+          receiptImg384Hint: "ഏത് പ്രിന്റർ ആപ്പിലും പ്രിന്റ് ചെയ്യാവുന്ന 384px B&W ചിത്രം",
+          receiptImgSavedToast: "58mm രസീത് ചിത്രം സേവ് ചെയ്തു! പ്രിന്റർ ആപ്പിൽ ഷെയർ ചെയ്യാം.",
+          systemPrint58Btn: "സിസ്റ്റം പ്രിന്റ് (58mm)",
+          btReconnectingToast: "പെയർ ചെയ്ത പ്രിന്ററുമായി വീണ്ടും കണക്ട് ചെയ്യുന്നു...",
+          btNotPairedStatus: "BLE പ്രിന്റർ ഇതുവരെ കണക്ട് ചെയ്തിട്ടില്ല",
+          btDisconnectBtn: "വിച്ഛേദിക്കുക",
           sharePhotoBtn: "ബിൽ ഫോട്ടോ ഷെയർ", shareTextBtn: "ടെക്സ്റ്റായി ഷെയർ",
           printA4PdfBtn: "A4 പ്രിന്റ് / PDF സേവ്", generatingPhotoLabel: "ഫോട്ടോ തയ്യാറാക്കുന്നു...",
           preparingShortLabel: "തയ്യാറാക്കുന്നു...",
@@ -4087,6 +4375,43 @@
           photoLibraryMissingToast: "ഓഫ്‌ലൈനിൽ ഫോട്ടോ എക്‌സ്‌പോർട്ട് ലഭ്യമല്ല — ടെക്സ്റ്റ് ഷെയർ അല്ലെങ്കിൽ PDF ഉപയോഗിക്കുക",
           hideStampTab: "സ്റ്റാമ്പ് വേണ്ട",
           showStampToggleLabel: "PAID / UNPAID സ്റ്റാമ്പ് കാണിക്കുക",
+          returnAdjustBtn: "റിട്ടേൺ / അഡ്ജസ്റ്റ്",
+          returnModalTitle: "റിട്ടേൺ രേഖപ്പെടുത്തുക / ബിൽ തിരുത്തുക",
+          returnModalSub: "തിരികെ വന്ന കുപ്പികൾ, കാരണം, കുറയ്ക്കുന്ന തുക എന്നിവ രേഖപ്പെടുത്തുക",
+          retReasonComplaint: "പരാതി / ഗുണനിലവാര പ്രശ്നം",
+          retReasonExpired: "കാലാവധി കഴിഞ്ഞത്",
+          retReasonDamaged: "കേടുപാട് / ചോർച്ച",
+          retReasonUnsold: "വിറ്റഴിയാത്തത് / സാധാരണ റിട്ടേൺ",
+          retBilledLabel: "ബിൽ ചെയ്തത്",
+          retReturnedLabel: "തിരികെ വന്നത്",
+          retLeftLabel: "ബാക്കി",
+          retQtyLabel: "റിട്ടേൺ എണ്ണം",
+          retReasonLabel: "റിട്ടേൺ കാരണം",
+          retRestockToggle: "ഗോഡൗൺ സ്റ്റോക്കിൽ തിരിച്ചെടുക്കുക",
+          retAutoOffTag: "കേടായ സ്റ്റോക്ക് (OFF)",
+          retAutoOnTag: "നല്ല സ്റ്റോക്ക് (ON)",
+          retFullyReturnedBadge: "പൂർണ്ണമായി തിരികെ വന്നു",
+          retNoteLabel: "കുറിപ്പ് (നിർബന്ധമില്ല)",
+          retNotePh: "ഉദാ: സീൽ പൊട്ടിയത്, ബാച്ച് മാറ്റി നൽകി...",
+          retSummaryOrigTotal: "ആദ്യ ബിൽ തുക",
+          retSummaryPrevReturns: "മുൻപത്തെ റിട്ടേണുകൾ",
+          retSummaryThisCredit: "ഈ റിട്ടേൺ ക്രെഡിറ്റ്",
+          retSummaryNetTotal: "പുതിയ നെറ്റ് തുക",
+          retSummaryRestockCount: "ഗോഡൗണിൽ തിരിച്ചെടുക്കുന്നത്",
+          retNoRestockNote: "0 കുപ്പികൾ (കേടായ സ്റ്റോക്ക് ചേർക്കില്ല)",
+          retConfirmBtn: "റിട്ടേൺ സേവ് ചെയ്ത് ബിൽ പുതുക്കുക",
+          retHistoryTitle: "ഈ ബില്ലിലെ മുൻ റിട്ടേണുകൾ",
+          retRestockedBadge: "റീസ്റ്റോക്ക് ചെയ്തു",
+          retNotRestockedBadge: "റീസ്റ്റോക്ക് ചെയ്തില്ല",
+          retLessLineLabel: "കുറച്ചത്: സെയിൽസ് റിട്ടേൺ / ക്രെഡിറ്റ്",
+          retNetTotalLabel: "നെറ്റ് തുക",
+          retOriginalTotalLabel: "ആദ്യ തുക",
+          retRefundDueLabel: "തിരികെ നൽകേണ്ടത് / ക്രെഡിറ്റ്",
+          retAdjustedBadge: "തിരുത്തിയത്",
+          retErrNoneSelected: "കുറഞ്ഞത് ഒരു ഉൽപ്പന്നത്തിനെങ്കിലും റിട്ടേൺ എണ്ണം നൽകുക.",
+          retSavedToast: "{amt} റിട്ടേൺ രേഖപ്പെടുത്തി — പുതിയ നെറ്റ് തുക: {net}",
+          retGstInclNote: "GST ഉൾപ്പെടെ ({taxable} + {tax} നികുതി)",
+          retBottlesUnit: "കുപ്പികൾ",
           stampShownToast: "ഇൻവോയ്‌സിൽ PAID / UNPAID സ്റ്റാമ്പ് കാണിക്കും",
           stampHiddenToast: "PAID / UNPAID സ്റ്റാമ്പ് മറച്ചു (ക്ലീൻ ഇൻവോയ്‌സ്)",
           pendingRestock: "റീസ്റ്റോക്ക് അഭ്യർത്ഥനകൾ", markFulfilled: "പൂർത്തിയാക്കി",
@@ -4151,11 +4476,35 @@
           filterRetail: "റീട്ടെയിൽ", filterWholesale: "ഷോപ്പ് / ഹോൾസെയിൽ",
           badgeRetail: "റീട്ടെയിൽ", badgeWholesale: "ഹോൾസെയിൽ",
           partyShopNamePh: "കടയുടെ / ഡീലറുടെ പേര്",
-          ordersSubActive: "സജീവ ഓർഡറുകൾ", ordersSubDelivered: "എത്തിച്ചവ",
+          ordersSubActive: "സജീവ ഓർഡറുകൾ", ordersSubDelivered: "എത്തിച്ചവ", ordersSubCancelled: "റദ്ദാക്കിയവ",
           ordersActiveEmpty: "നിലവിൽ സജീവ ഓർഡറുകളില്ല. പുതിയ ചെക്കൗട്ട് ഓർഡറുകൾ ഇവിടെ കാണാം.",
           ordersDeliveredEmpty: "എത്തിച്ച ഓർഡറുകൾ ഇതുവരെ ഇല്ല. ഡെലിവേർഡ് ആക്കിയ ഓർഡറുകൾ ഇവിടെ കാണാം.",
+          ordersCancelledEmpty: "റദ്ദാക്കിയ ഓർഡറുകൾ ഇതുവരെ ഇല്ല. റദ്ദാക്കിയ കാരണങ്ങൾ ഇവിടെ കാണാം.",
           orderMovedDeliveredToast: "എത്തിച്ച ഓർഡറുകളിലേക്ക് മാറ്റി!",
-          orderMovedActiveToast: "സജീവ ഓർഡറുകളിലേക്ക് തിരികെ മാറ്റി!"
+          orderMovedActiveToast: "സജീവ ഓർഡറുകളിലേക്ക് തിരികെ മാറ്റി!",
+          cancelModalTitle: "ഈ ഓർഡർ റദ്ദാക്കാനുള്ള കാരണം എന്താണ്?",
+          cancelModalSub: "ഗോഡൗൺ സ്റ്റോക്ക് സുരക്ഷിതമായി കൈകാര്യം ചെയ്യാൻ കാരണം തിരഞ്ഞെടുക്കുക",
+          cancelR_changed_mind: "കസ്റ്റമർക്ക് ആവശ്യമില്ല / മനസ്സ് മാറ്റി",
+          cancelR_unreachable: "കസ്റ്റമറെ കിട്ടിയില്ല / ഫേക്ക് ഓർഡർ",
+          cancelR_damaged: "ഡാമേജ് / പൊട്ടിയ കുപ്പി",
+          cancelR_packing_mistake: "പാക്കിംഗ് തകരാറ് / ചോർച്ച",
+          cancelR_quality_issue: "കംപ്ലയിന്റ് / മറ്റ് പ്രശ്നങ്ങൾ",
+          cancelR_other: "മറ്റ് കാരണം",
+          cancelRestockToggle: "ഐറ്റങ്ങൾ ഗോഡൗൺ സ്റ്റോക്കിലേക്ക് തിരിച്ചുകേറ്റുക",
+          cancelAutoRestockTag: "റീസ്റ്റോക്ക് ചെയ്യും",
+          cancelNoRestockTag: "റീസ്റ്റോക്ക് ചെയ്യില്ല",
+          cancelNoStockNote: "ഇതുവരെ സ്റ്റോക്ക് കുറച്ചിട്ടില്ല (ബില്ല് ചെയ്തിട്ടില്ല). ഗോഡൗൺ സ്റ്റോക്ക് മാറില്ല.",
+          cancelNoteLabel: "കുറിപ്പ് (നിർബന്ധമില്ല)",
+          cancelNotePh: "റദ്ദാക്കലിനെക്കുറിച്ച് കൂടുതൽ വിവരങ്ങൾ...",
+          confirmCancelBtn: "റദ്ദാക്കൽ ഉറപ്പാക്കുക",
+          badgeRestocked: "റീസ്റ്റോക്ക് ചെയ്തു",
+          badgeNotRestocked: "റീസ്റ്റോക്ക് ചെയ്തില്ല (ഡാമേജ്/പ്രശ്നം)",
+          badgeNoStockDeducted: "സ്റ്റോക്ക് കുറച്ചിട്ടില്ല",
+          toastCancelledRestocked: "ഓർഡർ റദ്ദാക്കി — സ്റ്റോക്ക് ഗോഡൗണിലേക്ക് തിരിച്ചുകേറ്റി",
+          toastCancelledNoRestock: "ഓർഡർ റദ്ദാക്കി — ഗോഡൗൺ സ്റ്റോക്ക് മാറ്റിയില്ല",
+          toastCancelledUnbilled: "ഓർഡർ റദ്ദാക്കി (സ്റ്റോക്ക് കുറച്ചിട്ടില്ല)",
+          toastRestoredRededucted: "ഓർഡർ തിരിച്ചെടുത്തു — സ്റ്റോക്ക് ഗോഡൗണിൽ നിന്ന് വീണ്ടും കുറച്ചു",
+          toastOrderRestored: "ഓർഡർ സജീവ ടാബിലേക്ക് തിരിച്ചെടുത്തു"
         },
         hi: {
           storefront: "स्टोरफ्रंट", adminControl: "एडमिन कंट्रोल", signOut: "साइन आउट",
@@ -4255,6 +4604,14 @@
           stockUpdatedToast: "स्टॉक सफलतापूर्वक अपडेट किया गया",
           editPricesTitle: "कीमतें संपादित करें", editPricesSub: "गुप्त निर्माण लागत और मूल्य स्तर अपडेट करें",
           savePricesBtn: "कीमतें सहेजें", pricesUpdatedToast: "कीमतें सफलतापूर्वक अपडेट की गईं",
+          editProdBtn: "संपादित करें",
+          editProdModalTitle: "प्रोडक्ट संपादित करें",
+          editProdModalSub: "नाम, विवरण और फ़ोटो अपडेट करें",
+          saveEditProdBtn: "बदलाव सहेजें",
+          prodUpdatedToast: "{name} सफलतापूर्वक अपडेट किया गया",
+          prodPhotoOptionalChange: "फ़ोटो बदलें (वैकल्पिक)",
+          resetPhotoBtn: "वर्तमान फ़ोटो रखें",
+          newPhotoReadyHint: "नई फ़ोटो तैयार — बदलाव सहेजें",
           addProdModalTitle: "नया प्रोडक्ट जोड़ें",
           addProdModalSub: "कीमत, स्टॉक और फ़ोटो के साथ 5वाँ, 6वाँ या अधिक स्प्रे जोड़ें",
           prodNameLabel: "प्रोडक्ट का नाम *",
@@ -4292,7 +4649,25 @@
           btConnectedLabel: "BT जुड़ा है", btUnsupportedToast: "ब्लूटूथ उपलब्ध नहीं — 58mm सिस्टम प्रिंट खुल रहा है",
           btConnectErrToast: "प्रिंटर कनेक्ट नहीं हो सका — थर्मल प्रिंट (58mm) उपयोग करें",
           btPrintSentToast: "रसीद ब्लूटूथ प्रिंटर पर भेजी गई",
-          btPrintFallbackToast: "ब्लूटूथ प्रिंट विफल — 58mm प्रिंट खुल रहा है",
+          btPrintFallbackToast: "ब्लूटूथ प्रिंट विफल — RawBT या 384px छवि आज़माएँ",
+          thermalModalTitle: "58mm थर्मल रसीद प्रिंट",
+          thermalModalSub: "सीधे ब्लूटूथ प्रिंटर, RawBT या किसी भी प्रिंट ऐप पर भेजें",
+          btDirectBleBtn: "BLE प्रिंटर पर भेजें (ESC/POS)",
+          btPairAndPrintBtn: "पेयर और प्रिंट करें (Web Bluetooth)",
+          btChunkSafeLabel: "20B सुरक्षित",
+          btChunkFastLabel: "100B तेज़",
+          btChunkHint: "अक्षर छोड़ने वाले पुराने प्रिंटर के लिए 20B सुरक्षित चुनें।",
+          rawbtPrintBtn: "RawBT से प्रिंट करें",
+          rawbtSubHint: "Android Classic Bluetooth SPP प्रिंटर के लिए सबसे बेहतर",
+          rawbtTextFallbackBtn: "RawBT टेक्स्ट फॉलबैक",
+          rawbtLaunchedToast: "RawBT प्रिंटर ब्रिज खुल रहा है...",
+          receiptImg384Btn: "58mm रसीद इमेज सेव / शेयर",
+          receiptImg384Hint: "किसी भी Android प्रिंटर ऐप के लिए साफ़ 384px B&W इमेज",
+          receiptImgSavedToast: "58mm रसीद इमेज सेव हुई! अपने प्रिंटर ऐप में शेयर करें।",
+          systemPrint58Btn: "सिस्टम प्रिंट (58mm)",
+          btReconnectingToast: "पेयर्ड प्रिंटर से फिर कनेक्ट हो रहा है...",
+          btNotPairedStatus: "अभी कोई BLE प्रिंटर पेयर नहीं है",
+          btDisconnectBtn: "डिस्कनेक्ट",
           sharePhotoBtn: "बिल फ़ोटो शेयर", shareTextBtn: "टेक्स्ट शेयर",
           printA4PdfBtn: "A4 प्रिंट / PDF सहेजें", generatingPhotoLabel: "फ़ोटो तैयार हो रही है...",
           preparingShortLabel: "तैयार हो रहा है...",
@@ -4300,6 +4675,43 @@
           photoLibraryMissingToast: "ऑफ़लाइन फ़ोटो निर्यात उपलब्ध नहीं — टेक्स्ट या PDF उपयोग करें",
           hideStampTab: "स्टैम्प छिपाएँ",
           showStampToggleLabel: "PAID / UNPAID स्टैम्प दिखाएँ",
+          returnAdjustBtn: "रिटर्न / एडजस्ट",
+          returnModalTitle: "रिटर्न दर्ज करें / बिल समायोजित करें",
+          returnModalSub: "वापस आई बोतलें, कारण और क्रेडिट कटौती दर्ज करें",
+          retReasonComplaint: "शिकायत / गुणवत्ता समस्या",
+          retReasonExpired: "एक्सपायर्ड प्रोडक्ट",
+          retReasonDamaged: "खराब / लीकेज",
+          retReasonUnsold: "बिना बिका / सामान्य रिटर्न",
+          retBilledLabel: "बिल किया गया",
+          retReturnedLabel: "वापस",
+          retLeftLabel: "शेष",
+          retQtyLabel: "रिटर्न मात्रा",
+          retReasonLabel: "रिटर्न कारण",
+          retRestockToggle: "गोदाम में रीस्टॉक करें",
+          retAutoOffTag: "खराब स्टॉक (OFF)",
+          retAutoOnTag: "अच्छा स्टॉक (ON)",
+          retFullyReturnedBadge: "पूरी तरह वापस",
+          retNoteLabel: "रिटर्न नोट (वैकल्पिक)",
+          retNotePh: "जैसे: परिवहन में सील टूटी, बैच बदला गया...",
+          retSummaryOrigTotal: "मूल बिल राशि",
+          retSummaryPrevReturns: "पिछले रिटर्न",
+          retSummaryThisCredit: "इस रिटर्न का क्रेडिट",
+          retSummaryNetTotal: "नई शुद्ध राशि",
+          retSummaryRestockCount: "गोदाम में रीस्टॉक",
+          retNoRestockNote: "0 बोतलें (खराब स्टॉक इन्वेंटरी से बाहर)",
+          retConfirmBtn: "रिटर्न लागू करें और बिल अपडेट करें",
+          retHistoryTitle: "इस बिल के पिछले रिटर्न",
+          retRestockedBadge: "रीस्टॉक हुआ",
+          retNotRestockedBadge: "रीस्टॉक नहीं",
+          retLessLineLabel: "घटाएँ: सेल्स रिटर्न / क्रेडिट",
+          retNetTotalLabel: "नेट टोटल",
+          retOriginalTotalLabel: "मूल राशि",
+          retRefundDueLabel: "क्रेडिट / रिफंड देय",
+          retAdjustedBadge: "समायोजित",
+          retErrNoneSelected: "कृपया कम से कम 1 आइटम की रिटर्न मात्रा दर्ज करें।",
+          retSavedToast: "{amt} का रिटर्न लागू — नेट टोटल: {net}",
+          retGstInclNote: "GST सहित ({taxable} + {tax} कर)",
+          retBottlesUnit: "बोतलें",
           stampShownToast: "इनवॉइस पर PAID / UNPAID स्टैम्प चालू है",
           stampHiddenToast: "PAID / UNPAID स्टैम्प छिपाया गया (साफ़ इनवॉइस)",
           pendingRestock: "लंबित रीस्टॉक अनुरोध", markFulfilled: "पूर्ण चिह्नित करें",
@@ -4364,11 +4776,35 @@
           filterRetail: "रिटेल", filterWholesale: "शॉप / होलसेल",
           badgeRetail: "रिटेल", badgeWholesale: "होलसेल",
           partyShopNamePh: "दुकान / डीलर / व्यापार का नाम",
-          ordersSubActive: "सक्रिय", ordersSubDelivered: "डिलीवर हुए",
+          ordersSubActive: "सक्रिय", ordersSubDelivered: "डिलीवर हुए", ordersSubCancelled: "रद्द",
           ordersActiveEmpty: "अभी कोई सक्रिय ऑर्डर नहीं है। नए ऑर्डर यहाँ दिखाई देंगे।",
           ordersDeliveredEmpty: "अभी कोई डिलीवर हुआ ऑर्डर नहीं है। डिलीवर मार्क किए गए ऑर्डर यहाँ दिखेंगे।",
+          ordersCancelledEmpty: "कोई रद्द ऑर्डर नहीं है। रद्द ऑर्डर और कारण यहाँ दिखेंगे।",
           orderMovedDeliveredToast: "डिलीवर हुए ऑर्डर में भेज दिया गया!",
-          orderMovedActiveToast: "सक्रिय ऑर्डर में वापस भेज दिया गया!"
+          orderMovedActiveToast: "सक्रिय ऑर्डर में वापस भेज दिया गया!",
+          cancelModalTitle: "यह ऑर्डर क्यों रद्द किया जा रहा है?",
+          cancelModalSub: "गोदाम स्टॉक सही रखने के लिए कारण चुनें",
+          cancelR_changed_mind: "ग्राहक ने मन बदला / ज़रूरत नहीं",
+          cancelR_unreachable: "ग्राहक से संपर्क नहीं हुआ / फ़ेक ऑर्डर",
+          cancelR_damaged: "डैमेज / टूटी बोतल",
+          cancelR_packing_mistake: "पैकिंग गलती / लीकेज",
+          cancelR_quality_issue: "प्रोडक्ट शिकायत / क्वालिटी समस्या",
+          cancelR_other: "अन्य कारण",
+          cancelRestockToggle: "सामान वापस गोदाम स्टॉक में जोड़ें",
+          cancelAutoRestockTag: "रीस्टॉक होगा",
+          cancelNoRestockTag: "रीस्टॉक नहीं होगा",
+          cancelNoStockNote: "अभी कोई स्टॉक घटाया नहीं गया था (बिल नहीं बना)। गोदाम स्टॉक नहीं बदलेगा।",
+          cancelNoteLabel: "नोट (वैकल्पिक)",
+          cancelNotePh: "रद्द करने का विवरण लिखें...",
+          confirmCancelBtn: "रद्द करने की पुष्टि करें",
+          badgeRestocked: "रीस्टॉक हुआ",
+          badgeNotRestocked: "रीस्टॉक नहीं (डैमेज/समस्या)",
+          badgeNoStockDeducted: "स्टॉक नहीं घटाया गया था",
+          toastCancelledRestocked: "ऑर्डर रद्द — सामान गोदाम स्टॉक में वापस जोड़ा गया",
+          toastCancelledNoRestock: "ऑर्डर रद्द — गोदाम स्टॉक में बदलाव नहीं किया गया",
+          toastCancelledUnbilled: "ऑर्डर रद्द (कोई स्टॉक नहीं घटाया गया था)",
+          toastRestoredRededucted: "ऑर्डर बहाल — स्टॉक गोदाम से फिर घटाया गया",
+          toastOrderRestored: "ऑर्डर सक्रिय टैब में बहाल हुआ"
         },
         ta: {
           storefront: "கடை", adminControl: "அட்மின் கண்ட்ரோல்", signOut: "வெளியேறு",
@@ -4468,6 +4904,14 @@
           stockUpdatedToast: "இருப்பு வெற்றிகரமாகப் புதுப்பிக்கப்பட்டது",
           editPricesTitle: "விலைகளைத் திருத்து", editPricesSub: "தயாரிப்பு செலவு மற்றும் விற்பனை விலைகளைப் புதுப்பிக்கவும்",
           savePricesBtn: "விலைகளைச் சேமி", pricesUpdatedToast: "விலைகள் வெற்றிகரமாகப் புதுப்பிக்கப்பட்டன",
+          editProdBtn: "திருத்து",
+          editProdModalTitle: "தயாரிப்பைத் திருத்து",
+          editProdModalSub: "பெயர், விளக்கம் & படத்தைப் புதுப்பிக்கவும்",
+          saveEditProdBtn: "மாற்றங்களைச் சேமி",
+          prodUpdatedToast: "{name} வெற்றிகரமாகப் புதுப்பிக்கப்பட்டது",
+          prodPhotoOptionalChange: "படத்தை மாற்று (விருப்பமானது)",
+          resetPhotoBtn: "தற்போதையதை வைத்திரு",
+          newPhotoReadyHint: "புதிய படம் தயார் — சேமிக்கவும்",
           addProdModalTitle: "புதிய தயாரிப்பு சேர்",
           addProdModalSub: "விலை, இருப்பு & படத்துடன் புதிய ஸ்ப்ரேக்களைச் சேர்க்கவும்",
           prodNameLabel: "தயாரிப்பு பெயர் *",
@@ -4505,7 +4949,25 @@
           btConnectedLabel: "BT இணைந்தது", btUnsupportedToast: "ப்ளூடூத் கிடைக்கவில்லை — 58mm சிஸ்டம் பிரிண்ட் திறக்கிறது",
           btConnectErrToast: "பிரிண்டர் இணைக்க முடியவில்லை — தெர்மல் பிரிண்ட் (58mm) பயன்படுத்தவும்",
           btPrintSentToast: "ரசீது ப்ளூடூத் பிரிண்டருக்கு அனுப்பப்பட்டது",
-          btPrintFallbackToast: "ப்ளூடூத் பிரிண்ட் தோல்வி — 58mm பிரிண்ட் திறக்கிறது",
+          btPrintFallbackToast: "ப்ளூடூத் பிரிண்ட் தோல்வி — RawBT அல்லது 384px படம் முயற்சிக்கவும்",
+          thermalModalTitle: "58mm தெர்மல் ரசீது பிரிண்ட்",
+          thermalModalSub: "ப்ளூடூத் பிரிண்டர், RawBT அல்லது எந்த பிரிண்ட் ஆப்பிற்கும் அனுப்பலாம்",
+          btDirectBleBtn: "BLE பிரிண்டருக்கு அனுப்பு (ESC/POS)",
+          btPairAndPrintBtn: "இணைத்து பிரிண்ட் செய்க (BLE)",
+          btChunkSafeLabel: "20B பாதுகாப்பு",
+          btChunkFastLabel: "100B வேகம்",
+          btChunkHint: "எழுத்துகள் விடுபடும் பழைய பிரிண்டர்களுக்கு 20B பயன்படுத்தவும்.",
+          rawbtPrintBtn: "RawBT மூலம் பிரிண்ட்",
+          rawbtSubHint: "Android Classic Bluetooth SPP பிரிண்டர்களுக்கு சிறந்தது",
+          rawbtTextFallbackBtn: "RawBT உரை மாற்று",
+          rawbtLaunchedToast: "RawBT பிரிண்டர் ஆப் திறக்கிறது...",
+          receiptImg384Btn: "58mm ரசீது படம் சேமி / பகிர்",
+          receiptImg384Hint: "எந்த Android பிரிண்டர் ஆப்பிற்கும் தெளிவான 384px B&W படம்",
+          receiptImgSavedToast: "58mm ரசீது படம் சேமிக்கப்பட்டது! பிரிண்டர் ஆப்பில் பகிரவும்.",
+          systemPrint58Btn: "சிஸ்டம் பிரிண்ட் (58mm)",
+          btReconnectingToast: "இணைந்த பிரிண்டருடன் மீண்டும் இணைக்கிறது...",
+          btNotPairedStatus: "BLE பிரிண்டர் இன்னும் இணைக்கப்படவில்லை",
+          btDisconnectBtn: "துண்டி",
           sharePhotoBtn: "பில் புகைப்படம் பகிர்", shareTextBtn: "உரையாகப் பகிர்",
           printA4PdfBtn: "A4 பிரிண்ட் / PDF சேமி", generatingPhotoLabel: "புகைப்படம் தயாராகிறது...",
           preparingShortLabel: "தயாராகிறது...",
@@ -4513,6 +4975,43 @@
           photoLibraryMissingToast: "ஆஃப்லைனில் புகைப்பட ஏற்றுமதி இல்லை — உரை அல்லது PDF பயன்படுத்தவும்",
           hideStampTab: "முத்திரை வேண்டாம்",
           showStampToggleLabel: "PAID / UNPAID முத்திரை காட்டு",
+          returnAdjustBtn: "திருப்பு / சரிசெய்",
+          returnModalTitle: "திரும்பப் பெறுதல் / பில் சரிசெய்தல்",
+          returnModalSub: "திரும்பிய பாட்டில்கள், காரணம் மற்றும் கழிவுத் தொகையைப் பதிவு செய்க",
+          retReasonComplaint: "புகார் / தரக் குறைபாடு",
+          retReasonExpired: "காலாவதியான தயாரிப்பு",
+          retReasonDamaged: "சேதம் / கசிவு",
+          retReasonUnsold: "விற்காதது / பொது திருப்பம்",
+          retBilledLabel: "பில் அளவு",
+          retReturnedLabel: "திரும்பியது",
+          retLeftLabel: "மீதி",
+          retQtyLabel: "திருப்பும் அளவு",
+          retReasonLabel: "திருப்பக் காரணம்",
+          retRestockToggle: "கிடங்கு இருப்பில் சேர்",
+          retAutoOffTag: "பழுதான இருப்பு (OFF)",
+          retAutoOnTag: "நல்ல இருப்பு (ON)",
+          retFullyReturnedBadge: "முழுவதும் திரும்பியது",
+          retNoteLabel: "குறிப்பு (விருப்பமானது)",
+          retNotePh: "எ.கா: பயணத்தில் மூடி உடைந்தது, பேட்ச் மாற்றப்பட்டது...",
+          retSummaryOrigTotal: "அசல் பில் தொகை",
+          retSummaryPrevReturns: "முந்தைய திருப்பங்கள்",
+          retSummaryThisCredit: "இந்த திருப்பக் கழிவு",
+          retSummaryNetTotal: "புதிய நிகரத் தொகை",
+          retSummaryRestockCount: "கிடங்கில் சேர்க்கப்படுவது",
+          retNoRestockNote: "0 பாட்டில்கள் (பழுதான இருப்பு சேர்க்கப்படவில்லை)",
+          retConfirmBtn: "திருப்பத்தைச் சேமித்து பில்லைப் புதுப்பி",
+          retHistoryTitle: "இந்த பில்லின் முந்தைய திருப்பங்கள்",
+          retRestockedBadge: "மீண்டும் சேர்க்கப்பட்டது",
+          retNotRestockedBadge: "சேர்க்கப்படவில்லை",
+          retLessLineLabel: "கழிவு: விற்பனைத் திருப்பம் / கிரெடிட்",
+          retNetTotalLabel: "நிகரத் தொகை",
+          retOriginalTotalLabel: "அசல் தொகை",
+          retRefundDueLabel: "கிரெடிட் / திரும்பத் தர வேண்டியது",
+          retAdjustedBadge: "சரிசெய்யப்பட்டது",
+          retErrNoneSelected: "குறைந்தது 1 பொருளுக்கு திருப்பும் அளவை உள்ளிடவும்.",
+          retSavedToast: "{amt} திருப்பம் பதிவு — நிகரத் தொகை: {net}",
+          retGstInclNote: "GST உட்பட ({taxable} + {tax} வரி)",
+          retBottlesUnit: "பாட்டில்கள்",
           stampShownToast: "விலைப்பட்டியலில் PAID / UNPAID முத்திரை காட்டப்படும்",
           stampHiddenToast: "PAID / UNPAID முத்திரை மறைக்கப்பட்டது",
           pendingRestock: "மீள் இருப்பு கோரிக்கைகள்", markFulfilled: "முடிந்தது எனக் குறி",
@@ -4577,11 +5076,35 @@
           filterRetail: "சில்லறை", filterWholesale: "கடை / மொத்த",
           badgeRetail: "சில்லறை", badgeWholesale: "மொத்த விலை",
           partyShopNamePh: "கடை / டீலர் / வணிகப் பெயர்",
-          ordersSubActive: "செயலில்", ordersSubDelivered: "வழங்கப்பட்டவை",
+          ordersSubActive: "செயலில்", ordersSubDelivered: "வழங்கப்பட்டவை", ordersSubCancelled: "ரத்து",
           ordersActiveEmpty: "தற்போது செயலில் உள்ள ஆர்டர்கள் இல்லை. புதிய ஆர்டர்கள் இங்கே தோன்றும்.",
           ordersDeliveredEmpty: "வழங்கப்பட்ட ஆர்டர்கள் இன்னும் இல்லை. வழங்கப்பட்டதாக குறித்தவை இங்கே நகரும்.",
+          ordersCancelledEmpty: "ரத்து செய்யப்பட்ட ஆர்டர்கள் இல்லை. காரணங்களுடன் இங்கே தோன்றும்.",
           orderMovedDeliveredToast: "வழங்கப்பட்ட ஆர்டர்களுக்கு மாற்றப்பட்டது!",
-          orderMovedActiveToast: "செயலில் உள்ள ஆர்டர்களுக்கு மாற்றப்பட்டது!"
+          orderMovedActiveToast: "செயலில் உள்ள ஆர்டர்களுக்கு மாற்றப்பட்டது!",
+          cancelModalTitle: "இந்த ஆர்டர் ஏன் ரத்து செய்யப்படுகிறது?",
+          cancelModalSub: "கிடங்கு இருப்பை சரியாகப் பராமரிக்க காரணத்தைத் தேர்வு செய்க",
+          cancelR_changed_mind: "வாடிக்கையாளர் மனம் மாறினார் / தேவையில்லை",
+          cancelR_unreachable: "தொடர்பு கொள்ள முடியவில்லை / போலி ஆர்டர்",
+          cancelR_damaged: "சேதம் / உடைந்த பாட்டில்",
+          cancelR_packing_mistake: "பேக்கிங் தவறு / கசிவு",
+          cancelR_quality_issue: "பொருள் புகார் / தரக் குறைபாடு",
+          cancelR_other: "பிற காரணம்",
+          cancelRestockToggle: "பொருட்களை மீண்டும் கிடங்கு இருப்பில் சேர்க்கவும்",
+          cancelAutoRestockTag: "மீண்டும் சேர்க்கும்",
+          cancelNoRestockTag: "சேர்க்க வேண்டாம்",
+          cancelNoStockNote: "இதுவரை இருப்பு குறைக்கப்படவில்லை (பில் இடப்படவில்லை). கிடங்கு இருப்பு மாறாது.",
+          cancelNoteLabel: "குறிப்பு (விருப்பமானது)",
+          cancelNotePh: "ரத்து செய்த விவரங்களை உள்ளிடவும்...",
+          confirmCancelBtn: "ரத்து உறுதி செய்",
+          badgeRestocked: "மீண்டும் சேர்க்கப்பட்டது",
+          badgeNotRestocked: "சேர்க்கப்படவில்லை (சேதம்/புகார்)",
+          badgeNoStockDeducted: "இருப்பு குறைக்கப்படவில்லை",
+          toastCancelledRestocked: "ஆர்டர் ரத்து — இருப்பு கிடங்கில் சேர்க்கப்பட்டது",
+          toastCancelledNoRestock: "ஆர்டர் ரத்து — கிடங்கு இருப்பு மாற்றப்படவில்லை",
+          toastCancelledUnbilled: "ஆர்டர் ரத்து (இருப்பு குறைக்கப்படவில்லை)",
+          toastRestoredRededucted: "ஆர்டர் மீட்கப்பட்டது — இருப்பு மீண்டும் குறைக்கப்பட்டது",
+          toastOrderRestored: "ஆர்டர் செயலில் தாவலுக்கு மீட்கப்பட்டது"
         },
         kn: {
           storefront: "ಸ್ಟೋರ್", adminControl: "ಅಡ್ಮಿನ್ ಕಂಟ್ರೋಲ್", signOut: "ಸೈನ್ ಔಟ್",
@@ -4681,6 +5204,14 @@
           stockUpdatedToast: "ಸ್ಟಾಕ್ ಯಶಸ್ವಿಯಾಗಿ ನವೀಕರಿಸಲಾಗಿದೆ",
           editPricesTitle: "ಬೆಲೆಗಳನ್ನು ತಿದ್ದಿ", editPricesSub: "ರಹಸ್ಯ ತಯಾರಿಕಾ ವೆಚ್ಚ ಮತ್ತು ಬೆಲೆ ಶ್ರೇಣಿಗಳನ್ನು ನವೀಕರಿಸಿ",
           savePricesBtn: "ಬೆಲೆಗಳನ್ನು ಉಳಿಸಿ", pricesUpdatedToast: "ಬೆಲೆಗಳು ಯಶಸ್ವಿಯಾಗಿ ನವೀಕರಿಸಲ್ಪಟ್ಟಿವೆ",
+          editProdBtn: "ತಿದ್ದಿ",
+          editProdModalTitle: "ಉತ್ಪನ್ನ ತಿದ್ದಿ",
+          editProdModalSub: "ಹೆಸರು, ವಿವರಣೆ ಮತ್ತು ಫೋಟೋ ನವೀಕರಿಸಿ",
+          saveEditProdBtn: "ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಿ",
+          prodUpdatedToast: "{name} ಯಶಸ್ವಿಯಾಗಿ ನವೀಕರಿಸಲಾಗಿದೆ",
+          prodPhotoOptionalChange: "ಫೋಟೋ ಬದಲಾಯಿಸಿ (ಐಚ್ಛಿಕ)",
+          resetPhotoBtn: "ಪ್ರಸ್ತುತದ್ದನ್ನು ಇರಿಸಿ",
+          newPhotoReadyHint: "ಹೊಸ ಫೋಟೋ ಸಿದ್ಧ — ಉಳಿಸಿ",
           addProdModalTitle: "ಹೊಸ ಉತ್ಪನ್ನ ಸೇರಿಸಿ",
           addProdModalSub: "ಬೆಲೆ, ಸ್ಟಾಕ್ ಮತ್ತು ಫೋಟೋದೊಂದಿಗೆ ಹೊಸ ಸ್ಪ್ರೇಗಳನ್ನು ಸೇರಿಸಿ",
           prodNameLabel: "ಉತ್ಪನ್ನದ ಹೆಸರು *",
@@ -4718,7 +5249,25 @@
           btConnectedLabel: "BT ಸಂಪರ್ಕವಾಗಿದೆ", btUnsupportedToast: "ಬ್ಲೂಟೂತ್ ಲಭ್ಯವಿಲ್ಲ — 58mm ಸಿಸ್ಟಮ್ ಪ್ರಿಂಟ್ ತೆರೆಯುತ್ತಿದೆ",
           btConnectErrToast: "ಪ್ರಿಂಟರ್ ಸಂಪರ್ಕಿಸಲಾಗಲಿಲ್ಲ — ಥರ್ಮಲ್ ಪ್ರಿಂಟ್ (58mm) ಬಳಸಿ",
           btPrintSentToast: "ರಸೀದಿಯನ್ನು ಬ್ಲೂಟೂತ್ ಪ್ರಿಂಟರ್‌ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ",
-          btPrintFallbackToast: "ಬ್ಲೂಟೂತ್ ಪ್ರಿಂಟ್ ವಿಫಲ — 58mm ಪ್ರಿಂಟ್ ತೆರೆಯುತ್ತಿದೆ",
+          btPrintFallbackToast: "ಬ್ಲೂಟೂತ್ ಪ್ರಿಂಟ್ ವಿಫಲ — RawBT ಅಥವಾ 384px ಚಿತ್ರ ಪ್ರಯತ್ನಿಸಿ",
+          thermalModalTitle: "58mm ಥರ್ಮಲ್ ರಸೀದಿ ಪ್ರಿಂಟ್",
+          thermalModalSub: "ಬ್ಲೂಟೂತ್ ಪ್ರಿಂಟರ್, RawBT ಅಥವಾ ಯಾವುದೇ ಪ್ರಿಂಟ್ ಆ್ಯಪ್‌ಗೆ ಕಳುಹಿಸಿ",
+          btDirectBleBtn: "BLE ಪ್ರಿಂಟರ್‌ಗೆ ಕಳುಹಿಸಿ (ESC/POS)",
+          btPairAndPrintBtn: "ಪೇರ್ & ಪ್ರಿಂಟ್ (Web Bluetooth)",
+          btChunkSafeLabel: "20B ಸುರಕ್ಷಿತ",
+          btChunkFastLabel: "100B ವೇಗ",
+          btChunkHint: "ಅಕ್ಷರ ಬಿಡುವ ಹಳೆಯ ಪ್ರಿಂಟರ್‌ಗಳಿಗೆ 20B ಸುರಕ್ಷಿತ ಬಳಸಿ.",
+          rawbtPrintBtn: "RawBT ಮೂಲಕ ಪ್ರಿಂಟ್",
+          rawbtSubHint: "Android Classic Bluetooth SPP ಪ್ರಿಂಟರ್‌ಗಳಿಗೆ ಉತ್ತಮ",
+          rawbtTextFallbackBtn: "RawBT ಪಠ್ಯ ಫಾಲ್‌ಬ್ಯಾಕ್",
+          rawbtLaunchedToast: "RawBT ಪ್ರಿಂಟರ್ ಬ್ರಿಡ್ಜ್ ತೆರೆಯುತ್ತಿದೆ...",
+          receiptImg384Btn: "58mm ರಸೀದಿ ಚಿತ್ರ ಉಳಿಸಿ / ಹಂಚಿಕೊಳ್ಳಿ",
+          receiptImg384Hint: "ಯಾವುದೇ Android ಪ್ರಿಂಟ್ ಆ್ಯಪ್‌ಗೆ ಸ್ಪಷ್ಟ 384px B&W ಚಿತ್ರ",
+          receiptImgSavedToast: "58mm ರಸೀದಿ ಚಿತ್ರ ಉಳಿಸಲಾಗಿದೆ! ಪ್ರಿಂಟರ್ ಆ್ಯಪ್‌ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ.",
+          systemPrint58Btn: "ಸಿಸ್ಟಮ್ ಪ್ರಿಂಟ್ (58mm)",
+          btReconnectingToast: "ಪೇರ್ ಮಾಡಿದ ಪ್ರಿಂಟರ್‌ಗೆ ಮರುಸಂಪರ್ಕಿಸುತ್ತಿದೆ...",
+          btNotPairedStatus: "ಇನ್ನೂ ಯಾವುದೇ BLE ಪ್ರಿಂಟರ್ ಪೇರ್ ಆಗಿಲ್ಲ",
+          btDisconnectBtn: "ಸಂಪರ್ಕ ಕಡಿತ",
           sharePhotoBtn: "ಬಿಲ್ ಫೋಟೋ ಹಂಚಿಕೊಳ್ಳಿ", shareTextBtn: "ಪಠ್ಯವಾಗಿ ಹಂಚಿಕೊಳ್ಳಿ",
           printA4PdfBtn: "A4 ಪ್ರಿಂಟ್ / PDF ಉಳಿಸಿ", generatingPhotoLabel: "ಫೋಟೋ ಸಿದ್ಧವಾಗುತ್ತಿದೆ...",
           preparingShortLabel: "ಸಿದ್ಧವಾಗುತ್ತಿದೆ...",
@@ -4726,6 +5275,43 @@
           photoLibraryMissingToast: "ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಫೋಟೋ ಲಭ್ಯವಿಲ್ಲ — ಪಠ್ಯ ಅಥವಾ PDF ಬಳಸಿ",
           hideStampTab: "ಸ್ಟ್ಯಾಂಪ್ ಬೇಡ",
           showStampToggleLabel: "PAID / UNPAID ಸ್ಟ್ಯಾಂಪ್ ತೋರಿಸಿ",
+          returnAdjustBtn: "ರಿಟರ್ನ್ / ಹೊಂದಿಸಿ",
+          returnModalTitle: "ರಿಟರ್ನ್ ದಾಖಲಿಸಿ / ಬಿಲ್ ಹೊಂದಿಸಿ",
+          returnModalSub: "ಹಿಂತಿರುಗಿದ ಬಾಟಲ್‌ಗಳು, ಕಾರಣ ಮತ್ತು ಕ್ರೆಡಿಟ್ ಕಡಿತವನ್ನು ದಾಖಲಿಸಿ",
+          retReasonComplaint: "ದೂರು / ಗುಣಮಟ್ಟದ ಸಮಸ್ಯೆ",
+          retReasonExpired: "ಅವಧಿ ಮೀರಿದ ಉತ್ಪನ್ನ",
+          retReasonDamaged: "ಹಾನಿ / ಸೋರಿಕೆ",
+          retReasonUnsold: "ಮಾರಾಟವಾಗದ / ಸಾಮಾನ್ಯ ರಿಟರ್ನ್",
+          retBilledLabel: "ಬಿಲ್ ಮಾಡಿದ",
+          retReturnedLabel: "ಹಿಂತಿರುಗಿದ",
+          retLeftLabel: "ಬಾಕಿ",
+          retQtyLabel: "ರಿಟರ್ನ್ ಪ್ರಮಾಣ",
+          retReasonLabel: "ರಿಟರ್ನ್ ಕಾರಣ",
+          retRestockToggle: "ಗೋದಾಮಿಗೆ ಮರು-ಸ್ಟಾಕ್ ಮಾಡಿ",
+          retAutoOffTag: "ಹಾಳಾದ ಸ್ಟಾಕ್ (OFF)",
+          retAutoOnTag: "ಉತ್ತಮ ಸ್ಟಾಕ್ (ON)",
+          retFullyReturnedBadge: "ಪೂರ್ತಿಯಾಗಿ ಹಿಂತಿರುಗಿದೆ",
+          retNoteLabel: "ಟಿಪ್ಪಣಿ (ಐಚ್ಛಿಕ)",
+          retNotePh: "ಉದಾ: ಸಾಗಾಟದಲ್ಲಿ ಸೀಲ್ ಮುರಿದಿದೆ, ಬ್ಯಾಚ್ ಬದಲಿಸಲಾಗಿದೆ...",
+          retSummaryOrigTotal: "ಮೂಲ ಬಿಲ್ ಮೊತ್ತ",
+          retSummaryPrevReturns: "ಹಿಂದಿನ ರಿಟರ್ನ್‌ಗಳು",
+          retSummaryThisCredit: "ಈ ರಿಟರ್ನ್ ಕ್ರೆಡಿಟ್",
+          retSummaryNetTotal: "ಹೊಸ ನಿವ್ವಳ ಮೊತ್ತ",
+          retSummaryRestockCount: "ಗೋದಾಮಿಗೆ ಮರು-ಸ್ಟಾಕ್",
+          retNoRestockNote: "0 ಬಾಟಲ್‌ಗಳು (ಹಾಳಾದ ಸ್ಟಾಕ್ ದಾಸ್ತಾನಿಗೆ ಸೇರುವುದಿಲ್ಲ)",
+          retConfirmBtn: "ರಿಟರ್ನ್ ಅನ್ವಯಿಸಿ ಮತ್ತು ಬಿಲ್ ನವೀಕರಿಸಿ",
+          retHistoryTitle: "ಈ ಬಿಲ್‌ನ ಹಿಂದಿನ ರಿಟರ್ನ್‌ಗಳು",
+          retRestockedBadge: "ಮರು-ಸ್ಟಾಕ್ ಆಗಿದೆ",
+          retNotRestockedBadge: "ಮರು-ಸ್ಟಾಕ್ ಆಗಿಲ್ಲ",
+          retLessLineLabel: "ಕಡಿತ: ಸೇಲ್ಸ್ ರಿಟರ್ನ್ / ಕ್ರೆಡಿಟ್",
+          retNetTotalLabel: "ನಿವ್ವಳ ಮೊತ್ತ",
+          retOriginalTotalLabel: "ಮೂಲ ಮೊತ್ತ",
+          retRefundDueLabel: "ಕ್ರೆಡಿಟ್ / ಮರುಪಾವತಿ ಬಾಕಿ",
+          retAdjustedBadge: "ಹೊಂದಿಸಲಾಗಿದೆ",
+          retErrNoneSelected: "ಕನಿಷ್ಠ 1 ವಸ್ತುವಿಗೆ ರಿಟರ್ನ್ ಪ್ರಮಾಣವನ್ನು ನಮೂದಿಸಿ.",
+          retSavedToast: "{amt} ರಿಟರ್ನ್ ಅನ್ವಯಿಸಲಾಗಿದೆ — ನಿವ್ವಳ ಮೊತ್ತ: {net}",
+          retGstInclNote: "GST ಒಳಗೊಂಡು ({taxable} + {tax} ತೆರಿಗೆ)",
+          retBottlesUnit: "ಬಾಟಲ್‌ಗಳು",
           stampShownToast: "ಇನ್‌ವಾಯ್ಸ್‌ನಲ್ಲಿ PAID / UNPAID ಸ್ಟ್ಯಾಂಪ್ ತೋರಿಸಲಾಗುತ್ತದೆ",
           stampHiddenToast: "PAID / UNPAID ಸ್ಟ್ಯಾಂಪ್ ಮರೆಮಾಡಲಾಗಿದೆ",
           pendingRestock: "ರೀಸ್ಟಾಕ್ ವಿನಂತಿಗಳು", markFulfilled: "ಪೂರ್ಣಗೊಂಡಿದೆ",
@@ -4790,11 +5376,35 @@
           filterRetail: "ರಿಟೇಲ್", filterWholesale: "ಶಾಪ್ / ಹೋಲ್‌ಸೇಲ್",
           badgeRetail: "ರಿಟೇಲ್", badgeWholesale: "ಹೋಲ್‌ಸೇಲ್",
           partyShopNamePh: "ಅಂಗಡಿ / ಡೀಲರ್ / ವ್ಯಾಪಾರದ ಹೆಸರು",
-          ordersSubActive: "ಸಕ್ರಿಯ", ordersSubDelivered: "ತಲುಪಿಸಿದವು",
+          ordersSubActive: "ಸಕ್ರಿಯ", ordersSubDelivered: "ತಲುಪಿಸಿದವು", ordersSubCancelled: "ರದ್ದಾದವು",
           ordersActiveEmpty: "ಪ್ರಸ್ತುತ ಸಕ್ರಿಯ ಆರ್ಡರ್‌ಗಳಿಲ್ಲ. ಹೊಸ ಆರ್ಡರ್‌ಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",
           ordersDeliveredEmpty: "ತಲುಪಿಸಿದ ಆರ್ಡರ್‌ಗಳು ಇನ್ನೂ ಇಲ್ಲ. ತಲುಪಿಸಿದವು ಎಂದು ಗುರುತಿಸಿದ ಆರ್ಡರ್‌ಗಳು ಇಲ್ಲಿಗೆ ಬರುತ್ತವೆ.",
+          ordersCancelledEmpty: "ರದ್ದಾದ ಆರ್ಡರ್‌ಗಳಿಲ್ಲ. ರದ್ದಾದ ಆರ್ಡರ್‌ಗಳು ಮತ್ತು ಕಾರಣಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",
           orderMovedDeliveredToast: "ತಲುಪಿಸಿದ ಆರ್ಡರ್‌ಗಳಿಗೆ ಸರಿಸಲಾಗಿದೆ!",
-          orderMovedActiveToast: "ಸಕ್ರಿಯ ಆರ್ಡರ್‌ಗಳಿಗೆ ಹಿಂತಿರುಗಿಸಲಾಗಿದೆ!"
+          orderMovedActiveToast: "ಸಕ್ರಿಯ ಆರ್ಡರ್‌ಗಳಿಗೆ ಹಿಂತಿರುಗಿಸಲಾಗಿದೆ!",
+          cancelModalTitle: "ಈ ಆರ್ಡರ್ ಏಕೆ ರದ್ದುಗೊಳಿಸಲಾಗುತ್ತಿದೆ?",
+          cancelModalSub: "ಗೋದಾಮು ಸ್ಟಾಕ್ ಅನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ನಿರ್ವಹಿಸಲು ಕಾರಣ ಆಯ್ಕೆಮಾಡಿ",
+          cancelR_changed_mind: "ಗ್ರಾಹಕರಿಗೆ ಅಗತ್ಯವಿಲ್ಲ / ಮನಸ್ಸು ಬದಲಿಸಿದ್ದಾರೆ",
+          cancelR_unreachable: "ಗ್ರಾಹಕರು ಸಂಪರ್ಕಕ್ಕೆ ಸಿಗುತ್ತಿಲ್ಲ / ನಕಲಿ ಆರ್ಡರ್",
+          cancelR_damaged: "ಹಾನಿ / ಒಡೆದ ಬಾಟಲಿ",
+          cancelR_packing_mistake: "ಪ್ಯಾಕಿಂಗ್ ತಪ್ಪು / ಸೋರಿಕೆ",
+          cancelR_quality_issue: "ಉತ್ಪನ್ನ ದೂರು / ಗುಣಮಟ್ಟದ ಸಮಸ್ಯೆ",
+          cancelR_other: "ಇತರೆ ಕಾರಣ",
+          cancelRestockToggle: "ವಸ್ತುಗಳನ್ನು ಮತ್ತೆ ಗೋದಾಮು ಸ್ಟಾಕ್‌ಗೆ ಸೇರಿಸಿ",
+          cancelAutoRestockTag: "ರೀಸ್ಟಾಕ್ ಆಗಲಿದೆ",
+          cancelNoRestockTag: "ರೀಸ್ಟಾಕ್ ಬೇಡ",
+          cancelNoStockNote: "ಇದುವರೆಗೆ ಸ್ಟಾಕ್ ಕಡಿತಗೊಳಿಸಿಲ್ಲ (ಬಿಲ್ ಮಾಡಿಲ್ಲ). ಗೋದಾಮು ಸ್ಟಾಕ್ ಬದಲಾಗುವುದಿಲ್ಲ.",
+          cancelNoteLabel: "ಟಿಪ್ಪಣಿ (ಐಚ್ಛಿಕ)",
+          cancelNotePh: "ರದ್ದತಿಯ ವಿವರಗಳನ್ನು ಸೇರಿಸಿ...",
+          confirmCancelBtn: "ರದ್ದು ದೃಢೀಕರಿಸಿ",
+          badgeRestocked: "ರೀಸ್ಟಾಕ್ ಮಾಡಲಾಗಿದೆ",
+          badgeNotRestocked: "ರೀಸ್ಟಾಕ್ ಮಾಡಿಲ್ಲ (ಹಾನಿ/ಸಮಸ್ಯೆ)",
+          badgeNoStockDeducted: "ಸ್ಟಾಕ್ ಕಡಿತವಾಗಿಲ್ಲ",
+          toastCancelledRestocked: "ಆರ್ಡರ್ ರದ್ದಾಗಿದೆ — ಸ್ಟಾಕ್ ಗೋದಾಮಿಗೆ ಹಿಂತಿರುಗಿದೆ",
+          toastCancelledNoRestock: "ಆರ್ಡರ್ ರದ್ದಾಗಿದೆ — ಗೋದಾಮು ಸ್ಟಾಕ್ ಬದಲಾಗಿಲ್ಲ",
+          toastCancelledUnbilled: "ಆರ್ಡರ್ ರದ್ದಾಗಿದೆ (ಸ್ಟಾಕ್ ಕಡಿತವಾಗಿಲ್ಲ)",
+          toastRestoredRededucted: "ಆರ್ಡರ್ ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ — ಸ್ಟಾಕ್ ಮತ್ತೆ ಕಡಿತಗೊಂಡಿದೆ",
+          toastOrderRestored: "ಆರ್ಡರ್ ಸಕ್ರಿಯ ಟ್ಯಾಬ್‌ಗೆ ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ"
         },
         ur: {
           storefront: "اسٹور فرنٹ", adminControl: "ایڈمن کنٹرول", signOut: "سائن آؤٹ",
@@ -4894,6 +5504,14 @@
           stockUpdatedToast: "اسٹاک کامیابی سے اپ ڈیٹ ہو گیا",
           editPricesTitle: "قیمتوں میں ترمیم", editPricesSub: "خفیہ لاگت اور فروخت کی قیمتیں اپ ڈیٹ کریں",
           savePricesBtn: "قیمتیں محفوظ کریں", pricesUpdatedToast: "قیمتیں کامیابی سے اپ ڈیٹ ہو گئیں",
+          editProdBtn: "ترمیم کریں",
+          editProdModalTitle: "پروڈکٹ میں ترمیم",
+          editProdModalSub: "نام، تفصیل اور تصویر اپ ڈیٹ کریں",
+          saveEditProdBtn: "تبدیلیاں محفوظ کریں",
+          prodUpdatedToast: "{name} کامیابی سے اپ ڈیٹ ہو گیا",
+          prodPhotoOptionalChange: "تصویر تبدیل کریں (اختیاری)",
+          resetPhotoBtn: "موجودہ رکھیں",
+          newPhotoReadyHint: "نئی تصویر تیار — محفوظ کریں",
           addProdModalTitle: "نئی پروڈکٹ شامل کریں",
           addProdModalSub: "قیمت، اسٹاک اور تصویر کے ساتھ 5ویں یا مزید پروڈکٹس شامل کریں",
           prodNameLabel: "پروڈکٹ کا نام *",
@@ -4931,7 +5549,25 @@
           btConnectedLabel: "BT منسلک ہے", btUnsupportedToast: "بلوٹوتھ دستیاب نہیں — 58mm سسٹم پرنٹ کھل رہا ہے",
           btConnectErrToast: "پرنٹر منسلک نہیں ہو سکا — تھرمل پرنٹ (58mm) استعمال کریں",
           btPrintSentToast: "رسید بلوٹوتھ پرنٹر پر بھیج دی گئی",
-          btPrintFallbackToast: "بلوٹوتھ پرنٹ ناکام — 58mm پرنٹ کھل رہا ہے",
+          btPrintFallbackToast: "بلوٹوتھ پرنٹ ناکام — RawBT یا 384px تصویر آزمائیں",
+          thermalModalTitle: "58mm تھرمل رسید پرنٹ",
+          thermalModalSub: "بلوٹوتھ پرنٹر، RawBT یا کسی بھی پرنٹ ایپ پر براہِ راست بھیجیں",
+          btDirectBleBtn: "BLE پرنٹر پر بھیجیں (ESC/POS)",
+          btPairAndPrintBtn: "پیئر اور پرنٹ کریں (Web Bluetooth)",
+          btChunkSafeLabel: "20B محفوظ",
+          btChunkFastLabel: "100B تیز",
+          btChunkHint: "حروف چھوڑنے والے پرانے پرنٹرز کے لیے 20B محفوظ منتخب کریں۔",
+          rawbtPrintBtn: "RawBT سے پرنٹ کریں",
+          rawbtSubHint: "Android Classic Bluetooth SPP پرنٹرز کے لیے بہترین",
+          rawbtTextFallbackBtn: "RawBT ٹیکسٹ فال بیک",
+          rawbtLaunchedToast: "RawBT پرنٹر برج کھل رہا ہے...",
+          receiptImg384Btn: "58mm رسید تصویر محفوظ / شیئر",
+          receiptImg384Hint: "کسی بھی Android پرنٹر ایپ کے لیے صاف 384px B&W تصویر",
+          receiptImgSavedToast: "58mm رسید تصویر محفوظ ہو گئی! اپنی پرنٹر ایپ میں شیئر کریں۔",
+          systemPrint58Btn: "سسٹم پرنٹ (58mm)",
+          btReconnectingToast: "پیئر شدہ پرنٹر سے دوبارہ منسلک ہو رہا ہے...",
+          btNotPairedStatus: "ابھی کوئی BLE پرنٹر پیئر نہیں ہوا",
+          btDisconnectBtn: "منقطع کریں",
           sharePhotoBtn: "بل تصویر شیئر کریں", shareTextBtn: "بطور ٹیکسٹ شیئر کریں",
           printA4PdfBtn: "A4 پرنٹ / PDF محفوظ کریں", generatingPhotoLabel: "تصویر تیار ہو رہی ہے...",
           preparingShortLabel: "تیار ہو رہا ہے...",
@@ -4939,6 +5575,43 @@
           photoLibraryMissingToast: "آف لائن تصویر برآمد دستیاب نہیں — ٹیکسٹ یا PDF استعمال کریں",
           hideStampTab: "اسٹیمپ چھپائیں",
           showStampToggleLabel: "PAID / UNPAID اسٹیمپ دکھائیں",
+          returnAdjustBtn: "واپسی / ایڈجسٹ",
+          returnModalTitle: "واپسی درج کریں / بل ایڈجسٹ کریں",
+          returnModalSub: "واپس آنے والی بوتلیں، وجہ اور کریڈٹ کٹوتی درج کریں",
+          retReasonComplaint: "شکایت / معیار کا مسئلہ",
+          retReasonExpired: "ایکسپائرڈ پروڈکٹ",
+          retReasonDamaged: "خراب / لیکیج",
+          retReasonUnsold: "نہ فروخت شدہ / عام واپسی",
+          retBilledLabel: "بل شدہ",
+          retReturnedLabel: "واپس",
+          retLeftLabel: "باقی",
+          retQtyLabel: "واپسی کی مقدار",
+          retReasonLabel: "واپسی کی وجہ",
+          retRestockToggle: "گودام میں دوبارہ اسٹاک کریں",
+          retAutoOffTag: "خراب اسٹاک (OFF)",
+          retAutoOnTag: "اچھا اسٹاک (ON)",
+          retFullyReturnedBadge: "مکمل واپس",
+          retNoteLabel: "نوٹ (اختیاری)",
+          retNotePh: "مثلاً: نقل و حمل میں سیل ٹوٹ گئی، بیچ تبدیل ہوا...",
+          retSummaryOrigTotal: "اصل بل رقم",
+          retSummaryPrevReturns: "پچھلی واپسی",
+          retSummaryThisCredit: "اس واپسی کا کریڈٹ",
+          retSummaryNetTotal: "نئی خالص رقم",
+          retSummaryRestockCount: "گودام میں دوبارہ اسٹاک",
+          retNoRestockNote: "0 بوتلیں (خراب اسٹاک انوینٹری سے باہر)",
+          retConfirmBtn: "واپسی لاگو کریں اور بل اپ ڈیٹ کریں",
+          retHistoryTitle: "اس بل کی پچھلی واپسی",
+          retRestockedBadge: "ری اسٹاک شدہ",
+          retNotRestockedBadge: "ری اسٹاک نہیں",
+          retLessLineLabel: "کٹوتی: سیلز ریٹرن / کریڈٹ",
+          retNetTotalLabel: "خالص ٹوٹل",
+          retOriginalTotalLabel: "اصل ٹوٹل",
+          retRefundDueLabel: "کریڈٹ / ریفنڈ واجب",
+          retAdjustedBadge: "ایڈجسٹ شدہ",
+          retErrNoneSelected: "کم از کم 1 آئٹم کی واپسی کی مقدار درج کریں۔",
+          retSavedToast: "{amt} کی واپسی لاگو ہوئی — خالص ٹوٹل: {net}",
+          retGstInclNote: "GST سمیت ({taxable} + {tax} ٹیکس)",
+          retBottlesUnit: "بوتلیں",
           stampShownToast: "انوائس پر PAID / UNPAID اسٹیمپ فعال ہے",
           stampHiddenToast: "PAID / UNPAID اسٹیمپ چھپا دیا گیا",
           pendingRestock: "ری اسٹاک درخواستیں", markFulfilled: "مکمل نشان زد کریں",
@@ -5003,11 +5676,35 @@
           filterRetail: "ریٹیل", filterWholesale: "شاپ / ہول سیل",
           badgeRetail: "ریٹیل", badgeWholesale: "ہول سیل",
           partyShopNamePh: "دکان / ڈیلر / کاروبار کا نام",
-          ordersSubActive: "فعال", ordersSubDelivered: "ڈیلیور شدہ",
+          ordersSubActive: "فعال", ordersSubDelivered: "ڈیلیور شدہ", ordersSubCancelled: "منسوخ",
           ordersActiveEmpty: "اس وقت کوئی فعال آرڈر نہیں۔ نئے آرڈرز یہاں ظاہر ہوں گے۔",
           ordersDeliveredEmpty: "ابھی تک کوئی ڈیلیور شدہ آرڈر نہیں۔ ڈیلیور نشان زد آرڈرز یہاں آئیں گے۔",
+          ordersCancelledEmpty: "کوئی منسوخ شدہ آرڈر نہیں۔ منسوخ آرڈرز اور وجوہات یہاں دکھائی دیں گی۔",
           orderMovedDeliveredToast: "ڈیلیور شدہ آرڈرز میں منتقل کر دیا گیا!",
-          orderMovedActiveToast: "فعال آرڈرز میں واپس منتقل کر دیا گیا!"
+          orderMovedActiveToast: "فعال آرڈرز میں واپس منتقل کر دیا گیا!",
+          cancelModalTitle: "یہ آرڈر کیوں منسوخ کیا جا رہا ہے؟",
+          cancelModalSub: "گودام اسٹاک محفوظ رکھنے کے لیے وجہ منتخب کریں",
+          cancelR_changed_mind: "گاہک نے ارادہ بدل لیا / ضرورت نہیں",
+          cancelR_unreachable: "گاہک سے رابطہ نہ ہوا / جعلی آرڈر",
+          cancelR_damaged: "نقصان / ٹوٹی ہوئی بوتل",
+          cancelR_packing_mistake: "پیکنگ کی غلطی / لیکج",
+          cancelR_quality_issue: "پروڈکٹ شکایت / معیار کا مسئلہ",
+          cancelR_other: "دیگر وجہ",
+          cancelRestockToggle: "اشیاء دوبارہ گودام اسٹاک میں شامل کریں",
+          cancelAutoRestockTag: "ری اسٹاک ہوگا",
+          cancelNoRestockTag: "ری اسٹاک نہیں ہوگا",
+          cancelNoStockNote: "ابھی اسٹاک کم نہیں کیا گیا تھا (بل نہیں بنا)۔ گودام اسٹاک نہیں بدلے گا۔",
+          cancelNoteLabel: "نوٹ (اختیاری)",
+          cancelNotePh: "منسوخی کی تفصیل لکھیں...",
+          confirmCancelBtn: "منسوخی کی تصدیق کریں",
+          badgeRestocked: "ری اسٹاک ہوگیا",
+          badgeNotRestocked: "ری اسٹاک نہیں (نقصان/مسئلہ)",
+          badgeNoStockDeducted: "اسٹاک کم نہیں ہوا تھا",
+          toastCancelledRestocked: "آرڈر منسوخ — اشیاء گودام اسٹاک میں واپس شامل",
+          toastCancelledNoRestock: "آرڈر منسوخ — گودام اسٹاک میں تبدیلی نہیں کی گئی",
+          toastCancelledUnbilled: "آرڈر منسوخ (اسٹاک کم نہیں ہوا تھا)",
+          toastRestoredRededucted: "آرڈر بحال — اسٹاک دوبارہ گودام سے کم کر دیا گیا",
+          toastOrderRestored: "آرڈر فعال ٹیب میں بحال ہوگیا"
         }
       };
 
@@ -5020,11 +5717,72 @@
         return ac.stPending;
       }
 
+      const CANCEL_REASONS = [
+        { key: "changed_mind", autoRestock: true },
+        { key: "unreachable", autoRestock: true },
+        { key: "damaged", autoRestock: false },
+        { key: "packing_mistake", autoRestock: false },
+        { key: "quality_issue", autoRestock: false },
+        { key: "other", autoRestock: false }
+      ];
+      function getCancelReasonMeta(key) {
+        return CANCEL_REASONS.find(r => r.key === key) || CANCEL_REASONS[0];
+      }
+      function cancelReasonLabel(key, ac) {
+        const k = "cancelR_" + (key || "other");
+        return (ac && ac[k]) || (ADMIN_COPY.en[k] || key || "");
+      }
+      function isOrderStockDeducted(o) {
+        if (!o) return false;
+        if (o.stockDeducted === true) return true;
+        if (o.stockDeducted === false) return false;
+        return Boolean(o.linkedBillId);
+      }
+      function getOrderStockItems(o) {
+        if (o && o.linkedBillId && Array.isArray(state.db.saleBills)) {
+          const bill = state.db.saleBills.find(b => b.invoiceNumber === o.linkedBillId || b.id === o.linkedBillId);
+          if (bill && Array.isArray(bill.items) && bill.items.length) return bill.items;
+        }
+        return (o && Array.isArray(o.items)) ? o.items : [];
+      }
+      function applyOrderStockDelta(o, mode) {
+        const items = getOrderStockItems(o);
+        const updatedProds = new Set();
+        const fn = mode === "restock" ? restockProductStock : deductProductStock;
+        for (const it of items) {
+          fn(it.productId, it.size, it.qty).forEach(pid => updatedProds.add(pid));
+        }
+        updatedProds.forEach(pid => {
+          const prod = (state.db.products || []).find(p => p.id === pid);
+          if (prod) fbWrite("products", prod.id, sanitizeProductForFB(prod));
+        });
+        return updatedProds.size;
+      }
+
       function setOrderStatus(o, nextStatus, extraPatch) {
         if (!o) return;
         o.status = nextStatus;
-        if (extraPatch && extraPatch.linkedBillId !== undefined) {
-          o.linkedBillId = String(extraPatch.linkedBillId || "").slice(0, 40);
+        const fbPatch = { status: nextStatus, notes: String(o.notes || "").slice(0, 300) };
+        if (extraPatch) {
+          if (extraPatch.linkedBillId !== undefined) {
+            o.linkedBillId = String(extraPatch.linkedBillId || "").slice(0, 40);
+          }
+          if (extraPatch.cancelReason !== undefined) {
+            o.cancelReason = String(extraPatch.cancelReason || "").slice(0, 40);
+            fbPatch.cancelReason = o.cancelReason;
+          }
+          if (extraPatch.cancelNote !== undefined) {
+            o.cancelNote = String(extraPatch.cancelNote || "").slice(0, 300);
+            fbPatch.cancelNote = o.cancelNote;
+          }
+          if (extraPatch.restocked !== undefined) {
+            o.restocked = Boolean(extraPatch.restocked);
+            fbPatch.restocked = o.restocked;
+          }
+          if (extraPatch.stockDeducted !== undefined) {
+            o.stockDeducted = Boolean(extraPatch.stockDeducted);
+            fbPatch.stockDeducted = o.stockDeducted;
+          }
         }
         const orderKey = o.orderNumber || o.id;
         const myMatch = (state.myOrders || []).find(x => x.orderNumber === orderKey);
@@ -5033,11 +5791,10 @@
           saveMyOrders();
         }
         saveLocalDB();
-        const fbPatch = { status: nextStatus, notes: String(o.notes || "").slice(0, 300) };
         if (o.linkedBillId) fbPatch.linkedBillId = String(o.linkedBillId).slice(0, 40);
         fbUpdate("orders", o.id, fbPatch);
         fbWrite("order_statuses", orderKey, { orderNumber: orderKey, status: nextStatus });
-        logAudit("ORDER_STATUS", "orders/" + o.id, "Order #" + orderKey + " -> " + nextStatus + (o.linkedBillId ? " (Bill #" + o.linkedBillId + ")" : ""));
+        logAudit("ORDER_STATUS", "orders/" + o.id, "Order #" + orderKey + " -> " + nextStatus + (o.linkedBillId ? " (Bill #" + o.linkedBillId + ")" : "") + (nextStatus === "cancelled" && o.cancelReason ? " [" + o.cancelReason + (o.restocked ? ", restocked" : ", no-restock") + "]" : ""));
       }
 
       function convertOrderToBill(ord) {
@@ -5573,6 +6330,7 @@
         adminUnlocked: (function () { try { return sessionStorage.getItem(SS_ADMIN) === "1"; } catch (e) { return false; } })(),
         adminTab: "overview",
         ordersSubTab: "active",
+        cancelOrderModal: null,
         adminSlot: 1,
         adminMsg: "",
         adminErr: "",
@@ -5590,6 +6348,9 @@
           mfg200: "", dealer200: "", shop200: "", mrp200: "", stock200: ""
         },
         deleteProdModalId: null,
+        editProdModalId: null,
+        editProdErr: "",
+        editProdDraft: { name: "", tagline: "", origName: "", origTagline: "", photoDataUrl: "", photoChanged: false },
         showAdminSwitch: false,
         godownStockModalOpen: false,
         activeKpiModal: null,
@@ -5631,6 +6392,9 @@
           showPartyDropdown: false,
           linkedOrderId: "",
           linkedOrderNumber: "",
+          returnModalBillId: null,
+          returnDraft: null,
+          thermalModalBillId: null,
           err: ""
         }
       };
@@ -5642,13 +6406,18 @@
       }
       function prodText(p, field) {
         const lang = state.lang;
+        const def = DEFAULT_PRODUCTS.find(x => x.id === p.id);
+        const nameEdited = !def || (String(p.nameEn || "").trim() !== String(def.nameEn || "").trim()) || (String(p.nameMl || "").trim() !== String(def.nameMl || "").trim());
+        const tagEdited = !def || (String(p.taglineEn || "").trim() !== String(def.taglineEn || "").trim()) || (String(p.taglineMl || "").trim() !== String(def.taglineMl || "").trim());
         if (lang === "ml") {
-          if (field === "name") return ML_FULL_NAMES[p.id] || p.nameMl || p.nameEn;
+          if (field === "name") return nameEdited ? (p.nameMl || p.nameEn) : (ML_FULL_NAMES[p.id] || p.nameMl || p.nameEn);
           return field === "tagline" ? (p.taglineMl || p.taglineEn) : (p.usageMl || p.usageEn);
         }
         if (lang === "en") {
           return field === "name" ? p.nameEn : field === "tagline" ? p.taglineEn : p.usageEn;
         }
+        if (field === "name" && nameEdited) return p.nameEn;
+        if (field === "tagline" && tagEdited) return p.taglineEn;
         const t = PRODUCT_I18N[p.id] && PRODUCT_I18N[p.id][lang];
         if (t && t[field]) return t[field];
         return field === "name" ? p.nameEn : field === "tagline" ? p.taglineEn : p.usageEn;
@@ -7231,6 +8000,26 @@
         }
         return changed;
       }
+      function restockProductStock(prodOrId, sz, qty) {
+        const q = Math.max(0, Number(qty || 0));
+        if (!q) return [];
+        const prod = typeof prodOrId === "string"
+          ? (state.db.products || []).find(p => p.id === prodOrId)
+          : prodOrId;
+        if (!prod) return [];
+        const key = (sz === "200ml" || sz === "200") ? "godownStock200" : "godownStock100";
+        const changed = [];
+        if (prod.isCombo) {
+          getComboComponentProducts().forEach(c => {
+            c[key] = Math.max(0, (Number(c[key]) || 0) + q);
+            changed.push(c.id);
+          });
+        } else {
+          prod[key] = Math.max(0, (Number(prod[key]) || 0) + q);
+          changed.push(prod.id);
+        }
+        return changed;
+      }
 
       function computeAnalytics() {
         const godownUnits = state.db.products
@@ -7375,7 +8164,7 @@
                 ${[
                   ["overview", ac.tabOverview],
                   ["billing", ac.tabBilling],
-                  ["orders", ac.tabOrders + " (" + state.db.orders.filter(o => o.status !== "delivered").length + ")"],
+                  ["orders", ac.tabOrders + " (" + state.db.orders.filter(o => o.status !== "delivered" && o.status !== "cancelled").length + ")"],
                   ["products", ac.tabProducts],
                   ["partners", ac.tabPartners + " (" + state.db.partners.length + ")"],
                   ["reviews", ac.tabReviews + " (" + state.db.reviews.length + ")"],
@@ -7461,25 +8250,36 @@
               ${state.adminTab === "billing" ? renderBillingTab(ac) : ""}
 
               ${state.adminTab === "orders" ? (() => {
-                const subTab = state.ordersSubTab === "delivered" ? "delivered" : "active";
-                const activeOrders = state.db.orders.filter(o => o.status !== "delivered");
+                const subTab = ["delivered", "cancelled"].includes(state.ordersSubTab) ? state.ordersSubTab : "active";
+                const activeOrders = state.db.orders.filter(o => o.status !== "delivered" && o.status !== "cancelled");
                 const deliveredOrders = state.db.orders.filter(o => o.status === "delivered");
-                const shownOrders = subTab === "delivered" ? deliveredOrders : activeOrders;
+                const cancelledOrders = state.db.orders.filter(o => o.status === "cancelled");
+                const shownOrders = subTab === "delivered" ? deliveredOrders : subTab === "cancelled" ? cancelledOrders : activeOrders;
+                const emptyText = subTab === "delivered" ? ac.ordersDeliveredEmpty : subTab === "cancelled" ? ac.ordersCancelledEmpty : ac.ordersActiveEmpty;
                 return `
                 <div class="surface-box">
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
                     <h3 class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);">${esc(ac.ordersTitle)}</h3>
                     ${subTab === "active" && activeOrders.length > 0 ? `<button type="button" class="btn btn-outline-strong btn-sm" data-action="share-all-orders" style="gap:6px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>${esc(ac.shareAllOrders)}</button>` : ""}
                   </div>
-                  <div class="pos-billtype-bar" role="tablist" style="margin-bottom:16px;">
+                  <div class="pos-billtype-bar" role="tablist" style="margin-bottom:16px;flex-wrap:wrap;">
                     <button type="button" role="tab" aria-selected="${subTab === "active" ? "true" : "false"}" class="pos-billtype-btn ${subTab === "active" ? "is-active" : ""}" data-action="orders-subtab" data-subtab="active">${esc(ac.ordersSubActive)} <span class="tabular">(${activeOrders.length})</span></button>
                     <button type="button" role="tab" aria-selected="${subTab === "delivered" ? "true" : "false"}" class="pos-billtype-btn ${subTab === "delivered" ? "is-active" : ""}" data-action="orders-subtab" data-subtab="delivered">${esc(ac.ordersSubDelivered)} <span class="tabular">(${deliveredOrders.length})</span></button>
+                    <button type="button" role="tab" aria-selected="${subTab === "cancelled" ? "true" : "false"}" class="pos-billtype-btn ${subTab === "cancelled" ? "is-active" : ""}" data-action="orders-subtab" data-subtab="cancelled">${esc(ac.ordersSubCancelled)} <span class="tabular">(${cancelledOrders.length})</span></button>
                   </div>
-                  ${shownOrders.length === 0 ? `<p style="font-size:13.5px;color:var(--zp-ink-muted);padding:12px 0;">${esc(subTab === "delivered" ? ac.ordersDeliveredEmpty : ac.ordersActiveEmpty)}</p>` : `
+                  ${shownOrders.length === 0 ? `<p style="font-size:13.5px;color:var(--zp-ink-muted);padding:12px 0;">${esc(emptyText)}</p>` : `
                     <div class="adm-order-list">
                       ${shownOrders.map(o => {
                         const st = ["pending","confirmed","billed","dispatched","delivered","cancelled"].includes(o.status) ? o.status : "pending";
                         const hasLinkedBill = Boolean(o.linkedBillId);
+                        const wasDeductedOrBilled = Boolean(o.linkedBillId) || o.stockDeducted === true || o.restocked === true;
+                        const restockBadgeHtml = st === "cancelled" ? (
+                          o.restocked === true
+                            ? `<span class="review-badge" style="font-size:10.5px;border-color:#065F46;color:#065F46;background:#ECFDF5;">${esc(ac.badgeRestocked)}</span>`
+                            : wasDeductedOrBilled
+                              ? `<span class="review-badge" style="font-size:10.5px;border-color:var(--zp-danger-border);color:var(--zp-danger);background:var(--zp-danger-bg);">${esc(ac.badgeNotRestocked)}</span>`
+                              : `<span class="review-badge" style="font-size:10.5px;color:var(--zp-ink-muted);">${esc(ac.badgeNoStockDeducted)}</span>`
+                        ) : "";
                         return `
                           <article class="adm-order-card is-${esc(st)}">
                             <div class="adm-order-head">
@@ -7491,6 +8291,13 @@
                               </div>
                               <div style="font-size:12px;color:var(--zp-ink-muted);font-weight:600;">${esc(adminPayMethodLabel(o.paymentMethod, ac))}</div>
                             </div>
+                            ${st === "cancelled" ? `
+                              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 14px;background:var(--zp-danger-bg);border-bottom:1px solid var(--zp-danger-border);">
+                                ${o.cancelReason ? `<span class="review-badge" style="font-size:10.5px;border-color:var(--zp-danger-border);color:var(--zp-danger);background:#fff;">${esc(cancelReasonLabel(o.cancelReason, ac))}</span>` : ""}
+                                ${restockBadgeHtml}
+                                ${o.cancelNote ? `<span style="font-size:11.5px;color:var(--zp-ink-muted);font-style:italic;">“${esc(o.cancelNote)}”</span>` : ""}
+                              </div>
+                            ` : ""}
                             <div class="adm-order-body">
                               <div style="display:grid;gap:3px;">
                                 <strong style="font-size:14px;color:var(--zp-ink);">${esc(o.customerName)}</strong>
@@ -7587,6 +8394,7 @@
                             `}
                           </div>
                           <div class="prod-card-actions" style="flex-wrap:wrap;">
+                            <button type="button" class="btn btn-outline btn-sm" data-action="open-edit-prod" data-id="${esc(p.id)}" aria-haspopup="dialog">${esc(ac.editProdBtn)}</button>
                             ${!p.isCombo ? `<button type="button" class="btn btn-primary btn-sm" data-action="open-manage-stock" data-id="${esc(p.id)}" aria-haspopup="dialog">${esc(ac.manageStockBtn)}</button>` : ""}
                             <button type="button" class="btn btn-outline btn-sm" data-action="open-edit-prices" data-id="${esc(p.id)}" aria-haspopup="dialog">${esc(ac.editPricesBtn)}</button>
                             ${isCustom ? `
@@ -7927,10 +8735,14 @@
           ${state.adminUnlocked && state.stockModalProdId ? renderManageStockModal(ac) : ""}
           ${state.adminUnlocked && state.priceModalProdId ? renderEditPricesModal(ac) : ""}
           ${state.adminUnlocked && state.showAddProduct ? renderAddProductModal(ac) : ""}
+          ${state.adminUnlocked && state.editProdModalId ? renderEditProductModal(ac) : ""}
           ${state.adminUnlocked && state.deleteProdModalId ? renderDeleteProductModal(ac) : ""}
+          ${state.adminUnlocked && state.cancelOrderModal ? renderCancelOrderModal(ac) : ""}
           ${state.adminUnlocked && state.activeKpiModal ? renderKpiDetailModal(state.activeKpiModal, a, ac) : ""}
           ${state.adminUnlocked && state.billing.inventoryModalOpen ? renderBillingInventorySheet(ac) : ""}
           ${state.adminUnlocked && state.billing.editingItemUid ? renderBillingItemEditorSheet(ac) : ""}
+          ${state.adminUnlocked && state.billing.returnModalBillId ? renderReturnBillModal(ac) : ""}
+          ${state.adminUnlocked && state.billing.thermalModalBillId ? renderThermalPrintModal(ac) : ""}
           ${state.adminUnlocked && state.videoAdPreviewId ? renderVideoAdPreviewModal(ac) : ""}
         `;
       }
@@ -8319,6 +9131,159 @@
         };
       }
 
+      const RETURN_REASONS = [
+        { key: "complaint", autoRestock: false },
+        { key: "expired", autoRestock: false },
+        { key: "damaged", autoRestock: false },
+        { key: "unsold", autoRestock: true }
+      ];
+
+      function getReturnReasonMeta(key) {
+        return RETURN_REASONS.find(r => r.key === key) || RETURN_REASONS[0];
+      }
+
+      function returnReasonLabel(key, ac) {
+        if (key === "expired") return ac.retReasonExpired;
+        if (key === "damaged") return ac.retReasonDamaged;
+        if (key === "unsold") return ac.retReasonUnsold;
+        return ac.retReasonComplaint;
+      }
+
+      function returnReasonEnLabel(key) {
+        if (key === "expired") return "Expired Product";
+        if (key === "damaged") return "Damaged / Leakage";
+        if (key === "unsold") return "Unsold / General Return";
+        return "Complaint / Quality Issue";
+      }
+
+      function getBillReturnedQtyByIndex(bill, itemIdx) {
+        if (!bill || !Array.isArray(bill.returns)) return 0;
+        const it = (bill.items || [])[itemIdx];
+        if (!it) return 0;
+        let sum = 0;
+        for (const r of bill.returns) {
+          if (!r) continue;
+          if (typeof r.itemIndex === "number") {
+            if (r.itemIndex === itemIdx) sum += Math.max(0, Number(r.qty) || 0);
+          } else if (r.productId === it.productId && r.size === it.size) {
+            sum += Math.max(0, Number(r.qty) || 0);
+          }
+        }
+        return Math.min(Math.max(0, Number(it.qty) || 0), sum);
+      }
+
+      function getBillReturnCreditTotal(bill) {
+        if (!bill) return 0;
+        if (typeof bill.returnCreditTotal === "number" && !isNaN(bill.returnCreditTotal)) {
+          return round2(Math.max(0, bill.returnCreditTotal));
+        }
+        if (Array.isArray(bill.returns) && bill.returns.length) {
+          return round2(bill.returns.reduce((s, r) => s + Math.max(0, Number(r && r.lineCredit) || 0), 0));
+        }
+        return 0;
+      }
+
+      function getBillOriginalTotal(bill) {
+        if (!bill) return 0;
+        if (typeof bill.originalTotalAmount === "number" && bill.originalTotalAmount >= 0) {
+          return round2(bill.originalTotalAmount);
+        }
+        return round2(Math.max(0, Number(bill.totalAmount || 0)) + getBillReturnCreditTotal(bill));
+      }
+
+      function getBillRefundDue(bill) {
+        if (!bill) return 0;
+        return Math.max(0, round2(Number(bill.receivedAmount || 0) - Number(bill.totalAmount || 0)));
+      }
+
+      function getBillItemEffectiveUnitRate(bill, it) {
+        const origQty = Math.max(1, Number(it && it.qty) || 1);
+        const rawUnit = (it && it.finalUnit != null && Number(it.finalUnit) >= 0)
+          ? Number(it.finalUnit)
+          : (Number(it && it.lineTotal) || 0) / origQty;
+        const sub = Number(bill && bill.subtotal) || 0;
+        const bDisc = Number(bill && bill.billDiscount) || 0;
+        const discRatio = (sub > 0 && bDisc > 0) ? Math.max(0, Math.min(1, (sub - bDisc) / sub)) : 1;
+        return round2(rawUnit * discRatio);
+      }
+
+      function calcReturnDraftPreview(bill, draft) {
+        const origTotal = getBillOriginalTotal(bill);
+        const prevCredit = getBillReturnCreditTotal(bill);
+        const remainingMaxCredit = Math.max(0, round2(origTotal - prevCredit));
+        const rows = [];
+        let batchCredit = 0;
+        let restockTotalBottles = 0;
+        let totalRetQty = 0;
+        (bill.items || []).forEach((it, idx) => {
+          const origQty = Math.max(1, Number(it.qty) || 1);
+          const alreadyRet = getBillReturnedQtyByIndex(bill, idx);
+          const leftQty = Math.max(0, origQty - alreadyRet);
+          const dRow = (draft && Array.isArray(draft.items) && draft.items.find(x => x.idx === idx)) || { idx, qty: 0, reason: "complaint", restock: false };
+          const retQty = Math.max(0, Math.min(leftQty, parseInt(dRow.qty, 10) || 0));
+          const effRate = getBillItemEffectiveUnitRate(bill, it);
+          const lineCredit = round2(retQty * effRate);
+          const restock = retQty > 0 ? Boolean(dRow.restock) : false;
+          batchCredit += lineCredit;
+          totalRetQty += retQty;
+          if (restock) restockTotalBottles += retQty;
+          rows.push({ idx, it, origQty, alreadyRet, leftQty, retQty, effRate, lineCredit, reason: dRow.reason || "complaint", restock });
+        });
+        batchCredit = Math.min(remainingMaxCredit, round2(batchCredit));
+        const newReturnCreditTotal = Math.min(origTotal, round2(prevCredit + batchCredit));
+        const netTotal = Math.max(0, round2(origTotal - newReturnCreditTotal));
+        const received = Math.max(0, round2(Number(bill.receivedAmount || 0)));
+        const newBalanceDue = Math.max(0, round2(netTotal - received));
+        const refundDue = Math.max(0, round2(received - netTotal));
+        const gstOnCredit = calcGstInclusive(batchCredit, bill.gstEnabled, bill.gstRate);
+        const newGst = calcGstInclusive(netTotal, bill.gstEnabled, bill.gstRate);
+        return {
+          rows,
+          origTotal,
+          prevCredit,
+          batchCredit,
+          newReturnCreditTotal,
+          netTotal,
+          restockTotalBottles,
+          totalRetQty,
+          newBalanceDue,
+          refundDue,
+          gstOnCredit,
+          newGst
+        };
+      }
+
+      function syncReturnSummaryDOM(bill) {
+        const d = state.billing.returnDraft;
+        if (!bill || !d) return;
+        const ac = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+        const pv = calcReturnDraftPreview(bill, d);
+        pv.rows.forEach(r => {
+          const el = document.querySelector(`[data-ret-line-credit="${r.idx}"]`);
+          if (el) el.textContent = r.retQty > 0 ? ("−" + fmtINR2(r.lineCredit)) : fmtINR2(0);
+          const card = document.querySelector(`[data-ret-card="${r.idx}"]`);
+          if (card) card.classList.toggle("is-selected", r.retQty > 0);
+        });
+        const setTxt = (k, v) => {
+          const el = document.querySelector(`[data-ret-out="${k}"]`);
+          if (el) el.textContent = v;
+        };
+        setTxt("this-credit", "−" + fmtINR2(pv.batchCredit));
+        setTxt("net-total", bill.gstEnabled ? fmtINR2(pv.netTotal) : fmtINR(pv.netTotal));
+        setTxt("restock-count", pv.restockTotalBottles > 0 ? (pv.restockTotalBottles + " " + ac.retBottlesUnit) : ac.retNoRestockNote);
+        const gstEl = document.querySelector(`[data-ret-out="gst-note"]`);
+        if (gstEl) {
+          gstEl.textContent = (bill.gstEnabled && pv.batchCredit > 0)
+            ? fmtMsg(ac.retGstInclNote, { taxable: fmtINR2(pv.gstOnCredit.gstTaxableValue), tax: fmtINR2(pv.gstOnCredit.gstTotal) })
+            : "";
+        }
+        const refRow = document.querySelector(`[data-ret-row="refund"]`);
+        if (refRow) {
+          refRow.style.display = pv.refundDue > 0 ? "flex" : "none";
+          setTxt("refund-due", fmtINR2(pv.refundDue));
+        }
+      }
+
       function calcBillingTotals(b) {
         let subtotal = 0;
         let itemDiscTotal = 0;
@@ -8479,17 +9444,33 @@
         lines.push("Subtotal: " + fmtINR(bill.subtotal));
         if (Number(bill.additionalCharges || 0) > 0) lines.push("Extra Charges: " + fmtINR(bill.additionalCharges));
         if (Number(bill.billDiscount || 0) > 0) lines.push("Bill Discount: -" + fmtINR(bill.billDiscount));
+        const retCredit = getBillReturnCreditTotal(bill);
+        const origTotal = getBillOriginalTotal(bill);
+        const refundDue = getBillRefundDue(bill);
+        if (retCredit > 0) {
+          lines.push("Original Total: " + (gst.active ? fmtINR2(origTotal) : fmtINR(origTotal)));
+          lines.push("LESS: SALES RETURN / CREDIT: -" + fmtINR2(retCredit));
+          (bill.returns || []).forEach(r => {
+            if (!r) return;
+            const rSz = r.size === "200ml" ? "200 ml" : "100 ml";
+            lines.push("  - " + (r.date || "") + " " + (r.nameEn || "Item") + " (" + rSz + ") x" + r.qty + " [" + returnReasonEnLabel(r.reason) + "]: -" + fmtINR2(r.lineCredit));
+          });
+        }
         if (gst.active) {
           lines.push("Taxable Value (excl. GST): " + fmtINR2(gst.taxable));
           lines.push("CGST (" + fmtGstRatePct(gst.halfRate) + "): " + fmtINR2(gst.cgst));
           lines.push("SGST (" + fmtGstRatePct(gst.halfRate) + "): " + fmtINR2(gst.sgst));
           lines.push("Total GST (" + fmtGstRatePct(gst.rate) + "): " + fmtINR2(gst.total));
-          lines.push("Total Amount (Inclusive of GST): " + fmtINR2(bill.totalAmount));
+          lines.push((retCredit > 0 ? "NET TOTAL (Inclusive of GST): " : "Total Amount (Inclusive of GST): ") + fmtINR2(bill.totalAmount));
         } else {
-          lines.push("Total Amount: " + fmtINR(bill.totalAmount));
+          lines.push((retCredit > 0 ? "NET TOTAL: " : "Total Amount: ") + fmtINR(bill.totalAmount));
         }
         lines.push("Received: " + fmtINR(bill.receivedAmount));
-        lines.push("Balance Due: " + fmtINR(bill.balanceDue));
+        if (refundDue > 0) {
+          lines.push("Credit / Refund Due: " + fmtINR2(refundDue));
+        } else {
+          lines.push("Balance Due: " + fmtINR(bill.balanceDue));
+        }
         lines.push("");
         lines.push("Amount in Words: " + amountToWordsINR(bill.totalAmount));
         if (bill.notes) lines.push("Note: " + bill.notes);
@@ -8510,6 +9491,10 @@
         const gstinStr = String(bill.gstin || "").trim();
         const isWs = isWholesaleBill(bill);
         const invHeading = isWs ? ac.wholesaleInvoiceTitle : ac.invoiceTitle;
+        const retCredit = getBillReturnCreditTotal(bill);
+        const origTotal = getBillOriginalTotal(bill);
+        const refundDue = getBillRefundDue(bill);
+        const retList = Array.isArray(bill.returns) ? bill.returns.filter(Boolean) : [];
         return `
           <div class="zp-invoice">
             ${showStamp ? `<div class="inv-stamp ${isPaid ? "is-paid" : "is-unpaid"}">${esc(stampText)}</div>` : ""}
@@ -8563,11 +9548,12 @@
                     const discTxt = Number(it.unitDisc || 0) > 0
                       ? (it.discType === "pct" ? `${it.discVal}% (-${fmtINR(it.lineDisc)})` : `-${fmtINR(it.lineDisc)}`)
                       : "—";
+                    const retQty = getBillReturnedQtyByIndex(bill, idx);
                     return `
                       <tr>
                         <td class="tabular">${idx + 1}</td>
-                        <td><strong>${esc(pName)}</strong><div style="font-size:11.5px;color:#6B7280;">${sz} · ${esc(tierLabel(it.tier, ac))}</div></td>
-                        <td class="tabular" style="text-align:center;font-weight:600;">${it.qty}</td>
+                        <td><strong>${esc(pName)}</strong><div style="font-size:11.5px;color:#6B7280;">${sz} · ${esc(tierLabel(it.tier, ac))}${retQty > 0 ? ` · <span style="color:#991B1B;font-weight:700;">${esc(ac.retReturnedLabel)}: ${retQty}</span>` : ""}</div></td>
+                        <td class="tabular" style="text-align:center;font-weight:600;">${it.qty}${retQty > 0 ? `<div style="font-size:10px;color:#991B1B;font-weight:700;">(${Math.max(0, it.qty - retQty)} net)</div>` : ""}</td>
                         <td class="tabular" style="text-align:end;">${esc(fmtINR(it.rate))}</td>
                         <td class="tabular" style="text-align:end;color:#9B2C2C;">${esc(discTxt)}</td>
                         <td class="tabular" style="text-align:end;font-weight:700;">${esc(fmtINR(it.lineTotal))}</td>
@@ -8577,6 +9563,25 @@
                 </tbody>
               </table>
             </div>
+
+            ${retList.length ? `
+              <div class="inv-return-log">
+                <div class="inv-return-log-head">
+                  <span>${esc(ac.retLessLineLabel)}</span>
+                  <span class="tabular">−${esc(fmtINR2(retCredit))}</span>
+                </div>
+                ${retList.map(r => {
+                  const rName = prodText({ id: r.productId, nameEn: r.nameEn, nameMl: r.nameMl }, "name");
+                  const rSz = r.size === "200ml" ? "200 ml" : "100 ml";
+                  return `
+                    <div class="inv-return-log-row">
+                      <span>${esc(r.date || "")} · <strong>${esc(rName)}</strong> (${rSz}) × ${r.qty} · ${esc(returnReasonLabel(r.reason, ac))}${r.restocked ? ` · <span style="color:#065F46;font-weight:700;">${esc(ac.retRestockedBadge)}</span>` : ""}</span>
+                      <strong class="tabular" style="white-space:nowrap;">−${esc(fmtINR2(r.lineCredit))}</strong>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            ` : ""}
 
             ${gst.active ? `
               <div class="inv-gst-summary">
@@ -8620,6 +9625,10 @@
                 <div class="pos-sum-row"><span>${esc(ac.subtotalLabel)}</span><strong class="tabular">${esc(fmtINR(bill.subtotal))}</strong></div>
                 ${Number(bill.additionalCharges || 0) > 0 ? `<div class="pos-sum-row"><span>${esc(ac.extraChargesLabel)}</span><strong class="tabular">${esc(fmtINR(bill.additionalCharges))}</strong></div>` : ""}
                 ${Number(bill.billDiscount || 0) > 0 ? `<div class="pos-sum-row" style="color:#9B2C2C;"><span>${esc(ac.billDiscountLabel)}</span><strong class="tabular">-${esc(fmtINR(bill.billDiscount))}</strong></div>` : ""}
+                ${retCredit > 0 ? `
+                  <div class="pos-sum-row" style="color:#4B5563;"><span>${esc(ac.retOriginalTotalLabel)}</span><strong class="tabular">${esc(gst.active ? fmtINR2(origTotal) : fmtINR(origTotal))}</strong></div>
+                  <div class="pos-sum-row" style="color:#991B1B;font-weight:700;"><span>${esc(ac.retLessLineLabel)}</span><strong class="tabular">−${esc(fmtINR2(retCredit))}</strong></div>
+                ` : ""}
                 ${gst.active ? `
                   <div class="pos-sum-row" style="color:#4B5563;"><span>${esc(ac.gstTaxableLabel)}</span><strong class="tabular">${esc(fmtINR2(gst.taxable))}</strong></div>
                   <div class="pos-sum-row" style="color:#4B5563;"><span>${esc(ac.gstCgstLabel)} (${esc(fmtGstRatePct(gst.halfRate))})</span><strong class="tabular">${esc(fmtINR2(gst.cgst))}</strong></div>
@@ -8627,13 +9636,15 @@
                 ` : ""}
                 <div style="display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:800;color:#143326;padding:8px 0;border-top:2px solid #143326;border-bottom:1px solid #D8CFC0;">
                   <div>
-                    <div>${esc(ac.grandTotalLabel)}</div>
+                    <div>${esc(retCredit > 0 ? ac.retNetTotalLabel : ac.grandTotalLabel)}</div>
                     ${gst.active ? `<div style="font-size:11px;font-weight:600;color:#6B7280;margin-top:1px;">(${esc(ac.inclusiveOfGstShort)})</div>` : ""}
                   </div>
                   <span class="tabular">${esc(gst.active ? fmtINR2(bill.totalAmount) : fmtINR(bill.totalAmount))}</span>
                 </div>
                 <div class="pos-sum-row"><span>${esc(ac.receivedAmtLabel)}</span><strong class="tabular" style="color:#166534;">${esc(fmtINR(bill.receivedAmount))}</strong></div>
-                <div class="pos-sum-row"><span>${esc(ac.balanceDueLabel)}</span><strong class="tabular" style="color:${Number(bill.balanceDue || 0) > 0 ? "#9B2C2C" : "#166534"};">${esc(fmtINR(bill.balanceDue))}</strong></div>
+                ${refundDue > 0
+                  ? `<div class="pos-sum-row" style="color:#065F46;font-weight:700;"><span>${esc(ac.retRefundDueLabel)}</span><strong class="tabular">${esc(fmtINR2(refundDue))}</strong></div>`
+                  : `<div class="pos-sum-row"><span>${esc(ac.balanceDueLabel)}</span><strong class="tabular" style="color:${Number(bill.balanceDue || 0) > 0 ? "#9B2C2C" : "#166534"};">${esc(fmtINR(bill.balanceDue))}</strong></div>`}
               </div>
             </div>
 
@@ -8647,6 +9658,8 @@
       let btPrinterDevice = null;
       let btPrinterChar = null;
       let btPrinterName = "";
+      let btChunkSize = 20;
+      let receiptImgBusy = false;
       let photoShareBusy = false;
       let photoShareBusyId = "";
 
@@ -8671,13 +9684,15 @@
         const modeTxt = bill.paymentMode === "online" ? "Online" : bill.paymentMode === "cash" ? "Cash" : "Unpaid";
         const statusTxt = isPaid ? ("PAID - " + modeTxt) : "UNPAID";
         const timeStr = getBillTimeString(bill);
-        const rowsHtml = (bill.items || []).map(it => {
+        const rowsHtml = (bill.items || []).map((it, idx) => {
           const sz = it.size === "200ml" ? "200ml" : "100ml";
           const label = String(it.nameEn || "Item") + " (" + sz + ")";
           const discTxt = Number(it.lineDisc || 0) > 0 ? `<div style="font-size:8.5px;">  Disc: -${esc(fmtINR2(it.lineDisc))}</div>` : "";
+          const retQty = getBillReturnedQtyByIndex(bill, idx);
+          const retTxt = retQty > 0 ? `<div style="font-size:8.5px;font-weight:700;">  Ret: -${retQty} qty</div>` : "";
           return `
             <tr>
-              <td style="padding-right:3px;">${esc(label)}${discTxt}</td>
+              <td style="padding-right:3px;">${esc(label)}${discTxt}${retTxt}</td>
               <td class="zp-th-qty">${Number(it.qty) || 1}</td>
               <td class="zp-th-num" style="padding-right:3px;">${esc(round2(it.rate).toFixed(0))}</td>
               <td class="zp-th-num zp-th-bold">${esc(round2(it.lineTotal).toFixed(2))}</td>
@@ -8685,6 +9700,9 @@
           `;
         }).join("");
         const isWs = isWholesaleBill(bill);
+        const retCredit = getBillReturnCreditTotal(bill);
+        const origTotal = getBillOriginalTotal(bill);
+        const refundDue = getBillRefundDue(bill);
         return `
           <div class="zp-thermal-receipt">
             <div class="zp-th-center">
@@ -8716,6 +9734,10 @@
             <div class="zp-th-kv"><span>Subtotal</span><span>${esc(fmtINR2(bill.subtotal))}</span></div>
             ${Number(bill.additionalCharges || 0) > 0 ? `<div class="zp-th-kv"><span>Extra Charges</span><span>${esc(fmtINR2(bill.additionalCharges))}</span></div>` : ""}
             ${Number(bill.billDiscount || 0) > 0 ? `<div class="zp-th-kv"><span>Bill Discount</span><span>-${esc(fmtINR2(bill.billDiscount))}</span></div>` : ""}
+            ${retCredit > 0 ? `
+              <div class="zp-th-kv"><span>Original Total</span><span>${esc(fmtINR2(origTotal))}</span></div>
+              <div class="zp-th-kv zp-th-bold"><span>LESS: SALES RETURN</span><span>-${esc(fmtINR2(retCredit))}</span></div>
+            ` : ""}
             ${gst.active ? `
               <hr class="zp-th-dash" />
               <div class="zp-th-kv"><span>Taxable Value</span><span>${esc(fmtINR2(gst.taxable))}</span></div>
@@ -8725,13 +9747,15 @@
             ` : ""}
             <hr class="zp-th-dash" />
             <div class="zp-th-total">
-              <span>GRAND TOTAL</span>
+              <span>${retCredit > 0 ? "NET TOTAL" : "GRAND TOTAL"}</span>
               <span>${esc(fmtINR2(bill.totalAmount))}</span>
             </div>
             ${gst.active ? `<div class="zp-th-sub zp-th-center" style="margin-bottom:2px;">(Inclusive of GST)</div>` : ""}
             ${showStamp ? `<div class="zp-th-kv zp-th-bold"><span>Status:</span><span>${esc(statusTxt)}</span></div>` : ""}
             <div class="zp-th-kv"><span>Received:</span><span>${esc(fmtINR2(bill.receivedAmount))}</span></div>
-            ${Number(bill.balanceDue || 0) > 0 ? `<div class="zp-th-kv zp-th-bold"><span>Balance Due:</span><span>${esc(fmtINR2(bill.balanceDue))}</span></div>` : ""}
+            ${refundDue > 0
+              ? `<div class="zp-th-kv zp-th-bold"><span>Refund Due:</span><span>${esc(fmtINR2(refundDue))}</span></div>`
+              : (Number(bill.balanceDue || 0) > 0 ? `<div class="zp-th-kv zp-th-bold"><span>Balance Due:</span><span>${esc(fmtINR2(bill.balanceDue))}</span></div>` : "")}
             <hr class="zp-th-dash" />
             <div class="zp-th-footer">
               <div>Thank you for your business!</div>
@@ -8824,7 +9848,7 @@
         line("Item            Qty Rate     Amt");
         push(0x1b, 0x45, 0x00);
         line(dash);
-        (bill.items || []).forEach(it => {
+        (bill.items || []).forEach((it, idx) => {
           const sz = it.size === "200ml" ? "200ml" : "100ml";
           const name = escPosToAscii((it.nameEn || "Item") + " " + sz);
           const qtyStr = String(Number(it.qty) || 1).padStart(3, " ");
@@ -8840,12 +9864,23 @@
           if (Number(it.lineDisc || 0) > 0) {
             line("  Disc: -" + escPosMoney(it.lineDisc));
           }
+          const retQty = getBillReturnedQtyByIndex(bill, idx);
+          if (retQty > 0) line("  Ret: -" + retQty + " qty");
         });
         line(dash);
 
+        const retCredit = getBillReturnCreditTotal(bill);
+        const origTotal = getBillOriginalTotal(bill);
+        const refundDue = getBillRefundDue(bill);
         line(escPosRow("Subtotal", escPosMoney(bill.subtotal)));
         if (Number(bill.additionalCharges || 0) > 0) line(escPosRow("Extra Charges", escPosMoney(bill.additionalCharges)));
         if (Number(bill.billDiscount || 0) > 0) line(escPosRow("Bill Discount", "-" + escPosMoney(bill.billDiscount)));
+        if (retCredit > 0) {
+          line(escPosRow("Original Total", escPosMoney(origTotal)));
+          push(0x1b, 0x45, 0x01);
+          line(escPosRow("LESS: RETURN", "-" + escPosMoney(retCredit)));
+          push(0x1b, 0x45, 0x00);
+        }
         if (gst.active) {
           line(dash);
           line(escPosRow("Taxable Value", escPosMoney(gst.taxable)));
@@ -8857,7 +9892,7 @@
         }
         line(dash);
         push(0x1b, 0x45, 0x01);
-        line(escPosRow("GRAND TOTAL", escPosMoney(bill.totalAmount)));
+        line(escPosRow(retCredit > 0 ? "NET TOTAL" : "GRAND TOTAL", escPosMoney(bill.totalAmount)));
         push(0x1b, 0x45, 0x00);
         if (gst.active) {
           push(0x1b, 0x61, 0x01);
@@ -8866,7 +9901,11 @@
         }
         if (shouldShowBillStamp(bill)) line(escPosRow("Payment:", statusTxt));
         line(escPosRow("Received:", escPosMoney(bill.receivedAmount)));
-        if (Number(bill.balanceDue || 0) > 0) line(escPosRow("Balance Due:", escPosMoney(bill.balanceDue)));
+        if (refundDue > 0) {
+          line(escPosRow("Refund Due:", escPosMoney(refundDue)));
+        } else if (Number(bill.balanceDue || 0) > 0) {
+          line(escPosRow("Balance Due:", escPosMoney(bill.balanceDue)));
+        }
         line(dash);
 
         push(0x1b, 0x61, 0x01);
@@ -8878,6 +9917,161 @@
         return new Uint8Array(bytes);
       }
 
+      const BLE_PRINTER_SERVICES = [
+        "000018f0-0000-1000-8000-00805f9b34fb",
+        "0000ffe0-0000-1000-8000-00805f9b34fb",
+        "e7810a71-73ae-499d-8c15-faa9aef0c3f2",
+        "49535343-fe7d-4ae5-8fa9-9fafd205e455",
+        "0000ff00-0000-1000-8000-00805f9b34fb",
+        "0000ae30-0000-1000-8000-00805f9b34fb",
+        "0000fee7-0000-1000-8000-00805f9b34fb",
+        "0000fff0-0000-1000-8000-00805f9b34fb"
+      ];
+
+      function buildEscPosPlainText(bill) {
+        const w = 32;
+        const dash = "--------------------------------";
+        const center = (s) => {
+          const clean = escPosToAscii(s).slice(0, w);
+          const pad = Math.max(0, Math.floor((w - clean.length) / 2));
+          return " ".repeat(pad) + clean;
+        };
+        const out = [];
+        const gst = getBillGstInfo(bill);
+        const gstinStr = escPosToAscii(bill.gstin || "");
+        const isPaid = bill.paymentStatus === "paid";
+        const modeTxt = bill.paymentMode === "online" ? "Online" : bill.paymentMode === "cash" ? "Cash" : "Unpaid";
+        const statusTxt = isPaid ? ("PAID - " + modeTxt) : "UNPAID";
+        const timeStr = escPosToAscii(getBillTimeString(bill));
+        const isWs = isWholesaleBill(bill);
+        const retCredit = getBillReturnCreditTotal(bill);
+        const origTotal = getBillOriginalTotal(bill);
+        const refundDue = getBillRefundDue(bill);
+
+        out.push(center("ZERO PEST"));
+        if (isWs) out.push(center("WHOLESALE INVOICE"));
+        out.push(center("#6A, Madhur, Kasaragod - 671 124"));
+        out.push(center("Phone: " + escPosToAscii(BRAND.phoneDisplay)));
+        if (gstinStr) out.push(center("GSTIN: " + gstinStr));
+        out.push(dash);
+        out.push(escPosRow((isWs ? "Inv: #" : "Bill: #") + escPosToAscii(bill.invoiceNumber), escPosToAscii(bill.date)));
+        if (!isWs && bill.linkedOrderId) out.push("Order: #" + escPosToAscii(bill.linkedOrderId));
+        if (timeStr) out.push(escPosRow("Time:", timeStr));
+        out.push((isWs ? "Party: " : "Customer: ") + escPosToAscii(bill.customerName).slice(0, 22));
+        if (bill.customerPhone) out.push("Phone: " + escPosToAscii(bill.customerPhone));
+        out.push(dash);
+        out.push("Item            Qty Rate     Amt");
+        out.push(dash);
+        (bill.items || []).forEach((it, idx) => {
+          const sz = it.size === "200ml" ? "200ml" : "100ml";
+          const name = escPosToAscii((it.nameEn || "Item") + " " + sz);
+          const qtyStr = String(Number(it.qty) || 1).padStart(3, " ");
+          const rateStr = round2(it.rate).toFixed(0).padStart(5, " ");
+          const amtStr = round2(it.lineTotal).toFixed(2).padStart(8, " ");
+          const rightPart = qtyStr + rateStr + amtStr;
+          if (name.length > 15) {
+            out.push(name.slice(0, w));
+            out.push(" ".repeat(16) + rightPart);
+          } else {
+            out.push(name.padEnd(16, " ") + rightPart);
+          }
+          if (Number(it.lineDisc || 0) > 0) out.push("  Disc: -" + escPosMoney(it.lineDisc));
+          const retQty = getBillReturnedQtyByIndex(bill, idx);
+          if (retQty > 0) out.push("  Ret: -" + retQty + " qty");
+        });
+        out.push(dash);
+        out.push(escPosRow("Subtotal", escPosMoney(bill.subtotal)));
+        if (Number(bill.additionalCharges || 0) > 0) out.push(escPosRow("Extra Charges", escPosMoney(bill.additionalCharges)));
+        if (Number(bill.billDiscount || 0) > 0) out.push(escPosRow("Bill Discount", "-" + escPosMoney(bill.billDiscount)));
+        if (retCredit > 0) {
+          out.push(escPosRow("Original Total", escPosMoney(origTotal)));
+          out.push(escPosRow("LESS: RETURN", "-" + escPosMoney(retCredit)));
+        }
+        if (gst.active) {
+          out.push(dash);
+          out.push(escPosRow("Taxable Value", escPosMoney(gst.taxable)));
+          out.push(escPosRow("CGST (" + fmtGstRatePct(gst.halfRate) + ")", escPosMoney(gst.cgst)));
+          out.push(escPosRow("SGST (" + fmtGstRatePct(gst.halfRate) + ")", escPosMoney(gst.sgst)));
+          out.push(escPosRow("Total GST (" + fmtGstRatePct(gst.rate) + ")", escPosMoney(gst.total)));
+        }
+        out.push(dash);
+        out.push(escPosRow(retCredit > 0 ? "NET TOTAL" : "GRAND TOTAL", escPosMoney(bill.totalAmount)));
+        if (gst.active) out.push(center("(Inclusive of GST)"));
+        if (shouldShowBillStamp(bill)) out.push(escPosRow("Payment:", statusTxt));
+        out.push(escPosRow("Received:", escPosMoney(bill.receivedAmount)));
+        if (refundDue > 0) out.push(escPosRow("Refund Due:", escPosMoney(refundDue)));
+        else if (Number(bill.balanceDue || 0) > 0) out.push(escPosRow("Balance Due:", escPosMoney(bill.balanceDue)));
+        out.push(dash);
+        out.push(center("Thank you for your business!"));
+        out.push(center("ZERO PEST Kerala"));
+        return out.join("\n");
+      }
+
+      function uint8ToBase64(bytes) {
+        let bin = "";
+        const step = 0x8000;
+        for (let i = 0; i < bytes.length; i += step) {
+          bin += String.fromCharCode.apply(null, bytes.subarray(i, i + step));
+        }
+        return btoa(bin);
+      }
+
+      function buildRawBtIntentUrl(bill) {
+        const b64 = uint8ToBase64(buildEscPosBytes(bill));
+        return "intent:base64," + b64 + "#Intent;scheme=rawbt;package=ru.a402d.rawbtprinter;end;";
+      }
+
+      function buildRawBtTextUrl(bill) {
+        return "rawbt:" + encodeURIComponent(buildEscPosPlainText(bill) + "\n\n\n");
+      }
+
+      function launchIntentLink(url) {
+        const a = document.createElement("a");
+        a.href = url;
+        a.style.display = "none";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => a.remove(), 300);
+      }
+
+      function printViaRawBT(bill, useTextFallback) {
+        const ac = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+        if (!bill) return;
+        const url = useTextFallback ? buildRawBtTextUrl(bill) : buildRawBtIntentUrl(bill);
+        launchIntentLink(url);
+        showToast(ac.rawbtLaunchedToast);
+      }
+
+      async function findWritableBleCharacteristic(server) {
+        // First try known thermal printer services in priority order
+        for (const uuid of BLE_PRINTER_SERVICES) {
+          try {
+            const svc = await server.getPrimaryService(uuid);
+            const chars = await svc.getCharacteristics();
+            const noResp = chars.find(ch => ch.properties && ch.properties.writeWithoutResponse);
+            if (noResp) return noResp;
+            const withResp = chars.find(ch => ch.properties && ch.properties.write);
+            if (withResp) return withResp;
+          } catch (_) {}
+        }
+        // Fallback: auto-detect across all exposed services
+        try {
+          const services = await server.getPrimaryServices();
+          let fallbackWrite = null;
+          for (const svc of services) {
+            try {
+              const chars = await svc.getCharacteristics();
+              for (const ch of chars) {
+                if (ch.properties && ch.properties.writeWithoutResponse) return ch;
+                if (!fallbackWrite && ch.properties && ch.properties.write) fallbackWrite = ch;
+              }
+            } catch (_) {}
+          }
+          if (fallbackWrite) return fallbackWrite;
+        } catch (_) {}
+        return null;
+      }
+
       async function connectBluetoothThermal() {
         const ac = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
         if (!navigator.bluetooth || typeof navigator.bluetooth.requestDevice !== "function") {
@@ -8885,33 +10079,13 @@
           return false;
         }
         try {
-          const serviceUuids = [
-            "000018f0-0000-1000-8000-00805f9b34fb",
-            "0000ffe0-0000-1000-8000-00805f9b34fb",
-            "49535343-fe7d-4ae5-8fa9-9fafd205e455",
-            "e7810a71-73ae-499d-8c15-faa9aef0c3f2",
-            "0000ff00-0000-1000-8000-00805f9b34fb"
-          ];
           const device = await navigator.bluetooth.requestDevice({
             acceptAllDevices: true,
-            optionalServices: serviceUuids
+            optionalServices: BLE_PRINTER_SERVICES
           });
           if (!device || !device.gatt) return false;
           const server = await device.gatt.connect();
-          const services = await server.getPrimaryServices();
-          let foundChar = null;
-          for (const svc of services) {
-            try {
-              const chars = await svc.getCharacteristics();
-              for (const ch of chars) {
-                if (ch.properties && (ch.properties.write || ch.properties.writeWithoutResponse)) {
-                  foundChar = ch;
-                  break;
-                }
-              }
-            } catch (_) {}
-            if (foundChar) break;
-          }
+          const foundChar = await findWritableBleCharacteristic(server);
           if (!foundChar) {
             showToast(ac.btConnectErrToast);
             return false;
@@ -8921,7 +10095,6 @@
           btPrinterName = device.name || "58mm Printer";
           device.addEventListener("gattserverdisconnected", () => {
             btPrinterChar = null;
-            btPrinterName = "";
             render();
           });
           showToast(ac.btConnectedLabel + ": " + btPrinterName);
@@ -8935,29 +10108,209 @@
         }
       }
 
-      async function printThermal58mm(bill) {
-        const ac = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
-        if (!bill) return;
+      async function ensureBleConnected(ac) {
         if (btPrinterChar && btPrinterDevice && btPrinterDevice.gatt && btPrinterDevice.gatt.connected) {
+          return true;
+        }
+        if (btPrinterDevice && btPrinterDevice.gatt) {
           try {
-            const payload = buildEscPosBytes(bill);
-            const chunkSize = 100;
-            for (let i = 0; i < payload.length; i += chunkSize) {
-              const slice = payload.slice(i, i + chunkSize);
-              if (btPrinterChar.properties.writeWithoutResponse && typeof btPrinterChar.writeValueWithoutResponse === "function") {
+            showToast(ac.btReconnectingToast);
+            const server = await btPrinterDevice.gatt.connect();
+            const foundChar = await findWritableBleCharacteristic(server);
+            if (foundChar) {
+              btPrinterChar = foundChar;
+              render();
+              return true;
+            }
+          } catch (_) {}
+        }
+        return false;
+      }
+
+      async function sendEscPosToBle(bill, allowPrompt) {
+        const ac = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+        if (!bill) return false;
+        let ready = await ensureBleConnected(ac);
+        if (!ready && allowPrompt) {
+          ready = await connectBluetoothThermal();
+        }
+        if (!ready || !btPrinterChar) return false;
+        try {
+          const payload = buildEscPosBytes(bill);
+          let size = btChunkSize === 100 ? 100 : 20;
+          let useNoResp = Boolean(btPrinterChar.properties && btPrinterChar.properties.writeWithoutResponse && typeof btPrinterChar.writeValueWithoutResponse === "function");
+          const delayMs = () => (size <= 20 ? 35 : 25);
+          for (let i = 0; i < payload.length; i += size) {
+            const slice = payload.slice(i, i + size);
+            try {
+              if (useNoResp) {
                 await btPrinterChar.writeValueWithoutResponse(slice);
               } else {
                 await btPrinterChar.writeValue(slice);
               }
-              await new Promise(r => setTimeout(r, 25));
+            } catch (_writeErr) {
+              // Auto-fallback to 20-byte acknowledged writes for older BLE printers
+              useNoResp = false;
+              if (size > 20) {
+                size = 20;
+                i -= size;
+                continue;
+              }
+              await btPrinterChar.writeValue(slice);
             }
-            showToast(ac.btPrintSentToast);
-            return;
-          } catch (_) {
-            showToast(ac.btPrintFallbackToast);
+            await new Promise(r => setTimeout(r, delayMs()));
           }
+          showToast(ac.btPrintSentToast);
+          return true;
+        } catch (_) {
+          showToast(ac.btPrintFallbackToast);
+          return false;
         }
-        printThermal58mmSystem(bill);
+      }
+
+      async function printThermal58mm(bill) {
+        const ac = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+        if (!bill) return;
+        const bid = bill.id || bill.invoiceNumber;
+        // If paired/remembered BLE printer is available, print directly with one tap
+        if (btPrinterDevice && btPrinterDevice.gatt) {
+          const sent = await sendEscPosToBle(bill, false);
+          if (sent) return;
+        }
+        // Otherwise open the clean 58mm Thermal Print hub (BLE Pair, RawBT, 384px Image, System Print)
+        state.billing.thermalModalBillId = bid;
+        render();
+      }
+
+      async function shareThermalReceiptImage384(bill) {
+        const ac = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+        if (!bill || receiptImgBusy) return;
+        if (typeof window.html2canvas !== "function") {
+          showToast(ac.photoLibraryMissingToast);
+          return;
+        }
+        receiptImgBusy = true;
+        render();
+        let stage = null;
+        try {
+          await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 30)));
+          stage = document.createElement("div");
+          stage.className = "zp-th-capture-384";
+          stage.innerHTML = renderThermalReceiptMarkup(bill);
+          document.body.appendChild(stage);
+          const canvas = await window.html2canvas(stage, {
+            scale: 1,
+            width: 384,
+            backgroundColor: "#FFFFFF",
+            logging: false
+          });
+          // Crisp pure black-and-white threshold for razor-sharp 58mm thermal print heads
+          try {
+            const cctx = canvas.getContext("2d");
+            if (cctx) {
+              const imgData = cctx.getImageData(0, 0, canvas.width, canvas.height);
+              const px = imgData.data;
+              for (let i = 0; i < px.length; i += 4) {
+                const lum = 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2];
+                const v = lum < 185 ? 0 : 255;
+                px[i] = v; px[i + 1] = v; px[i + 2] = v; px[i + 3] = 255;
+              }
+              cctx.putImageData(imgData, 0, 0);
+            }
+          } catch (_) {}
+          const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png", 1.0));
+          if (!blob) throw new Error("Empty 384px receipt canvas");
+          const fileName = "ZERO-PEST-58mm-" + safeId(bill.invoiceNumber) + ".png";
+          const file = new File([blob], fileName, { type: "image/png" });
+          if (navigator.canShare && navigator.canShare({ files: [file] }) && typeof navigator.share === "function") {
+            try {
+              await navigator.share({
+                files: [file],
+                title: "ZERO PEST 58mm Receipt #" + bill.invoiceNumber
+              });
+              return;
+            } catch (shareErr) {
+              if (shareErr && shareErr.name === "AbortError") return;
+            }
+          }
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          showToast(ac.receiptImgSavedToast);
+        } catch (_) {
+          showToast(ac.photoLibraryMissingToast);
+        } finally {
+          if (stage) stage.remove();
+          receiptImgBusy = false;
+          render();
+        }
+      }
+
+      function renderThermalPrintModal(ac) {
+        const bid = state.billing.thermalModalBillId;
+        const bill = (state.db.saleBills || []).find(x => (x.id || x.invoiceNumber) === bid);
+        if (!bill) return "";
+        const isBleConnected = Boolean(btPrinterChar && btPrinterDevice && btPrinterDevice.gatt && btPrinterDevice.gatt.connected);
+        const hasBleApi = Boolean(typeof navigator !== "undefined" && navigator.bluetooth && typeof navigator.bluetooth.requestDevice === "function");
+        const rawbtIntent = buildRawBtIntentUrl(bill);
+        const rawbtText = buildRawBtTextUrl(bill);
+        return `
+          <div class="overlay overlay-center" data-action="pos-close-thermal" role="dialog" aria-modal="true" aria-labelledby="th-modal-title">
+            <div class="stock-modal-box" data-stop="1" style="max-width:560px;">
+              <div class="stock-modal-head">
+                <div>
+                  <h2 id="th-modal-title" class="font-display" style="font-size:23px;margin:0;color:var(--zp-primary);line-height:1.2;">${esc(ac.thermalModalTitle)}</h2>
+                  <p class="tabular" style="font-size:12.5px;color:var(--zp-ink-muted);margin:3px 0 0;">#${esc(bill.invoiceNumber)} — ${esc(ac.thermalModalSub)}</p>
+                </div>
+                <button type="button" data-action="pos-close-thermal" aria-label="${esc(ac.cancel)}" style="font-size:24px;line-height:1;padding:2px 6px;color:var(--zp-ink-muted);">×</button>
+              </div>
+              <div class="stock-modal-body" style="display:grid;gap:12px;">
+                <pre class="th-preview-pre">${esc(buildEscPosPlainText(bill))}</pre>
+
+                <div class="th-option-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <div style="display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--zp-ink);">
+                      <span class="zp-bt-dot" style="background:${isBleConnected ? "#16A34A" : "#9CA3AF"};"></span>
+                      <span>${esc(isBleConnected ? (ac.btConnectedLabel + ": " + btPrinterName) : (btPrinterName ? btPrinterName : ac.btNotPairedStatus))}</span>
+                    </div>
+                    <div class="th-chunk-toggle" role="group" aria-label="BLE Chunk Size">
+                      <button type="button" data-action="pos-bt-chunk" data-size="20" class="${btChunkSize === 20 ? "is-active" : ""}">${esc(ac.btChunkSafeLabel)}</button>
+                      <button type="button" data-action="pos-bt-chunk" data-size="100" class="${btChunkSize === 100 ? "is-active" : ""}">${esc(ac.btChunkFastLabel)}</button>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-primary btn-sm" data-action="pos-ble-send" data-id="${esc(bid)}" ${!hasBleApi ? "disabled" : ""} style="flex:1;min-width:190px;">${esc(isBleConnected ? ac.btDirectBleBtn : ac.btPairAndPrintBtn)}</button>
+                    ${isBleConnected ? `<button type="button" class="btn btn-outline btn-sm" data-action="pos-bt-connect">${esc(ac.btDisconnectBtn)}</button>` : ""}
+                  </div>
+                  <div style="font-size:11px;color:var(--zp-ink-muted);">${esc(hasBleApi ? ac.btChunkHint : ac.btUnsupportedToast)}</div>
+                </div>
+
+                <div class="th-option-card">
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                    <a class="btn btn-outline-strong btn-sm" href="${esc(rawbtIntent)}" data-action="pos-rawbt-print" data-id="${esc(bid)}" style="flex:1;min-width:170px;text-align:center;">${esc(ac.rawbtPrintBtn)}</a>
+                    <a class="btn btn-outline btn-sm" href="${esc(rawbtText)}" data-action="pos-rawbt-text" data-id="${esc(bid)}">${esc(ac.rawbtTextFallbackBtn)}</a>
+                  </div>
+                  <div style="font-size:11px;color:var(--zp-ink-muted);">${esc(ac.rawbtSubHint)}</div>
+                </div>
+
+                <div class="th-option-card">
+                  <button type="button" class="btn btn-outline-strong btn-sm" data-action="pos-receipt-img-384" data-id="${esc(bid)}" ${receiptImgBusy ? "disabled" : ""} style="width:100%;">${esc(receiptImgBusy ? ac.preparingShortLabel : ac.receiptImg384Btn)}</button>
+                  <div style="font-size:11px;color:var(--zp-ink-muted);">${esc(ac.receiptImg384Hint)}</div>
+                </div>
+
+                <button type="button" class="btn btn-outline btn-sm" data-action="pos-system-print-58" data-id="${esc(bid)}" style="width:100%;">${esc(ac.systemPrint58Btn)}</button>
+              </div>
+              <div class="stock-modal-foot">
+                <button type="button" class="btn btn-outline btn-sm" data-action="pos-close-thermal">${esc(ac.cancel)}</button>
+              </div>
+            </div>
+          </div>
+        `;
       }
 
       async function shareSaleBillPhoto(bill) {
@@ -9057,6 +10410,9 @@
           const isWs = isWholesaleBill(bill);
           const isSharingThis = photoShareBusy && photoShareBusyId === bid;
           const itemCnt = (bill.items || []).reduce((s, i) => s + (Number(i.qty) || 0), 0);
+          const retCredit = getBillReturnCreditTotal(bill);
+          const origTotal = getBillOriginalTotal(bill);
+          const retQtyTotal = Array.isArray(bill.returns) ? bill.returns.reduce((s, r) => s + Math.max(0, Number(r && r.qty) || 0), 0) : 0;
           return `
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--zp-border);background:var(--zp-bg);border-radius:10px;">
               <div style="min-width:180px;">
@@ -9064,14 +10420,19 @@
                   <strong class="tabular" style="color:var(--zp-primary);font-size:14px;">#${esc(bill.invoiceNumber)}</strong>
                   <span class="pos-type-pill ${isWs ? "is-wholesale" : "is-retail"}">${esc(isWs ? ac.badgeWholesale : ac.badgeRetail)}</span>
                   <span class="${isPaid ? "pos-badge-paid" : "pos-badge-unpaid"}">${esc(isPaid ? ac.statusFullyPaid : ac.statusUnpaid)}</span>
+                  ${retCredit > 0 ? `<span class="ret-badge-adjusted tabular">${esc(ac.retAdjustedBadge)}: −${esc(fmtINR(retCredit))}</span>` : ""}
                   ${!isWs && bill.linkedOrderId ? `<span class="zp-otp-pill tabular">#${esc(bill.linkedOrderId)}</span>` : ""}
                 </div>
                 <div style="font-size:13px;font-weight:600;margin-top:3px;">${esc(bill.customerName)}${bill.customerPhone ? ` · <span class="tabular" style="font-weight:400;color:var(--zp-ink-muted);">${esc(bill.customerPhone)}</span>` : ""}</div>
-                <div class="tabular" style="font-size:11.5px;color:var(--zp-ink-muted);margin-top:2px;">${esc(bill.date)} · ${itemCnt} ${esc(ac.billItemsCount)} · ${esc(bill.paymentMode === "online" ? ac.payOnline : bill.paymentMode === "cash" ? ac.payCash : ac.payUnpaid)}</div>
+                <div class="tabular" style="font-size:11.5px;color:var(--zp-ink-muted);margin-top:2px;">${esc(bill.date)} · ${itemCnt} ${esc(ac.billItemsCount)}${retQtyTotal > 0 ? ` (−${retQtyTotal} ${esc(ac.retReturnedLabel)})` : ""} · ${esc(bill.paymentMode === "online" ? ac.payOnline : bill.paymentMode === "cash" ? ac.payCash : ac.payUnpaid)}</div>
               </div>
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                <strong class="tabular" style="font-size:16px;color:var(--zp-primary);margin-inline-end:6px;">${esc(fmtINR(bill.totalAmount))}</strong>
+                <div style="text-align:end;margin-inline-end:6px;">
+                  ${retCredit > 0 ? `<div class="tabular" style="font-size:11px;color:var(--zp-ink-muted);text-decoration:line-through;line-height:1.1;">${esc(fmtINR(origTotal))}</div>` : ""}
+                  <strong class="tabular" style="font-size:16px;color:var(--zp-primary);">${esc(fmtINR(bill.totalAmount))}</strong>
+                </div>
                 <button type="button" class="btn btn-outline-strong btn-sm" data-action="pos-view-bill" data-id="${esc(bid)}">${esc(ac.viewInvoiceBtn)}</button>
+                <button type="button" class="btn btn-outline btn-sm" data-action="pos-open-return" data-id="${esc(bid)}" aria-haspopup="dialog" style="border-color:var(--zp-accent);color:var(--zp-primary);">${esc(ac.returnAdjustBtn)}</button>
                 <button type="button" class="btn btn-outline btn-sm" data-action="pos-toggle-bill-status" data-id="${esc(bid)}">${esc(isPaid ? ac.markUnpaidBtn : ac.markPaidBtn)}</button>
                 <button type="button" class="btn btn-primary btn-sm" data-action="pos-share-photo" data-id="${esc(bid)}" ${photoShareBusy ? "disabled" : ""} style="gap:5px;white-space:nowrap;">${isSharingThis ? esc(ac.preparingShortLabel) : `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>${esc(ac.shareOrder)}`}</button>
                 <button type="button" class="btn btn-outline btn-sm" style="color:var(--zp-danger);border-color:var(--zp-danger-border);" data-action="pos-delete-bill" data-id="${esc(bid)}">${esc(ac.deleteBillBtn)}</button>
@@ -9079,6 +10440,130 @@
             </div>
           `;
         }).join("");
+      }
+
+      function renderReturnBillModal(ac) {
+        const bid = state.billing.returnModalBillId;
+        const bill = (state.db.saleBills || []).find(x => (x.id || x.invoiceNumber) === bid);
+        const d = state.billing.returnDraft;
+        if (!bill || !d) return "";
+        const pv = calcReturnDraftPreview(bill, d);
+        const retHistory = Array.isArray(bill.returns) ? bill.returns.filter(Boolean) : [];
+        return `
+          <div class="overlay overlay-center" data-action="pos-close-return" role="dialog" aria-modal="true" aria-labelledby="ret-modal-title">
+            <div class="stock-modal-box" data-stop="1" style="max-width:680px;">
+              <div class="stock-modal-head">
+                <div>
+                  <h2 id="ret-modal-title" class="font-display" style="font-size:23px;margin:0;color:var(--zp-primary);line-height:1.2;">${esc(ac.returnModalTitle)}</h2>
+                  <p class="tabular" style="font-size:12.5px;color:var(--zp-ink-muted);margin:3px 0 0;">#${esc(bill.invoiceNumber)} · ${esc(bill.customerName)} — ${esc(ac.returnModalSub)}</p>
+                </div>
+                <button type="button" data-action="pos-close-return" aria-label="${esc(ac.cancel)}" style="font-size:24px;line-height:1;padding:2px 6px;color:var(--zp-ink-muted);">×</button>
+              </div>
+              <div class="stock-modal-body" style="display:grid;gap:12px;">
+                ${d.err ? `<div class="alert alert-error" style="margin:0;">${esc(d.err)}</div>` : ""}
+                <div style="display:grid;gap:10px;">
+                  ${pv.rows.map(r => {
+                    const sz = r.it.size === "200ml" ? "200 ml" : "100 ml";
+                    const pName = prodText({ id: r.it.productId, nameEn: r.it.nameEn, nameMl: r.it.nameMl }, "name");
+                    const fullyReturned = r.leftQty <= 0;
+                    const reasonMeta = getReturnReasonMeta(r.reason);
+                    return `
+                      <div class="ret-item-card ${r.retQty > 0 ? "is-selected" : ""} ${fullyReturned ? "is-disabled" : ""}" data-ret-card="${r.idx}">
+                        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+                          <div style="min-width:170px;flex:1;">
+                            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                              <strong style="font-size:14px;color:var(--zp-primary);">${esc(pName)}</strong>
+                              <span style="font-size:11.5px;font-weight:600;color:var(--zp-ink-muted);">${sz}</span>
+                              ${fullyReturned ? `<span class="ret-badge-adjusted">${esc(ac.retFullyReturnedBadge)}</span>` : ""}
+                            </div>
+                            <div class="tabular" style="font-size:12px;color:var(--zp-ink-muted);margin-top:2px;">
+                              ${esc(ac.retBilledLabel)}: <strong>${r.origQty}</strong> · ${esc(ac.retReturnedLabel)}: <strong>${r.alreadyRet}</strong> · ${esc(ac.retLeftLabel)}: <strong style="color:var(--zp-primary);">${r.leftQty}</strong> · ${esc(fmtINR2(r.effRate))}/btl
+                            </div>
+                          </div>
+                          <div style="text-align:end;">
+                            <div style="font-size:10.5px;color:var(--zp-ink-muted);text-transform:uppercase;letter-spacing:0.04em;">${esc(ac.retQtyLabel)}</div>
+                            <div style="display:flex;align-items:center;gap:10px;margin-top:3px;">
+                              <div class="ret-qty-stepper">
+                                <button type="button" data-action="pos-ret-step" data-idx="${r.idx}" data-delta="-1" ${fullyReturned ? "disabled" : ""} aria-label="Decrease">−</button>
+                                <input type="number" min="0" max="${r.leftQty}" step="1" inputmode="numeric" data-ret-input="qty" data-idx="${r.idx}" value="${r.retQty}" ${fullyReturned ? "disabled" : ""} class="tabular" />
+                                <button type="button" data-action="pos-ret-step" data-idx="${r.idx}" data-delta="1" ${fullyReturned ? "disabled" : ""} aria-label="Increase">+</button>
+                              </div>
+                              <strong class="tabular" data-ret-line-credit="${r.idx}" style="min-width:74px;font-size:13.5px;color:var(--zp-danger);">${r.retQty > 0 ? ("−" + esc(fmtINR2(r.lineCredit))) : esc(fmtINR2(0))}</strong>
+                            </div>
+                          </div>
+                        </div>
+                        ${!fullyReturned ? `
+                          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:8px;border-top:1px dashed var(--zp-border);">
+                            <label style="flex:1;min-width:190px;display:grid;gap:3px;font-size:11px;font-weight:600;color:var(--zp-ink-muted);">
+                              <span>${esc(ac.retReasonLabel)}</span>
+                              <select class="select" data-action="ret-reason" data-idx="${r.idx}" style="height:34px;font-size:12.5px;padding:0 8px;">
+                                ${RETURN_REASONS.map(rm => `<option value="${rm.key}" ${r.reason === rm.key ? "selected" : ""}>${esc(returnReasonLabel(rm.key, ac))}</option>`).join("")}
+                              </select>
+                            </label>
+                            <label style="display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid ${r.restock ? "#065F46" : "var(--zp-border)"};background:${r.restock ? "#ECFDF5" : "var(--zp-surface-muted)"};border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;color:${r.restock ? "#065F46" : "var(--zp-ink-muted)"};margin-top:14px;">
+                              <input type="checkbox" data-action="ret-restock" data-idx="${r.idx}" ${r.restock ? "checked" : ""} style="width:15px;height:15px;accent-color:#065F46;" />
+                              <span>${esc(ac.retRestockToggle)}</span>
+                              <span style="font-size:10px;opacity:0.85;">(${esc(reasonMeta.autoRestock ? ac.retAutoOnTag : ac.retAutoOffTag)})</span>
+                            </label>
+                          </div>
+                        ` : ""}
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+
+                <label style="display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--zp-ink);">
+                  <span>${esc(ac.retNoteLabel)}</span>
+                  <input type="text" class="input" maxlength="200" data-ret-input="note" placeholder="${esc(ac.retNotePh)}" value="${esc(d.note || "")}" />
+                </label>
+
+                <div class="ret-summary-box">
+                  <div class="pos-sum-row"><span>${esc(ac.retSummaryOrigTotal)}</span><strong class="tabular">${esc(bill.gstEnabled ? fmtINR2(pv.origTotal) : fmtINR(pv.origTotal))}</strong></div>
+                  ${pv.prevCredit > 0 ? `<div class="pos-sum-row" style="color:var(--zp-ink-muted);"><span>${esc(ac.retSummaryPrevReturns)}</span><strong class="tabular">−${esc(fmtINR2(pv.prevCredit))}</strong></div>` : ""}
+                  <div class="pos-sum-row" style="color:var(--zp-danger);font-weight:700;">
+                    <span>${esc(ac.retSummaryThisCredit)}</span>
+                    <strong class="tabular" data-ret-out="this-credit">−${esc(fmtINR2(pv.batchCredit))}</strong>
+                  </div>
+                  ${bill.gstEnabled ? `<div data-ret-out="gst-note" class="tabular" style="font-size:11px;color:var(--zp-ink-muted);text-align:end;margin-top:-3px;">${pv.batchCredit > 0 ? esc(fmtMsg(ac.retGstInclNote, { taxable: fmtINR2(pv.gstOnCredit.gstTaxableValue), tax: fmtINR2(pv.gstOnCredit.gstTotal) })) : ""}</div>` : ""}
+                  <div class="pos-sum-row" style="padding-top:6px;border-top:1px solid var(--zp-border-strong);font-size:15.5px;font-weight:800;color:var(--zp-primary);">
+                    <span>${esc(ac.retSummaryNetTotal)}</span>
+                    <strong class="tabular" data-ret-out="net-total">${esc(bill.gstEnabled ? fmtINR2(pv.netTotal) : fmtINR(pv.netTotal))}</strong>
+                  </div>
+                  <div class="pos-sum-row" data-ret-row="refund" style="display:${pv.refundDue > 0 ? "flex" : "none"};color:#065F46;font-weight:700;font-size:12.5px;">
+                    <span>${esc(ac.retRefundDueLabel)}</span>
+                    <strong class="tabular" data-ret-out="refund-due">${esc(fmtINR2(pv.refundDue))}</strong>
+                  </div>
+                  <div class="pos-sum-row" style="font-size:12px;color:var(--zp-ink-muted);">
+                    <span>${esc(ac.retSummaryRestockCount)}</span>
+                    <strong class="tabular" data-ret-out="restock-count">${esc(pv.restockTotalBottles > 0 ? (pv.restockTotalBottles + " " + ac.retBottlesUnit) : ac.retNoRestockNote)}</strong>
+                  </div>
+                </div>
+
+                ${retHistory.length ? `
+                  <div style="border:1px solid var(--zp-border);border-radius:8px;padding:10px 12px;background:var(--zp-surface);">
+                    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--zp-ink-muted);margin-bottom:6px;">${esc(ac.retHistoryTitle)} (${retHistory.length})</div>
+                    <div style="display:grid;gap:5px;font-size:12px;">
+                      ${retHistory.map(r => {
+                        const rName = prodText({ id: r.productId, nameEn: r.nameEn, nameMl: r.nameMl }, "name");
+                        const rSz = r.size === "200ml" ? "200 ml" : "100 ml";
+                        return `
+                          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:4px;border-top:1px dashed var(--zp-border);">
+                            <span><span class="tabular" style="color:var(--zp-ink-muted);">${esc(r.date || "")}</span> · <strong>${esc(rName)}</strong> (${rSz}) × ${r.qty} · ${esc(returnReasonLabel(r.reason, ac))} · <span style="font-weight:700;color:${r.restocked ? "#065F46" : "var(--zp-danger)"};">${esc(r.restocked ? ac.retRestockedBadge : ac.retNotRestockedBadge)}</span></span>
+                            <strong class="tabular" style="color:var(--zp-danger);">−${esc(fmtINR2(r.lineCredit))}</strong>
+                          </div>
+                        `;
+                      }).join("")}
+                    </div>
+                  </div>
+                ` : ""}
+              </div>
+              <div class="stock-modal-foot">
+                <button type="button" class="btn btn-outline btn-sm" data-action="pos-close-return">${esc(ac.cancel)}</button>
+                <button type="button" class="btn btn-primary btn-sm" data-action="pos-ret-confirm">${esc(ac.retConfirmBtn)}</button>
+              </div>
+            </div>
+          </div>
+        `;
       }
 
       function renderBillingInventorySheet(ac) {
@@ -9227,6 +10712,7 @@
                   <div class="zp-invoice-actions-row">
                     <button type="button" class="btn btn-primary" data-action="pos-share-photo" data-id="${esc(bill.id || bill.invoiceNumber)}" ${photoShareBusy ? "disabled" : ""}>${esc(photoShareBusy ? ac.generatingPhotoLabel : ac.sharePhotoBtn)}</button>
                     <button type="button" class="btn btn-outline-strong" data-action="pos-thermal-print" data-id="${esc(bill.id || bill.invoiceNumber)}">${esc(ac.thermalPrintBtn)}</button>
+                    <button type="button" class="btn btn-outline btn-sm" data-action="pos-open-thermal" data-id="${esc(bill.id || bill.invoiceNumber)}" aria-haspopup="dialog">${esc(ac.rawbtPrintBtn)}</button>
                     <button type="button" class="zp-bt-chip ${btPrinterChar ? "is-connected" : ""}" data-action="pos-bt-connect">
                       <span class="zp-bt-dot"></span>
                       <span>${esc(btPrinterChar ? (ac.btConnectedLabel + ": " + btPrinterName) : ac.btConnectBtn)}</span>
@@ -9234,6 +10720,8 @@
                   </div>
                   <div class="zp-invoice-actions-row">
                     <button type="button" class="btn btn-outline btn-sm" data-action="pos-print-bill" data-id="${esc(bill.id || bill.invoiceNumber)}">${esc(ac.printA4PdfBtn)}</button>
+                    <button type="button" class="btn btn-outline btn-sm" data-action="pos-receipt-img-384" data-id="${esc(bill.id || bill.invoiceNumber)}" ${receiptImgBusy ? "disabled" : ""}>${esc(receiptImgBusy ? ac.preparingShortLabel : ac.receiptImg384Btn)}</button>
+                    <button type="button" class="btn btn-outline btn-sm" data-action="pos-open-return" data-id="${esc(bill.id || bill.invoiceNumber)}" aria-haspopup="dialog" style="border-color:var(--zp-accent);color:var(--zp-primary);">${esc(ac.returnAdjustBtn)}</button>
                     <button type="button" class="btn btn-outline btn-sm" data-action="pos-share-bill" data-id="${esc(bill.id || bill.invoiceNumber)}">${esc(ac.shareTextBtn)}</button>
                     <button type="button" class="btn btn-outline btn-sm" data-action="pos-toggle-bill-status" data-id="${esc(bill.id || bill.invoiceNumber)}">${esc(isPaid ? ac.markUnpaidBtn : ac.markPaidBtn)}</button>
                     <button type="button" class="btn btn-outline btn-sm" data-action="pos-new-bill">${esc(ac.createNewBill)}</button>
@@ -9584,6 +11072,23 @@
           billType: isWholesaleBill(bill) ? "wholesale" : "retail",
           wholesaleTier: bill.wholesaleTier === "dealer" ? "dealer" : "shop",
           linkedOrderId: isWholesaleBill(bill) ? "" : (bill.linkedOrderId ? String(bill.linkedOrderId).slice(0, 32) : ""),
+          originalTotalAmount: round2(getBillOriginalTotal(bill)),
+          returnCreditTotal: round2(getBillReturnCreditTotal(bill)),
+          returns: (Array.isArray(bill.returns) ? bill.returns : []).slice(0, 50).map(r => ({
+            id: String(r.id || "").slice(0, 40),
+            date: String(r.date || "").slice(0, 20),
+            itemIndex: typeof r.itemIndex === "number" ? r.itemIndex : 0,
+            productId: safeId(r.productId || "item"),
+            nameEn: String(r.nameEn || "Product").slice(0, 100),
+            nameMl: String(r.nameMl || r.nameEn || "Product").slice(0, 120),
+            size: r.size === "200ml" ? "200ml" : "100ml",
+            qty: Math.max(1, parseInt(r.qty, 10) || 1),
+            unitRate: round2(r.unitRate),
+            lineCredit: round2(r.lineCredit),
+            reason: ["complaint", "expired", "damaged", "unsold"].includes(r.reason) ? r.reason : "complaint",
+            restocked: Boolean(r.restocked),
+            note: String(r.note || "").slice(0, 200)
+          })),
           adminSlot: [1, 2, 3].includes(Number(bill.adminSlot)) ? Number(bill.adminSlot) : 1,
           adminName: String(bill.adminName || "Owner").slice(0, 80)
         };
@@ -10078,6 +11583,119 @@
                   <button type="submit" class="btn btn-primary btn-sm">${esc(ac.saveNewProdBtn)}</button>
                 </div>
               </form>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderEditProductModal(ac) {
+        const p = (state.db.products || []).find(x => x.id === state.editProdModalId);
+        if (!p) return "";
+        const d = state.editProdDraft || {};
+        const currentPhoto = imgFor(p.id);
+        const previewSrc = (d.photoChanged && d.photoDataUrl) ? d.photoDataUrl : currentPhoto;
+        return `
+          <div class="overlay overlay-center" data-action="close-edit-prod" role="dialog" aria-modal="true" aria-labelledby="edit-prod-title">
+            <div class="stock-modal-box" data-stop="1" style="max-width:560px;">
+              <div class="stock-modal-head">
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <img src="${esc(previewSrc)}" alt="${esc(prodText(p, "name"))}" style="width:44px;height:44px;object-fit:${p.isCombo ? "cover" : "contain"};background:var(--zp-photo-bg);padding:${p.isCombo ? "0" : "3px"};border:1px solid var(--zp-border);border-radius:6px;flex-shrink:0;" />
+                  <div>
+                    <h2 id="edit-prod-title" class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);line-height:1.2;">${esc(ac.editProdModalTitle)}</h2>
+                    <p style="font-size:12.5px;color:var(--zp-ink-muted);margin:2px 0 0;">${esc(ac.editProdModalSub)}</p>
+                  </div>
+                </div>
+                <button type="button" data-action="close-edit-prod" aria-label="${esc(ac.cancel)}" style="font-size:24px;line-height:1;padding:2px 6px;color:var(--zp-ink-muted);">×</button>
+              </div>
+              <form id="edit-product-details-form" data-id="${esc(p.id)}">
+                <div class="stock-modal-body" style="display:grid;gap:14px;">
+                  ${state.editProdErr ? `<div class="alert alert-error" style="margin:0;">${esc(state.editProdErr)}</div>` : ""}
+                  <label style="font-size:12px;font-weight:600;color:var(--zp-ink);display:grid;gap:5px;">
+                    <span>${esc(ac.prodNameLabel)}</span>
+                    <input class="input" name="nameEn" required maxlength="100" placeholder="${esc(ac.prodNamePh)}" value="${esc(d.name || "")}" />
+                  </label>
+                  <label style="font-size:12px;font-weight:600;color:var(--zp-ink);display:grid;gap:5px;">
+                    <span>${esc(ac.prodTaglineLabel)}</span>
+                    <textarea class="textarea" name="tagline" rows="2" maxlength="180" placeholder="${esc(ac.prodTaglinePh)}" style="font-size:13.5px;padding:9px 11px;">${esc(d.tagline || "")}</textarea>
+                  </label>
+                  <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px;border:1px solid ${d.photoChanged ? "var(--zp-primary)" : "var(--zp-border)"};background:var(--zp-bg);">
+                    <div style="width:76px;height:76px;flex-shrink:0;border:1px solid var(--zp-border);background:var(--zp-photo-bg);display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:4px;">
+                      <img src="${esc(previewSrc)}" alt="${esc(prodText(p, "name"))}" style="width:100%;height:100%;object-fit:${p.isCombo ? "cover" : "contain"};padding:${p.isCombo ? "0" : "4px"};" />
+                    </div>
+                    <div style="flex:1;min-width:190px;">
+                      <div style="font-size:12.5px;font-weight:600;color:var(--zp-ink);">${esc(ac.prodPhotoOptionalChange)}</div>
+                      <div style="font-size:11.5px;color:${d.photoChanged ? "var(--zp-primary)" : "var(--zp-ink-muted)"};font-weight:${d.photoChanged ? "600" : "400"};margin:2px 0 8px;">${esc(d.photoChanged ? ac.newPhotoReadyHint : ac.prodPhotoHint)}</div>
+                      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <label class="file-btn">${esc(ac.replacePhoto)}<input type="file" accept="image/*" data-action="edit-prod-photo" /></label>
+                        ${d.photoChanged ? `<button type="button" class="btn btn-outline btn-sm" data-action="reset-edit-prod-photo">${esc(ac.resetPhotoBtn)}</button>` : ""}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="stock-modal-foot">
+                  <button type="button" class="btn btn-outline btn-sm" data-action="close-edit-prod">${esc(ac.cancel)}</button>
+                  <button type="submit" class="btn btn-primary btn-sm">${esc(ac.saveEditProdBtn)}</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderCancelOrderModal(ac) {
+        const m = state.cancelOrderModal;
+        if (!m) return "";
+        const o = (state.db.orders || []).find(x => x.id === m.orderId);
+        if (!o) return "";
+        const canRestock = Boolean(m.stockDeducted);
+        return `
+          <div class="overlay overlay-center" data-action="close-cancel-modal" role="dialog" aria-modal="true" aria-labelledby="cancel-order-title">
+            <div class="stock-modal-box" data-stop="1" style="max-width:520px;">
+              <div class="stock-modal-head">
+                <div>
+                  <h2 id="cancel-order-title" class="font-display" style="font-size:23px;margin:0;color:var(--zp-danger);line-height:1.2;">${esc(ac.cancelModalTitle)}</h2>
+                  <p style="font-size:12.5px;color:var(--zp-ink-muted);margin:3px 0 0;">#${esc(o.orderNumber)} · ${esc(o.customerName)} — ${esc(ac.cancelModalSub)}</p>
+                </div>
+                <button type="button" data-action="close-cancel-modal" aria-label="${esc(ac.cancel)}" style="font-size:24px;line-height:1;padding:2px 6px;color:var(--zp-ink-muted);">×</button>
+              </div>
+              <div class="stock-modal-body" style="display:grid;gap:12px;">
+                <div style="display:grid;gap:7px;">
+                  ${CANCEL_REASONS.map(r => {
+                    const selected = m.reason === r.key;
+                    const tagColor = r.autoRestock ? "#065F46" : "var(--zp-danger)";
+                    const tagBg = r.autoRestock ? "#ECFDF5" : "var(--zp-danger-bg)";
+                    return `
+                      <button type="button" data-action="cancel-reason-pick" data-reason="${esc(r.key)}" aria-pressed="${selected ? "true" : "false"}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1.5px solid ${selected ? (r.autoRestock ? "#065F46" : "var(--zp-danger)") : "var(--zp-border)"};background:${selected ? tagBg : "var(--zp-surface)"};color:var(--zp-ink);text-align:start;cursor:pointer;">
+                        <span style="display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:${selected ? "700" : "500"};">
+                          <span style="width:15px;height:15px;border-radius:50%;border:2px solid ${selected ? tagColor : "var(--zp-ink-muted)"};background:${selected ? tagColor : "transparent"};display:inline-block;flex-shrink:0;"></span>
+                          <span>${esc(cancelReasonLabel(r.key, ac))}</span>
+                        </span>
+                        <span style="font-size:10.5px;font-weight:600;color:${tagColor};white-space:nowrap;">${r.key === "other" ? "" : esc(r.autoRestock ? ac.cancelAutoRestockTag : ac.cancelNoRestockTag)}</span>
+                      </button>
+                    `;
+                  }).join("")}
+                </div>
+
+                ${canRestock ? `
+                  <label style="display:flex;align-items:center;gap:10px;padding:12px;border:1px solid ${m.restock ? "#065F46" : "var(--zp-border)"};background:${m.restock ? "#ECFDF5" : "var(--zp-bg)"};cursor:pointer;font-size:13px;font-weight:600;color:${m.restock ? "#065F46" : "var(--zp-ink)"};">
+                    <input type="checkbox" data-action="cancel-restock-toggle" ${m.restock ? "checked" : ""} style="width:17px;height:17px;accent-color:#065F46;flex-shrink:0;" />
+                    <span>${esc(ac.cancelRestockToggle)}</span>
+                  </label>
+                ` : `
+                  <div style="padding:11px 12px;border:1px solid var(--zp-border);background:var(--zp-surface-muted);font-size:12.5px;color:var(--zp-ink-muted);line-height:1.45;">
+                    ${esc(ac.cancelNoStockNote)}
+                  </div>
+                `}
+
+                <label style="display:grid;gap:5px;font-size:12px;font-weight:600;color:var(--zp-ink);">
+                  <span>${esc(ac.cancelNoteLabel)}</span>
+                  <textarea id="cancel-note-input" class="textarea" rows="2" maxlength="300" placeholder="${esc(ac.cancelNotePh)}" style="font-size:13px;padding:8px 10px;">${esc(m.note || "")}</textarea>
+                </label>
+              </div>
+              <div class="stock-modal-foot">
+                <button type="button" class="btn btn-outline btn-sm" data-action="close-cancel-modal">${esc(ac.cancel)}</button>
+                <button type="button" class="btn btn-sm" data-action="confirm-cancel-order" style="background:var(--zp-danger);color:#fff;border:1px solid var(--zp-danger);">${esc(ac.confirmCancelBtn)}</button>
+              </div>
             </div>
           </div>
         `;
@@ -10641,6 +12259,7 @@
           state.newProdErr = "";
           state.stockModalProdId = null;
           state.priceModalProdId = null;
+          state.editProdModalId = null;
           state.deleteProdModalId = null;
           state.newProdDraft = {
             name: "", tagline: "", photoDataUrl: "",
@@ -10655,6 +12274,40 @@
         } else if (action === "clear-new-prod-photo") {
           syncNewProdDraftFromForm();
           state.newProdDraft.photoDataUrl = "";
+          render();
+        } else if (action === "open-edit-prod") {
+          const id = btn.getAttribute("data-id");
+          const p = (state.db.products || []).find(x => x.id === id);
+          if (p) {
+            const curName = state.lang === "ml" ? (p.nameMl || p.nameEn || "") : (p.nameEn || "");
+            const curTag = state.lang === "ml" ? (p.taglineMl || p.taglineEn || "") : (p.taglineEn || "");
+            state.editProdModalId = id;
+            state.editProdErr = "";
+            state.showAddProduct = false;
+            state.stockModalProdId = null;
+            state.priceModalProdId = null;
+            state.deleteProdModalId = null;
+            state.editProdDraft = {
+              name: curName,
+              tagline: curTag,
+              origName: curName,
+              origTagline: curTag,
+              photoDataUrl: "",
+              photoChanged: false
+            };
+            render();
+          }
+        } else if (action === "close-edit-prod") {
+          state.editProdModalId = null;
+          state.editProdErr = "";
+          render();
+        } else if (action === "reset-edit-prod-photo") {
+          syncEditProdDraftFromForm();
+          if (state.editProdDraft) {
+            state.editProdDraft.photoDataUrl = "";
+            state.editProdDraft.photoChanged = false;
+          }
+          state.editProdErr = "";
           render();
         } else if (action === "toggle-prod-active") {
           const id = btn.getAttribute("data-id");
@@ -10849,8 +12502,49 @@
         } else if (action === "share-app-native") {
           shareAppNative(state.lang);
         } else if (action === "orders-subtab") {
-          state.ordersSubTab = btn.getAttribute("data-subtab") === "delivered" ? "delivered" : "active";
+          const nextTab = btn.getAttribute("data-subtab");
+          state.ordersSubTab = ["delivered", "cancelled"].includes(nextTab) ? nextTab : "active";
           render();
+        } else if (action === "close-cancel-modal") {
+          state.cancelOrderModal = null;
+          render();
+        } else if (action === "cancel-reason-pick") {
+          if (state.cancelOrderModal) {
+            const noteEl = document.getElementById("cancel-note-input");
+            if (noteEl) state.cancelOrderModal.note = noteEl.value;
+            const rKey = btn.getAttribute("data-reason") || "other";
+            const meta = getCancelReasonMeta(rKey);
+            state.cancelOrderModal.reason = meta.key;
+            state.cancelOrderModal.restock = state.cancelOrderModal.stockDeducted ? Boolean(meta.autoRestock) : false;
+            render();
+          }
+        } else if (action === "confirm-cancel-order") {
+          const m = state.cancelOrderModal;
+          if (m) {
+            const o = (state.db.orders || []).find(x => x.id === m.orderId);
+            if (o) {
+              const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+              const noteEl = document.getElementById("cancel-note-input");
+              const note = String(noteEl ? noteEl.value : (m.note || "")).trim().slice(0, 300);
+              const canRestock = isOrderStockDeducted(o);
+              const didRestock = Boolean(canRestock && m.restock);
+              if (didRestock) applyOrderStockDelta(o, "restock");
+              setOrderStatus(o, "cancelled", {
+                cancelReason: m.reason || "other",
+                cancelNote: note,
+                restocked: didRestock,
+                stockDeducted: didRestock ? false : Boolean(canRestock)
+              });
+              state.cancelOrderModal = null;
+              if (didRestock) showToast(acNow.toastCancelledRestocked);
+              else if (!canRestock) showToast(acNow.toastCancelledUnbilled);
+              else showToast(acNow.toastCancelledNoRestock);
+              render();
+            } else {
+              state.cancelOrderModal = null;
+              render();
+            }
+          }
         } else if (action === "confirm-order") {
           const ord = state.db.orders.find(x => x.id === btn.getAttribute("data-id"));
           if (ord) {
@@ -11188,7 +12882,7 @@
           const linkedOrdNum = b.billType === "wholesale" ? "" : (b.linkedOrderNumber || "");
           const linkedOrd = linkedOrdId ? (state.db.orders || []).find(o => o.id === linkedOrdId || o.orderNumber === linkedOrdNum) : null;
           if (linkedOrd) {
-            setOrderStatus(linkedOrd, "billed", { linkedBillId: bill.invoiceNumber });
+            setOrderStatus(linkedOrd, "billed", { linkedBillId: bill.invoiceNumber, stockDeducted: true });
           } else {
             saveLocalDB();
           }
@@ -11232,6 +12926,116 @@
         } else if (action === "pos-view-bill") {
           state.billing.activeInvoiceId = btn.getAttribute("data-id");
           render();
+        } else if (action === "pos-open-return") {
+          const bid = btn.getAttribute("data-id");
+          const bill = (state.db.saleBills || []).find(x => (x.id || x.invoiceNumber) === bid);
+          if (bill) {
+            state.billing.returnModalBillId = bill.id || bill.invoiceNumber;
+            state.billing.returnDraft = {
+              billId: bill.id || bill.invoiceNumber,
+              note: "",
+              err: "",
+              items: (bill.items || []).map((_it, idx) => ({
+                idx,
+                qty: 0,
+                reason: "complaint",
+                restock: false
+              }))
+            };
+            render();
+          }
+        } else if (action === "pos-close-return") {
+          state.billing.returnModalBillId = null;
+          state.billing.returnDraft = null;
+          render();
+        } else if (action === "pos-ret-step") {
+          const idx = parseInt(btn.getAttribute("data-idx"), 10);
+          const delta = parseInt(btn.getAttribute("data-delta"), 10) || 0;
+          const d = state.billing.returnDraft;
+          const bill = (state.db.saleBills || []).find(x => (x.id || x.invoiceNumber) === state.billing.returnModalBillId);
+          if (d && bill && bill.items[idx]) {
+            const leftQty = Math.max(0, (Number(bill.items[idx].qty) || 0) - getBillReturnedQtyByIndex(bill, idx));
+            const row = d.items.find(x => x.idx === idx);
+            if (row) {
+              row.qty = Math.max(0, Math.min(leftQty, (parseInt(row.qty, 10) || 0) + delta));
+              d.err = "";
+              render();
+            }
+          }
+        } else if (action === "pos-ret-confirm") {
+          const d = state.billing.returnDraft;
+          const bill = (state.db.saleBills || []).find(x => (x.id || x.invoiceNumber) === state.billing.returnModalBillId);
+          if (d && bill) {
+            const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+            const pv = calcReturnDraftPreview(bill, d);
+            const activeRows = pv.rows.filter(r => r.retQty > 0);
+            if (!activeRows.length) {
+              d.err = acNow.retErrNoneSelected;
+              render();
+              return;
+            }
+            const today = new Date().toISOString().slice(0, 10);
+            const cleanNote = String(d.note || "").trim().slice(0, 200);
+            if (!Array.isArray(bill.returns)) bill.returns = [];
+            const restockedProds = new Set();
+            let remainingCreditToAssign = pv.batchCredit;
+            activeRows.forEach((r, i) => {
+              const assignedCredit = (i === activeRows.length - 1)
+                ? round2(Math.max(0, remainingCreditToAssign))
+                : round2(Math.min(remainingCreditToAssign, r.lineCredit));
+              remainingCreditToAssign = round2(Math.max(0, remainingCreditToAssign - assignedCredit));
+              bill.returns.push({
+                id: "ret_" + Date.now().toString(36) + "_" + r.idx,
+                date: today,
+                itemIndex: r.idx,
+                productId: r.it.productId,
+                nameEn: r.it.nameEn,
+                nameMl: r.it.nameMl || r.it.nameEn,
+                size: r.it.size === "200ml" ? "200ml" : "100ml",
+                qty: r.retQty,
+                unitRate: r.effRate,
+                lineCredit: assignedCredit,
+                reason: r.reason,
+                restocked: r.restock,
+                note: cleanNote
+              });
+              if (r.restock) {
+                restockProductStock(r.it.productId, r.it.size, r.retQty).forEach(pid => restockedProds.add(pid));
+              }
+            });
+            bill.originalTotalAmount = pv.origTotal;
+            bill.returnCreditTotal = pv.newReturnCreditTotal;
+            bill.totalAmount = pv.netTotal;
+            bill.balanceDue = pv.newBalanceDue;
+            if (bill.gstEnabled) {
+              bill.gstTaxableValue = pv.newGst.gstTaxableValue;
+              bill.gstCgst = pv.newGst.gstCgst;
+              bill.gstSgst = pv.newGst.gstSgst;
+              bill.gstTotal = pv.newGst.gstTotal;
+            }
+            saveLocalDB();
+            restockedProds.forEach(pid => {
+              const prod = (state.db.products || []).find(p => p.id === pid);
+              if (prod) fbWrite("products", prod.id, sanitizeProductForFB(prod));
+            });
+            const san = sanitizeSaleBillForFB(bill);
+            fbUpdate("sale_bills", bill.invoiceNumber, {
+              totalAmount: san.totalAmount,
+              originalTotalAmount: san.originalTotalAmount,
+              returnCreditTotal: san.returnCreditTotal,
+              returns: san.returns,
+              balanceDue: san.balanceDue,
+              gstTaxableValue: san.gstTaxableValue,
+              gstCgst: san.gstCgst,
+              gstSgst: san.gstSgst,
+              gstTotal: san.gstTotal
+            });
+            logAudit("PROCESS_RETURN", "sale_bills/" + bill.invoiceNumber, "Returned " + pv.totalRetQty + " btl (-" + fmtINR2(pv.batchCredit) + "), net=" + fmtINR2(pv.netTotal) + ", restocked=" + pv.restockTotalBottles);
+            state.billing.returnModalBillId = null;
+            state.billing.returnDraft = null;
+            showToast(fmtMsg(acNow.retSavedToast, { amt: fmtINR2(pv.batchCredit), net: bill.gstEnabled ? fmtINR2(pv.netTotal) : fmtINR(pv.netTotal) }));
+            render();
+          }
         } else if (action === "pos-print-bill") {
           const bid = btn.getAttribute("data-id");
           const bill = (state.db.saleBills || []).find(x => (x.id || x.invoiceNumber) === bid);
@@ -11240,10 +13044,46 @@
           const bid = btn.getAttribute("data-id");
           const bill = (state.db.saleBills || []).find(x => (x.id || x.invoiceNumber) === bid);
           if (bill) printThermal58mm(bill);
+        } else if (action === "pos-open-thermal") {
+          const bid = btn.getAttribute("data-id");
+          const bill = (state.db.saleBills || []).find(x => (x.id || x.invoiceNumber) === bid);
+          if (bill) {
+            state.billing.thermalModalBillId = bill.id || bill.invoiceNumber;
+            render();
+          }
+        } else if (action === "pos-close-thermal") {
+          state.billing.thermalModalBillId = null;
+          render();
+        } else if (action === "pos-bt-chunk") {
+          btChunkSize = btn.getAttribute("data-size") === "100" ? 100 : 20;
+          render();
+        } else if (action === "pos-ble-send") {
+          const bid = btn.getAttribute("data-id");
+          const bill = (state.db.saleBills || []).find(x => (x.id || x.invoiceNumber) === bid);
+          if (bill) sendEscPosToBle(bill, true);
+        } else if (action === "pos-rawbt-print") {
+          const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+          showToast(acNow.rawbtLaunchedToast);
+        } else if (action === "pos-rawbt-text") {
+          const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+          showToast(acNow.rawbtLaunchedToast);
+        } else if (action === "pos-receipt-img-384") {
+          const bid = btn.getAttribute("data-id");
+          const bill = (state.db.saleBills || []).find(x => (x.id || x.invoiceNumber) === bid);
+          if (bill) shareThermalReceiptImage384(bill);
+        } else if (action === "pos-system-print-58") {
+          const bid = btn.getAttribute("data-id");
+          const bill = (state.db.saleBills || []).find(x => (x.id || x.invoiceNumber) === bid);
+          if (bill) {
+            state.billing.thermalModalBillId = null;
+            render();
+            printThermal58mmSystem(bill);
+          }
         } else if (action === "pos-bt-connect") {
           if (btPrinterChar && btPrinterDevice && btPrinterDevice.gatt && btPrinterDevice.gatt.connected) {
             try { btPrinterDevice.gatt.disconnect(); } catch (_) {}
             btPrinterChar = null;
+            btPrinterDevice = null;
             btPrinterName = "";
             render();
           } else {
@@ -11388,18 +13228,41 @@
           b.editorDraft.discVal = Math.max(0, Number(el.value) || 0);
           syncBillingOutputsDOM();
         }
+        const rk = el.getAttribute("data-ret-input");
+        if (rk && b.returnDraft) {
+          const bill = (state.db.saleBills || []).find(x => (x.id || x.invoiceNumber) === b.returnModalBillId);
+          if (rk === "note") {
+            b.returnDraft.note = el.value;
+          } else if (rk === "qty" && bill) {
+            const idx = parseInt(el.getAttribute("data-idx"), 10);
+            const leftQty = Math.max(0, (Number(bill.items[idx] && bill.items[idx].qty) || 0) - getBillReturnedQtyByIndex(bill, idx));
+            const clamped = Math.max(0, Math.min(leftQty, parseInt(el.value, 10) || 0));
+            const row = b.returnDraft.items.find(x => x.idx === idx);
+            if (row) row.qty = clamped;
+            if (el.value !== "" && Number(el.value) !== clamped) el.value = String(clamped);
+            b.returnDraft.err = "";
+            syncReturnSummaryDOM(bill);
+          }
+        }
       });
 
       document.addEventListener("keydown", function (ev) {
-        if (ev.key === "Escape" && (state.godownStockModalOpen || state.stockModalProdId || state.priceModalProdId || state.activeKpiModal || state.adminLangMenuOpen || state.billing.inventoryModalOpen || state.billing.editingItemUid || state.billing.showPartyDropdown)) {
+        if (ev.key === "Escape" && (state.godownStockModalOpen || state.stockModalProdId || state.priceModalProdId || state.editProdModalId || state.showAddProduct || state.deleteProdModalId || state.activeKpiModal || state.adminLangMenuOpen || state.billing.inventoryModalOpen || state.billing.editingItemUid || state.billing.returnModalBillId || state.billing.thermalModalBillId || state.billing.showPartyDropdown)) {
           state.godownStockModalOpen = false;
           state.stockModalProdId = null;
           state.priceModalProdId = null;
+          state.editProdModalId = null;
+          state.editProdErr = "";
+          state.showAddProduct = false;
+          state.deleteProdModalId = null;
           state.activeKpiModal = null;
           state.adminLangMenuOpen = false;
           state.billing.inventoryModalOpen = false;
           state.billing.editingItemUid = null;
           state.billing.editorDraft = null;
+          state.billing.returnModalBillId = null;
+          state.billing.returnDraft = null;
+          state.billing.thermalModalBillId = null;
           state.billing.showPartyDropdown = false;
           render();
         }
@@ -11416,12 +13279,65 @@
           render();
         } else if (action === "pos-bill-date") {
           state.billing.date = el.value || new Date().toISOString().slice(0, 10);
+        } else if (action === "cancel-restock-toggle") {
+          if (state.cancelOrderModal) {
+            const noteEl = document.getElementById("cancel-note-input");
+            if (noteEl) state.cancelOrderModal.note = noteEl.value;
+            state.cancelOrderModal.restock = state.cancelOrderModal.stockDeducted ? Boolean(el.checked) : false;
+            render();
+          }
+        } else if (action === "ret-reason") {
+          const d = state.billing.returnDraft;
+          if (d) {
+            const idx = parseInt(el.getAttribute("data-idx"), 10);
+            const row = d.items.find(x => x.idx === idx);
+            if (row) {
+              row.reason = ["complaint", "expired", "damaged", "unsold"].includes(el.value) ? el.value : "complaint";
+              row.restock = getReturnReasonMeta(row.reason).autoRestock;
+              render();
+            }
+          }
+        } else if (action === "ret-restock") {
+          const d = state.billing.returnDraft;
+          if (d) {
+            const idx = parseInt(el.getAttribute("data-idx"), 10);
+            const row = d.items.find(x => x.idx === idx);
+            if (row) {
+              row.restock = Boolean(el.checked);
+              render();
+            }
+          }
         } else if (action === "order-status") {
           const o = state.db.orders.find(x => x.id === el.getAttribute("data-id"));
           if (o) {
             const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
             const prevStatus = o.status;
             const nextStatus = el.value;
+            if (nextStatus === "cancelled" && prevStatus !== "cancelled") {
+              const canRestock = isOrderStockDeducted(o);
+              state.cancelOrderModal = {
+                orderId: o.id,
+                reason: "changed_mind",
+                restock: canRestock,
+                note: "",
+                stockDeducted: canRestock
+              };
+              render();
+              return;
+            }
+            if (prevStatus === "cancelled" && nextStatus !== "cancelled") {
+              const shouldRededuct = Boolean(o.linkedBillId) && !isOrderStockDeducted(o);
+              if (shouldRededuct) applyOrderStockDelta(o, "deduct");
+              setOrderStatus(o, nextStatus, {
+                cancelReason: "",
+                cancelNote: "",
+                restocked: false,
+                stockDeducted: shouldRededuct ? true : isOrderStockDeducted(o)
+              });
+              showToast(shouldRededuct ? acNow.toastRestoredRededucted : acNow.toastOrderRestored);
+              render();
+              return;
+            }
             setOrderStatus(o, nextStatus);
             if (prevStatus !== "delivered" && nextStatus === "delivered") {
               showToast(acNow.orderMovedDeliveredToast);
@@ -11476,6 +13392,22 @@
             state.newProdErr = acNow.prodPhotoErr;
             render();
           }
+        } else if (action === "edit-prod-photo") {
+          const file = el.files && el.files[0];
+          if (!file) return;
+          syncEditProdDraftFromForm();
+          const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+          try {
+            const dataUrl = await compressFile(file, 640, 0.78);
+            if (!state.editProdDraft) state.editProdDraft = {};
+            state.editProdDraft.photoDataUrl = dataUrl;
+            state.editProdDraft.photoChanged = true;
+            state.editProdErr = "";
+            render();
+          } catch (_e) {
+            state.editProdErr = acNow.prodPhotoErr;
+            render();
+          }
         }
       });
 
@@ -11491,6 +13423,15 @@
             state.newProdDraft[k + sz] = String(fd.get(k + sz) || "");
           });
         });
+      }
+
+      function syncEditProdDraftFromForm() {
+        const f = document.getElementById("edit-product-details-form");
+        if (!f) return;
+        const fd = new FormData(f);
+        if (!state.editProdDraft) state.editProdDraft = {};
+        state.editProdDraft.name = String(fd.get("nameEn") || "");
+        state.editProdDraft.tagline = String(fd.get("tagline") || "");
       }
 
       document.addEventListener("submit", async function (ev) {
@@ -11725,6 +13666,51 @@
           state.adminErr = "";
           state.adminMsg = fmtMsg(acNow.prodAddedToast, { name: nameEn });
           showToast(fmtMsg(acNow.prodAddedToast, { name: nameEn }));
+          render();
+        } else if (form.id === "edit-product-details-form") {
+          const id = form.getAttribute("data-id");
+          const p = (state.db.products || []).find(x => x.id === id);
+          if (!p) return;
+          const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+          const d = state.editProdDraft || {};
+          const nextName = String(fd.get("nameEn") || "").trim();
+          const nextTag = String(fd.get("tagline") || "").trim();
+          if (nextName.length < 2) {
+            syncEditProdDraftFromForm();
+            state.editProdErr = acNow.prodNameReqErr;
+            render();
+            return;
+          }
+          const nameChanged = nextName !== String(d.origName || "").trim();
+          const tagChanged = nextTag !== String(d.origTagline || "").trim();
+          if (nameChanged) {
+            p.nameEn = nextName.slice(0, 100);
+            p.nameMl = nextName.slice(0, 120);
+          }
+          if (tagChanged) {
+            p.taglineEn = nextTag.slice(0, 180);
+            p.taglineMl = nextTag.slice(0, 220);
+          }
+          const photoUpdated = Boolean(d.photoChanged && d.photoDataUrl);
+          if (photoUpdated) {
+            if (!state.db.media) state.db.media = {};
+            state.db.media[id] = d.photoDataUrl;
+          }
+          saveLocalDB();
+          if (nameChanged || tagChanged || !photoUpdated) {
+            fbWrite("products", id, sanitizeProductForFB(p));
+          }
+          if (photoUpdated) {
+            fbWrite("media", id, { slot: id, dataUrl: d.photoDataUrl, label: p.nameEn, updatedByAdmin: getActiveAdmin().name });
+          }
+          logAudit("EDIT_PRODUCT", "products/" + id, "Edited " + p.nameEn + (photoUpdated ? " (photo updated)" : ""));
+          const displayName = prodText(p, "name");
+          state.editProdModalId = null;
+          state.editProdErr = "";
+          state.editProdDraft = { name: "", tagline: "", origName: "", origTagline: "", photoDataUrl: "", photoChanged: false };
+          state.adminErr = "";
+          state.adminMsg = fmtMsg(acNow.prodUpdatedToast, { name: displayName });
+          showToast(fmtMsg(acNow.prodUpdatedToast, { name: displayName }));
           render();
         } else if (form.id === "manage-stock-form") {
           const id = form.getAttribute("data-id");

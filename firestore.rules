@@ -149,7 +149,9 @@ service cloud.firestore {
         && data.keys().hasOnly([
           'orderNumber', 'customerName', 'phone', 'address', 'pincode', 'items',
           'totalAmount', 'totalUnits', 'paymentMethod', 'status', 'channel',
-          'notes', 'verificationCode', 'linkedBillId', 'createdAt', 'updatedAt'
+          'notes', 'verificationCode', 'linkedBillId',
+          'cancelReason', 'cancelNote', 'restocked', 'stockDeducted',
+          'createdAt', 'updatedAt'
         ])
         && isValidId(data.orderNumber)
         && data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 100
@@ -165,6 +167,10 @@ service cloud.firestore {
         && isOptionalString(data, 'notes', 300)
         && isOptionalString(data, 'verificationCode', 8)
         && isOptionalString(data, 'linkedBillId', 40)
+        && (!('cancelReason' in data) || data.cancelReason in ['', 'changed_mind', 'unreachable', 'damaged', 'packing_mistake', 'quality_issue', 'other'])
+        && isOptionalString(data, 'cancelNote', 300)
+        && (!('restocked' in data) || data.restocked is bool)
+        && (!('stockDeducted' in data) || data.stockDeducted is bool)
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
@@ -343,7 +349,9 @@ service cloud.firestore {
           'billDiscount', 'billDiscountType', 'totalAmount', 'paymentMode', 'paymentStatus',
           'receivedAmount', 'balanceDue', 'notes',
           'gstin', 'gstEnabled', 'gstRate', 'gstTaxableValue', 'gstCgst', 'gstSgst', 'gstTotal',
-          'showStatusStamp', 'linkedOrderId', 'billType', 'wholesaleTier', 'adminSlot', 'adminName', 'createdAt', 'updatedAt'
+          'showStatusStamp', 'linkedOrderId', 'billType', 'wholesaleTier',
+          'originalTotalAmount', 'returnCreditTotal', 'returns',
+          'adminSlot', 'adminName', 'createdAt', 'updatedAt'
         ])
         && isValidId(data.invoiceNumber)
         && data.date is string && data.date.size() >= 4 && data.date.size() <= 20
@@ -374,6 +382,9 @@ service cloud.firestore {
         && isOptionalString(data, 'linkedOrderId', 32)
         && (!('billType' in data) || data.billType in ['retail', 'wholesale'])
         && (!('wholesaleTier' in data) || data.wholesaleTier in ['shop', 'dealer'])
+        && (!('originalTotalAmount' in data) || (data.originalTotalAmount is number && data.originalTotalAmount >= 0 && data.originalTotalAmount <= 10000000))
+        && (!('returnCreditTotal' in data) || (data.returnCreditTotal is number && data.returnCreditTotal >= 0 && data.returnCreditTotal <= 10000000))
+        && (!('returns' in data) || (data.returns is list && data.returns.size() <= 50))
         && data.adminSlot in [1, 2, 3]
         && data.adminName is string && data.adminName.size() >= 1 && data.adminName.size() <= 80
         && data.createdAt is timestamp
@@ -445,7 +456,7 @@ service cloud.firestore {
         && isValidOrder(incoming())
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time
-        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'linkedBillId', 'updatedAt']);
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'linkedBillId', 'cancelReason', 'cancelNote', 'restocked', 'stockDeducted', 'updatedAt']);
       allow delete: if isAdmin() && isValidId(orderId);
     }
 
@@ -616,7 +627,11 @@ service cloud.firestore {
         && isValidSaleBill(incoming())
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time
-        && incoming().diff(existing()).affectedKeys().hasOnly(['paymentMode', 'paymentStatus', 'receivedAmount', 'balanceDue', 'notes', 'updatedAt']);
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'paymentMode', 'paymentStatus', 'receivedAmount', 'balanceDue', 'notes',
+          'totalAmount', 'originalTotalAmount', 'returnCreditTotal', 'returns',
+          'gstTaxableValue', 'gstCgst', 'gstSgst', 'gstTotal', 'updatedAt'
+        ]);
       allow delete: if isAdmin() && isValidId(billId);
     }
   }
