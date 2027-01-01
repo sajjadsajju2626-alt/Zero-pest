@@ -942,6 +942,111 @@
     @media (min-width: 768px) { .footer-grid { grid-template-columns: 5fr 4fr 3fr; } }
     .footer-muted { color: rgba(250, 248, 244, 0.72); font-size: 13.5px; }
     .footer-bottom { border-top: 1px solid rgba(250,248,244,0.14); padding: 18px; text-align: center; font-size: 12px; color: rgba(250,248,244,0.58); }
+    .footer-share-card {
+      margin-bottom: 40px;
+      padding: 24px 26px;
+      border: 1px solid rgba(182, 147, 82, 0.36);
+      background: rgba(250, 248, 244, 0.045);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    @media (min-width: 860px) {
+      .footer-share-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
+        padding: 26px 32px;
+      }
+    }
+    .footer-share-info { min-width: 0; max-width: 460px; }
+    .footer-share-title {
+      font-family: var(--font-display);
+      font-size: 26px;
+      line-height: 1.15;
+      color: #FAF8F4;
+      margin: 0 0 6px;
+      letter-spacing: 0.01em;
+    }
+    .footer-share-sub {
+      margin: 0 0 10px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: rgba(250, 248, 244, 0.72);
+    }
+    .footer-share-url {
+      display: inline-block;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-size: 12px;
+      letter-spacing: 0.01em;
+      color: #E7CE99;
+      border-bottom: 1px solid rgba(231, 206, 153, 0.35);
+      padding-bottom: 2px;
+    }
+    .footer-share-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .footer-share-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      border-radius: 0;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .footer-share-btn-wa {
+      background: #B69352;
+      color: #143326;
+      border: 1px solid #B69352;
+    }
+    .footer-share-btn-wa:hover { background: #C8A564; border-color: #C8A564; }
+    .footer-share-btn-outline {
+      background: transparent;
+      color: #FAF8F4;
+      border: 1px solid rgba(250, 248, 244, 0.34);
+    }
+    .footer-share-btn-outline:hover {
+      background: rgba(250, 248, 244, 0.1);
+      border-color: rgba(231, 206, 153, 0.72);
+    }
+    .drawer-share-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--zp-primary);
+      color: var(--zp-primary-text);
+      border: 1px solid var(--zp-accent);
+      border-radius: 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      margin-bottom: 12px;
+      transition: background 0.16s ease;
+    }
+    .drawer-share-btn:hover { background: var(--zp-primary-hover); }
+    .drawer-share-btn-lead { display: inline-flex; align-items: center; gap: 9px; }
+    [dir="rtl"] .footer-share-info { text-align: right; }
+    [dir="rtl"] .drawer-share-btn { text-align: right; }
 
     /* Floating WhatsApp */
     .wa-float {
@@ -2993,6 +3098,8 @@
         adBufferPerBottle: 2.5
       };
 
+      const LIVE_APP_URL = "https://sajjadsajju2626-alt.github.io/Zero-pest/";
+
       const ADMIN_PASSCODE = "456";
       const LS_KEY = "zp_kerala_standalone_db_v1";
       const LS_CART = "zp_kerala_cart_v1";
@@ -3316,7 +3423,15 @@
           addrSavedToast: "Address saved for future orders", addrUpdatedToast: "Saved address updated",
           addrDeletedToast: "Address deleted", addrNeedFieldsErr: "Please fill in valid name, phone, and address.",
           vidOrderNow: "Order Now →", vidMute: "Mute video", vidUnmute: "Unmute video",
-          vidPrev: "Previous video", vidNext: "Next video", vidAdTag: "PROMO"
+          vidPrev: "Previous video", vidNext: "Next video", vidAdTag: "PROMO",
+          shareAppBtn: "Share App", shareStoreBtn: "Share Store",
+          shareCardTitle: "Share This App with Friends",
+          shareCardSub: "Send our Kerala organic botanical store to family, neighbors, and friends.",
+          shareWaBtn: "Share on WhatsApp", copyLinkBtn: "Copy Link", nativeShareBtn: "Native Share",
+          shareMyStoreLink: "Share My Store Link", linkCopiedToast: "Link Copied!",
+          shareNativeTitle: "ZERO PEST Kerala — Organic Home Protection",
+          shareNativeText: "Discover lab-tested, 100% allergen-free Kerala botanical sprays for Flies, Cockroaches, Termites & Ants.",
+          shareWaMsg: "ZERO PEST Kerala — Lab-tested, 100% allergen-free botanical sprays for Flies, Cockroaches, Termites & Ants.\n\nOrder directly online:\n{url}\n\n#6A, Madhur, Kasaragod, Kerala"
         },
         ml: {
           navCollection: "ഉൽപ്പന്നങ്ങൾ", navFormulas: "ചേരുവകൾ", navReviews: "അഭിപ്രായങ്ങൾ", navAbout: "ഞങ്ങളെക്കുറിച്ച്", bag: "ബാഗ്",
@@ -3367,7 +3482,15 @@
           addrSavedToast: "ഭാവിയിലെ ഓർഡറുകൾക്കായി വിലാസം സേവ് ചെയ്തു", addrUpdatedToast: "വിലാസം അപ്‌ഡേറ്റ് ചെയ്തു",
           addrDeletedToast: "വിലാസം മായ്ച്ചു", addrNeedFieldsErr: "ദയവായി ശരിയായ പേര്, ഫോൺ നമ്പർ, വിലാസം എന്നിവ നൽകുക.",
           vidOrderNow: "ഓർഡർ ചെയ്യുക →", vidMute: "ശബ്ദം നിശബ്ദമാക്കുക", vidUnmute: "ശബ്ദം ഓണാക്കുക",
-          vidPrev: "മുമ്പത്തെ വീഡിയോ", vidNext: "അടുത്ത വീഡിയോ", vidAdTag: "പ്രമോ"
+          vidPrev: "മുമ്പത്തെ വീഡിയോ", vidNext: "അടുത്ത വീഡിയോ", vidAdTag: "പ്രമോ",
+          shareAppBtn: "ആപ്പ് ഷെയർ ചെയ്യുക", shareStoreBtn: "സ്റ്റോർ ഷെയർ ചെയ്യുക",
+          shareCardTitle: "ഈ ആപ്പ് സുഹൃത്തുക്കളുമായി പങ്കിടൂ",
+          shareCardSub: "കേരളീയ പ്രകൃതിദത്ത സ്പ്രേകൾ കുടുംബത്തിനും സുഹൃത്തുക്കൾക്കും പരിചയപ്പെടുത്തൂ.",
+          shareWaBtn: "വാട്ട്‌സ്ആപ്പിൽ ഷെയർ ചെയ്യുക", copyLinkBtn: "ലിങ്ക് കോപ്പി ചെയ്യുക", nativeShareBtn: "മറ്റ് ആപ്പുകളിൽ ഷെയർ",
+          shareMyStoreLink: "എന്റെ സ്റ്റോർ ലിങ്ക് ഷെയർ ചെയ്യുക", linkCopiedToast: "ലിങ്ക് കോപ്പി ചെയ്തു!",
+          shareNativeTitle: "സീറോ പെസ്റ്റ് കേരള — ഓർഗാനിക് ഹോം പ്രൊട്ടക്ഷൻ",
+          shareNativeText: "ഈച്ച, കൂറ, ചിതൽ, ഉറുമ്പ് എന്നിവയ്ക്കെതിരെ ലാബ് പരിശോധിച്ച 100% പ്രകൃതിദത്ത കേരളീയ സ്പ്രേകൾ!",
+          shareWaMsg: "ZERO PEST കേരള — ഈച്ച, കൂറ, ചിതൽ, ഉറുമ്പ് എന്നിവയ്ക്കെതിരെ ലാബ് പരിശോധിച്ച 100% പ്രകൃതിദത്ത ഓർഗാനിക് സ്പ്രേകൾ.\n\nനേരിട്ട് ഓർഡർ ചെയ്യാൻ:\n{url}\n\nZero Pest Kerala, #6A, Madhur, Kasaragod"
         },
         hi: {
           navCollection: "उत्पाद", navFormulas: "फ़ॉर्मूला", navReviews: "समीक्षाएँ", navAbout: "हमारे बारे में", bag: "बैग",
@@ -3418,7 +3541,15 @@
           addrSavedToast: "पता भविष्य के ऑर्डर के लिए सहेजा गया", addrUpdatedToast: "पता अपडेट हो गया",
           addrDeletedToast: "पता हटा दिया गया", addrNeedFieldsErr: "कृपया सही नाम, फ़ोन नंबर और पता भरें।",
           vidOrderNow: "अभी ऑर्डर करें →", vidMute: "आवाज़ बंद करें", vidUnmute: "आवाज़ चालू करें",
-          vidPrev: "पिछला वीडियो", vidNext: "अगला वीडियो", vidAdTag: "प्रमो"
+          vidPrev: "पिछला वीडियो", vidNext: "अगला वीडियो", vidAdTag: "प्रमो",
+          shareAppBtn: "ऐप शेयर करें", shareStoreBtn: "स्टोर शेयर करें",
+          shareCardTitle: "यह ऐप दोस्तों के साथ शेयर करें",
+          shareCardSub: "हमारा केरल ऑर्गेनिक हर्बल स्टोर परिवार और दोस्तों के साथ साझा करें।",
+          shareWaBtn: "व्हाट्सऐप पर शेयर करें", copyLinkBtn: "लिंक कॉपी करें", nativeShareBtn: "अन्य ऐप पर शेयर",
+          shareMyStoreLink: "मेरा स्टोर लिंक शेयर करें", linkCopiedToast: "लिंक कॉपी हो गया!",
+          shareNativeTitle: "ज़ीरो पेस्ट केरल — ऑर्गेनिक घरेलू सुरक्षा",
+          shareNativeText: "मक्खी, कॉकरोच, दीमक और चींटियों के लिए लैब परीक्षित 100% प्राकृतिक केरल हर्बल स्प्रे।",
+          shareWaMsg: "ZERO PEST केरल — मक्खी, कॉकरोच, दीमक और चींटियों के लिए लैब परीक्षित 100% प्राकृतिक ऑर्गेनिक स्प्रे।\n\nसीधे ऑर्डर करें:\n{url}\n\n#6A, Madhur, Kasaragod, Kerala"
         },
         ta: {
           navCollection: "தயாரிப்புகள்", navFormulas: "மூலப்பொருட்கள்", navReviews: "கருத்துகள்", navAbout: "எங்களைப் பற்றி", bag: "பை",
@@ -3469,7 +3600,15 @@
           addrSavedToast: "முகவரி எதிர்கால ஆர்டர்களுக்காக சேமிக்கப்பட்டது", addrUpdatedToast: "முகவரி புதுப்பிக்கப்பட்டது",
           addrDeletedToast: "முகவரி நீக்கப்பட்டது", addrNeedFieldsErr: "சரியான பெயர், தொலைபேசி எண் மற்றும் முகவரியை உள்ளிடவும்.",
           vidOrderNow: "இப்போது ஆர்டர் →", vidMute: "ஒலியை நிறுத்து", vidUnmute: "ஒலியை இயக்கு",
-          vidPrev: "முந்தைய வீடியோ", vidNext: "அடுத்த வீடியோ", vidAdTag: "விளம்பரம்"
+          vidPrev: "முந்தைய வீடியோ", vidNext: "அடுத்த வீடியோ", vidAdTag: "விளம்பரம்",
+          shareAppBtn: "செயலியைப் பகிரவும்", shareStoreBtn: "கடையைப் பகிரவும்",
+          shareCardTitle: "இந்த செயலியை நண்பர்களுடன் பகிரவும்",
+          shareCardSub: "எங்கள் கேரள இயற்கை ஸ்ப்ரே கடையை குடும்பத்தினருக்கும் நண்பர்களுக்கும் அனுப்புங்கள்.",
+          shareWaBtn: "வாட்ஸ்அப்பில் பகிரவும்", copyLinkBtn: "இணைப்பை நகலெடு", nativeShareBtn: "பிற செயலியில் பகிர்",
+          shareMyStoreLink: "என் கடை இணைப்பைப் பகிர்", linkCopiedToast: "இணைப்பு நகலெடுக்கப்பட்டது!",
+          shareNativeTitle: "ஜீரோ பெஸ்ட் கேரளா — இயற்கை வீட்டு பாதுகாப்பு",
+          shareNativeText: "ஈ, கரப்பான், கரையான் & எறும்புகளுக்கான ஆய்வகச் சோதனை செய்யப்பட்ட 100% இயற்கை கேரள ஸ்ப்ரேக்கள்!",
+          shareWaMsg: "ZERO PEST கேரளா — ஈ, கரப்பான், கரையான் மற்றும் எறும்புகளுக்கான ஆய்வகச் சோதனை செய்யப்பட்ட 100% இயற்கை ஸ்ப்ரேக்கள்.\n\nநேரடியாக ஆர்டர் செய்ய:\n{url}\n\n#6A, Madhur, Kasaragod, Kerala"
         },
         kn: {
           navCollection: "ಉತ್ಪನ್ನಗಳು", navFormulas: "ಸೂತ್ರಗಳು", navReviews: "ವಿಮರ್ಶೆಗಳು", navAbout: "ನಮ್ಮ ಬಗ್ಗೆ", bag: "ಚೀಲ",
@@ -3520,7 +3659,15 @@
           addrSavedToast: "ಭವಿಷ್ಯದ ಆರ್ಡರ್‌ಗಳಿಗಾಗಿ ವಿಳಾಸ ಉಳಿಸಲಾಗಿದೆ", addrUpdatedToast: "ವಿಳಾಸ ನವೀಕರಿಸಲಾಗಿದೆ",
           addrDeletedToast: "ವಿಳಾಸ ಅಳಿಸಲಾಗಿದೆ", addrNeedFieldsErr: "ದಯವಿಟ್ಟು ಸರಿಯಾದ ಹೆಸರು, ಫೋನ್ ಸಂಖ್ಯೆ ಮತ್ತು ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ.",
           vidOrderNow: "ಈಗ ಆರ್ಡರ್ ಮಾಡಿ →", vidMute: "ಧ್ವನಿ ಮ್ಯೂಟ್", vidUnmute: "ಧ್ವನಿ ಆನ್",
-          vidPrev: "ಹಿಂದಿನ ವೀಡಿಯೊ", vidNext: "ಮುಂದಿನ ವೀಡಿಯೊ", vidAdTag: "ಪ್ರಮೋ"
+          vidPrev: "ಹಿಂದಿನ ವೀಡಿಯೊ", vidNext: "ಮುಂದಿನ ವೀಡಿಯೊ", vidAdTag: "ಪ್ರಮೋ",
+          shareAppBtn: "ಆ್ಯಪ್ ಹಂಚಿಕೊಳ್ಳಿ", shareStoreBtn: "ಸ್ಟೋರ್ ಹಂಚಿಕೊಳ್ಳಿ",
+          shareCardTitle: "ಈ ಆ್ಯಪ್ ಅನ್ನು ಸ್ನೇಹಿತರೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ",
+          shareCardSub: "ನಮ್ಮ ಕೇರಳ ನೈಸರ್ಗಿಕ ಸ್ಪ್ರೇ ಸ್ಟೋರ್ ಅನ್ನು ಕುಟುಂಬ ಮತ್ತು ಸ್ನೇಹಿತರೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ.",
+          shareWaBtn: "ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ", copyLinkBtn: "ಲಿಂಕ್ ಕಾಪಿ ಮಾಡಿ", nativeShareBtn: "ಇತರೆ ಆ್ಯಪ್‌ನಲ್ಲಿ ಹಂಚಿ",
+          shareMyStoreLink: "ನನ್ನ ಸ್ಟೋರ್ ಲಿಂಕ್ ಹಂಚಿಕೊಳ್ಳಿ", linkCopiedToast: "ಲಿಂಕ್ ಕಾಪಿ ಆಯಿತು!",
+          shareNativeTitle: "ಝೀರೋ ಪೆಸ್ಟ್ ಕೇರಳ — ನೈಸರ್ಗಿಕ ಗೃಹ ರಕ್ಷಣೆ",
+          shareNativeText: "ನೊಣ, ಜಿರಳೆ, ಗೆದ್ದಲು ಮತ್ತು ಇರುವೆಗಳಿಗೆ ಲ್ಯಾಬ್ ಪರೀಕ್ಷಿತ 100% ನೈಸರ್ಗಿಕ ಕೇರಳ ಸ್ಪ್ರೇಗಳು!",
+          shareWaMsg: "ZERO PEST ಕೇರಳ — ನೊಣ, ಜಿರಳೆ, ಗೆದ್ದಲು ಮತ್ತು ಇರುವೆಗಳಿಗೆ ಲ್ಯಾಬ್ ಪರೀಕ್ಷಿತ 100% ನೈಸರ್ಗಿಕ ಸ್ಪ್ರೇಗಳು.\n\nನೇರವಾಗಿ ಆರ್ಡರ್ ಮಾಡಿ:\n{url}\n\n#6A, Madhur, Kasaragod, Kerala"
         },
         ur: {
           navCollection: "مصنوعات", navFormulas: "اجزاء", navReviews: "آراء", navAbout: "ہمارے بارے میں", bag: "بیگ",
@@ -3571,7 +3718,15 @@
           addrSavedToast: "پتہ آئندہ آرڈرز کے لیے محفوظ ہو گیا", addrUpdatedToast: "محفوظ پتہ اپ ڈیٹ ہو گیا",
           addrDeletedToast: "پتہ حذف کر دیا گیا", addrNeedFieldsErr: "براہ کرم درست نام، فون نمبر اور پتہ درج کریں۔",
           vidOrderNow: "ابھی آرڈر کریں →", vidMute: "آواز بند کریں", vidUnmute: "آواز کھولیں",
-          vidPrev: "پچھلی ویڈیو", vidNext: "اگلی ویڈیو", vidAdTag: "پرومو"
+          vidPrev: "پچھلی ویڈیو", vidNext: "اگلی ویڈیو", vidAdTag: "پرومو",
+          shareAppBtn: "ایپ شیئر کریں", shareStoreBtn: "اسٹور شیئر کریں",
+          shareCardTitle: "یہ ایپ دوستوں کے ساتھ شیئر کریں",
+          shareCardSub: "ہمارا کیرالہ آرگینک اسٹور خاندان، پڑوسیوں اور دوستوں کو بھیجیں۔",
+          shareWaBtn: "واٹس ایپ پر شیئر کریں", copyLinkBtn: "لنک کاپی کریں", nativeShareBtn: "دیگر ایپس پر شیئر کریں",
+          shareMyStoreLink: "میرا اسٹور لنک شیئر کریں", linkCopiedToast: "لنک کاپی ہوگیا!",
+          shareNativeTitle: "زیرو پیسٹ کیرالہ — آرگینک گھریلو تحفظ",
+          shareNativeText: "مکھی، کاکروچ، دیمک اور چیونٹیوں کے لیے لیب ٹیسٹ شدہ 100% قدرتی کیرالہ اسپرے!",
+          shareWaMsg: "ZERO PEST کیرالہ — مکھی، کاکروچ، دیمک اور چیونٹیوں کے لیے لیب ٹیسٹ شدہ 100% قدرتی آرگینک اسپرے۔\n\nبراہِ راست آرڈر کریں:\n{url}\n\n#6A, Madhur, Kasaragod, Kerala"
         }
       };
 
@@ -3660,7 +3815,7 @@
           invoiceSubtitle: "Official Order Summary", printedOn: "Printed on",
           mediaTitle: "Brand Logo & Real Bulk Stock Photo Uploader", brandLogo: "Brand Logo", bulkHeroPhoto: "Bulk Stock / Hero Photo",
           uploadPhoto: "Upload Photo", replacePhoto: "Replace Photo",
-          productsTitle: "Products, Secret Mfg Costs & Bottle Photos", addProduct: "+ Add Future Product", cancel: "Cancel",
+          productsTitle: "Products, Secret Mfg Costs & Bottle Photos", addProduct: "+ Add New Product", cancel: "Cancel",
           godownStock: "Godown Stock", editPricesStock: "Edit Prices & Stock", saveChanges: "Save Changes",
           autoCalcStockLabel: "Auto-calculated", comboAutoBadge: "Auto from 4 items",
           comboAutoHint: "Auto-calculated from the lowest stock among Fly, Cockroach, Termite & Ant Removers. Billing 1 combo deducts 1 bottle from each.",
@@ -3674,6 +3829,33 @@
           stockUpdatedToast: "Stock updated successfully",
           editPricesTitle: "Edit Prices", editPricesSub: "Update secret manufacturing cost and pricing tiers",
           savePricesBtn: "Save Prices", pricesUpdatedToast: "Prices updated successfully",
+          addProdModalTitle: "Add New Product",
+          addProdModalSub: "Add a 5th, 6th, or more sprays with pricing, stock & photo",
+          prodNameLabel: "Product Name *",
+          prodNamePh: "e.g., Lizard Remover, Bedbug Remover",
+          prodTaglineLabel: "Short Description / Tagline (optional)",
+          prodTaglinePh: "e.g., Fast-acting herbal repellent spray",
+          prodPhotoLabel: "Product Photo (optional)",
+          prodPhotoHint: "Auto-compressed & saved permanently",
+          removePhotoBtn: "Remove",
+          openingStockLabel: "Opening Stock",
+          saveNewProdBtn: "Save Product",
+          prodAddedToast: "Added {name} to catalog!",
+          prodExistsErr: "A product with that name already exists.",
+          prodNameReqErr: "Please enter a valid product name.",
+          prodPhotoErr: "Could not process image. Choose a JPG or PNG file.",
+          hideProdBtn: "Hide",
+          showProdBtn: "Show",
+          hiddenStatusBadge: "Hidden",
+          activeStatusBadge: "Active",
+          customProdBadge: "Custom",
+          deleteProdBtn: "Delete",
+          deleteProdTitle: "Delete Product?",
+          deleteProdSub: "This permanently removes {name} from Storefront, Billing, and Admin.",
+          confirmDeleteProdBtn: "Yes, Delete",
+          prodHiddenToast: "{name} hidden from storefront & billing",
+          prodShownToast: "{name} is now active on storefront & billing",
+          prodDeletedToast: "{name} deleted from catalog",
           mfgCostLabel: "Mfg Cost", dealerRateLabel: "Dealer Rate", shopRateLabel: "Shop Rate", mrpLabel: "MRP",
           includeGstLabel: "Include GST in Bill", gstRateLabel: "GST Rate",
           gstInclusiveNote: "GST-inclusive pricing (tax back-calculated)",
@@ -3846,7 +4028,7 @@
           invoiceSubtitle: "ഔദ്യോഗിക ഓർഡർ റിപ്പോർട്ട്", printedOn: "പ്രിന്റ് ചെയ്ത തീയതി",
           mediaTitle: "ബ്രാൻഡ് ലോഗോ & ബൾക്ക് സ്റ്റോക്ക് ഫോട്ടോ", brandLogo: "ബ്രാൻഡ് ലോഗോ", bulkHeroPhoto: "ബൾക്ക് സ്റ്റോക്ക് / ഹീറോ ഫോട്ടോ",
           uploadPhoto: "ഫോട്ടോ അപ്‌ലോഡ്", replacePhoto: "ഫോട്ടോ മാറ്റുക",
-          productsTitle: "ഉൽപ്പന്നങ്ങൾ, നിർമ്മാണ ചെലവ് & ഫോട്ടോകൾ", addProduct: "+ പുതിയ ഉൽപ്പന്നം ചേർക്കുക", cancel: "റദ്ദാക്കുക",
+          productsTitle: "ഉൽപ്പന്നങ്ങൾ, നിർമ്മാണ ചെലവ് & ഫോട്ടോകൾ", addProduct: "+ പുതിയ പ്രോഡക്ട് ചേർക്കുക", cancel: "റദ്ദാക്കുക",
           godownStock: "ഗോഡൗൺ സ്റ്റോക്ക്", editPricesStock: "വിലയും സ്റ്റോക്കും മാറ്റുക", saveChanges: "മാറ്റങ്ങൾ സേവ് ചെയ്യുക",
           autoCalcStockLabel: "സ്വയമേവ കണക്കാക്കിയത്", comboAutoBadge: "4 ഉൽപ്പന്നങ്ങളിൽ നിന്ന്",
           comboAutoHint: "ഈച്ച, കൂറ, ചിതൽ, ഉറുമ്പ് റിമൂവറുകളിൽ ഏറ്റവും കുറഞ്ഞ സ്റ്റോക്ക് അടിസ്ഥാനമാക്കി സ്വയമേവ കണക്കാക്കുന്നു. 1 കോംബോ ബിൽ ചെയ്താൽ നാലിലും നിന്ന് 1 വീതം കുറയും.",
@@ -3860,6 +4042,33 @@
           stockUpdatedToast: "സ്റ്റോക്ക് വിജയകരമായി അപ്‌ഡേറ്റ് ചെയ്തു",
           editPricesTitle: "വിലകൾ തിരുത്തുക", editPricesSub: "നിർമ്മാണ ചെലവും വിൽപ്പന നിരക്കുകളും അപ്‌ഡേറ്റ് ചെയ്യുക",
           savePricesBtn: "വിലകൾ സേവ് ചെയ്യുക", pricesUpdatedToast: "വിലകൾ വിജയകരമായി അപ്‌ഡേറ്റ് ചെയ്തു",
+          addProdModalTitle: "പുതിയ പ്രോഡക്ട് ചേർക്കുക",
+          addProdModalSub: "വില, സ്റ്റോക്ക്, ഫോട്ടോ എന്നിവയോടെ പുതിയ സ്പ്രേ ചേർക്കൂ",
+          prodNameLabel: "പ്രോഡക്ട് പേര് *",
+          prodNamePh: "ഉദാ: Lizard Remover, Bedbug Remover",
+          prodTaglineLabel: "ചെറിയ വിവരണം (നിർബന്ധമില്ല)",
+          prodTaglinePh: "ഉദാ: വേഗത്തിൽ ഫലിക്കുന്ന പ്രകൃതിദത്ത സ്പ്രേ",
+          prodPhotoLabel: "പ്രോഡക്ട് ഫോട്ടോ (നിർബന്ധമില്ല)",
+          prodPhotoHint: "കംപ്രസ് ചെയ്ത് സ്ഥിരമായി സേവ് ചെയ്യപ്പെടും",
+          removePhotoBtn: "നീക്കം ചെയ്യുക",
+          openingStockLabel: "പ്രാരംഭ സ്റ്റോക്ക്",
+          saveNewProdBtn: "പ്രോഡക്ട് സേവ് ചെയ്യുക",
+          prodAddedToast: "{name} കാറ്റലോഗിൽ ചേർത്തു!",
+          prodExistsErr: "ഈ പേരിൽ ഒരു പ്രോഡക്ട് ഇതിനകം നിലവിലുണ്ട്.",
+          prodNameReqErr: "ദയവായി ശരിയായ പ്രോഡക്ട് പേര് നൽകുക.",
+          prodPhotoErr: "ചിത്രം അപ്‌ലോഡ് ചെയ്യാനായില്ല. JPG അല്ലെങ്കിൽ PNG തിരഞ്ഞെടുക്കൂ.",
+          hideProdBtn: "മറയ്ക്കുക",
+          showProdBtn: "കാണിക്കുക",
+          hiddenStatusBadge: "മറച്ചത്",
+          activeStatusBadge: "സജീവം",
+          customProdBadge: "പുതിയത്",
+          deleteProdBtn: "മായ്ക്കുക",
+          deleteProdTitle: "പ്രോഡക്ട് മായ്ക്കണോ?",
+          deleteProdSub: "{name} സ്റ്റോറിൽ നിന്നും ബില്ലിംഗിൽ നിന്നും അഡ്മിൻ പാനലിൽ നിന്നും സ്ഥിരമായി നീക്കം ചെയ്യപ്പെടും.",
+          confirmDeleteProdBtn: "അതെ, മായ്ക്കുക",
+          prodHiddenToast: "{name} സ്റ്റോറിൽ നിന്നും ബില്ലിംഗിൽ നിന്നും മറച്ചു",
+          prodShownToast: "{name} ഇപ്പോൾ സ്റ്റോറിലും ബില്ലിംഗിലും സജീവമാണ്",
+          prodDeletedToast: "{name} കാറ്റലോഗിൽ നിന്ന് മായ്ച്ചു",
           mfgCostLabel: "നിർമ്മാണ ചെലവ്", dealerRateLabel: "ഡീലർ നിരക്ക്", shopRateLabel: "ഷോപ്പ് നിരക്ക്", mrpLabel: "MRP",
           includeGstLabel: "ബില്ലിൽ GST ഉൾപ്പെടുത്തുക", gstRateLabel: "GST നിരക്ക്",
           gstInclusiveNote: "GST ഉൾപ്പെടുത്തിയ വില (നികുതി തിരിച്ചു കണക്കാക്കും)",
@@ -4032,7 +4241,7 @@
           invoiceSubtitle: "आधिकारिक ऑर्डर सारांश", printedOn: "प्रिंट दिनांक",
           mediaTitle: "ब्रांड लोगो और थोक स्टॉक फ़ोटो अपलोडर", brandLogo: "ब्रांड लोगो", bulkHeroPhoto: "थोक स्टॉक / हीरो फ़ोटो",
           uploadPhoto: "फ़ोटो अपलोड करें", replacePhoto: "फ़ोटो बदलें",
-          productsTitle: "उत्पाद, गुप्त लागत और बोतल फ़ोटो", addProduct: "+ नया उत्पाद जोड़ें", cancel: "रद्द करें",
+          productsTitle: "उत्पाद, गुप्त लागत और बोतल फ़ोटो", addProduct: "+ नया प्रोडक्ट जोड़ें", cancel: "रद्द करें",
           godownStock: "गोदाम स्टॉक", editPricesStock: "कीमत और स्टॉक बदलें", saveChanges: "बदलाव सहेजें",
           autoCalcStockLabel: "स्वतः गणना किया गया", comboAutoBadge: "4 उत्पादों से ऑटो",
           comboAutoHint: "मक्खी, कॉकरोच, दीमक और चींटी रिमूवर के सबसे कम स्टॉक से स्वतः गणना। 1 कॉम्बो बिल करने पर चारों से 1-1 बोतल घटती है।",
@@ -4046,6 +4255,33 @@
           stockUpdatedToast: "स्टॉक सफलतापूर्वक अपडेट किया गया",
           editPricesTitle: "कीमतें संपादित करें", editPricesSub: "गुप्त निर्माण लागत और मूल्य स्तर अपडेट करें",
           savePricesBtn: "कीमतें सहेजें", pricesUpdatedToast: "कीमतें सफलतापूर्वक अपडेट की गईं",
+          addProdModalTitle: "नया प्रोडक्ट जोड़ें",
+          addProdModalSub: "कीमत, स्टॉक और फ़ोटो के साथ 5वाँ, 6वाँ या अधिक स्प्रे जोड़ें",
+          prodNameLabel: "प्रोडक्ट का नाम *",
+          prodNamePh: "जैसे: Lizard Remover, Bedbug Remover",
+          prodTaglineLabel: "संक्षिप्त विवरण / टैगलाइन (वैकल्पिक)",
+          prodTaglinePh: "जैसे: तेज़ असरदार हर्बल स्प्रे",
+          prodPhotoLabel: "प्रोडक्ट फ़ोटो (वैकल्पिक)",
+          prodPhotoHint: "अपने आप कंप्रेस होकर स्थायी रूप से सहेजा जाएगा",
+          removePhotoBtn: "हटाएँ",
+          openingStockLabel: "शुरुआती स्टॉक",
+          saveNewProdBtn: "प्रोडक्ट सहेजें",
+          prodAddedToast: "{name} कैटलॉग में जोड़ा गया!",
+          prodExistsErr: "इस नाम का एक प्रोडक्ट पहले से मौजूद है।",
+          prodNameReqErr: "कृपया सही प्रोडक्ट नाम लिखें।",
+          prodPhotoErr: "इमेज प्रोसेस नहीं हो सकी। JPG या PNG चुनें।",
+          hideProdBtn: "छिपाएँ",
+          showProdBtn: "दिखाएँ",
+          hiddenStatusBadge: "छिपा हुआ",
+          activeStatusBadge: "सक्रिय",
+          customProdBadge: "कस्टम",
+          deleteProdBtn: "हटाएँ",
+          deleteProdTitle: "प्रोडक्ट हटाएँ?",
+          deleteProdSub: "{name} स्टोरफ्रंट, बिलिंग और एडमिन से स्थायी रूप से हट जाएगा।",
+          confirmDeleteProdBtn: "हाँ, हटाएँ",
+          prodHiddenToast: "{name} स्टोरफ्रंट और बिलिंग से छिपाया गया",
+          prodShownToast: "{name} अब स्टोरफ्रंट और बिलिंग में सक्रिय है",
+          prodDeletedToast: "{name} कैटलॉग से हटाया गया",
           mfgCostLabel: "निर्माण लागत", dealerRateLabel: "डीलर दर", shopRateLabel: "शॉप दर", mrpLabel: "MRP",
           includeGstLabel: "बिल में GST शामिल करें", gstRateLabel: "GST दर",
           gstInclusiveNote: "GST-सहित मूल्य (कर अंदर से निकाला जाता है)",
@@ -4218,7 +4454,7 @@
           invoiceSubtitle: "அதிகாரப்பூர்வ ஆர்டர் சுருக்கம்", printedOn: "அச்சிடப்பட்ட தேதி",
           mediaTitle: "லோகோ & மொத்த இருப்பு படங்கள்", brandLogo: "பிராண்ட் லோகோ", bulkHeroPhoto: "மொத்த இருப்பு / ஹீரோ படம்",
           uploadPhoto: "படம் பதிவேற்று", replacePhoto: "படம் மாற்று",
-          productsTitle: "தயாரிப்புகள், விலை & படங்கள்", addProduct: "+ புதிய தயாரிப்பு", cancel: "ரத்து",
+          productsTitle: "தயாரிப்புகள், விலை & படங்கள்", addProduct: "+ புதிய தயாரிப்பு சேர்", cancel: "ரத்து",
           godownStock: "கிடங்கு இருப்பு", editPricesStock: "விலை & இருப்பு திருத்து", saveChanges: "சேமிக்கவும்",
           autoCalcStockLabel: "தானாகக் கணக்கிடப்பட்டது", comboAutoBadge: "4 பொருட்களிலிருந்து",
           comboAutoHint: "ஈ, கரப்பான், கரையான் & எறும்பு விரட்டிகளில் குறைந்த இருப்பிலிருந்து தானாகக் கணக்கிடப்படும். 1 காம்போ பில் செய்தால் ஒவ்வொன்றிலிருந்தும் 1 குப்பி குறையும்.",
@@ -4232,6 +4468,33 @@
           stockUpdatedToast: "இருப்பு வெற்றிகரமாகப் புதுப்பிக்கப்பட்டது",
           editPricesTitle: "விலைகளைத் திருத்து", editPricesSub: "தயாரிப்பு செலவு மற்றும் விற்பனை விலைகளைப் புதுப்பிக்கவும்",
           savePricesBtn: "விலைகளைச் சேமி", pricesUpdatedToast: "விலைகள் வெற்றிகரமாகப் புதுப்பிக்கப்பட்டன",
+          addProdModalTitle: "புதிய தயாரிப்பு சேர்",
+          addProdModalSub: "விலை, இருப்பு & படத்துடன் புதிய ஸ்ப்ரேக்களைச் சேர்க்கவும்",
+          prodNameLabel: "தயாரிப்பு பெயர் *",
+          prodNamePh: "எ.கா: Lizard Remover, Bedbug Remover",
+          prodTaglineLabel: "சிறு விளக்கம் (விருப்பமானது)",
+          prodTaglinePh: "எ.கா: வேகமாக செயல்படும் இயற்கை ஸ்ப்ரே",
+          prodPhotoLabel: "தயாரிப்பு படம் (விருப்பமானது)",
+          prodPhotoHint: "தானாக சுருக்கப்பட்டு நிரந்தரமாக சேமிக்கப்படும்",
+          removePhotoBtn: "நீக்கு",
+          openingStockLabel: "தொடக்க இருப்பு",
+          saveNewProdBtn: "தயாரிப்பைச் சேமி",
+          prodAddedToast: "{name} பட்டியலில் சேர்க்கப்பட்டது!",
+          prodExistsErr: "இந்தப் பெயரில் ஏற்கனவே ஒரு தயாரிப்பு உள்ளது.",
+          prodNameReqErr: "சரியான தயாரிப்புப் பெயரை உள்ளிடவும்.",
+          prodPhotoErr: "படத்தைச் செயலாக்க முடியவில்லை. JPG அல்லது PNG தேர்வு செய்க.",
+          hideProdBtn: "மறை",
+          showProdBtn: "காட்டு",
+          hiddenStatusBadge: "மறைந்தது",
+          activeStatusBadge: "செயலில்",
+          customProdBadge: "புதியது",
+          deleteProdBtn: "நீக்கு",
+          deleteProdTitle: "தயாரிப்பை நீக்கவா?",
+          deleteProdSub: "{name} கடை, பில்லிங் மற்றும் அட்மின் பக்கத்திலிருந்து நிரந்தரமாக நீக்கப்படும்.",
+          confirmDeleteProdBtn: "ஆம், நீக்கு",
+          prodHiddenToast: "{name} கடை & பில்லிங்கிலிருந்து மறைக்கப்பட்டது",
+          prodShownToast: "{name} இப்போது கடை & பில்லிங்கில் செயலில் உள்ளது",
+          prodDeletedToast: "{name} பட்டியலிலிருந்து நீக்கப்பட்டது",
           mfgCostLabel: "தயாரிப்பு செலவு", dealerRateLabel: "டீலர் விலை", shopRateLabel: "கடை விலை", mrpLabel: "MRP",
           includeGstLabel: "பில்லில் GST சேர்க்கவும்", gstRateLabel: "GST விகிதம்",
           gstInclusiveNote: "GST உள்ளடக்கிய விலை (வரி பின்னோக்கி கணக்கிடப்படும்)",
@@ -4418,6 +4681,33 @@
           stockUpdatedToast: "ಸ್ಟಾಕ್ ಯಶಸ್ವಿಯಾಗಿ ನವೀಕರಿಸಲಾಗಿದೆ",
           editPricesTitle: "ಬೆಲೆಗಳನ್ನು ತಿದ್ದಿ", editPricesSub: "ರಹಸ್ಯ ತಯಾರಿಕಾ ವೆಚ್ಚ ಮತ್ತು ಬೆಲೆ ಶ್ರೇಣಿಗಳನ್ನು ನವೀಕರಿಸಿ",
           savePricesBtn: "ಬೆಲೆಗಳನ್ನು ಉಳಿಸಿ", pricesUpdatedToast: "ಬೆಲೆಗಳು ಯಶಸ್ವಿಯಾಗಿ ನವೀಕರಿಸಲ್ಪಟ್ಟಿವೆ",
+          addProdModalTitle: "ಹೊಸ ಉತ್ಪನ್ನ ಸೇರಿಸಿ",
+          addProdModalSub: "ಬೆಲೆ, ಸ್ಟಾಕ್ ಮತ್ತು ಫೋಟೋದೊಂದಿಗೆ ಹೊಸ ಸ್ಪ್ರೇಗಳನ್ನು ಸೇರಿಸಿ",
+          prodNameLabel: "ಉತ್ಪನ್ನದ ಹೆಸರು *",
+          prodNamePh: "ಉದಾ: Lizard Remover, Bedbug Remover",
+          prodTaglineLabel: "ಸಂಕ್ಷಿಪ್ತ ವಿವರಣೆ (ಐಚ್ಛಿಕ)",
+          prodTaglinePh: "ಉದಾ: ವೇಗವಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುವ ನೈಸರ್ಗಿಕ ಸ್ಪ್ರೇ",
+          prodPhotoLabel: "ಉತ್ಪನ್ನದ ಫೋಟೋ (ಐಚ್ಛಿಕ)",
+          prodPhotoHint: "ಸ್ವಯಂ ಕಂಪ್ರೆಸ್ ಆಗಿ ಶಾಶ್ವತವಾಗಿ ಉಳಿಸಲಾಗುತ್ತದೆ",
+          removePhotoBtn: "ತೆಗೆದುಹಾಕಿ",
+          openingStockLabel: "ಆರಂಭಿಕ ಸ್ಟಾಕ್",
+          saveNewProdBtn: "ಉತ್ಪನ್ನ ಉಳಿಸಿ",
+          prodAddedToast: "{name} ಕ್ಯಾಟಲಾಗ್‌ಗೆ ಸೇರಿಸಲಾಗಿದೆ!",
+          prodExistsErr: "ಆ ಹೆಸರಿನ ಉತ್ಪನ್ನ ಈಗಾಗಲೇ ಅಸ್ತಿತ್ವದಲ್ಲಿದೆ.",
+          prodNameReqErr: "ದಯವಿಟ್ಟು ಸರಿಯಾದ ಉತ್ಪನ್ನದ ಹೆಸರನ್ನು ನಮೂದಿಸಿ.",
+          prodPhotoErr: "ಚಿತ್ರವನ್ನು ಪ್ರಕ್ರಿಯೆಗೊಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. JPG ಅಥವಾ PNG ಆಯ್ಕೆಮಾಡಿ.",
+          hideProdBtn: "ಮರೆಮಾಡಿ",
+          showProdBtn: "ತೋರಿಸಿ",
+          hiddenStatusBadge: "ಮರೆಮಾಡಲಾಗಿದೆ",
+          activeStatusBadge: "ಸಕ್ರಿಯ",
+          customProdBadge: "ಹೊಸದು",
+          deleteProdBtn: "ಅಳಿಸಿ",
+          deleteProdTitle: "ಉತ್ಪನ್ನವನ್ನು ಅಳಿಸಬೇಕೆ?",
+          deleteProdSub: "{name} ಸ್ಟೋರ್, ಬಿಲ್ಲಿಂಗ್ ಮತ್ತು ಅಡ್ಮಿನ್‌ನಿಂದ ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಲ್ಪಡುತ್ತದೆ.",
+          confirmDeleteProdBtn: "ಹೌದು, ಅಳಿಸಿ",
+          prodHiddenToast: "{name} ಸ್ಟೋರ್ ಮತ್ತು ಬಿಲ್ಲಿಂಗ್‌ನಿಂದ ಮರೆಮಾಡಲಾಗಿದೆ",
+          prodShownToast: "{name} ಈಗ ಸ್ಟೋರ್ ಮತ್ತು ಬಿಲ್ಲಿಂಗ್‌ನಲ್ಲಿ ಸಕ್ರಿಯವಾಗಿದೆ",
+          prodDeletedToast: "{name} ಕ್ಯಾಟಲಾಗ್‌ನಿಂದ ಅಳಿಸಲಾಗಿದೆ",
           mfgCostLabel: "ತಯಾರಿಕಾ ವೆಚ್ಚ", dealerRateLabel: "ಡೀಲರ್ ದರ", shopRateLabel: "ಅಂಗಡಿ ದರ", mrpLabel: "MRP",
           includeGstLabel: "ಬಿಲ್‌ನಲ್ಲಿ GST ಸೇರಿಸಿ", gstRateLabel: "GST ದರ",
           gstInclusiveNote: "GST ಒಳಗೊಂಡ ಬೆಲೆ (ತೆರಿಗೆ ಹಿಮ್ಮುಖವಾಗಿ ಲೆಕ್ಕಹಾಕಲಾಗಿದೆ)",
@@ -4604,6 +4894,33 @@
           stockUpdatedToast: "اسٹاک کامیابی سے اپ ڈیٹ ہو گیا",
           editPricesTitle: "قیمتوں میں ترمیم", editPricesSub: "خفیہ لاگت اور فروخت کی قیمتیں اپ ڈیٹ کریں",
           savePricesBtn: "قیمتیں محفوظ کریں", pricesUpdatedToast: "قیمتیں کامیابی سے اپ ڈیٹ ہو گئیں",
+          addProdModalTitle: "نئی پروڈکٹ شامل کریں",
+          addProdModalSub: "قیمت، اسٹاک اور تصویر کے ساتھ 5ویں یا مزید پروڈکٹس شامل کریں",
+          prodNameLabel: "پروڈکٹ کا نام *",
+          prodNamePh: "مثلاً: Lizard Remover, Bedbug Remover",
+          prodTaglineLabel: "مختصر تفصیل (اختیاری)",
+          prodTaglinePh: "مثلاً: تیز اثر قدرتی اسپرے",
+          prodPhotoLabel: "پروڈکٹ کی تصویر (اختیاری)",
+          prodPhotoHint: "خودکار طور پر کمپریس ہو کر مستقل محفوظ ہوگی",
+          removePhotoBtn: "ہٹائیں",
+          openingStockLabel: "ابتدائی اسٹاک",
+          saveNewProdBtn: "پروڈکٹ محفوظ کریں",
+          prodAddedToast: "{name} کیٹلاگ میں شامل ہوگئی!",
+          prodExistsErr: "اس نام کی پروڈکٹ پہلے سے موجود ہے۔",
+          prodNameReqErr: "براہ کرم درست پروڈکٹ کا نام درج کریں۔",
+          prodPhotoErr: "تصویر پروسیس نہ ہو سکی۔ JPG یا PNG منتخب کریں۔",
+          hideProdBtn: "چھپائیں",
+          showProdBtn: "دکھائیں",
+          hiddenStatusBadge: "چھپی ہوئی",
+          activeStatusBadge: "فعال",
+          customProdBadge: "کسٹم",
+          deleteProdBtn: "حذف کریں",
+          deleteProdTitle: "پروڈکٹ حذف کریں؟",
+          deleteProdSub: "{name} اسٹور فرنٹ، بلنگ اور ایڈمن سے مستقل طور پر ہٹا دی جائے گی۔",
+          confirmDeleteProdBtn: "ہاں، حذف کریں",
+          prodHiddenToast: "{name} اسٹور فرنٹ اور بلنگ سے چھپا دی گئی",
+          prodShownToast: "{name} اب اسٹور فرنٹ اور بلنگ پر فعال ہے",
+          prodDeletedToast: "{name} کیٹلاگ سے حذف ہوگئی",
           mfgCostLabel: "تیاری کی لاگت", dealerRateLabel: "ڈیلر ریٹ", shopRateLabel: "شاپ ریٹ", mrpLabel: "MRP",
           includeGstLabel: "بل میں GST شامل کریں", gstRateLabel: "GST شرح",
           gstInclusiveNote: "GST سمیت قیمت (ٹیکس اندر سے شمار ہوگا)",
@@ -4913,6 +5230,33 @@
         }
         await copyPlainText(text);
         showToast(ac.orderCopiedToast, ac.openWaShort, waUrl);
+      }
+
+      function buildShareAppMessage(langCode) {
+        const lc = COPY[langCode || state.lang] || COPY.en;
+        return String(lc.shareWaMsg || COPY.en.shareWaMsg).replace("{url}", LIVE_APP_URL);
+      }
+
+      function buildShareAppWhatsAppUrl(langCode) {
+        return "https://wa.me/?text=" + encodeURIComponent(buildShareAppMessage(langCode));
+      }
+
+      async function shareAppNative(langCode) {
+        const lc = COPY[langCode || state.lang] || COPY.en;
+        if (navigator.share && typeof navigator.share === "function") {
+          try {
+            await navigator.share({
+              title: lc.shareNativeTitle || COPY.en.shareNativeTitle,
+              text: lc.shareNativeText || COPY.en.shareNativeText,
+              url: LIVE_APP_URL
+            });
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+        await copyPlainText(LIVE_APP_URL);
+        showToast(lc.linkCopiedToast || COPY.en.linkCopiedToast, lc.shareWaBtn || COPY.en.shareWaBtn, buildShareAppWhatsAppUrl(langCode));
       }
 
       // ============================================================
@@ -5239,6 +5583,13 @@
         stockDraft: { m100: "add", q100: "", m200: "add", q200: "" },
         showAddPartner: false,
         showAddProduct: false,
+        newProdErr: "",
+        newProdDraft: {
+          name: "", tagline: "", photoDataUrl: "",
+          mfg100: "", dealer100: "", shop100: "", mrp100: "", stock100: "",
+          mfg200: "", dealer200: "", shop200: "", mrp200: "", stock200: ""
+        },
+        deleteProdModalId: null,
         showAdminSwitch: false,
         godownStockModalOpen: false,
         activeKpiModal: null,
@@ -6355,6 +6706,27 @@
                   <button class="text-link" style="color:rgba(250,248,244,0.85);" data-action="go-admin">${esc(c.adminLogin)}</button>
                 </div>
               </div>
+              <div class="footer-share-card" aria-label="${esc(c.shareCardTitle)}">
+                <div class="footer-share-info">
+                  <h3 class="footer-share-title">${esc(c.shareCardTitle)}</h3>
+                  <p class="footer-share-sub">${esc(c.shareCardSub)}</p>
+                  <span class="footer-share-url">${esc(LIVE_APP_URL)}</span>
+                </div>
+                <div class="footer-share-actions">
+                  <a class="footer-share-btn footer-share-btn-wa" href="${esc(buildShareAppWhatsAppUrl(state.lang))}" target="_blank" rel="noopener noreferrer">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                    <span>${esc(c.shareWaBtn)}</span>
+                  </a>
+                  <button type="button" class="footer-share-btn footer-share-btn-outline" data-action="copy-app-link">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="1"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    <span>${esc(c.copyLinkBtn)}</span>
+                  </button>
+                  <button type="button" class="footer-share-btn footer-share-btn-outline" data-action="share-app-native">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                    <span>${esc(c.nativeShareBtn)}</span>
+                  </button>
+                </div>
+              </div>
               <div class="footer-bottom">© ${new Date().getFullYear()} ${esc(BRAND.fullName)}. ${esc(c.rightsReserved)}</div>
             </div>
           </footer>
@@ -6407,6 +6779,13 @@
                     <a href="https://wa.me/${esc(waDigits)}" target="_blank" rel="noreferrer" style="display:block;padding:16px 0;font-size:13px;color:var(--zp-primary);font-weight:600;">
                       ${esc(c.customerCare)}: ${esc(BRAND.phoneDisplay)} →
                     </a>
+                    <button type="button" class="drawer-share-btn" data-action="share-app-native" aria-label="${esc(c.shareAppBtn)} — ${esc(c.shareStoreBtn)}">
+                      <span class="drawer-share-btn-lead">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                        <span>${esc(c.shareAppBtn)}</span>
+                      </span>
+                      <span style="font-size:11.5px;color:#E7CE99;font-weight:500;">${esc(c.shareStoreBtn)} →</span>
+                    </button>
                   </div>
                   <div style="border-top:1px solid var(--zp-border);padding-top:16px;display:flex;flex-direction:column;gap:8px;">
                     <div style="font-size:11.5px;color:var(--zp-ink-muted);">${esc(c.tradeOps)}</div>
@@ -6731,6 +7110,10 @@
                   <div style="font-size:12.5px;color:var(--zp-ink-muted);">${esc(partner.location)} · ${esc(partner.phone)} · Tier: ${partner.priceTier === "dealer" ? "Dealer Rate" : "Shop Rate"}</div>
                 </div>
                 <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-outline-strong btn-sm" data-action="share-app-native" style="gap:6px;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                    <span>${esc((COPY[state.lang] || COPY.en).shareMyStoreLink)}</span>
+                  </button>
                   <button class="btn btn-primary btn-sm" data-action="toggle-restock">${isMl ? "റീസ്റ്റോക്ക് ആവശ്യപ്പെടുക" : "Request Restock"}</button>
                   <a class="btn btn-outline btn-sm" href="https://wa.me/${esc(BRAND.whatsappDigits)}?text=${encodeURIComponent(`Hello Zero Pest Admin, Partner ${partner.name} (${partner.code}) needs restock.`)}" target="_blank" rel="noreferrer">WhatsApp Admin</a>
                 </div>
@@ -6805,11 +7188,15 @@
       }
 
       const COMBO_COMPONENT_IDS = ["fly_remover", "cockroach_remover", "termite_remover", "ant_remover"];
+      const ORIGINAL_PRODUCT_IDS = ["fly_remover", "cockroach_remover", "termite_remover", "ant_remover", "combo_pack"];
+      function isCustomProduct(p) {
+        return !!(p && !p.isCombo && !ORIGINAL_PRODUCT_IDS.includes(p.id));
+      }
       function getComboComponentProducts() {
         const prods = state.db.products || [];
         const matched = COMBO_COMPONENT_IDS.map(id => prods.find(p => p.id === id)).filter(Boolean);
         if (matched.length === 4) return matched;
-        return prods.filter(p => !p.isCombo).slice(0, 4);
+        return prods.filter(p => !p.isCombo && COMBO_COMPONENT_IDS.includes(p.id));
       }
       function getEffectiveStock(prod, sz) {
         if (!prod) return 0;
@@ -7168,24 +7555,16 @@
 
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
                   <h3 class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);">${esc(ac.productsTitle)}</h3>
-                  <button class="btn btn-primary btn-sm" data-action="toggle-add-product">${esc(state.showAddProduct ? ac.cancel : ac.addProduct)}</button>
+                  <button type="button" class="btn btn-primary btn-sm" data-action="open-add-product" aria-haspopup="dialog">${esc(ac.addProduct)}</button>
                 </div>
-
-                ${state.showAddProduct ? `
-                  <form id="add-product-form" class="surface-box form-grid-3">
-                    <input class="input" name="nameEn" required placeholder="English Name" />
-                    <input class="input" name="nameMl" placeholder="Malayalam Name" />
-                    <input class="input" name="mrp100" type="number" required placeholder="MRP 100 ml" />
-                    <input class="input" name="mrp200" type="number" required placeholder="MRP 200 ml" />
-                    <button type="submit" class="btn btn-primary btn-sm">${esc(ac.saveChanges)}</button>
-                  </form>
-                ` : ""}
 
                 ${state.db.products.map(p => {
                   const cost = (state.db.secrets.costs || {})[p.id] || { mfgCost100: 0, mfgCost200: 0 };
                   const stk = getEffectiveStockInfo(p);
+                  const isCustom = isCustomProduct(p);
+                  const isHidden = p.active === false;
                   return `
-                    <div class="surface-box" style="display:flex;flex-wrap:wrap;gap:18px;">
+                    <div class="surface-box" style="display:flex;flex-wrap:wrap;gap:18px;${isHidden ? "opacity:0.78;border-style:dashed;" : ""}">
                       <div style="width:150px;flex-shrink:0;">
                         <img src="${esc(imgFor(p.id))}" alt="${esc(prodText(p, "name"))}" style="width:150px;height:130px;object-fit:${p.isCombo ? "cover" : "contain"};background:var(--zp-photo-bg);padding:${p.isCombo ? "0" : "6px"};border:1px solid var(--zp-border);border-radius:6px;margin-bottom:8px;display:block;" />
                         <label class="file-btn" style="width:100%;justify-content:center;">${esc(ac.replacePhoto)}<input type="file" accept="image/*" data-action="upload-photo" data-slot="${esc(p.id)}" data-label="${esc(p.nameEn)}" /></label>
@@ -7193,7 +7572,11 @@
                       <div style="flex:1;min-width:260px;">
                         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
                           <div>
-                            <h4 class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);">${esc(prodText(p, "name"))}</h4>
+                            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                              <h4 class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);">${esc(prodText(p, "name"))}</h4>
+                              ${isCustom ? `<span class="review-badge" style="font-size:10.5px;">${esc(ac.customProdBadge)}</span>` : ""}
+                              ${isHidden ? `<span class="review-badge" style="font-size:10.5px;border-color:var(--zp-danger-border);color:var(--zp-danger);background:var(--zp-danger-bg);">${esc(ac.hiddenStatusBadge)}</span>` : (isCustom ? `<span class="review-badge" style="font-size:10.5px;border-color:var(--zp-primary);color:var(--zp-primary);">${esc(ac.activeStatusBadge)}</span>` : "")}
+                            </div>
                             ${p.isCombo ? `
                               <div class="tabular" style="font-size:12px;color:var(--zp-ink-muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px;">
                                 <span>${esc(ac.autoCalcStockLabel)}: <strong style="color:var(--zp-primary);">${stk.s100}</strong> (100 ml) · <strong style="color:var(--zp-primary);">${stk.s200}</strong> (200 ml)</span>
@@ -7203,9 +7586,13 @@
                               <div class="tabular" style="font-size:12px;color:var(--zp-ink-muted);margin-top:2px;">${esc(ac.godownStock)}: <strong style="color:var(--zp-primary);">${stk.s100}</strong> (100 ml) · <strong style="color:var(--zp-primary);">${stk.s200}</strong> (200 ml)</div>
                             `}
                           </div>
-                          <div class="prod-card-actions">
+                          <div class="prod-card-actions" style="flex-wrap:wrap;">
                             ${!p.isCombo ? `<button type="button" class="btn btn-primary btn-sm" data-action="open-manage-stock" data-id="${esc(p.id)}" aria-haspopup="dialog">${esc(ac.manageStockBtn)}</button>` : ""}
                             <button type="button" class="btn btn-outline btn-sm" data-action="open-edit-prices" data-id="${esc(p.id)}" aria-haspopup="dialog">${esc(ac.editPricesBtn)}</button>
+                            ${isCustom ? `
+                              <button type="button" class="btn btn-outline btn-sm" data-action="toggle-prod-active" data-id="${esc(p.id)}">${esc(isHidden ? ac.showProdBtn : ac.hideProdBtn)}</button>
+                              <button type="button" class="btn btn-outline btn-sm" data-action="open-delete-prod" data-id="${esc(p.id)}" style="color:var(--zp-danger);border-color:var(--zp-danger-border);">${esc(ac.deleteProdBtn)}</button>
+                            ` : ""}
                           </div>
                         </div>
                         <div class="form-grid-2" style="font-size:12.5px;color:var(--zp-ink-muted);">
@@ -7213,11 +7600,11 @@
                             <strong style="color:var(--zp-primary);">100 ml</strong> · Secret Mfg: <strong>${esc(fmtINR(cost.mfgCost100))}</strong><br/>
                             Dealer ${esc(fmtINR(p.dealerRate100))} · Shop ${esc(fmtINR(p.shopRate100))} · MRP <strong>${esc(fmtINR(p.mrp100))}</strong>
                           </div>
-                            <div style="padding:10px;border:1px solid var(--zp-border);background:var(--zp-bg);" class="tabular">
-                              <strong style="color:var(--zp-primary);">200 ml</strong> · Secret Mfg: <strong>${esc(fmtINR(cost.mfgCost200))}</strong><br/>
-                              Dealer ${esc(fmtINR(p.dealerRate200))} · Shop ${esc(fmtINR(p.shopRate200))} · MRP <strong>${esc(fmtINR(p.mrp200))}</strong>
-                            </div>
+                          <div style="padding:10px;border:1px solid var(--zp-border);background:var(--zp-bg);" class="tabular">
+                            <strong style="color:var(--zp-primary);">200 ml</strong> · Secret Mfg: <strong>${esc(fmtINR(cost.mfgCost200))}</strong><br/>
+                            Dealer ${esc(fmtINR(p.dealerRate200))} · Shop ${esc(fmtINR(p.shopRate200))} · MRP <strong>${esc(fmtINR(p.mrp200))}</strong>
                           </div>
+                        </div>
                       </div>
                     </div>
                   `;
@@ -7539,6 +7926,8 @@
           ${state.adminUnlocked && state.godownStockModalOpen ? renderGodownStockModal(ac) : ""}
           ${state.adminUnlocked && state.stockModalProdId ? renderManageStockModal(ac) : ""}
           ${state.adminUnlocked && state.priceModalProdId ? renderEditPricesModal(ac) : ""}
+          ${state.adminUnlocked && state.showAddProduct ? renderAddProductModal(ac) : ""}
+          ${state.adminUnlocked && state.deleteProdModalId ? renderDeleteProductModal(ac) : ""}
           ${state.adminUnlocked && state.activeKpiModal ? renderKpiDetailModal(state.activeKpiModal, a, ac) : ""}
           ${state.adminUnlocked && state.billing.inventoryModalOpen ? renderBillingInventorySheet(ac) : ""}
           ${state.adminUnlocked && state.billing.editingItemUid ? renderBillingItemEditorSheet(ac) : ""}
@@ -9629,6 +10018,99 @@
         `;
       }
 
+      function renderAddProductModal(ac) {
+        const d = state.newProdDraft || {};
+        return `
+          <div class="overlay overlay-center" data-action="close-add-product" role="dialog" aria-modal="true" aria-labelledby="add-product-title">
+            <div class="stock-modal-box" data-stop="1" style="max-width:680px;">
+              <div class="stock-modal-head">
+                <div>
+                  <h2 id="add-product-title" class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);line-height:1.2;">${esc(ac.addProdModalTitle)}</h2>
+                  <p style="font-size:12.5px;color:var(--zp-ink-muted);margin:3px 0 0;">${esc(ac.addProdModalSub)}</p>
+                </div>
+                <button type="button" data-action="close-add-product" aria-label="${esc(ac.cancel)}" style="font-size:24px;line-height:1;padding:2px 6px;color:var(--zp-ink-muted);">×</button>
+              </div>
+              <form id="add-product-form">
+                <div class="stock-modal-body" style="display:grid;gap:14px;">
+                  ${state.newProdErr ? `<div class="alert alert-error" style="margin:0;">${esc(state.newProdErr)}</div>` : ""}
+                  <div class="form-grid-2">
+                    <label style="font-size:12px;font-weight:600;color:var(--zp-ink);">
+                      ${esc(ac.prodNameLabel)}
+                      <input class="input" style="margin-top:5px;" name="nameEn" required maxlength="100" placeholder="${esc(ac.prodNamePh)}" value="${esc(d.name || "")}" />
+                    </label>
+                    <label style="font-size:12px;font-weight:600;color:var(--zp-ink);">
+                      ${esc(ac.prodTaglineLabel)}
+                      <input class="input" style="margin-top:5px;" name="tagline" maxlength="180" placeholder="${esc(ac.prodTaglinePh)}" value="${esc(d.tagline || "")}" />
+                    </label>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px;border:1px solid var(--zp-border);background:var(--zp-bg);">
+                    <div style="width:68px;height:68px;flex-shrink:0;border:1px solid var(--zp-border);background:var(--zp-photo-bg);display:flex;align-items:center;justify-content:center;overflow:hidden;">
+                      ${d.photoDataUrl
+                        ? `<img src="${esc(d.photoDataUrl)}" alt="" style="width:100%;height:100%;object-fit:contain;padding:3px;" />`
+                        : `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--zp-ink-muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>`}
+                    </div>
+                    <div style="flex:1;min-width:180px;">
+                      <div style="font-size:12.5px;font-weight:600;color:var(--zp-ink);">${esc(ac.prodPhotoLabel)}</div>
+                      <div style="font-size:11.5px;color:var(--zp-ink-muted);margin:2px 0 8px;">${esc(ac.prodPhotoHint)}</div>
+                      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <label class="file-btn">${esc(ac.uploadPhoto)}<input type="file" accept="image/*" data-action="new-prod-photo" /></label>
+                        ${d.photoDataUrl ? `<button type="button" class="btn btn-outline btn-sm" data-action="clear-new-prod-photo">${esc(ac.removePhotoBtn)}</button>` : ""}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="prod-adj-grid">
+                    ${[["100", "100 ml"], ["200", "200 ml"]].map(([sz, label]) => `
+                      <div class="prod-adj-card">
+                        <strong style="font-size:15px;color:var(--zp-primary);">${label}</strong>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:11.5px;">
+                          <label>${esc(ac.mfgCostLabel)}<input class="input tabular" style="margin-top:4px;" name="mfg${sz}" type="number" step="0.01" min="0" placeholder="0" value="${esc(d["mfg" + sz] || "")}" /></label>
+                          <label>${esc(ac.dealerRateLabel)}<input class="input tabular" style="margin-top:4px;" name="dealer${sz}" type="number" step="0.01" min="0" placeholder="0" value="${esc(d["dealer" + sz] || "")}" /></label>
+                          <label>${esc(ac.shopRateLabel)}<input class="input tabular" style="margin-top:4px;" name="shop${sz}" type="number" step="0.01" min="0" placeholder="0" value="${esc(d["shop" + sz] || "")}" /></label>
+                          <label>${esc(ac.mrpLabel)} *<input class="input tabular" style="margin-top:4px;" name="mrp${sz}" type="number" step="0.01" min="0" required placeholder="${sz === "100" ? "150" : "250"}" value="${esc(d["mrp" + sz] || "")}" /></label>
+                          <label style="grid-column:1 / -1;">${esc(ac.openingStockLabel)}<input class="input tabular" style="margin-top:4px;" name="stock${sz}" type="number" step="1" min="0" inputmode="numeric" placeholder="0" value="${esc(d["stock" + sz] || "")}" /></label>
+                        </div>
+                      </div>
+                    `).join("")}
+                  </div>
+                </div>
+                <div class="stock-modal-foot">
+                  <button type="button" class="btn btn-outline btn-sm" data-action="close-add-product">${esc(ac.cancel)}</button>
+                  <button type="submit" class="btn btn-primary btn-sm">${esc(ac.saveNewProdBtn)}</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderDeleteProductModal(ac) {
+        const p = (state.db.products || []).find(x => x.id === state.deleteProdModalId);
+        if (!p || !isCustomProduct(p)) return "";
+        const pName = prodText(p, "name");
+        return `
+          <div class="overlay overlay-center" data-action="close-delete-prod" role="dialog" aria-modal="true" aria-labelledby="del-prod-title">
+            <div class="stock-modal-box" data-stop="1" style="max-width:440px;">
+              <div class="stock-modal-head">
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <img src="${esc(imgFor(p.id))}" alt="${esc(pName)}" style="width:44px;height:44px;object-fit:contain;background:var(--zp-photo-bg);padding:3px;border:1px solid var(--zp-border);border-radius:6px;flex-shrink:0;" />
+                  <div>
+                    <h2 id="del-prod-title" class="font-display" style="font-size:22px;margin:0;color:var(--zp-danger);line-height:1.2;">${esc(ac.deleteProdTitle)}</h2>
+                  </div>
+                </div>
+                <button type="button" data-action="close-delete-prod" aria-label="${esc(ac.cancel)}" style="font-size:24px;line-height:1;padding:2px 6px;color:var(--zp-ink-muted);">×</button>
+              </div>
+              <div class="stock-modal-body">
+                <p style="font-size:13.5px;line-height:1.55;color:var(--zp-ink-muted);margin:0;">${esc(fmtMsg(ac.deleteProdSub, { name: pName }))}</p>
+              </div>
+              <div class="stock-modal-foot">
+                <button type="button" class="btn btn-outline btn-sm" data-action="close-delete-prod">${esc(ac.cancel)}</button>
+                <button type="button" class="btn btn-sm" data-action="confirm-delete-prod" data-id="${esc(p.id)}" style="background:var(--zp-danger);color:#fff;border:1px solid var(--zp-danger);">${esc(ac.confirmDeleteProdBtn)}</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
       function renderGodownStockModal(ac) {
         const LOW_THRESHOLD = 20;
         const products = state.db.products || [];
@@ -10154,9 +10636,67 @@
           state.adminMsg = "";
           state.adminErr = "";
           render();
-        } else if (action === "toggle-add-product") {
-          state.showAddProduct = !state.showAddProduct;
+        } else if (action === "open-add-product" || action === "toggle-add-product") {
+          state.showAddProduct = true;
+          state.newProdErr = "";
+          state.stockModalProdId = null;
+          state.priceModalProdId = null;
+          state.deleteProdModalId = null;
+          state.newProdDraft = {
+            name: "", tagline: "", photoDataUrl: "",
+            mfg100: "", dealer100: "", shop100: "", mrp100: "", stock100: "",
+            mfg200: "", dealer200: "", shop200: "", mrp200: "", stock200: ""
+          };
           render();
+        } else if (action === "close-add-product") {
+          state.showAddProduct = false;
+          state.newProdErr = "";
+          render();
+        } else if (action === "clear-new-prod-photo") {
+          syncNewProdDraftFromForm();
+          state.newProdDraft.photoDataUrl = "";
+          render();
+        } else if (action === "toggle-prod-active") {
+          const id = btn.getAttribute("data-id");
+          const p = (state.db.products || []).find(x => x.id === id);
+          if (p && isCustomProduct(p)) {
+            const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+            p.active = p.active === false;
+            saveLocalDB();
+            fbWrite("products", p.id, sanitizeProductForFB(p));
+            logAudit(p.active ? "SHOW_PRODUCT" : "HIDE_PRODUCT", "products/" + p.id, (p.active ? "Shown " : "Hidden ") + p.nameEn);
+            showToast(fmtMsg(p.active ? acNow.prodShownToast : acNow.prodHiddenToast, { name: prodText(p, "name") }));
+            render();
+          }
+        } else if (action === "open-delete-prod") {
+          const id = btn.getAttribute("data-id");
+          const p = (state.db.products || []).find(x => x.id === id);
+          if (p && isCustomProduct(p)) {
+            state.deleteProdModalId = id;
+            render();
+          }
+        } else if (action === "close-delete-prod") {
+          state.deleteProdModalId = null;
+          render();
+        } else if (action === "confirm-delete-prod") {
+          const id = btn.getAttribute("data-id");
+          const idx = (state.db.products || []).findIndex(x => x.id === id);
+          const p = idx >= 0 ? state.db.products[idx] : null;
+          if (p && isCustomProduct(p)) {
+            const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+            const pName = prodText(p, "name");
+            state.db.products.splice(idx, 1);
+            if (state.db.media && state.db.media[id]) delete state.db.media[id];
+            if (state.db.secrets && state.db.secrets.costs && state.db.secrets.costs[id]) delete state.db.secrets.costs[id];
+            saveLocalDB();
+            fbDelete("products", id);
+            fbDelete("media", id);
+            fbWrite("admin_secrets", "product_costs", sanitizeSecretsForFB(state.db.secrets));
+            logAudit("DELETE_PRODUCT", "products/" + id, "Deleted " + p.nameEn);
+            state.deleteProdModalId = null;
+            showToast(fmtMsg(acNow.prodDeletedToast, { name: pName }));
+            render();
+          }
         } else if (action === "open-manage-stock") {
           const id = btn.getAttribute("data-id");
           const p = (state.db.products || []).find(x => x.id === id);
@@ -10303,6 +10843,11 @@
             const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
             copyPlainText(formatAddressOnlyText(ord)).then(() => showToast(acNow.addressCopiedToast));
           }
+        } else if (action === "copy-app-link") {
+          const lcNow = COPY[state.lang] || COPY.en;
+          copyPlainText(LIVE_APP_URL).then(() => showToast(lcNow.linkCopiedToast));
+        } else if (action === "share-app-native") {
+          shareAppNative(state.lang);
         } else if (action === "orders-subtab") {
           state.ordersSubTab = btn.getAttribute("data-subtab") === "delivered" ? "delivered" : "active";
           render();
@@ -10917,8 +11462,36 @@
             state.adminErr = "Could not process image. Please choose a JPG or PNG file.";
             render();
           }
+        } else if (action === "new-prod-photo") {
+          const file = el.files && el.files[0];
+          if (!file) return;
+          syncNewProdDraftFromForm();
+          const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+          try {
+            const dataUrl = await compressFile(file, 640, 0.78);
+            state.newProdDraft.photoDataUrl = dataUrl;
+            state.newProdErr = "";
+            render();
+          } catch (_e) {
+            state.newProdErr = acNow.prodPhotoErr;
+            render();
+          }
         }
       });
+
+      function syncNewProdDraftFromForm() {
+        const f = document.getElementById("add-product-form");
+        if (!f) return;
+        const fd = new FormData(f);
+        if (!state.newProdDraft) state.newProdDraft = {};
+        state.newProdDraft.name = String(fd.get("nameEn") || "");
+        state.newProdDraft.tagline = String(fd.get("tagline") || "");
+        ["100", "200"].forEach(sz => {
+          ["mfg", "dealer", "shop", "mrp", "stock"].forEach(k => {
+            state.newProdDraft[k + sz] = String(fd.get(k + sz) || "");
+          });
+        });
+      }
 
       document.addEventListener("submit", async function (ev) {
         const form = ev.target;
@@ -11080,36 +11653,78 @@
           }
           render();
         } else if (form.id === "add-product-form") {
-          const nameEn = String(fd.get("nameEn") || "").trim();
-          const nameMl = String(fd.get("nameMl") || nameEn).trim();
-          const mrp100 = Math.max(0, Number(fd.get("mrp100") || 120));
-          const mrp200 = Math.max(0, Number(fd.get("mrp200") || 180));
-          const id = safeId(nameEn.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || ("prod_" + Date.now()));
-          if (state.db.products.some(x => x.id === id)) {
-            state.adminErr = "A product with that name already exists.";
+          const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+          const nameEn = String(fd.get("nameEn") || "").trim().slice(0, 100);
+          const taglineRaw = String(fd.get("tagline") || "").trim().slice(0, 180);
+          if (nameEn.length < 2) {
+            syncNewProdDraftFromForm();
+            state.newProdErr = acNow.prodNameReqErr;
             render();
             return;
           }
+          const slug = nameEn.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+          const id = safeId(slug || ("prod_" + Date.now().toString(36)));
+          if (state.db.products.some(x => x.id === id)) {
+            syncNewProdDraftFromForm();
+            state.newProdErr = acNow.prodExistsErr;
+            render();
+            return;
+          }
+          const mrp100 = Math.max(0, Number(fd.get("mrp100") || 0));
+          const mrp200 = Math.max(0, Number(fd.get("mrp200") || 0));
+          const dealer100Raw = fd.get("dealer100");
+          const shop100Raw = fd.get("shop100");
+          const dealer200Raw = fd.get("dealer200");
+          const shop200Raw = fd.get("shop200");
+          const mfg100 = Math.max(0, Number(fd.get("mfg100") || 0));
+          const mfg200 = Math.max(0, Number(fd.get("mfg200") || 0));
+          const dealerRate100 = dealer100Raw !== "" && dealer100Raw != null ? Math.max(0, Number(dealer100Raw)) : Math.round(mrp100 * 66) / 100;
+          const shopRate100 = shop100Raw !== "" && shop100Raw != null ? Math.max(0, Number(shop100Raw)) : Math.round(mrp100 * 75) / 100;
+          const dealerRate200 = dealer200Raw !== "" && dealer200Raw != null ? Math.max(0, Number(dealer200Raw)) : Math.round(mrp200 * 63) / 100;
+          const shopRate200 = shop200Raw !== "" && shop200Raw != null ? Math.max(0, Number(shop200Raw)) : Math.round(mrp200 * 72) / 100;
+          const godownStock100 = Math.max(0, Math.round(Number(fd.get("stock100") || 0)));
+          const godownStock200 = Math.max(0, Math.round(Number(fd.get("stock200") || 0)));
+          const maxSort = state.db.products.reduce((m, x) => Math.max(m, Number(x.sortOrder || 0)), 0);
           const prod = {
-            id, nameEn, nameMl,
-            taglineEn: "Organic botanical formulation from Zero Pest Kerala.",
-            taglineMl: "സീറോ പെസ്റ്റ് കേരളയുടെ പ്രകൃതിദത്ത ഉൽപ്പന്നം.",
+            id,
+            nameEn,
+            nameMl: nameEn,
+            taglineEn: taglineRaw || "Organic botanical formulation from Zero Pest Kerala.",
+            taglineMl: taglineRaw || "സീറോ പെസ്റ്റ് കേരളയുടെ പ്രകൃതിദത്ത ഉൽപ്പന്നം.",
             ingredients: "Botanical herbal extracts, Water.",
             usageEn: "Shake well and spray directly on target areas. Avoid wet surfaces.",
             usageMl: "നന്നായി കുലുക്കി ആവശ്യമായ ഭാഗങ്ങളിൽ സ്പ്രേ ചെയ്യുക.",
-            dealerRate100: Math.round(mrp100 * 66) / 100, shopRate100: Math.round(mrp100 * 75) / 100, mrp100,
-            dealerRate200: Math.round(mrp200 * 63) / 100, shopRate200: Math.round(mrp200 * 72) / 100, mrp200,
-            godownStock100: 50, godownStock200: 50, isCombo: false, active: true, sortOrder: state.db.products.length + 1
+            dealerRate100, shopRate100, mrp100,
+            dealerRate200, shopRate200, mrp200,
+            godownStock100, godownStock200,
+            isCombo: false, active: true, sortOrder: maxSort + 1
           };
           state.db.products.push(prod);
-          state.db.secrets.costs[id] = { mfgCost100: 45, mfgCost200: 55 };
+          if (!state.db.secrets) state.db.secrets = { adBufferPerBottle: 2.5, costs: {} };
+          if (!state.db.secrets.costs) state.db.secrets.costs = {};
+          state.db.secrets.costs[id] = { mfgCost100: mfg100, mfgCost200: mfg200 };
+          const photoDataUrl = (state.newProdDraft && state.newProdDraft.photoDataUrl) || "";
+          if (photoDataUrl) {
+            if (!state.db.media) state.db.media = {};
+            state.db.media[id] = photoDataUrl;
+          }
           saveLocalDB();
           fbWrite("products", id, sanitizeProductForFB(prod));
           fbWrite("admin_secrets", "product_costs", sanitizeSecretsForFB(state.db.secrets));
-          logAudit("ADD_PRODUCT", "products/" + id, "Added " + nameEn);
+          if (photoDataUrl) {
+            fbWrite("media", id, { slot: id, dataUrl: photoDataUrl, label: nameEn, updatedByAdmin: getActiveAdmin().name });
+          }
+          logAudit("ADD_PRODUCT", "products/" + id, "Added " + nameEn + " (100ml:" + godownStock100 + ", 200ml:" + godownStock200 + ")");
           state.showAddProduct = false;
+          state.newProdErr = "";
+          state.newProdDraft = {
+            name: "", tagline: "", photoDataUrl: "",
+            mfg100: "", dealer100: "", shop100: "", mrp100: "", stock100: "",
+            mfg200: "", dealer200: "", shop200: "", mrp200: "", stock200: ""
+          };
           state.adminErr = "";
-          state.adminMsg = "Added " + nameEn + " to catalog.";
+          state.adminMsg = fmtMsg(acNow.prodAddedToast, { name: nameEn });
+          showToast(fmtMsg(acNow.prodAddedToast, { name: nameEn }));
           render();
         } else if (form.id === "manage-stock-form") {
           const id = form.getAttribute("data-id");
