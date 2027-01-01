@@ -342,6 +342,31 @@
         "totalAmount", "paymentMode", "paymentStatus", "receivedAmount", "balanceDue",
         "adminSlot", "adminName", "createdAt", "updatedAt"
       ]
+    },
+    "StockLedgerEntry": {
+      "title": "StockLedgerEntry",
+      "description": "Timestamped godown stock addition, reduction, or dispatch record supporting passcode-protected corrections and reversals.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "maxLength": 100 },
+        "size": { "type": "string", "enum": ["100ml", "200ml"] },
+        "entryType": { "type": "string", "enum": ["added", "reduced", "dispatched"] },
+        "source": { "type": "string", "enum": ["manage_stock", "opening_stock", "sale_bill", "order_dispatch", "partner_dispatch", "order_restock", "bill_return", "correction"] },
+        "qty": { "type": "number" },
+        "note": { "type": "string", "maxLength": 300 },
+        "refId": { "type": "string", "maxLength": 80 },
+        "undone": { "type": "boolean" },
+        "editedCount": { "type": "number" },
+        "origProductId": { "type": "string", "maxLength": 64 },
+        "origSize": { "type": "string", "enum": ["", "100ml", "200ml"] },
+        "origQty": { "type": "number" },
+        "adminSlot": { "type": "number" },
+        "adminName": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "productName", "size", "entryType", "source", "qty", "undone", "adminSlot", "adminName", "createdAt", "updatedAt"]
     }
   },
   "firestore": {
@@ -408,6 +433,10 @@
     "/sale_bills/{billId}": {
       "schema": { "$ref": "#/entities/SaleBill" },
       "description": "Admin POS / Billing sale invoices with itemized rates, discounts, and payment status."
+    },
+    "/stock_ledger/{entryId}": {
+      "schema": { "$ref": "#/entities/StockLedgerEntry" },
+      "description": "Timestamped godown stock movements and dispatches for passcode-protected editing and reversal."
     }
   }
 }

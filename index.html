@@ -1416,6 +1416,89 @@
     .stock-preview-bar.is-minus { border-color: rgba(185, 28, 28, 0.35); background: rgba(185, 28, 28, 0.06); color: #b91c1c; }
     [data-mode="dark"] .stock-preview-bar.is-minus { border-color: rgba(248, 113, 113, 0.35); background: rgba(248, 113, 113, 0.1); color: #f87171; }
     .prod-card-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    /* Stock Ledger & Correction Log (Passcode-protected) */
+    .sl-gate-card {
+      max-width: 440px;
+      margin: 28px auto;
+      padding: 28px 24px;
+      text-align: center;
+      border: 1px solid var(--zp-border);
+      border-top: 4px solid var(--zp-primary);
+      border-radius: 14px;
+      background: var(--zp-surface);
+      box-shadow: 0 12px 28px rgba(20, 51, 38, 0.08);
+    }
+    .sl-gate-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(20, 61, 43, 0.1);
+      color: var(--zp-primary);
+      border: 1px solid rgba(20, 61, 43, 0.22);
+    }
+    [data-mode="dark"] .sl-gate-icon { background: rgba(134, 239, 172, 0.12); color: #86efac; border-color: rgba(134, 239, 172, 0.28); }
+    .sl-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .sl-stat-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--zp-border);
+      background: var(--zp-surface);
+    }
+    .sl-stat-label { font-size: 11px; font-weight: 600; color: var(--zp-ink-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .sl-stat-val { font-size: 20px; font-weight: 800; color: var(--zp-primary); margin-top: 3px; }
+    .sl-filter-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .sl-list { display: grid; gap: 10px; }
+    .sl-card {
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--zp-border);
+      background: var(--zp-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .sl-card.is-undone { opacity: 0.68; background: var(--zp-bg); border-style: dashed; }
+    .sl-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .sl-badge.is-added { background: rgba(20, 83, 45, 0.12); color: #166534; border: 1px solid rgba(20, 83, 45, 0.28); }
+    .sl-badge.is-reduced { background: rgba(185, 28, 28, 0.1); color: #991b1b; border: 1px solid rgba(185, 28, 28, 0.28); }
+    .sl-badge.is-dispatched { background: rgba(180, 83, 9, 0.12); color: #92400e; border: 1px solid rgba(180, 83, 9, 0.3); }
+    .sl-badge.is-undone { background: rgba(107, 114, 128, 0.16); color: #4b5563; border: 1px solid rgba(107, 114, 128, 0.3); }
+    .sl-badge.is-edited { background: rgba(30, 64, 175, 0.1); color: #1d4ed8; border: 1px solid rgba(30, 64, 175, 0.25); }
+    [data-mode="dark"] .sl-badge.is-added { background: rgba(134, 239, 172, 0.14); color: #86efac; border-color: rgba(134, 239, 172, 0.32); }
+    [data-mode="dark"] .sl-badge.is-reduced { background: rgba(248, 113, 113, 0.15); color: #fca5a5; border-color: rgba(248, 113, 113, 0.35); }
+    [data-mode="dark"] .sl-badge.is-dispatched { background: rgba(251, 191, 36, 0.14); color: #fcd34d; border-color: rgba(251, 191, 36, 0.32); }
+    [data-mode="dark"] .sl-badge.is-undone { background: rgba(156, 163, 175, 0.18); color: #d1d5db; }
+    [data-mode="dark"] .sl-badge.is-edited { background: rgba(96, 165, 250, 0.15); color: #93c5fd; }
+    .sl-impact-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--zp-border);
+      background: var(--zp-bg);
+      display: grid;
+      gap: 6px;
+      font-size: 12.5px;
+    }
+    .sl-impact-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .kpi-label { font-size: 12px; color: var(--zp-ink-muted); }
     .kpi-val { font-size: 22px; font-weight: 600; color: var(--zp-primary); margin-top: 6px; }
     .tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--zp-border); margin-bottom: 22px; }
@@ -4058,6 +4141,28 @@
           switchLabel: "Switch Active Admin for Audit Log:", pinPh: "PIN", switchBtn: "Switch",
           tabOverview: "Analytics", tabOrders: "Orders", tabProducts: "Products & Photos",
           tabPartners: "Partners", tabReviews: "Reviews", tabFinance: "Expenses & Audit", tabSettings: "Settings",
+          tabStockLog: "Stock Log & Fix",
+          slGateTitle: "Stock Ledger & Correction Log",
+          slGateSub: "Protected area — enter the Admin Passcode to edit, transfer, or undo Godown Stock records.",
+          slGateBtn: "Unlock Stock Log",
+          slGateErr: "Incorrect passcode. Enter Admin Passcode (456).",
+          slLockAgain: "Lock Again",
+          slHeaderSub: "Every Godown addition, reduction, and dispatch is logged here. Fix mistakes safely — 4-in-1 Combo updates automatically.",
+          slStatTotal: "Entries", slStatAdded: "Added", slStatOut: "Reduced / Out", slStatUndone: "Undone",
+          slFilterAll: "All", slTypeAdded: "+ Added", slTypeReduced: "− Reduced", slTypeDispatched: "Dispatched",
+          slUndoneBadge: "Undone", slEditedBadge: "Edited",
+          slEmpty: "No stock ledger entries yet. New Manage Stock changes, bills, orders, and partner dispatches will appear here automatically.",
+          slEditBtn: "Edit / Fix", slUndoBtn: "Undo / Delete", slReversedText: "Reversed",
+          slEditTitle: "Edit / Fix Stock Entry",
+          slEditSub: "Change product, size, or quantity — Godown Stock recalculates automatically.",
+          slFieldProduct: "Product", slFieldSize: "Size", slFieldQty: "Quantity (bottles)", slFieldNote: "Note / Customer (optional)",
+          slImpactTitle: "Live Godown Stock Impact", slSaveFixBtn: "Save Correction",
+          slUndoTitle: "Undo & Reverse Stock Entry?",
+          slUndoSub: "This will reverse the stock movement in Godown Stock and mark this log entry as undone.",
+          slUndoConfirmBtn: "Yes, Undo Entry",
+          slFixedToast: "Stock entry corrected! Godown & 4-in-1 Combo updated.",
+          slUndoneToast: "Entry undone & Godown Stock reversed!",
+          slInvalidQtyToast: "Quantity must be at least 1 bottle.",
           kpiGodown: "Godown Stock", kpiMarket: "Market Stock (Partners)", kpiRevenue: "Total Revenue",
           kpiDues: "Pending Partner Dues", kpiNetProfit: "Net Profit (Secret Mfg Cost)",
           kpiBuffer: "Marketing Buffer (₹2.50/btl)", kpiExpenses: "Recorded Expenses", kpiSold: "Total Units Sold",
@@ -4361,6 +4466,28 @@
           switchLabel: "ഓഡിറ്റ് ലോഗിനായി സജീവ അഡ്മിനെ മാറ്റുക:", pinPh: "പിൻ", switchBtn: "മാറ്റുക",
           tabOverview: "അനലിറ്റിക്സ്", tabOrders: "ഓർഡറുകൾ", tabProducts: "ഉൽപ്പന്നങ്ങളും ഫോട്ടോകളും",
           tabPartners: "പാർട്ണർമാർ", tabReviews: "അഭിപ്രായങ്ങൾ", tabFinance: "ചെലവുകളും ഓഡിറ്റും", tabSettings: "സെറ്റിംഗ്സ്",
+          tabStockLog: "സ്റ്റോക്ക് ലോഗ് & തിരുത്തൽ",
+          slGateTitle: "സ്റ്റോക്ക് ലെഡ്ജർ & തിരുത്തൽ ലോഗ്",
+          slGateSub: "സുരക്ഷിത വിഭാഗം — ഗോഡൗൺ സ്റ്റോക്ക് എൻട്രികൾ തിരുത്താനോ മാറ്റാനോ റദ്ദാക്കാനോ അഡ്മിൻ പാസ്‌കോഡ് നൽകുക.",
+          slGateBtn: "സ്റ്റോക്ക് ലോഗ് തുറക്കുക",
+          slGateErr: "തെറ്റായ പാസ്‌കോഡ്. അഡ്മിൻ പാസ്‌കോഡ് (456) നൽകുക.",
+          slLockAgain: "വീണ്ടും ലോക്ക് ചെയ്യുക",
+          slHeaderSub: "ഓരോ ഗോഡൗൺ സ്റ്റോക്ക് ചേർക്കലും കുറയ്ക്കലും ഡിസ്പാച്ചും ഇവിടെ രേഖപ്പെടുത്തുന്നു. തിരുത്തുമ്പോൾ 4-in-1 കോംബോ ഓട്ടോമാറ്റിക് ആയി അപ്‌ഡേറ്റ് ആകും.",
+          slStatTotal: "എൻട്രികൾ", slStatAdded: "ചേർത്തത്", slStatOut: "കുറച്ചത് / പോയത്", slStatUndone: "റദ്ദാക്കിയത്",
+          slFilterAll: "എല്ലാം", slTypeAdded: "+ ചേർത്തത്", slTypeReduced: "− കുറച്ചത്", slTypeDispatched: "ഡിസ്പാച്ച്",
+          slUndoneBadge: "റദ്ദാക്കി", slEditedBadge: "തിരുത്തി",
+          slEmpty: "സ്റ്റോക്ക് ലെഡ്ജർ എൻട്രികൾ ഇതുവരെ ഇല്ല. പുതിയ സ്റ്റോക്ക് മാറ്റങ്ങൾ, ബില്ലുകൾ, ഓർഡറുകൾ, പാർട്ണർ ഡിസ്പാച്ചുകൾ എന്നിവ ഇവിടെ ഓട്ടോമാറ്റിക് ആയി വരും.",
+          slEditBtn: "തിരുത്തുക", slUndoBtn: "റദ്ദാക്കുക", slReversedText: "തിരിച്ചെടുത്തു",
+          slEditTitle: "സ്റ്റോക്ക് എൻട്രി തിരുത്തുക",
+          slEditSub: "പ്രോഡക്ട്, സൈസ്, അല്ലെങ്കിൽ എണ്ണം മാറ്റുക — ഗോഡൗൺ സ്റ്റോക്ക് ഓട്ടോമാറ്റിക് ആയി കണക്കാക്കും.",
+          slFieldProduct: "പ്രോഡക്ട്", slFieldSize: "സൈസ്", slFieldQty: "എണ്ണം (കുപ്പികൾ)", slFieldNote: "കുറിപ്പ് / കസ്റ്റമർ (ഓപ്ഷണൽ)",
+          slImpactTitle: "ഗോഡൗൺ സ്റ്റോക്ക് മാറ്റം", slSaveFixBtn: "തിരുത്തൽ സേവ് ചെയ്യുക",
+          slUndoTitle: "ഈ സ്റ്റോക്ക് എൻട്രി റദ്ദാക്കണോ?",
+          slUndoSub: "ഈ എൻട്രിയുടെ സ്റ്റോക്ക് മാറ്റം ഗോഡൗൺ സ്റ്റോക്കിൽ നിന്ന് തിരിച്ചെടുത്ത് റദ്ദാക്കിയതായി രേഖപ്പെടുത്തും.",
+          slUndoConfirmBtn: "അതെ, റദ്ദാക്കുക",
+          slFixedToast: "സ്റ്റോക്ക് എൻട്രി തിരുത്തി! ഗോഡൗണും 4-in-1 കോംബോയും അപ്‌ഡേറ്റ് ചെയ്തു.",
+          slUndoneToast: "എൻട്രി റദ്ദാക്കി & ഗോഡൗൺ സ്റ്റോക്ക് തിരിച്ചെടുത്തു!",
+          slInvalidQtyToast: "കുറഞ്ഞത് 1 കുപ്പി എങ്കിലും നൽകുക.",
           kpiGodown: "ഗോഡൗൺ സ്റ്റോക്ക്", kpiMarket: "മാർക്കറ്റ് സ്റ്റോക്ക് (പാർട്ണർമാർ)", kpiRevenue: "ആകെ വരുമാനം",
           kpiDues: "ലഭിക്കാനുള്ള തുക", kpiNetProfit: "അറ്റാദായം (നിർമ്മാണ ചെലവ് പ്രകാരം)",
           kpiBuffer: "മാർക്കറ്റിംഗ് ബഫർ (₹2.50/കുപ്പി)", kpiExpenses: "രേഖപ്പെടുത്തിയ ചെലവുകൾ", kpiSold: "ആകെ വിറ്റത്",
@@ -4664,6 +4791,28 @@
           switchLabel: "ऑडिट लॉग के लिए सक्रिय एडमिन बदलें:", pinPh: "पिन", switchBtn: "बदलें",
           tabOverview: "एनालिटिक्स", tabOrders: "ऑर्डर", tabProducts: "उत्पाद और फ़ोटो",
           tabPartners: "पार्टनर", tabReviews: "समीक्षाएँ", tabFinance: "खर्च और ऑडिट", tabSettings: "सेटिंग्स",
+          tabStockLog: "स्टॉक लॉग और सुधार",
+          slGateTitle: "स्टॉक लेज़र और सुधार लॉग",
+          slGateSub: "सुरक्षित भाग — गोदाम स्टॉक एंट्री बदलने, ट्रांसफर करने या रद्द करने के लिए एडमिन पासकोड दर्ज करें।",
+          slGateBtn: "स्टॉक लॉग खोलें",
+          slGateErr: "गलत पासकोड। एडमिन पासकोड (456) दर्ज करें।",
+          slLockAgain: "फिर से लॉक करें",
+          slHeaderSub: "हर गोदाम स्टॉक जोड़, घटाव और डिस्पैच यहाँ दर्ज होता है। सुधार के बाद 4-in-1 कॉम्बो अपने आप अपडेट होता है।",
+          slStatTotal: "एंट्री", slStatAdded: "जोड़ा गया", slStatOut: "घटाया / भेजा", slStatUndone: "रद्द",
+          slFilterAll: "सभी", slTypeAdded: "+ जोड़ा", slTypeReduced: "− घटाया", slTypeDispatched: "डिस्पैच",
+          slUndoneBadge: "रद्द", slEditedBadge: "सुधारा गया",
+          slEmpty: "अभी कोई स्टॉक लेज़र एंट्री नहीं है। नए स्टॉक बदलाव, बिल, ऑर्डर और पार्टनर डिस्पैच यहाँ अपने आप दिखेंगे।",
+          slEditBtn: "सुधारें", slUndoBtn: "पूर्ववत / हटाएँ", slReversedText: "वापस किया",
+          slEditTitle: "स्टॉक एंट्री सुधारें",
+          slEditSub: "उत्पाद, आकार या मात्रा बदलें — गोदाम स्टॉक अपने आप फिर से गणना होगा।",
+          slFieldProduct: "उत्पाद", slFieldSize: "आकार", slFieldQty: "मात्रा (बोतलें)", slFieldNote: "नोट / ग्राहक (वैकल्पिक)",
+          slImpactTitle: "लाइव गोदाम स्टॉक प्रभाव", slSaveFixBtn: "सुधार सहेजें",
+          slUndoTitle: "स्टॉक एंट्री पूर्ववत करें?",
+          slUndoSub: "यह गोदाम स्टॉक में हुए बदलाव को वापस ले लेगा और इस एंट्री को रद्द चिह्नित करेगा।",
+          slUndoConfirmBtn: "हाँ, पूर्ववत करें",
+          slFixedToast: "स्टॉक एंट्री सुधारी गई! गोदाम और 4-in-1 कॉम्बो अपडेट हुआ।",
+          slUndoneToast: "एंट्री पूर्ववत हुई और गोदाम स्टॉक वापस हो गया!",
+          slInvalidQtyToast: "मात्रा कम से कम 1 बोतल होनी चाहिए।",
           kpiGodown: "गोदाम स्टॉक", kpiMarket: "मार्केट स्टॉक (पार्टनर)", kpiRevenue: "कुल राजस्व",
           kpiDues: "बकाया राशि", kpiNetProfit: "शुद्ध लाभ (गुप्त लागत)",
           kpiBuffer: "मार्केटिंग बफर (₹2.50/बोतल)", kpiExpenses: "दर्ज खर्च", kpiSold: "कुल बिक्री इकाइयाँ",
@@ -4967,6 +5116,28 @@
           switchLabel: "தணிக்கை பதிவுக்கு அட்மினை மாற்றவும்:", pinPh: "பின்", switchBtn: "மாற்று",
           tabOverview: "பகுப்பாய்வு", tabOrders: "ஆர்டர்கள்", tabProducts: "தயாரிப்புகள் & படங்கள்",
           tabPartners: "பங்குதாரர்கள்", tabReviews: "கருத்துகள்", tabFinance: "செலவுகள் & தணிக்கை", tabSettings: "அமைப்புகள்",
+          tabStockLog: "இருப்பு பதிவு & திருத்தம்",
+          slGateTitle: "இருப்பு கணக்கு & திருத்தப் பதிவு",
+          slGateSub: "பாதுகாக்கப்பட்ட பகுதி — கிடங்கு இருப்பு பதிவுகளைத் திருத்த, மாற்ற அல்லது ரத்து செய்ய நிர்வாக கடவுக்குறியீட்டை உள்ளிடவும்.",
+          slGateBtn: "பதிவைத் திற",
+          slGateErr: "தவறான கடவுக்குறியீடு. நிர்வாக கடவுக்குறியீட்டை (456) உள்ளிடவும்.",
+          slLockAgain: "மீண்டும் பூட்டு",
+          slHeaderSub: "ஒவ்வொரு கிடங்கு இருப்பு சேர்ப்பு, குறைப்பு மற்றும் அனுப்பலும் இங்கே பதிவாகும். திருத்தத்திற்குப் பிறகு 4-in-1 காம்போ தானாகவே புதுப்பிக்கப்படும்.",
+          slStatTotal: "பதிவுகள்", slStatAdded: "சேர்த்தது", slStatOut: "குறைந்தது / அனுப்பியது", slStatUndone: "ரத்து",
+          slFilterAll: "அனைத்தும்", slTypeAdded: "+ சேர்த்தது", slTypeReduced: "− குறைத்தது", slTypeDispatched: "அனுப்பப்பட்டது",
+          slUndoneBadge: "ரத்து", slEditedBadge: "திருத்தப்பட்டது",
+          slEmpty: "இருப்பு கணக்குப் பதிவுகள் இன்னும் இல்லை. புதிய இருப்பு மாற்றங்கள், பில்கள், ஆர்டர்கள் மற்றும் அனுப்பல்கள் தானாகவே தோன்றும்.",
+          slEditBtn: "திருத்து", slUndoBtn: "ரத்து செய்", slReversedText: "திரும்பப் பெறப்பட்டது",
+          slEditTitle: "இருப்புப் பதிவைத் திருத்து",
+          slEditSub: "தயாரிப்பு, அளவு அல்லது எண்ணிக்கையை மாற்றவும் — கிடங்கு இருப்பு தானாகவே கணக்கிடப்படும்.",
+          slFieldProduct: "தயாரிப்பு", slFieldSize: "அளவு", slFieldQty: "எண்ணிக்கை (குப்பிகள்)", slFieldNote: "குறிப்பு / வாடிக்கையாளர் (விருப்பம்)",
+          slImpactTitle: "கிடங்கு இருப்பு மாற்றம்", slSaveFixBtn: "திருத்தத்தைச் சேமி",
+          slUndoTitle: "இருப்புப் பதிவை ரத்து செய்யவா?",
+          slUndoSub: "இது கிடங்கு இருப்பில் இந்த மாற்றத்தைத் திரும்பப் பெற்று ரத்து எனக் குறிக்கும்.",
+          slUndoConfirmBtn: "ஆம், ரத்து செய்",
+          slFixedToast: "இருப்புப் பதிவு திருத்தப்பட்டது! கிடங்கும் 4-in-1 காம்போவும் புதுப்பிக்கப்பட்டன.",
+          slUndoneToast: "பதிவு ரத்து செய்யப்பட்டு கிடங்கு இருப்பு திரும்பப் பெறப்பட்டது!",
+          slInvalidQtyToast: "எண்ணிக்கை குறைந்தது 1 குப்பியாக இருக்க வேண்டும்.",
           kpiGodown: "கிடங்கு இருப்பு", kpiMarket: "சந்தை இருப்பு", kpiRevenue: "மொத்த வருவாய்",
           kpiDues: "நிலுவைத் தொகை", kpiNetProfit: "நிகர லாபம்",
           kpiBuffer: "மார்க்கெட்டிங் பஃபர் (₹2.50)", kpiExpenses: "பதிவு செய்த செலவுகள்", kpiSold: "விற்பனை எண்ணிக்கை",
@@ -5270,6 +5441,28 @@
           switchLabel: "ಆಡಿಟ್ ಲಾಗ್‌ಗಾಗಿ ಅಡ್ಮಿನ್ ಬದಲಿಸಿ:", pinPh: "ಪಿನ್", switchBtn: "ಬದಲಿಸಿ",
           tabOverview: "ಅನಲಿಟಿಕ್ಸ್", tabOrders: "ಆರ್ಡರ್‌ಗಳು", tabProducts: "ಉತ್ಪನ್ನಗಳು & ಫೋಟೋಗಳು",
           tabPartners: "ಪಾಲುದಾರರು", tabReviews: "ವಿಮರ್ಶೆಗಳು", tabFinance: "ಖರ್ಚು & ಆಡಿಟ್", tabSettings: "ಸೆಟ್ಟಿಂಗ್ಸ್",
+          tabStockLog: "ಸ್ಟಾಕ್ ಲಾಗ್ & ತಿದ್ದುಪಡಿ",
+          slGateTitle: "ಸ್ಟಾಕ್ ಲೆಡ್ಜರ್ & ತಿದ್ದುಪಡಿ ಲಾಗ್",
+          slGateSub: "ಸುರಕ್ಷಿತ ವಿಭಾಗ — ಗೋದಾಮು ಸ್ಟಾಕ್ ದಾಖಲೆಗಳನ್ನು ತಿದ್ದಲು, ವರ್ಗಾಯಿಸಲು ಅಥವಾ ರದ್ದುಗೊಳಿಸಲು ಅಡ್ಮಿನ್ ಪಾಸ್‌ಕೋಡ್ ನಮೂದಿಸಿ.",
+          slGateBtn: "ಸ್ಟಾಕ್ ಲಾಗ್ ತೆರೆಯಿರಿ",
+          slGateErr: "ತಪ್ಪಾದ ಪಾಸ್‌ಕೋಡ್. ಅಡ್ಮಿನ್ ಪಾಸ್‌ಕೋಡ್ (456) ನಮೂದಿಸಿ.",
+          slLockAgain: "ಮತ್ತೆ ಲಾಕ್ ಮಾಡಿ",
+          slHeaderSub: "ಪ್ರತಿಯೊಂದು ಗೋದಾಮು ಸ್ಟಾಕ್ ಸೇರ್ಪಡೆ, ಕಡಿತ ಮತ್ತು ರವಾನೆ ಇಲ್ಲಿ ದಾಖಲಾಗುತ್ತದೆ. ತಿದ್ದುಪಡಿಯ ನಂತರ 4-in-1 ಕಾಂಬೋ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನವೀಕರಣಗೊಳ್ಳುತ್ತದೆ.",
+          slStatTotal: "ದಾಖಲೆಗಳು", slStatAdded: "ಸೇರಿಸಿದ್ದು", slStatOut: "ಕಡಿಮೆ / ರವಾನೆ", slStatUndone: "ರದ್ದು",
+          slFilterAll: "ಎಲ್ಲಾ", slTypeAdded: "+ ಸೇರಿಸಿದ್ದು", slTypeReduced: "− ಕಡಿಮೆ", slTypeDispatched: "ರವಾನೆ",
+          slUndoneBadge: "ರದ್ದು", slEditedBadge: "ತಿದ್ದಲಾಗಿದೆ",
+          slEmpty: "ಸ್ಟಾಕ್ ಲೆಡ್ಜರ್ ದಾಖಲೆಗಳಿಲ್ಲ. ಹೊಸ ಸ್ಟಾಕ್ ಬದಲಾವಣೆಗಳು, ಬಿಲ್‌ಗಳು, ಆರ್ಡರ್‌ಗಳು ಮತ್ತು ರವಾನೆಗಳು ಇಲ್ಲಿ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಕಾಣಿಸುತ್ತವೆ.",
+          slEditBtn: "ತಿದ್ದಿ", slUndoBtn: "ರದ್ದುಗೊಳಿಸಿ", slReversedText: "ಹಿಂಪಡೆಯಲಾಗಿದೆ",
+          slEditTitle: "ಸ್ಟಾಕ್ ದಾಖಲೆ ತಿದ್ದಿ",
+          slEditSub: "ಉತ್ಪನ್ನ, ಗಾತ್ರ ಅಥವಾ ಪ್ರಮಾಣವನ್ನು ಬದಲಾಯಿಸಿ — ಗೋದಾಮು ಸ್ಟಾಕ್ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಲೆಕ್ಕಹಾಕಲಾಗುತ್ತದೆ.",
+          slFieldProduct: "ಉತ್ಪನ್ನ", slFieldSize: "ಗಾತ್ರ", slFieldQty: "ಪ್ರಮಾಣ (ಬಾಟಲ್‌ಗಳು)", slFieldNote: "ಟಿಪ್ಪಣಿ / ಗ್ರಾಹಕ (ಐಚ್ಛಿಕ)",
+          slImpactTitle: "ಗೋದಾಮು ಸ್ಟಾಕ್ ಪರಿಣಾಮ", slSaveFixBtn: "ತಿದ್ದುಪಡಿ ಉಳಿಸಿ",
+          slUndoTitle: "ಸ್ಟಾಕ್ ದಾಖಲೆಯನ್ನು ರದ್ದುಗೊಳಿಸುವುದೇ?",
+          slUndoSub: "ಇದು ಗೋದಾಮು ಸ್ಟಾಕ್ ಬದಲಾವಣೆಯನ್ನು ಹಿಂಪಡೆದು ಈ ದಾಖಲೆಯನ್ನು ರದ್ದು ಎಂದು ಗುರುತಿಸುತ್ತದೆ.",
+          slUndoConfirmBtn: "ಹೌದು, ರದ್ದುಗೊಳಿಸಿ",
+          slFixedToast: "ಸ್ಟಾಕ್ ದಾಖಲೆ ತಿದ್ದಲಾಗಿದೆ! ಗೋದಾಮು ಮತ್ತು 4-in-1 ಕಾಂಬೋ ನವೀಕರಿಸಲಾಗಿದೆ.",
+          slUndoneToast: "ದಾಖಲೆ ರದ್ದಾಗಿದೆ ಮತ್ತು ಗೋದಾಮು ಸ್ಟಾಕ್ ಹಿಂಪಡೆಯಲಾಗಿದೆ!",
+          slInvalidQtyToast: "ಪ್ರಮಾಣ ಕನಿಷ್ಠ 1 ಬಾಟಲ್ ಆಗಿರಬೇಕು.",
           kpiGodown: "ಗೋದಾಮು ಸ್ಟಾಕ್", kpiMarket: "ಮಾರುಕಟ್ಟೆ ಸ್ಟಾಕ್", kpiRevenue: "ಒಟ್ಟು ಆದಾಯ",
           kpiDues: "ಬಾಕಿ ಮೊತ್ತ", kpiNetProfit: "ನಿವ್ವಳ ಲಾಭ",
           kpiBuffer: "ಮಾರ್ಕೆಟಿಂಗ್ ಬಫರ್ (₹2.50)", kpiExpenses: "ದಾಖಲಾದ ಖರ್ಚುಗಳು", kpiSold: "ಒಟ್ಟು ಮಾರಾಟ",
@@ -5573,6 +5766,28 @@
           switchLabel: "آڈٹ لاگ کے لیے فعال ایڈمن بدلیں:", pinPh: "پن", switchBtn: "بدلیں",
           tabOverview: "تجزیات", tabOrders: "آرڈرز", tabProducts: "مصنوعات اور تصاویر",
           tabPartners: "پارٹنرز", tabReviews: "آراء", tabFinance: "اخراجات اور آڈٹ", tabSettings: "ترتیبات",
+          tabStockLog: "اسٹاک لاگ اور اصلاح",
+          slGateTitle: "اسٹاک لیجر اور اصلاحی لاگ",
+          slGateSub: "محفوظ حصہ — گودام اسٹاک کی اندراجات میں ترمیم، منتقلی یا منسوخ کرنے کے لیے ایڈمن پاس کوڈ درج کریں۔",
+          slGateBtn: "اسٹاک لاگ کھولیں",
+          slGateErr: "غلط پاس کوڈ۔ ایڈمن پاس کوڈ (456) درج کریں۔",
+          slLockAgain: "دوبارہ لاک کریں",
+          slHeaderSub: "گودام اسٹاک کا ہر اضافہ، کمی اور ڈسپیچ یہاں درج ہوتا ہے۔ اصلاح کے بعد 4-in-1 کومبو خودبخود اپ ڈیٹ ہو جاتا ہے۔",
+          slStatTotal: "اندراجات", slStatAdded: "شامل", slStatOut: "کم / ڈسپیچ", slStatUndone: "منسوخ",
+          slFilterAll: "سب", slTypeAdded: "+ شامل", slTypeReduced: "− کم", slTypeDispatched: "ڈسپیچ",
+          slUndoneBadge: "منسوخ", slEditedBadge: "ترمیم شدہ",
+          slEmpty: "ابھی کوئی اسٹاک لیجر اندراج نہیں ہے۔ نئے اسٹاک اضافے، بل، آرڈرز اور پارٹنر ڈسپیچ یہاں خودبخود ظاہر ہوں گے۔",
+          slEditBtn: "ترمیم کریں", slUndoBtn: "واپس / حذف", slReversedText: "واپس ہو گیا",
+          slEditTitle: "اسٹاک اندراج درست کریں",
+          slEditSub: "پروڈکٹ، سائز یا مقدار بدلیں — گودام اسٹاک خودبخود حساب ہو جائے گا۔",
+          slFieldProduct: "پروڈکٹ", slFieldSize: "سائز", slFieldQty: "مقدار (بوتلیں)", slFieldNote: "نوٹ / گاہک (اختیاری)",
+          slImpactTitle: "گودام اسٹاک کا اثر", slSaveFixBtn: "اصلاح محفوظ کریں",
+          slUndoTitle: "اسٹاک اندراج واپس کریں؟",
+          slUndoSub: "یہ گودام اسٹاک کی تبدیلی کو الٹ دے گا اور اس اندراج کو منسوخ نشان زد کرے گا۔",
+          slUndoConfirmBtn: "ہاں، واپس کریں",
+          slFixedToast: "اسٹاک اندراج درست ہو گیا! گودام اور 4-in-1 کومبو اپ ڈیٹ ہو گئے۔",
+          slUndoneToast: "اندراج واپس کر دیا گیا اور گودام اسٹاک بحال ہو گیا!",
+          slInvalidQtyToast: "مقدار کم از کم 1 بوتل ہونی چاہیے۔",
           kpiGodown: "گودام اسٹاک", kpiMarket: "مارکیٹ اسٹاک", kpiRevenue: "کل آمدنی",
           kpiDues: "واجب الادا رقم", kpiNetProfit: "خالص منافع",
           kpiBuffer: "مارکیٹنگ بفر (₹2.50)", kpiExpenses: "درج اخراجات", kpiSold: "کل فروخت",
@@ -5909,9 +6124,24 @@
       function applyOrderStockDelta(o, mode) {
         const items = getOrderStockItems(o);
         const updatedProds = new Set();
+        const orderKey = String((o && (o.orderNumber || o.id)) || "");
+        const custLabel = String((o && o.customerName) || "").trim();
         const fn = mode === "restock" ? restockProductStock : deductProductStock;
         for (const it of items) {
-          fn(it.productId, it.size, it.qty).forEach(pid => updatedProds.add(pid));
+          const changed = fn(it.productId, it.size, it.qty);
+          changed.forEach(pid => {
+            updatedProds.add(pid);
+            const isComboItem = String(it.productId) !== String(pid);
+            recordStockLedgerEntry({
+              productId: pid,
+              size: it.size,
+              entryType: mode === "restock" ? "added" : "dispatched",
+              source: mode === "restock" ? "order_restock" : "order_dispatch",
+              qty: it.qty,
+              refId: orderKey,
+              note: (mode === "restock" ? "Order #" + orderKey + " restocked" : "Order #" + orderKey) + (custLabel ? " · " + custLabel : "") + (isComboItem ? " (Combo)" : "")
+            });
+          });
         }
         updatedProds.forEach(pid => {
           const prod = (state.db.products || []).find(p => p.id === pid);
@@ -6399,7 +6629,8 @@
           restockRequests: [],
           expenses: [],
           auditLogs: [],
-          saleBills: []
+          saleBills: [],
+          stockLedger: []
         };
       }
 
@@ -6414,6 +6645,7 @@
             secrets: Object.assign(base.secrets, parsed.secrets || { costs: base.secrets.costs })
           });
           if (!Array.isArray(merged.saleBills)) merged.saleBills = [];
+          if (!Array.isArray(merged.stockLedger)) merged.stockLedger = [];
           if (!Array.isArray(merged.config.videoAds)) merged.config.videoAds = [];
           return merged;
         } catch (e) {
@@ -6540,6 +6772,12 @@
         videoAdPreviewId: null,
         videoAdConfirmDelId: null,
         videoAdErr: "",
+        stockLedgerUnlocked: false,
+        stockLedgerPinErr: "",
+        stockLedgerFilter: "all",
+        ledgerEditId: null,
+        ledgerEditDraft: { productId: "", size: "100ml", qty: "1", note: "" },
+        ledgerUndoId: null,
         billing: {
           billType: "retail",
           wholesaleTier: "shop",
@@ -7157,6 +7395,71 @@
         });
       }
 
+      function sanitizeStockLedgerForFB(entry) {
+        const sz = entry && entry.size === "200ml" ? "200ml" : "100ml";
+        const et = entry && (entry.entryType === "added" || entry.entryType === "reduced" || entry.entryType === "dispatched") ? entry.entryType : "added";
+        const validSources = ["manage_stock", "opening_stock", "sale_bill", "order_dispatch", "partner_dispatch", "order_restock", "bill_return", "correction"];
+        const src = entry && validSources.includes(entry.source) ? entry.source : "manage_stock";
+        const out = {
+          productId: String((entry && entry.productId) || "unknown").slice(0, 64),
+          productName: String((entry && entry.productName) || "Product").slice(0, 100),
+          size: sz,
+          entryType: et,
+          source: src,
+          qty: Math.max(1, Math.min(1000000, Math.round(Number((entry && entry.qty) || 1)))),
+          note: String((entry && entry.note) || "").slice(0, 300),
+          refId: String((entry && entry.refId) || "").slice(0, 80),
+          undone: Boolean(entry && entry.undone),
+          editedCount: Math.max(0, Math.min(1000, Math.round(Number((entry && entry.editedCount) || 0)))),
+          adminSlot: [1, 2, 3].includes(Number(entry && entry.adminSlot)) ? Number(entry.adminSlot) : 1,
+          adminName: String((entry && entry.adminName) || "Admin").slice(0, 80)
+        };
+        if (entry && entry.origProductId) out.origProductId = String(entry.origProductId).slice(0, 64);
+        if (entry && (entry.origSize === "100ml" || entry.origSize === "200ml")) out.origSize = entry.origSize;
+        if (entry && Number(entry.origQty || 0) > 0) out.origQty = Math.min(1000000, Math.round(Number(entry.origQty)));
+        return out;
+      }
+
+      function stockLedgerSignedDelta(entryType, qty) {
+        const q = Math.max(0, Math.round(Number(qty || 0)));
+        return entryType === "added" ? q : -q;
+      }
+
+      function recordStockLedgerEntry(opts) {
+        if (!opts) return null;
+        const qty = Math.max(0, Math.round(Number(opts.qty || 0)));
+        if (!qty) return null;
+        const prod = (state.db.products || []).find(x => String(x.id) === String(opts.productId));
+        if (!prod || prod.isCombo) return null;
+        const sz = (opts.size === "200ml" || opts.size === "200") ? "200ml" : "100ml";
+        const et = (opts.entryType === "added" || opts.entryType === "reduced" || opts.entryType === "dispatched") ? opts.entryType : "added";
+        const adm = getActiveAdmin();
+        const now = Date.now();
+        const entry = {
+          id: uid("slg"),
+          productId: String(prod.id),
+          productName: String(prod.nameEn || prod.id).slice(0, 100),
+          size: sz,
+          entryType: et,
+          source: String(opts.source || "manage_stock"),
+          qty,
+          note: String(opts.note || "").trim().slice(0, 300),
+          refId: String(opts.refId || "").trim().slice(0, 80),
+          undone: false,
+          editedCount: 0,
+          adminSlot: adm.slot,
+          adminName: String(adm.name || "Admin").slice(0, 80),
+          createdAt: now,
+          updatedAt: now
+        };
+        if (!Array.isArray(state.db.stockLedger)) state.db.stockLedger = [];
+        state.db.stockLedger.unshift(entry);
+        state.db.stockLedger = state.db.stockLedger.slice(0, 300);
+        saveLocalDB();
+        fbWrite("stock_ledger", entry.id, sanitizeStockLedgerForFB(entry));
+        return entry;
+      }
+
       function compressFile(file, maxDim, quality) {
         return new Promise((resolve, reject) => {
           const reader = new FileReader();
@@ -7264,6 +7567,7 @@
           if (data.expenses && data.expenses.length) state.db.expenses = data.expenses;
           if (data.auditLogs && data.auditLogs.length) state.db.auditLogs = data.auditLogs;
           if (data.saleBills && data.saleBills.length) state.db.saleBills = data.saleBills;
+          if (data.stockLedger && data.stockLedger.length) state.db.stockLedger = data.stockLedger;
           state.firebaseStatus = "connected";
           saveLocalDB();
         } catch (err) {
@@ -8064,6 +8368,8 @@
           if (state.editProdModalId) { state.editProdModalId = null; state.editProdErr = ""; return true; }
           if (state.showAddProduct) { state.showAddProduct = false; return true; }
           if (state.deleteProdModalId) { state.deleteProdModalId = null; return true; }
+          if (state.ledgerEditId) { state.ledgerEditId = null; return true; }
+          if (state.ledgerUndoId) { state.ledgerUndoId = null; return true; }
           if (state.activeKpiModal) { state.activeKpiModal = null; return true; }
           if (state.adminLangMenuOpen) { state.adminLangMenuOpen = false; return true; }
           return false;
@@ -8423,6 +8729,7 @@
                   ["reviews", ac.tabReviews + " (" + state.db.reviews.length + ")"],
                   ["finance", ac.tabFinance],
                   ["videoads", ac.tabVideoAds],
+                  ["stocklog", "🔒 " + ac.tabStockLog],
                   ["settings", ac.tabSettings]
                 ].map(([id, lbl]) => `<button class="tab-btn ${state.adminTab === id ? "active" : ""}" data-action="admin-tab" data-tab="${id}">${esc(lbl)}</button>`).join("")}
               </div>
@@ -8852,6 +9159,7 @@
               ` : ""}
 
               ${state.adminTab === "videoads" ? renderVideoAdsTab(ac) : ""}
+              ${state.adminTab === "stocklog" ? renderStockLedgerTab(ac) : ""}
 
               ${state.adminTab === "settings" ? `
                 <div class="surface-box">
@@ -8990,6 +9298,8 @@
           ${state.adminUnlocked && state.showAddProduct ? renderAddProductModal(ac) : ""}
           ${state.adminUnlocked && state.editProdModalId ? renderEditProductModal(ac) : ""}
           ${state.adminUnlocked && state.deleteProdModalId ? renderDeleteProductModal(ac) : ""}
+          ${state.adminUnlocked && state.ledgerEditId ? renderLedgerEditModal(ac) : ""}
+          ${state.adminUnlocked && state.ledgerUndoId ? renderLedgerUndoModal(ac) : ""}
           ${state.adminUnlocked && state.cancelOrderModal ? renderCancelOrderModal(ac) : ""}
           ${state.adminUnlocked && state.activeKpiModal ? renderKpiDetailModal(state.activeKpiModal, a, ac) : ""}
           ${state.adminUnlocked && state.billing.inventoryModalOpen ? renderBillingInventorySheet(ac) : ""}
@@ -11798,6 +12108,272 @@
         `;
       }
 
+      function formatLedgerDateTime(ts) {
+        const d = new Date(Number(ts) || Date.now());
+        if (isNaN(d.getTime())) return "—";
+        try {
+          return d.toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+        } catch (e) {
+          return d.toISOString().slice(0, 16).replace("T", " ");
+        }
+      }
+
+      function getLedgerProductLabel(entry) {
+        const prod = (state.db.products || []).find(x => String(x.id) === String(entry.productId));
+        if (prod) return prodText(prod, "name");
+        return entry.productName || entry.productId || "Product";
+      }
+
+      function computeLedgerEditImpact(entry, draft) {
+        const prods = state.db.products || [];
+        const oldProd = prods.find(x => String(x.id) === String(entry.productId));
+        const newProd = prods.find(x => String(x.id) === String(draft.productId));
+        const oldKey = entry.size === "200ml" ? "godownStock200" : "godownStock100";
+        const newKey = draft.size === "200ml" ? "godownStock200" : "godownStock100";
+        const oldSigned = stockLedgerSignedDelta(entry.entryType, entry.qty);
+        const newQty = Math.max(0, Math.round(Number(draft.qty || 0)));
+        const newSigned = stockLedgerSignedDelta(entry.entryType, newQty);
+        const rows = [];
+        if (oldProd && newProd && String(oldProd.id) === String(newProd.id) && oldKey === newKey) {
+          const cur = Math.max(0, parseInt(oldProd[oldKey], 10) || 0);
+          const next = Math.max(0, cur - oldSigned + newSigned);
+          rows.push({ label: prodText(oldProd, "name") + " (" + (oldKey === "godownStock200" ? "200 ml" : "100 ml") + ")", cur, next, diff: next - cur });
+        } else {
+          if (oldProd) {
+            const cur = Math.max(0, parseInt(oldProd[oldKey], 10) || 0);
+            const next = Math.max(0, cur - oldSigned);
+            rows.push({ label: prodText(oldProd, "name") + " (" + (oldKey === "godownStock200" ? "200 ml" : "100 ml") + ")", cur, next, diff: next - cur });
+          }
+          if (newProd) {
+            const cur = Math.max(0, parseInt(newProd[newKey], 10) || 0);
+            const next = Math.max(0, cur + newSigned);
+            rows.push({ label: prodText(newProd, "name") + " (" + (newKey === "godownStock200" ? "200 ml" : "100 ml") + ")", cur, next, diff: next - cur });
+          }
+        }
+        return rows;
+      }
+
+      function syncLedgerEditImpactDOM() {
+        const box = document.getElementById("sl-edit-impact");
+        if (!box) return;
+        const entry = (state.db.stockLedger || []).find(x => String(x.id) === String(state.ledgerEditId));
+        if (!entry) return;
+        const ac = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+        const arrow = state.lang === "ur" ? "←" : "→";
+        const rows = computeLedgerEditImpact(entry, state.ledgerEditDraft || {});
+        box.innerHTML = `<div style="font-size:11px;font-weight:700;color:var(--zp-ink-muted);text-transform:uppercase;letter-spacing:0.04em;">${esc(ac.slImpactTitle)}</div>` +
+          rows.map(r => {
+            const color = r.diff > 0 ? "#166534" : r.diff < 0 ? "#991b1b" : "var(--zp-ink-muted)";
+            const badge = r.diff !== 0 ? ` (${r.diff > 0 ? "+" + r.diff : "−" + Math.abs(r.diff)})` : "";
+            return `<div class="sl-impact-row"><span>${esc(r.label)}</span><strong class="tabular" style="color:${color};">${r.cur} ${arrow} ${r.next}${badge}</strong></div>`;
+          }).join("");
+      }
+
+      function renderStockLedgerTab(ac) {
+        if (!state.stockLedgerUnlocked) {
+          return `
+            <div class="sl-gate-card">
+              <div class="sl-gate-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              </div>
+              <h3 class="font-display" style="font-size:24px;margin:0 0 6px;color:var(--zp-primary);">${esc(ac.slGateTitle)}</h3>
+              <p style="font-size:13px;color:var(--zp-ink-muted);margin:0 0 18px;line-height:1.5;">${esc(ac.slGateSub)}</p>
+              <form id="stock-ledger-lock-form" style="display:grid;gap:12px;text-align:start;">
+                <div>
+                  <label class="field-label" for="sl-pass-inp">${esc(ac.passcodeLabel)}</label>
+                  <input id="sl-pass-inp" class="input tabular" name="passcode" type="password" inputmode="numeric" autocomplete="off" placeholder="${esc(ac.passcodePh)}" required />
+                </div>
+                ${state.stockLedgerPinErr ? `<div class="alert alert-error" style="margin:0;">${esc(state.stockLedgerPinErr)}</div>` : ""}
+                <button type="submit" class="btn btn-primary btn-full">${esc(ac.slGateBtn)}</button>
+              </form>
+            </div>
+          `;
+        }
+        const all = Array.isArray(state.db.stockLedger) ? state.db.stockLedger : [];
+        const addedQty = all.filter(e => !e.undone && e.entryType === "added").reduce((s, e) => s + Number(e.qty || 0), 0);
+        const outQty = all.filter(e => !e.undone && (e.entryType === "reduced" || e.entryType === "dispatched")).reduce((s, e) => s + Number(e.qty || 0), 0);
+        const undoneCount = all.filter(e => e.undone).length;
+        const flt = state.stockLedgerFilter || "all";
+        const visible = all.filter(e => {
+          if (flt === "all") return true;
+          if (flt === "undone") return Boolean(e.undone);
+          return !e.undone && e.entryType === flt;
+        });
+        const badgeFor = (e) => {
+          if (e.entryType === "added") return `<span class="sl-badge is-added">${esc(ac.slTypeAdded)}</span>`;
+          if (e.entryType === "reduced") return `<span class="sl-badge is-reduced">${esc(ac.slTypeReduced)}</span>`;
+          return `<span class="sl-badge is-dispatched">${esc(ac.slTypeDispatched)}</span>`;
+        };
+        return `
+          <div class="surface-box">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+              <div>
+                <h3 class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);">${esc(ac.slGateTitle)}</h3>
+                <p style="font-size:12.5px;color:var(--zp-ink-muted);margin:4px 0 0;">${esc(ac.slHeaderSub)}</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" data-action="lock-stock-ledger">🔒 ${esc(ac.slLockAgain)}</button>
+            </div>
+            <div class="sl-stat-grid">
+              <div class="sl-stat-box"><div class="sl-stat-label">${esc(ac.slStatTotal)}</div><div class="sl-stat-val tabular">${all.length}</div></div>
+              <div class="sl-stat-box"><div class="sl-stat-label">${esc(ac.slStatAdded)}</div><div class="sl-stat-val tabular" style="color:#166534;">+${addedQty}</div></div>
+              <div class="sl-stat-box"><div class="sl-stat-label">${esc(ac.slStatOut)}</div><div class="sl-stat-val tabular" style="color:#991b1b;">−${outQty}</div></div>
+              <div class="sl-stat-box"><div class="sl-stat-label">${esc(ac.slStatUndone)}</div><div class="sl-stat-val tabular" style="color:var(--zp-ink-muted);">${undoneCount}</div></div>
+            </div>
+            <div class="sl-filter-row">
+              ${[
+                ["all", ac.slFilterAll + " (" + all.length + ")"],
+                ["added", ac.slTypeAdded + " (" + all.filter(e => !e.undone && e.entryType === "added").length + ")"],
+                ["reduced", ac.slTypeReduced + " (" + all.filter(e => !e.undone && e.entryType === "reduced").length + ")"],
+                ["dispatched", ac.slTypeDispatched + " (" + all.filter(e => !e.undone && e.entryType === "dispatched").length + ")"],
+                ["undone", ac.slStatUndone + " (" + undoneCount + ")"]
+              ].map(([id, lbl]) => `<button type="button" class="btn ${flt === id ? "btn-primary" : "btn-outline"} btn-sm" data-action="sl-filter" data-filter="${id}">${esc(lbl)}</button>`).join("")}
+            </div>
+            ${!visible.length ? `
+              <div style="padding:28px 16px;text-align:center;color:var(--zp-ink-muted);font-size:13px;border:1px dashed var(--zp-border);border-radius:10px;">
+                ${esc(ac.slEmpty)}
+              </div>
+            ` : `
+              <div class="sl-list">
+                ${visible.map(e => {
+                  const pLabel = getLedgerProductLabel(e);
+                  const szLabel = e.size === "200ml" ? "200 ml" : "100 ml";
+                  const qtySigned = e.entryType === "added" ? "+" + e.qty : "−" + e.qty;
+                  const qtyColor = e.undone ? "var(--zp-ink-muted)" : (e.entryType === "added" ? "#166534" : (e.entryType === "reduced" ? "#991b1b" : "#92400e"));
+                  return `
+                    <div class="sl-card${e.undone ? " is-undone" : ""}">
+                      <div style="min-width:210px;flex:1;">
+                        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px;">
+                          ${badgeFor(e)}
+                          <span class="sl-badge" style="background:var(--zp-bg);border:1px solid var(--zp-border);color:var(--zp-primary);">${szLabel}</span>
+                          ${e.editedCount > 0 ? `<span class="sl-badge is-edited">${esc(ac.slEditedBadge)}</span>` : ""}
+                          ${e.undone ? `<span class="sl-badge is-undone">${esc(ac.slUndoneBadge)}</span>` : ""}
+                          <span class="tabular" style="font-size:11.5px;color:var(--zp-ink-muted);">${esc(formatLedgerDateTime(e.createdAt))}</span>
+                        </div>
+                        <div style="font-size:14.5px;font-weight:700;color:var(--zp-primary);${e.undone ? "text-decoration:line-through;" : ""}">${esc(pLabel)}</div>
+                        ${e.note ? `<div style="font-size:12px;color:var(--zp-ink-muted);margin-top:2px;">${esc(e.note)}</div>` : ""}
+                      </div>
+                      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                        <div class="tabular" style="font-size:20px;font-weight:800;color:${qtyColor};${e.undone ? "text-decoration:line-through;" : ""}">${qtySigned}</div>
+                        ${e.undone ? `
+                          <span style="font-size:12px;font-weight:600;color:var(--zp-ink-muted);">${esc(ac.slReversedText)}</span>
+                        ` : `
+                          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                            <button type="button" class="btn btn-outline-strong btn-sm" data-action="open-ledger-edit" data-id="${esc(e.id)}" aria-haspopup="dialog">${esc(ac.slEditBtn)}</button>
+                            <button type="button" class="btn btn-outline btn-sm" style="color:var(--zp-danger);border-color:var(--zp-danger-border);" data-action="open-ledger-undo" data-id="${esc(e.id)}" aria-haspopup="dialog">${esc(ac.slUndoBtn)}</button>
+                          </div>
+                        `}
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      function renderLedgerEditModal(ac) {
+        const entry = (state.db.stockLedger || []).find(x => String(x.id) === String(state.ledgerEditId));
+        if (!entry || entry.undone) return "";
+        const d = state.ledgerEditDraft || { productId: entry.productId, size: entry.size, qty: String(entry.qty), note: entry.note || "" };
+        const nonCombo = (state.db.products || []).filter(p => !p.isCombo);
+        const arrow = state.lang === "ur" ? "←" : "→";
+        const impactRows = computeLedgerEditImpact(entry, d);
+        return `
+          <div class="overlay overlay-center" data-action="close-ledger-edit" role="dialog" aria-modal="true" aria-labelledby="sl-edit-title">
+            <div class="stock-modal-box" data-stop="1" style="max-width:520px;">
+              <div class="stock-modal-head">
+                <div>
+                  <h2 id="sl-edit-title" class="font-display" style="font-size:22px;margin:0;color:var(--zp-primary);">${esc(ac.slEditTitle)}</h2>
+                  <p style="font-size:12px;color:var(--zp-ink-muted);margin:3px 0 0;">${esc(ac.slEditSub)}</p>
+                </div>
+                <button type="button" data-action="close-ledger-edit" aria-label="${esc(ac.cancel)}" style="font-size:24px;line-height:1;padding:2px 6px;color:var(--zp-ink-muted);">×</button>
+              </div>
+              <form id="ledger-edit-form" data-id="${esc(entry.id)}">
+                <div class="stock-modal-body" style="display:grid;gap:14px;">
+                  <div>
+                    <label class="field-label" for="sl-edit-prod">${esc(ac.slFieldProduct)}</label>
+                    <select id="sl-edit-prod" class="select" name="productId" data-action="sl-edit-prod-change">
+                      ${nonCombo.map(p => `<option value="${esc(p.id)}" ${String(p.id) === String(d.productId) ? "selected" : ""}>${esc(prodText(p, "name"))}</option>`).join("")}
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label" for="sl-edit-size">${esc(ac.slFieldSize)}</label>
+                    <select id="sl-edit-size" class="select" name="size" data-action="sl-edit-size-change">
+                      <option value="100ml" ${d.size === "100ml" ? "selected" : ""}>100 ml</option>
+                      <option value="200ml" ${d.size === "200ml" ? "selected" : ""}>200 ml</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label" for="sl-edit-qty">${esc(ac.slFieldQty)}</label>
+                    <div class="stock-stepper-row">
+                      <button type="button" class="stock-step-btn is-dec" data-action="sl-edit-step" data-delta="-1" aria-label="${esc(ac.stockDecAria)}">−</button>
+                      <input id="sl-edit-qty" class="input tabular stock-stepper-input" name="qty" type="number" min="1" step="1" inputmode="numeric" onfocus="this.select()" value="${esc(d.qty)}" required />
+                      <button type="button" class="stock-step-btn is-inc" data-action="sl-edit-step" data-delta="1" aria-label="${esc(ac.stockIncAria)}">+</button>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="field-label" for="sl-edit-note">${esc(ac.slFieldNote)}</label>
+                    <input id="sl-edit-note" class="input" name="note" maxlength="300" value="${esc(d.note)}" />
+                  </div>
+                  <div id="sl-edit-impact" class="sl-impact-box">
+                    <div style="font-size:11px;font-weight:700;color:var(--zp-ink-muted);text-transform:uppercase;letter-spacing:0.04em;">${esc(ac.slImpactTitle)}</div>
+                    ${impactRows.map(r => {
+                      const color = r.diff > 0 ? "#166534" : r.diff < 0 ? "#991b1b" : "var(--zp-ink-muted)";
+                      const badge = r.diff !== 0 ? ` (${r.diff > 0 ? "+" + r.diff : "−" + Math.abs(r.diff)})` : "";
+                      return `<div class="sl-impact-row"><span>${esc(r.label)}</span><strong class="tabular" style="color:${color};">${r.cur} ${arrow} ${r.next}${badge}</strong></div>`;
+                    }).join("")}
+                  </div>
+                </div>
+                <div class="stock-modal-foot">
+                  <button type="button" class="btn btn-outline btn-sm" data-action="close-ledger-edit">${esc(ac.cancel)}</button>
+                  <button type="submit" class="btn btn-primary btn-sm">${esc(ac.slSaveFixBtn)}</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderLedgerUndoModal(ac) {
+        const entry = (state.db.stockLedger || []).find(x => String(x.id) === String(state.ledgerUndoId));
+        if (!entry || entry.undone) return "";
+        const prod = (state.db.products || []).find(x => String(x.id) === String(entry.productId));
+        const key = entry.size === "200ml" ? "godownStock200" : "godownStock100";
+        const cur = prod ? Math.max(0, parseInt(prod[key], 10) || 0) : 0;
+        const delta = -stockLedgerSignedDelta(entry.entryType, entry.qty);
+        const next = Math.max(0, cur + delta);
+        const szLabel = entry.size === "200ml" ? "200 ml" : "100 ml";
+        const arrow = state.lang === "ur" ? "←" : "→";
+        return `
+          <div class="overlay overlay-center" data-action="close-ledger-undo" role="dialog" aria-modal="true" aria-labelledby="sl-undo-title">
+            <div class="stock-modal-box" data-stop="1" style="max-width:440px;">
+              <div class="stock-modal-head">
+                <h2 id="sl-undo-title" class="font-display" style="font-size:21px;margin:0;color:#991b1b;">${esc(ac.slUndoTitle)}</h2>
+                <button type="button" data-action="close-ledger-undo" aria-label="${esc(ac.cancel)}" style="font-size:24px;line-height:1;padding:2px 6px;color:var(--zp-ink-muted);">×</button>
+              </div>
+              <div class="stock-modal-body" style="display:grid;gap:12px;">
+                <p style="font-size:13px;color:var(--zp-ink-muted);margin:0;line-height:1.5;">${esc(ac.slUndoSub)}</p>
+                <div class="sl-impact-box">
+                  <div class="sl-impact-row">
+                    <strong>${esc(getLedgerProductLabel(entry))} (${szLabel})</strong>
+                    <span class="tabular" style="font-weight:700;color:${entry.entryType === "added" ? "#166534" : "#991b1b"};">${entry.entryType === "added" ? "+" : "−"}${entry.qty}</span>
+                  </div>
+                  <div class="sl-impact-row">
+                    <span>${esc(ac.godownStock)}</span>
+                    <strong class="tabular" style="color:${delta >= 0 ? "#166534" : "#991b1b"};">${cur} ${arrow} ${next} (${delta >= 0 ? "+" + delta : "−" + Math.abs(delta)})</strong>
+                  </div>
+                </div>
+              </div>
+              <div class="stock-modal-foot">
+                <button type="button" class="btn btn-outline btn-sm" data-action="close-ledger-undo">${esc(ac.cancel)}</button>
+                <button type="button" class="btn btn-sm" style="background:#b91c1c;color:#fff;border:1px solid #991b1b;" data-action="confirm-ledger-undo" data-id="${esc(entry.id)}">${esc(ac.slUndoConfirmBtn)}</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
       function renderEditPricesModal(ac) {
         const p = (state.db.products || []).find(x => x.id === state.priceModalProdId);
         if (!p) return "";
@@ -12227,6 +12803,8 @@
           action === "pos-close-editor" ||
           action === "pos-close-thermal" ||
           action === "pos-close-return" ||
+          action === "close-ledger-edit" ||
+          action === "close-ledger-undo" ||
           action === "vid-close-preview"
         ) && stop && ev.target !== btn) return;
 
@@ -12614,6 +13192,10 @@
           render();
         } else if (action === "admin-logout") {
           state.adminUnlocked = false;
+          state.stockLedgerUnlocked = false;
+          state.stockLedgerPinErr = "";
+          state.ledgerEditId = null;
+          state.ledgerUndoId = null;
           state.godownStockModalOpen = false;
           state.activeKpiModal = null;
           try { sessionStorage.removeItem(SS_ADMIN); } catch (e) {}
@@ -12622,9 +13204,81 @@
           state.showAdminSwitch = !state.showAdminSwitch;
           render();
         } else if (action === "admin-tab") {
-          state.adminTab = btn.getAttribute("data-tab");
+          const nextTab = btn.getAttribute("data-tab");
+          state.adminTab = nextTab;
+          // Always re-lock Stock Log & Fix whenever the admin enters/leaves it
+          state.stockLedgerUnlocked = false;
+          state.stockLedgerPinErr = "";
+          state.ledgerEditId = null;
+          state.ledgerUndoId = null;
           state.adminMsg = "";
           state.adminErr = "";
+          render();
+        } else if (action === "lock-stock-ledger") {
+          state.stockLedgerUnlocked = false;
+          state.stockLedgerPinErr = "";
+          state.ledgerEditId = null;
+          state.ledgerUndoId = null;
+          render();
+        } else if (action === "sl-filter") {
+          state.stockLedgerFilter = btn.getAttribute("data-filter") || "all";
+          render();
+        } else if (action === "open-ledger-edit") {
+          const eid = String(btn.getAttribute("data-id") || "");
+          const entry = (state.db.stockLedger || []).find(x => String(x.id) === eid);
+          if (entry && !entry.undone && state.stockLedgerUnlocked) {
+            state.ledgerEditId = entry.id;
+            state.ledgerUndoId = null;
+            state.ledgerEditDraft = {
+              productId: String(entry.productId),
+              size: entry.size === "200ml" ? "200ml" : "100ml",
+              qty: String(Math.max(1, parseInt(entry.qty, 10) || 1)),
+              note: String(entry.note || "")
+            };
+            render();
+          }
+        } else if (action === "close-ledger-edit") {
+          state.ledgerEditId = null;
+          render();
+        } else if (action === "sl-edit-step") {
+          const delta = parseInt(btn.getAttribute("data-delta") || "0", 10) || 0;
+          const inp = document.getElementById("sl-edit-qty");
+          const curQty = Math.max(1, parseInt(inp ? inp.value : state.ledgerEditDraft.qty, 10) || 1);
+          const nextQty = Math.max(1, curQty + delta);
+          state.ledgerEditDraft.qty = String(nextQty);
+          if (inp) inp.value = String(nextQty);
+          syncLedgerEditImpactDOM();
+        } else if (action === "open-ledger-undo") {
+          const eid = String(btn.getAttribute("data-id") || "");
+          const entry = (state.db.stockLedger || []).find(x => String(x.id) === eid);
+          if (entry && !entry.undone && state.stockLedgerUnlocked) {
+            state.ledgerUndoId = entry.id;
+            state.ledgerEditId = null;
+            render();
+          }
+        } else if (action === "close-ledger-undo") {
+          state.ledgerUndoId = null;
+          render();
+        } else if (action === "confirm-ledger-undo") {
+          const eid = String(btn.getAttribute("data-id") || "");
+          const entry = (state.db.stockLedger || []).find(x => String(x.id) === eid);
+          if (!entry || entry.undone || !state.stockLedgerUnlocked) return;
+          const prod = (state.db.products || []).find(x => String(x.id) === String(entry.productId));
+          const key = entry.size === "200ml" ? "godownStock200" : "godownStock100";
+          if (prod && !prod.isCombo) {
+            const cur = Math.max(0, parseInt(prod[key], 10) || 0);
+            const revDelta = -stockLedgerSignedDelta(entry.entryType, entry.qty);
+            prod[key] = Math.max(0, cur + revDelta);
+            fbWrite("products", prod.id, sanitizeProductForFB(prod));
+          }
+          entry.undone = true;
+          entry.updatedAt = Date.now();
+          saveLocalDB();
+          fbUpdate("stock_ledger", entry.id, { undone: true });
+          logAudit("UNDO_STOCK_ENTRY", "stock_ledger/" + entry.id, "Reversed " + entry.entryType + " " + entry.qty + "x " + entry.productName + " (" + entry.size + ")");
+          state.ledgerUndoId = null;
+          const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+          showToast(acNow.slUndoneToast);
           render();
         } else if (action === "open-add-product" || action === "toggle-add-product") {
           state.showAddProduct = true;
@@ -12737,20 +13391,33 @@
         } else if (action === "stock-mode-toggle") {
           const sz = btn.getAttribute("data-sz") === "200" ? "200" : "100";
           const mode = btn.getAttribute("data-mode") === "reduce" ? "reduce" : "add";
-          state.stockDraft["m" + sz] = mode;
-          state.stockDraft["q" + sz] = "";
-          const group = btn.closest(".stock-mode-toggle");
-          if (group) {
-            group.querySelectorAll(".stock-mode-btn").forEach(b => {
-              const active = b.getAttribute("data-mode") === mode;
-              b.classList.toggle("is-active", active);
-              b.setAttribute("aria-pressed", active ? "true" : "false");
-            });
-          }
+          const prevMode = state.stockDraft["m" + sz] === "reduce" ? "reduce" : "add";
           const inp = document.querySelector(`#manage-stock-form [data-stock-input="q${sz}"]`);
-          if (inp) inp.value = "";
-          highlightStockQtyInput(sz, mode);
-          syncStockPreviewDOM(sz);
+          if (prevMode === mode) {
+            const curRaw = inp ? inp.value : state.stockDraft["q" + sz];
+            const curQty = Math.max(0, parseInt(curRaw, 10) || 0);
+            const nextQty = curQty + 1;
+            state.stockDraft["q" + sz] = String(nextQty);
+            if (inp) {
+              inp.value = String(nextQty);
+              if (inp.classList) inp.classList.remove("is-highlighted", "is-reduce-hl");
+            }
+            syncStockPreviewDOM(sz);
+          } else {
+            state.stockDraft["m" + sz] = mode;
+            state.stockDraft["q" + sz] = "";
+            const group = btn.closest(".stock-mode-toggle");
+            if (group) {
+              group.querySelectorAll(".stock-mode-btn").forEach(b => {
+                const active = b.getAttribute("data-mode") === mode;
+                b.classList.toggle("is-active", active);
+                b.setAttribute("aria-pressed", active ? "true" : "false");
+              });
+            }
+            if (inp) inp.value = "";
+            highlightStockQtyInput(sz, mode);
+            syncStockPreviewDOM(sz);
+          }
         } else if (action === "stock-qty-step") {
           const sz = btn.getAttribute("data-sz") === "200" ? "200" : "100";
           const delta = parseInt(btn.getAttribute("data-delta") || "0", 10) || 0;
@@ -13005,6 +13672,8 @@
           state.activeKpiModal = null;
           state.godownStockModalOpen = false;
           state.adminTab = btn.getAttribute("data-tab") || "overview";
+          state.stockLedgerUnlocked = false;
+          state.stockLedgerPinErr = "";
           state.adminMsg = "";
           state.adminErr = "";
           render();
@@ -13264,7 +13933,20 @@
           // Deduct billed qty from Godown Stock (for combos, deduct 1×qty from each of the 4 individual bottles)
           const updatedProds = new Set();
           for (const it of billItems) {
-            deductProductStock(it.productId, it.size, it.qty).forEach(pid => updatedProds.add(pid));
+            const changed = deductProductStock(it.productId, it.size, it.qty);
+            changed.forEach(pid => {
+              updatedProds.add(pid);
+              const isComboItem = String(it.productId) !== String(pid);
+              recordStockLedgerEntry({
+                productId: pid,
+                size: it.size,
+                entryType: "dispatched",
+                source: "sale_bill",
+                qty: it.qty,
+                refId: bill.invoiceNumber,
+                note: "Bill #" + bill.invoiceNumber + " · " + bill.customerName + (isComboItem ? " (Combo)" : "")
+              });
+            });
           }
           updatedProds.forEach(pid => {
             const prod = state.db.products.find(p => p.id === pid);
@@ -13394,7 +14076,19 @@
                 note: cleanNote
               });
               if (r.restock) {
-                restockProductStock(r.it.productId, r.it.size, r.retQty).forEach(pid => restockedProds.add(pid));
+                restockProductStock(r.it.productId, r.it.size, r.retQty).forEach(pid => {
+                  restockedProds.add(pid);
+                  const isComboItem = String(r.it.productId) !== String(pid);
+                  recordStockLedgerEntry({
+                    productId: pid,
+                    size: r.it.size,
+                    entryType: "added",
+                    source: "bill_return",
+                    qty: r.retQty,
+                    refId: bill.invoiceNumber,
+                    note: "Return restock · Bill #" + bill.invoiceNumber + " · " + bill.customerName + (isComboItem ? " (Combo)" : "")
+                  });
+                });
               }
             });
             bill.originalTotalAmount = pv.origTotal;
@@ -13571,6 +14265,15 @@
           applyStockQtyInput(el, stockKey === "q200" ? "200" : "100", false);
           return;
         }
+        if (el.id === "sl-edit-qty" && state.ledgerEditDraft) {
+          state.ledgerEditDraft.qty = String(Math.max(0, parseInt(el.value, 10) || 0));
+          syncLedgerEditImpactDOM();
+          return;
+        }
+        if (el.id === "sl-edit-note" && state.ledgerEditDraft) {
+          state.ledgerEditDraft.note = el.value;
+          return;
+        }
         const k = el.getAttribute("data-pos-input");
         if (!k) return;
         const b = state.billing;
@@ -13655,6 +14358,16 @@
           return;
         }
         const action = el.getAttribute("data-action");
+        if (action === "sl-edit-prod-change" && state.ledgerEditDraft) {
+          state.ledgerEditDraft.productId = String(el.value || "");
+          syncLedgerEditImpactDOM();
+          return;
+        }
+        if (action === "sl-edit-size-change" && state.ledgerEditDraft) {
+          state.ledgerEditDraft.size = el.value === "200ml" ? "200ml" : "100ml";
+          syncLedgerEditImpactDOM();
+          return;
+        }
         if (action === "pay-method") {
           state.checkoutMethod = el.value;
           render();
@@ -14050,6 +14763,8 @@
           if (photoDataUrl) {
             fbWrite("media", id, { slot: id, dataUrl: photoDataUrl, label: nameEn, updatedByAdmin: getActiveAdmin().name });
           }
+          if (godownStock100 > 0) recordStockLedgerEntry({ productId: id, size: "100ml", entryType: "added", source: "opening_stock", qty: godownStock100, note: "Opening stock · " + nameEn });
+          if (godownStock200 > 0) recordStockLedgerEntry({ productId: id, size: "200ml", entryType: "added", source: "opening_stock", qty: godownStock200, note: "Opening stock · " + nameEn });
           logAudit("ADD_PRODUCT", "products/" + id, "Added " + nameEn + " (100ml:" + godownStock100 + ", 200ml:" + godownStock200 + ")");
           state.showAddProduct = false;
           state.newProdErr = "";
@@ -14132,12 +14847,91 @@
           p.godownStock200 = pv200.next;
           saveLocalDB();
           fbWrite("products", p.id, sanitizeProductForFB(p));
+          if (qty100 > 0) recordStockLedgerEntry({ productId: p.id, size: "100ml", entryType: mode100 === "reduce" ? "reduced" : "added", source: "manage_stock", qty: qty100, note: "Manual Godown adjustment" });
+          if (qty200 > 0) recordStockLedgerEntry({ productId: p.id, size: "200ml", entryType: mode200 === "reduce" ? "reduced" : "added", source: "manage_stock", qty: qty200, note: "Manual Godown adjustment" });
           logAudit("UPDATE_STOCK", "products/" + p.id, (p.nameEn || p.id) + " 100ml: " + prev100 + "->" + pv100.next + ", 200ml: " + prev200 + "->" + pv200.next);
           state.stockModalProdId = null;
           state.stockDraft = { m100: "add", q100: "0", m200: "add", q200: "0" };
           const msg = fmtMsg(acNow.stockUpdatedToast, { s100: pv100.next, s200: pv200.next });
           state.adminMsg = msg;
           showToast(msg);
+          render();
+        } else if (form.id === "stock-ledger-lock-form") {
+          const pass = String(fd.get("passcode") || "").trim();
+          const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+          if (pass !== ADMIN_PASSCODE) {
+            state.stockLedgerPinErr = acNow.slGateErr;
+            render();
+            return;
+          }
+          state.stockLedgerUnlocked = true;
+          state.stockLedgerPinErr = "";
+          render();
+        } else if (form.id === "ledger-edit-form") {
+          const eid = String(form.getAttribute("data-id") || "");
+          const entry = (state.db.stockLedger || []).find(x => String(x.id) === eid);
+          if (!entry || entry.undone || !state.stockLedgerUnlocked) return;
+          const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+          const newProdId = String(fd.get("productId") || entry.productId);
+          const newSize = fd.get("size") === "200ml" ? "200ml" : "100ml";
+          const newQty = Math.max(0, Math.round(Number(fd.get("qty") || 0)));
+          const newNote = String(fd.get("note") || "").trim().slice(0, 300);
+          if (newQty < 1) {
+            showToast(acNow.slInvalidQtyToast);
+            return;
+          }
+          const newProd = (state.db.products || []).find(x => String(x.id) === newProdId);
+          if (!newProd || newProd.isCombo) return;
+          const oldProd = (state.db.products || []).find(x => String(x.id) === String(entry.productId));
+          const oldKey = entry.size === "200ml" ? "godownStock200" : "godownStock100";
+          const newKey = newSize === "200ml" ? "godownStock200" : "godownStock100";
+          const oldSigned = stockLedgerSignedDelta(entry.entryType, entry.qty);
+          const newSigned = stockLedgerSignedDelta(entry.entryType, newQty);
+          const touchedProds = new Set();
+          if (oldProd && !oldProd.isCombo && String(oldProd.id) === String(newProd.id) && oldKey === newKey) {
+            const cur = Math.max(0, parseInt(oldProd[oldKey], 10) || 0);
+            oldProd[oldKey] = Math.max(0, cur - oldSigned + newSigned);
+            touchedProds.add(oldProd.id);
+          } else {
+            if (oldProd && !oldProd.isCombo) {
+              oldProd[oldKey] = Math.max(0, (parseInt(oldProd[oldKey], 10) || 0) - oldSigned);
+              touchedProds.add(oldProd.id);
+            }
+            newProd[newKey] = Math.max(0, (parseInt(newProd[newKey], 10) || 0) + newSigned);
+            touchedProds.add(newProd.id);
+          }
+          if (!entry.origProductId) {
+            entry.origProductId = entry.productId;
+            entry.origSize = entry.size;
+            entry.origQty = entry.qty;
+          }
+          const oldSummary = `${entry.productName} (${entry.size}) ×${entry.qty}`;
+          entry.productId = String(newProd.id);
+          entry.productName = String(newProd.nameEn || newProd.id).slice(0, 100);
+          entry.size = newSize;
+          entry.qty = newQty;
+          entry.note = newNote;
+          entry.editedCount = (Number(entry.editedCount) || 0) + 1;
+          entry.updatedAt = Date.now();
+          saveLocalDB();
+          touchedProds.forEach(pid => {
+            const pObj = (state.db.products || []).find(x => x.id === pid);
+            if (pObj) fbWrite("products", pObj.id, sanitizeProductForFB(pObj));
+          });
+          fbUpdate("stock_ledger", entry.id, {
+            productId: entry.productId,
+            productName: entry.productName,
+            size: entry.size,
+            qty: entry.qty,
+            note: entry.note,
+            editedCount: entry.editedCount,
+            origProductId: entry.origProductId,
+            origSize: entry.origSize,
+            origQty: entry.origQty
+          });
+          logAudit("FIX_STOCK_ENTRY", "stock_ledger/" + entry.id, `${oldSummary} -> ${entry.productName} (${entry.size}) ×${entry.qty}`);
+          state.ledgerEditId = null;
+          showToast(acNow.slFixedToast);
           render();
         } else if (form.id === "edit-prices-form" || form.classList.contains("edit-product-form")) {
           const id = form.getAttribute("data-id");
@@ -14235,6 +15029,15 @@
             pendingAdded: dsp.pendingAdded,
             adminSlot: dsp.adminSlot,
             adminName: dsp.adminName
+          });
+          recordStockLedgerEntry({
+            productId: prod.id,
+            size: sz,
+            entryType: "dispatched",
+            source: "partner_dispatch",
+            qty,
+            refId: dsp.id,
+            note: "Partner dispatch · " + p.name + " (" + mode + ")"
           });
           logAudit("DISPATCH_STOCK", "partners/" + p.id, `Dispatched ${qty}× ${prod.nameEn} (${sz}) · ${mode} · ${fmtINR(val)}`);
           state.adminErr = "";
@@ -14518,7 +15321,7 @@
             };
           },
           async loadAllAdmin() {
-            const [o, r, p, ps, rr, ex, al, sb, sc, ad] = await Promise.all([
+            const [o, r, p, ps, rr, ex, al, sb, sc, ad, sl] = await Promise.all([
               getDocs(query(collection(db, "orders"), limit(100))),
               getDocs(query(collection(db, "reviews"), limit(100))),
               getDocs(query(collection(db, "partners"), limit(100))),
@@ -14528,7 +15331,8 @@
               getDocs(query(collection(db, "audit_logs"), limit(100))),
               getDocs(query(collection(db, "sale_bills"), limit(150))),
               getDoc(doc(db, "admin_secrets", "product_costs")),
-              getDocs(query(collection(db, "admins"), limit(5)))
+              getDocs(query(collection(db, "admins"), limit(5))),
+              getDocs(query(collection(db, "stock_ledger"), limit(200)))
             ]);
             const sortDesc = arr => arr.sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
             return {
@@ -14540,6 +15344,7 @@
               expenses: sortDesc(ex.docs.map(normalizeDoc)),
               auditLogs: sortDesc(al.docs.map(normalizeDoc)),
               saleBills: sortDesc(sb.docs.map(normalizeDoc)),
+              stockLedger: sortDesc(sl.docs.map(normalizeDoc)),
               secrets: sc.exists() ? sc.data() : null,
               admins: ad.docs.map(normalizeDoc).sort((a, b) => Number(a.slot || 0) - Number(b.slot || 0))
             };
@@ -14547,17 +15352,17 @@
           async writeDoc(col, id, data) {
             const clean = Object.assign({}, data);
             if (col !== "products") delete clean.id;
-            if (col === "orders" || col === "reviews" || col === "partners" || col === "partner_sales" || col === "partner_dispatches" || col === "partner_payments" || col === "restock_requests" || col === "expenses" || col === "audit_logs" || col === "sale_bills") {
+            if (col === "orders" || col === "reviews" || col === "partners" || col === "partner_sales" || col === "partner_dispatches" || col === "partner_payments" || col === "restock_requests" || col === "expenses" || col === "audit_logs" || col === "sale_bills" || col === "stock_ledger") {
               clean.createdAt = serverTimestamp();
             }
-            if (col === "store_config" || col === "products" || col === "media" || col === "orders" || col === "order_statuses" || col === "admins" || col === "admin_secrets" || col === "partners" || col === "restock_requests" || col === "sale_bills") {
+            if (col === "store_config" || col === "products" || col === "media" || col === "orders" || col === "order_statuses" || col === "admins" || col === "admin_secrets" || col === "partners" || col === "restock_requests" || col === "sale_bills" || col === "stock_ledger") {
               clean.updatedAt = serverTimestamp();
             }
             await setDoc(doc(db, col, id), clean);
           },
           async updateFields(col, id, patch) {
             const clean = Object.assign({}, patch);
-            if (col === "orders" || col === "order_statuses" || col === "partners" || col === "restock_requests" || col === "admins" || col === "products" || col === "store_config" || col === "sale_bills") {
+            if (col === "orders" || col === "order_statuses" || col === "partners" || col === "restock_requests" || col === "admins" || col === "products" || col === "store_config" || col === "sale_bills" || col === "stock_ledger") {
               clean.updatedAt = serverTimestamp();
             }
             await updateDoc(doc(db, col, id), clean);

@@ -391,6 +391,35 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidStockLedger(data) {
+      return data.keys().hasAll([
+          'productId', 'productName', 'size', 'entryType', 'source', 'qty',
+          'undone', 'adminSlot', 'adminName', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'productId', 'productName', 'size', 'entryType', 'source', 'qty',
+          'note', 'refId', 'undone', 'editedCount', 'origProductId', 'origSize', 'origQty',
+          'adminSlot', 'adminName', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.productId)
+        && data.productName is string && data.productName.size() >= 1 && data.productName.size() <= 100
+        && data.size in ['100ml', '200ml']
+        && data.entryType in ['added', 'reduced', 'dispatched']
+        && data.source in ['manage_stock', 'opening_stock', 'sale_bill', 'order_dispatch', 'partner_dispatch', 'order_restock', 'bill_return', 'correction']
+        && data.qty is number && data.qty >= 1 && data.qty <= 1000000
+        && isOptionalString(data, 'note', 300)
+        && isOptionalString(data, 'refId', 80)
+        && data.undone is bool
+        && (!('editedCount' in data) || (data.editedCount is number && data.editedCount >= 0 && data.editedCount <= 1000))
+        && isOptionalString(data, 'origProductId', 64)
+        && (!('origSize' in data) || data.origSize in ['', '100ml', '200ml'])
+        && (!('origQty' in data) || (data.origQty is number && data.origQty >= 0 && data.origQty <= 1000000))
+        && data.adminSlot in [1, 2, 3]
+        && data.adminName is string && data.adminName.size() >= 1 && data.adminName.size() <= 80
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
     // ---- Startup Connection Test ----
     match /test/connection {
       allow get: if true;
@@ -633,6 +662,29 @@ service cloud.firestore {
           'gstTaxableValue', 'gstCgst', 'gstSgst', 'gstTotal', 'updatedAt'
         ]);
       allow delete: if isAdmin() && isValidId(billId);
+    }
+
+    // ---- Stock Ledger & Correction Log (Passcode-protected Admin Tool) ----
+    match /stock_ledger/{entryId} {
+      allow get: if isValidId(entryId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && isValidId(entryId)
+        && isValidStockLedger(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(entryId)
+        && isValidStockLedger(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().entryType == existing().entryType
+        && incoming().source == existing().source
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'productId', 'productName', 'size', 'qty', 'note',
+          'undone', 'editedCount', 'origProductId', 'origSize', 'origQty', 'updatedAt'
+        ]);
+      allow delete: if false;
     }
   }
 }
