@@ -1122,6 +1122,42 @@
       border-bottom: 1px solid var(--zp-border);
     }
     .panel-header-inner { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .partner-logout-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(154, 42, 42, 0.48);
+      background: rgba(154, 42, 42, 0.08);
+      color: #8E2323;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+    .partner-logout-btn:hover { background: #8E2323; color: #FFFFFF; border-color: #8E2323; }
+    .partner-logout-btn:active { transform: scale(0.97); }
+    [data-mode="dark"] .partner-logout-btn {
+      border-color: rgba(246, 165, 165, 0.5);
+      background: rgba(246, 165, 165, 0.12);
+      color: #F8B4B4;
+    }
+    [data-mode="dark"] .partner-logout-btn:hover { background: #B83B3B; color: #FFFFFF; border-color: #B83B3B; }
+    .partner-session-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--zp-primary);
+      opacity: 0.8;
+    }
     .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     @media (min-width: 900px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
     .kpi-card { background: var(--zp-surface); border: 1px solid var(--zp-border); padding: 18px; }
@@ -3282,6 +3318,7 @@
       const LS_MODE = "zp_kerala_mode_v1";
       const LS_SAVED_ADDR = "zp_saved_addresses";
       const LS_MY_ORDERS = "zp_my_orders";
+      const LS_PARTNER_SESSION = "zp_partner_session_v1";
       const SS_ADMIN = "zp_kerala_admin_unlocked_v1";
 
       // Embedded original realistic studio botanical spray bottle photos (zero external URLs / GitHub Pages safe)
@@ -3606,7 +3643,11 @@
           shareMyStoreLink: "Share My Store Link", linkCopiedToast: "Link Copied!",
           shareNativeTitle: "ZERO PEST Kerala — Organic Home Protection",
           shareNativeText: "Discover lab-tested, 100% allergen-free Kerala botanical sprays for Flies, Cockroaches, Termites & Ants.",
-          shareWaMsg: "ZERO PEST Kerala — Lab-tested, 100% allergen-free botanical sprays for Flies, Cockroaches, Termites & Ants.\n\nOrder directly online:\n{url}\n\n#6A, Madhur, Kasaragod, Kerala"
+          shareWaMsg: "ZERO PEST Kerala — Lab-tested, 100% allergen-free botanical sprays for Flies, Cockroaches, Termites & Ants.\n\nOrder directly online:\n{url}\n\n#6A, Madhur, Kasaragod, Kerala",
+          partnerLogoutBtn: "Logout",
+          partnerLoggedOutToast: "Logged out successfully",
+          partnerLockedHint: "Tap Logout to return to the shop",
+          partnerBackStoreBtn: "Store"
         },
         ml: {
           navCollection: "ഉൽപ്പന്നങ്ങൾ", navFormulas: "ചേരുവകൾ", navReviews: "അഭിപ്രായങ്ങൾ", navAbout: "ഞങ്ങളെക്കുറിച്ച്", bag: "ബാഗ്",
@@ -3665,7 +3706,11 @@
           shareMyStoreLink: "എന്റെ സ്റ്റോർ ലിങ്ക് ഷെയർ ചെയ്യുക", linkCopiedToast: "ലിങ്ക് കോപ്പി ചെയ്തു!",
           shareNativeTitle: "സീറോ പെസ്റ്റ് കേരള — ഓർഗാനിക് ഹോം പ്രൊട്ടക്ഷൻ",
           shareNativeText: "ഈച്ച, കൂറ, ചിതൽ, ഉറുമ്പ് എന്നിവയ്ക്കെതിരെ ലാബ് പരിശോധിച്ച 100% പ്രകൃതിദത്ത കേരളീയ സ്പ്രേകൾ!",
-          shareWaMsg: "ZERO PEST കേരള — ഈച്ച, കൂറ, ചിതൽ, ഉറുമ്പ് എന്നിവയ്ക്കെതിരെ ലാബ് പരിശോധിച്ച 100% പ്രകൃതിദത്ത ഓർഗാനിക് സ്പ്രേകൾ.\n\nനേരിട്ട് ഓർഡർ ചെയ്യാൻ:\n{url}\n\nZero Pest Kerala, #6A, Madhur, Kasaragod"
+          shareWaMsg: "ZERO PEST കേരള — ഈച്ച, കൂറ, ചിതൽ, ഉറുമ്പ് എന്നിവയ്ക്കെതിരെ ലാബ് പരിശോധിച്ച 100% പ്രകൃതിദത്ത ഓർഗാനിക് സ്പ്രേകൾ.\n\nനേരിട്ട് ഓർഡർ ചെയ്യാൻ:\n{url}\n\nZero Pest Kerala, #6A, Madhur, Kasaragod",
+          partnerLogoutBtn: "ലോഗ് ഔട്ട്",
+          partnerLoggedOutToast: "വിജയകരമായി ലോഗ് ഔട്ട് ചെയ്തു",
+          partnerLockedHint: "സ്റ്റോറിലേക്ക് മടങ്ങാൻ ലോഗ് ഔട്ട് അമർത്തുക",
+          partnerBackStoreBtn: "സ്റ്റോർ"
         },
         hi: {
           navCollection: "उत्पाद", navFormulas: "फ़ॉर्मूला", navReviews: "समीक्षाएँ", navAbout: "हमारे बारे में", bag: "बैग",
@@ -3724,7 +3769,11 @@
           shareMyStoreLink: "मेरा स्टोर लिंक शेयर करें", linkCopiedToast: "लिंक कॉपी हो गया!",
           shareNativeTitle: "ज़ीरो पेस्ट केरल — ऑर्गेनिक घरेलू सुरक्षा",
           shareNativeText: "मक्खी, कॉकरोच, दीमक और चींटियों के लिए लैब परीक्षित 100% प्राकृतिक केरल हर्बल स्प्रे।",
-          shareWaMsg: "ZERO PEST केरल — मक्खी, कॉकरोच, दीमक और चींटियों के लिए लैब परीक्षित 100% प्राकृतिक ऑर्गेनिक स्प्रे।\n\nसीधे ऑर्डर करें:\n{url}\n\n#6A, Madhur, Kasaragod, Kerala"
+          shareWaMsg: "ZERO PEST केरल — मक्खी, कॉकरोच, दीमक और चींटियों के लिए लैब परीक्षित 100% प्राकृतिक ऑर्गेनिक स्प्रे।\n\nसीधे ऑर्डर करें:\n{url}\n\n#6A, Madhur, Kasaragod, Kerala",
+          partnerLogoutBtn: "लॉग आउट",
+          partnerLoggedOutToast: "सफलतापूर्वक लॉग आउट हो गया",
+          partnerLockedHint: "दुकान पर लौटने के लिए लॉग आउट दबाएं",
+          partnerBackStoreBtn: "स्टोर"
         },
         ta: {
           navCollection: "தயாரிப்புகள்", navFormulas: "மூலப்பொருட்கள்", navReviews: "கருத்துகள்", navAbout: "எங்களைப் பற்றி", bag: "பை",
@@ -3783,7 +3832,11 @@
           shareMyStoreLink: "என் கடை இணைப்பைப் பகிர்", linkCopiedToast: "இணைப்பு நகலெடுக்கப்பட்டது!",
           shareNativeTitle: "ஜீரோ பெஸ்ட் கேரளா — இயற்கை வீட்டு பாதுகாப்பு",
           shareNativeText: "ஈ, கரப்பான், கரையான் & எறும்புகளுக்கான ஆய்வகச் சோதனை செய்யப்பட்ட 100% இயற்கை கேரள ஸ்ப்ரேக்கள்!",
-          shareWaMsg: "ZERO PEST கேரளா — ஈ, கரப்பான், கரையான் மற்றும் எறும்புகளுக்கான ஆய்வகச் சோதனை செய்யப்பட்ட 100% இயற்கை ஸ்ப்ரேக்கள்.\n\nநேரடியாக ஆர்டர் செய்ய:\n{url}\n\n#6A, Madhur, Kasaragod, Kerala"
+          shareWaMsg: "ZERO PEST கேரளா — ஈ, கரப்பான், கரையான் மற்றும் எறும்புகளுக்கான ஆய்வகச் சோதனை செய்யப்பட்ட 100% இயற்கை ஸ்ப்ரேக்கள்.\n\nநேரடியாக ஆர்டர் செய்ய:\n{url}\n\n#6A, Madhur, Kasaragod, Kerala",
+          partnerLogoutBtn: "வெளியேறு",
+          partnerLoggedOutToast: "வெற்றிகரமாக வெளியேறினீர்கள்",
+          partnerLockedHint: "கடைக்குத் திரும்ப வெளியேறு அழுத்தவும்",
+          partnerBackStoreBtn: "கடை"
         },
         kn: {
           navCollection: "ಉತ್ಪನ್ನಗಳು", navFormulas: "ಸೂತ್ರಗಳು", navReviews: "ವಿಮರ್ಶೆಗಳು", navAbout: "ನಮ್ಮ ಬಗ್ಗೆ", bag: "ಚೀಲ",
@@ -3842,7 +3895,11 @@
           shareMyStoreLink: "ನನ್ನ ಸ್ಟೋರ್ ಲಿಂಕ್ ಹಂಚಿಕೊಳ್ಳಿ", linkCopiedToast: "ಲಿಂಕ್ ಕಾಪಿ ಆಯಿತು!",
           shareNativeTitle: "ಝೀರೋ ಪೆಸ್ಟ್ ಕೇರಳ — ನೈಸರ್ಗಿಕ ಗೃಹ ರಕ್ಷಣೆ",
           shareNativeText: "ನೊಣ, ಜಿರಳೆ, ಗೆದ್ದಲು ಮತ್ತು ಇರುವೆಗಳಿಗೆ ಲ್ಯಾಬ್ ಪರೀಕ್ಷಿತ 100% ನೈಸರ್ಗಿಕ ಕೇರಳ ಸ್ಪ್ರೇಗಳು!",
-          shareWaMsg: "ZERO PEST ಕೇರಳ — ನೊಣ, ಜಿರಳೆ, ಗೆದ್ದಲು ಮತ್ತು ಇರುವೆಗಳಿಗೆ ಲ್ಯಾಬ್ ಪರೀಕ್ಷಿತ 100% ನೈಸರ್ಗಿಕ ಸ್ಪ್ರೇಗಳು.\n\nನೇರವಾಗಿ ಆರ್ಡರ್ ಮಾಡಿ:\n{url}\n\n#6A, Madhur, Kasaragod, Kerala"
+          shareWaMsg: "ZERO PEST ಕೇರಳ — ನೊಣ, ಜಿರಳೆ, ಗೆದ್ದಲು ಮತ್ತು ಇರುವೆಗಳಿಗೆ ಲ್ಯಾಬ್ ಪರೀಕ್ಷಿತ 100% ನೈಸರ್ಗಿಕ ಸ್ಪ್ರೇಗಳು.\n\nನೇರವಾಗಿ ಆರ್ಡರ್ ಮಾಡಿ:\n{url}\n\n#6A, Madhur, Kasaragod, Kerala",
+          partnerLogoutBtn: "ಲಾಗ್ ಔಟ್",
+          partnerLoggedOutToast: "ಯಶಸ್ವಿಯಾಗಿ ಲಾಗ್ ಔಟ್ ಆಗಿದೆ",
+          partnerLockedHint: "ಅಂಗಡಿಗೆ ಮರಳಲು ಲಾಗ್ ಔಟ್ ಒತ್ತಿರಿ",
+          partnerBackStoreBtn: "ಸ್ಟೋರ್"
         },
         ur: {
           navCollection: "مصنوعات", navFormulas: "اجزاء", navReviews: "آراء", navAbout: "ہمارے بارے میں", bag: "بیگ",
@@ -3901,7 +3958,11 @@
           shareMyStoreLink: "میرا اسٹور لنک شیئر کریں", linkCopiedToast: "لنک کاپی ہوگیا!",
           shareNativeTitle: "زیرو پیسٹ کیرالہ — آرگینک گھریلو تحفظ",
           shareNativeText: "مکھی، کاکروچ، دیمک اور چیونٹیوں کے لیے لیب ٹیسٹ شدہ 100% قدرتی کیرالہ اسپرے!",
-          shareWaMsg: "ZERO PEST کیرالہ — مکھی، کاکروچ، دیمک اور چیونٹیوں کے لیے لیب ٹیسٹ شدہ 100% قدرتی آرگینک اسپرے۔\n\nبراہِ راست آرڈر کریں:\n{url}\n\n#6A, Madhur, Kasaragod, Kerala"
+          shareWaMsg: "ZERO PEST کیرالہ — مکھی، کاکروچ، دیمک اور چیونٹیوں کے لیے لیب ٹیسٹ شدہ 100% قدرتی آرگینک اسپرے۔\n\nبراہِ راست آرڈر کریں:\n{url}\n\n#6A, Madhur, Kasaragod, Kerala",
+          partnerLogoutBtn: "لاگ آؤٹ",
+          partnerLoggedOutToast: "کامیابی سے لاگ آؤٹ ہوگیا",
+          partnerLockedHint: "دکان پر واپس جانے کے لیے لاگ آؤٹ دبائیں",
+          partnerBackStoreBtn: "اسٹور"
         }
       };
 
@@ -4001,7 +4062,7 @@
           currentStockLabel: "Current", newStockLabel: "New Stock",
           addStockMode: "+ Add Stock", reduceStockMode: "− Reduce Stock",
           stockQtyLabel: "Quantity (bottles)", updateStockBtn: "Update Stock",
-          stockUpdatedToast: "Stock updated successfully",
+          stockUpdatedToast: "Stock updated! (100 ml: {s100}, 200 ml: {s200})",
           editPricesTitle: "Edit Prices", editPricesSub: "Update secret manufacturing cost and pricing tiers",
           savePricesBtn: "Save Prices", pricesUpdatedToast: "Prices updated successfully",
           editProdBtn: "Edit Product",
@@ -4301,7 +4362,7 @@
           currentStockLabel: "നിലവിലുള്ളത്", newStockLabel: "പുതിയ സ്റ്റോക്ക്",
           addStockMode: "+ സ്റ്റോക്ക് ചേർക്കുക", reduceStockMode: "− സ്റ്റോക്ക് കുറയ്ക്കുക",
           stockQtyLabel: "എണ്ണം (കുപ്പികൾ)", updateStockBtn: "സ്റ്റോക്ക് അപ്‌ഡേറ്റ് ചെയ്യുക",
-          stockUpdatedToast: "സ്റ്റോക്ക് വിജയകരമായി അപ്‌ഡേറ്റ് ചെയ്തു",
+          stockUpdatedToast: "സ്റ്റോക്ക് അപ്‌ഡേറ്റ് ചെയ്തു! (100 ml: {s100}, 200 ml: {s200})",
           editPricesTitle: "വിലകൾ തിരുത്തുക", editPricesSub: "നിർമ്മാണ ചെലവും വിൽപ്പന നിരക്കുകളും അപ്‌ഡേറ്റ് ചെയ്യുക",
           savePricesBtn: "വിലകൾ സേവ് ചെയ്യുക", pricesUpdatedToast: "വിലകൾ വിജയകരമായി അപ്‌ഡേറ്റ് ചെയ്തു",
           editProdBtn: "എഡിറ്റ്",
@@ -4601,7 +4662,7 @@
           currentStockLabel: "वर्तमान", newStockLabel: "नया स्टॉक",
           addStockMode: "+ स्टॉक जोड़ें", reduceStockMode: "− स्टॉक घटाएँ",
           stockQtyLabel: "मात्रा (बोतलें)", updateStockBtn: "स्टॉक अपडेट करें",
-          stockUpdatedToast: "स्टॉक सफलतापूर्वक अपडेट किया गया",
+          stockUpdatedToast: "स्टॉक अपडेट हुआ! (100 ml: {s100}, 200 ml: {s200})",
           editPricesTitle: "कीमतें संपादित करें", editPricesSub: "गुप्त निर्माण लागत और मूल्य स्तर अपडेट करें",
           savePricesBtn: "कीमतें सहेजें", pricesUpdatedToast: "कीमतें सफलतापूर्वक अपडेट की गईं",
           editProdBtn: "संपादित करें",
@@ -4901,7 +4962,7 @@
           currentStockLabel: "தற்போதையது", newStockLabel: "புதிய இருப்பு",
           addStockMode: "+ இருப்பு சேர்", reduceStockMode: "− இருப்பு குறை",
           stockQtyLabel: "அளவு (குப்பிகள்)", updateStockBtn: "இருப்பைப் புதுப்பி",
-          stockUpdatedToast: "இருப்பு வெற்றிகரமாகப் புதுப்பிக்கப்பட்டது",
+          stockUpdatedToast: "இருப்பு புதுப்பிக்கப்பட்டது! (100 ml: {s100}, 200 ml: {s200})",
           editPricesTitle: "விலைகளைத் திருத்து", editPricesSub: "தயாரிப்பு செலவு மற்றும் விற்பனை விலைகளைப் புதுப்பிக்கவும்",
           savePricesBtn: "விலைகளைச் சேமி", pricesUpdatedToast: "விலைகள் வெற்றிகரமாகப் புதுப்பிக்கப்பட்டன",
           editProdBtn: "திருத்து",
@@ -5201,7 +5262,7 @@
           currentStockLabel: "ಪ್ರಸ್ತುತ", newStockLabel: "ಹೊಸ ಸ್ಟಾಕ್",
           addStockMode: "+ ಸ್ಟಾಕ್ ಸೇರಿಸಿ", reduceStockMode: "− ಸ್ಟಾಕ್ ಕಡಿಮೆ ಮಾಡಿ",
           stockQtyLabel: "ಪ್ರಮಾಣ (ಬಾಟಲ್‌ಗಳು)", updateStockBtn: "ಸ್ಟಾಕ್ ನವೀಕರಿಸಿ",
-          stockUpdatedToast: "ಸ್ಟಾಕ್ ಯಶಸ್ವಿಯಾಗಿ ನವೀಕರಿಸಲಾಗಿದೆ",
+          stockUpdatedToast: "ಸ್ಟಾಕ್ ನವೀಕರಿಸಲಾಗಿದೆ! (100 ml: {s100}, 200 ml: {s200})",
           editPricesTitle: "ಬೆಲೆಗಳನ್ನು ತಿದ್ದಿ", editPricesSub: "ರಹಸ್ಯ ತಯಾರಿಕಾ ವೆಚ್ಚ ಮತ್ತು ಬೆಲೆ ಶ್ರೇಣಿಗಳನ್ನು ನವೀಕರಿಸಿ",
           savePricesBtn: "ಬೆಲೆಗಳನ್ನು ಉಳಿಸಿ", pricesUpdatedToast: "ಬೆಲೆಗಳು ಯಶಸ್ವಿಯಾಗಿ ನವೀಕರಿಸಲ್ಪಟ್ಟಿವೆ",
           editProdBtn: "ತಿದ್ದಿ",
@@ -5501,7 +5562,7 @@
           currentStockLabel: "موجودہ", newStockLabel: "نیا اسٹاک",
           addStockMode: "+ اسٹاک شامل کریں", reduceStockMode: "− اسٹاک کم کریں",
           stockQtyLabel: "مقدار (بوتلیں)", updateStockBtn: "اسٹاک اپ ڈیٹ کریں",
-          stockUpdatedToast: "اسٹاک کامیابی سے اپ ڈیٹ ہو گیا",
+          stockUpdatedToast: "اسٹاک اپ ڈیٹ ہوگیا! (100 ml: {s100}, 200 ml: {s200})",
           editPricesTitle: "قیمتوں میں ترمیم", editPricesSub: "خفیہ لاگت اور فروخت کی قیمتیں اپ ڈیٹ کریں",
           savePricesBtn: "قیمتیں محفوظ کریں", pricesUpdatedToast: "قیمتیں کامیابی سے اپ ڈیٹ ہو گئیں",
           editProdBtn: "ترمیم کریں",
@@ -6280,14 +6341,33 @@
       }
       const initialSavedLang = getSavedLang();
 
+      const initialLocalDB = loadLocalDB();
+      function loadPartnerSession() {
+        try {
+          const id = localStorage.getItem(LS_PARTNER_SESSION);
+          return id ? String(id) : null;
+        } catch (e) { return null; }
+      }
+      function savePartnerSession(id) {
+        try {
+          if (id) localStorage.setItem(LS_PARTNER_SESSION, String(id));
+          else localStorage.removeItem(LS_PARTNER_SESSION);
+        } catch (e) {}
+      }
+      const savedPartnerIdRaw = loadPartnerSession();
+      const initialPartnerValid = savedPartnerIdRaw && (initialLocalDB.partners || []).some(p => p.id === savedPartnerIdRaw)
+        ? savedPartnerIdRaw
+        : null;
+      if (savedPartnerIdRaw && !initialPartnerValid) savePartnerSession(null);
+
       const state = {
-        view: "storefront", // 'storefront' | 'partner' | 'admin'
+        view: initialPartnerValid ? "partner" : "storefront", // 'storefront' | 'partner' | 'admin'
         lang: initialSavedLang || "ml",
         hasChosenLang: Boolean(initialSavedLang),
         showLangSelector: !initialSavedLang,
         mode: (function () { try { return localStorage.getItem(LS_MODE) === "dark" ? "dark" : "light"; } catch (e) { return "light"; } })(),
         firebaseStatus: "connecting", // 'connected' | 'local'
-        db: loadLocalDB(),
+        db: initialLocalDB,
         cart: (function () { try { return JSON.parse(localStorage.getItem(LS_CART) || "[]"); } catch (e) { return []; } })(),
         selectedSizes: {},
         bannerDismissed: false,
@@ -6322,7 +6402,7 @@
         saveAddressChecked: true,
         checkoutDraft: { label: "", name: "", phone: "", address: "", pin: "", note: "" },
         // Partner state
-        activePartnerId: null,
+        activePartnerId: initialPartnerValid,
         partnerMsg: "",
         partnerErr: "",
         restockOpen: false,
@@ -7829,8 +7909,71 @@
         return html;
       }
 
+      function isPartnerLocked() {
+        return Boolean(state.activePartnerId && (state.db.partners || []).some(p => p.id === state.activePartnerId));
+      }
+
+      let lastPartnerLockToastAt = 0;
+      function pushHistoryGuard(tag) {
+        try {
+          if (window.history && typeof window.history.pushState === "function") {
+            window.history.pushState({ zp: tag, ts: Date.now() }, "");
+          }
+        } catch (e) {}
+      }
+      function installPartnerHistoryLock() {
+        try {
+          if (window.history && typeof window.history.replaceState === "function") {
+            window.history.replaceState({ zp: "partner-base" }, "");
+          }
+          if (window.history && typeof window.history.pushState === "function") {
+            window.history.pushState({ zp: "partner-lock" }, "");
+          }
+        } catch (e) {}
+      }
+      function closeTopModalForBack() {
+        if (state.showLangSelector) {
+          if (state.hasChosenLang) {
+            state.showLangSelector = false;
+            return true;
+          }
+          return false;
+        }
+        if (state.view === "partner") {
+          if (state.restockOpen) { state.restockOpen = false; return true; }
+          return false;
+        }
+        if (state.view === "storefront") {
+          if (state.activeProductModal) { state.activeProductModal = null; return true; }
+          if (state.cartOpen) { state.cartOpen = false; return true; }
+          if (state.menuOpen) { state.menuOpen = false; return true; }
+          if (state.myOrdersOpen) { state.myOrdersOpen = false; return true; }
+          if (state.reviewFormOpen) { state.reviewFormOpen = false; return true; }
+          return false;
+        }
+        if (state.view === "admin") {
+          if (state.billing && state.billing.thermalModalBillId) { state.billing.thermalModalBillId = null; return true; }
+          if (state.billing && state.billing.returnModalBillId) { state.billing.returnModalBillId = null; state.billing.returnDraft = null; return true; }
+          if (state.billing && state.billing.editingItemUid) { state.billing.editingItemUid = null; state.billing.editorDraft = null; return true; }
+          if (state.billing && state.billing.inventoryModalOpen) { state.billing.inventoryModalOpen = false; return true; }
+          if (state.billing && state.billing.showPartyDropdown) { state.billing.showPartyDropdown = false; return true; }
+          if (state.cancelOrderModal) { state.cancelOrderModal = null; return true; }
+          if (state.godownStockModalOpen) { state.godownStockModalOpen = false; return true; }
+          if (state.stockModalProdId) { state.stockModalProdId = null; return true; }
+          if (state.priceModalProdId) { state.priceModalProdId = null; return true; }
+          if (state.editProdModalId) { state.editProdModalId = null; state.editProdErr = ""; return true; }
+          if (state.showAddProduct) { state.showAddProduct = false; return true; }
+          if (state.deleteProdModalId) { state.deleteProdModalId = null; return true; }
+          if (state.activeKpiModal) { state.activeKpiModal = null; return true; }
+          if (state.adminLangMenuOpen) { state.adminLangMenuOpen = false; return true; }
+          return false;
+        }
+        return false;
+      }
+
       function renderPartnerPortal() {
         const isMl = state.lang === "ml";
+        const lc = COPY[state.lang] || COPY.en;
         const partner = state.db.partners.find(p => p.id === state.activePartnerId) || null;
         const rateFor = (p, prod, sz) => sz === "100ml" ? (p.priceTier === "dealer" ? prod.dealerRate100 : prod.shopRate100) : (p.priceTier === "dealer" ? prod.dealerRate200 : prod.shopRate200);
         const mySales = partner ? state.db.partnerSales.filter(s => s.partnerId === partner.id).slice(0, 20) : [];
@@ -7838,16 +7981,26 @@
         return `
           <header class="panel-header">
             <div class="container panel-header-inner">
-              <div style="display:flex;align-items:center;gap:12px;">
-                <button class="btn btn-outline btn-sm" data-action="go-store">← ${isMl ? "സ്റ്റോർ" : "Store"}</button>
-                <h1 class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);">${isMl ? "പാർട്ണർ പോർട്ടൽ" : "Partner Portal"}</h1>
+              <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+                ${!partner ? `<button class="btn btn-outline btn-sm" data-action="go-store">← ${esc(lc.partnerBackStoreBtn)}</button>` : `
+                  <span class="partner-session-pill" title="${esc(lc.partnerLockedHint)}">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    <span>${esc(BRAND.name)}</span>
+                  </span>
+                `}
+                <h1 class="font-display" style="font-size:22px;margin:0;color:var(--zp-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(lc.partnerLogin)}</h1>
               </div>
-              <div style="display:flex;align-items:center;gap:8px;">
+              <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
                 <button class="lang-nav-btn" data-action="open-lang" title="Change Language">
                   <span>${esc(langMeta(state.lang).native)}</span><span style="font-size:9px;opacity:0.7;">▾</span>
                 </button>
                 <button class="icon-btn" data-action="toggle-mode">${state.mode === "dark" ? "☀" : "☾"}</button>
-                ${partner ? `<button class="btn btn-outline btn-sm" data-action="partner-logout">${isMl ? "ലോഗ് ഔട്ട്" : "Sign Out"}</button>` : ""}
+                ${partner ? `
+                  <button type="button" class="partner-logout-btn" data-action="partner-logout">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                    <span>${esc(lc.partnerLogoutBtn)}</span>
+                  </button>
+                ` : ""}
               </div>
             </div>
           </header>
@@ -11392,18 +11545,18 @@
       }
 
       function calcStockAdjPreview(cur, mode, rawQty) {
-        const c = Math.max(0, Number(cur || 0));
-        const q = Math.max(0, Math.floor(Number(rawQty) || 0));
+        const c = Math.max(0, parseInt(cur, 10) || 0);
+        const q = Math.max(0, parseInt(rawQty, 10) || 0);
         if (!q) return { cur: c, qty: 0, next: c, cls: "" };
         if (mode === "reduce") return { cur: c, qty: q, next: Math.max(0, c - q), cls: "is-minus" };
         return { cur: c, qty: q, next: c + q, cls: "is-plus" };
       }
 
       function syncStockPreviewDOM(sz) {
-        const p = (state.db.products || []).find(x => x.id === state.stockModalProdId);
+        const p = (state.db.products || []).find(x => String(x.id) === String(state.stockModalProdId));
         if (!p || p.isCombo) return;
         const ac = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
-        const cur = sz === "200" ? Math.max(0, Number(p.godownStock200 || 0)) : Math.max(0, Number(p.godownStock100 || 0));
+        const cur = sz === "200" ? Math.max(0, parseInt(p.godownStock200, 10) || 0) : Math.max(0, parseInt(p.godownStock100, 10) || 0);
         const mode = state.stockDraft["m" + sz] || "add";
         const rawQty = state.stockDraft["q" + sz];
         const pv = calcStockAdjPreview(cur, mode, rawQty);
@@ -11454,7 +11607,7 @@
                           </div>
                           <label class="field-label" style="margin:0;">
                             ${esc(ac.stockQtyLabel)}
-                            <input class="input tabular" style="margin-top:5px;" name="q${sz}" data-stock-input="q${sz}" type="number" min="0" step="1" inputmode="numeric" placeholder="0" value="${esc(rawQty)}" />
+                            <input class="input tabular" style="margin-top:5px;" name="q${sz}" data-stock-input="q${sz}" type="number" min="0" step="1" inputmode="numeric" placeholder="0" onfocus="this.select()" value="${esc(rawQty)}" />
                           </label>
                           <div id="stock-preview-${sz}" class="stock-preview-bar tabular${pv.cls ? " " + pv.cls : ""}">
                             <span>${esc(ac.currentStockLabel)}: <strong>${pv.cur}</strong></span>
@@ -11857,6 +12010,9 @@
         applyThemeAndMode();
         const root = document.getElementById("app");
         if (!root) return;
+        if (isPartnerLocked() && state.view !== "partner") {
+          state.view = "partner";
+        }
         let mainHtml = "";
         if (state.view === "storefront") {
           mainHtml = renderStorefront() + renderOverlays();
@@ -11885,7 +12041,25 @@
         }
         if (!btn) return;
         const action = btn.getAttribute("data-action");
-        if ((action === "close-menu" || action === "close-cart" || action === "close-product" || action === "close-godown-stock" || action === "close-kpi-modal" || action === "pos-close-inv" || action === "pos-close-editor" || action === "vid-close-preview") && stop && ev.target !== btn) return;
+        if ((
+          action === "close-menu" ||
+          action === "close-cart" ||
+          action === "close-product" ||
+          action === "close-my-orders" ||
+          action === "close-godown-stock" ||
+          action === "close-kpi-modal" ||
+          action === "close-manage-stock" ||
+          action === "close-edit-prices" ||
+          action === "close-add-product" ||
+          action === "close-edit-prod" ||
+          action === "close-cancel-modal" ||
+          action === "close-delete-prod" ||
+          action === "pos-close-inv" ||
+          action === "pos-close-editor" ||
+          action === "pos-close-thermal" ||
+          action === "pos-close-return" ||
+          action === "vid-close-preview"
+        ) && stop && ev.target !== btn) return;
 
         if (action === "open-lang") {
           state.menuOpen = false;
@@ -12162,6 +12336,13 @@
           state.reviewErr = "";
           render();
         } else if (action === "go-store") {
+          if (isPartnerLocked()) {
+            const lcNow = COPY[state.lang] || COPY.en;
+            state.view = "partner";
+            showToast(lcNow.partnerLockedHint);
+            render();
+            return;
+          }
           state.view = "storefront";
           state.menuOpen = false;
           window.scrollTo(0, 0);
@@ -12172,8 +12353,16 @@
           state.partnerMsg = "";
           state.partnerErr = "";
           window.scrollTo(0, 0);
+          if (isPartnerLocked()) installPartnerHistoryLock();
           render();
         } else if (action === "go-admin") {
+          if (isPartnerLocked()) {
+            const lcNow = COPY[state.lang] || COPY.en;
+            state.view = "partner";
+            showToast(lcNow.partnerLockedHint);
+            render();
+            return;
+          }
           state.view = "admin";
           state.menuOpen = false;
           state.adminMsg = "";
@@ -12183,8 +12372,22 @@
           if (state.adminUnlocked) syncAdminFromFirebase().then(render);
           render();
         } else if (action === "partner-logout") {
+          const lcNow = COPY[state.lang] || COPY.en;
           state.activePartnerId = null;
           state.partnerMsg = "";
+          state.partnerErr = "";
+          state.restockOpen = false;
+          state.menuOpen = false;
+          state.cartOpen = false;
+          state.view = "storefront";
+          savePartnerSession(null);
+          try {
+            if (window.history && typeof window.history.replaceState === "function") {
+              window.history.replaceState({ zp: "storefront" }, "");
+            }
+          } catch (e) {}
+          window.scrollTo(0, 0);
+          showToast(lcNow.partnerLoggedOutToast);
           render();
         } else if (action === "toggle-restock") {
           state.restockOpen = !state.restockOpen;
@@ -12401,7 +12604,12 @@
           render();
         } else if (action === "open-partner-view") {
           state.activePartnerId = btn.getAttribute("data-id");
+          state.restockOpen = false;
+          state.partnerMsg = "";
+          state.partnerErr = "";
           state.view = "partner";
+          installPartnerHistoryLock();
+          window.scrollTo(0, 0);
           render();
         } else if (action === "fulfill-restock") {
           const req = state.db.restockRequests.find(x => x.id === btn.getAttribute("data-id"));
@@ -13174,7 +13382,8 @@
         }
         const stockKey = el.getAttribute("data-stock-input");
         if (stockKey === "q100" || stockKey === "q200") {
-          state.stockDraft[stockKey] = el.value;
+          const raw = String(el.value || "").trim();
+          state.stockDraft[stockKey] = raw === "" ? "" : String(Math.max(0, parseInt(raw, 10) || 0));
           syncStockPreviewDOM(stockKey === "q200" ? "200" : "100");
           return;
         }
@@ -13247,29 +13456,24 @@
       });
 
       document.addEventListener("keydown", function (ev) {
-        if (ev.key === "Escape" && (state.godownStockModalOpen || state.stockModalProdId || state.priceModalProdId || state.editProdModalId || state.showAddProduct || state.deleteProdModalId || state.activeKpiModal || state.adminLangMenuOpen || state.billing.inventoryModalOpen || state.billing.editingItemUid || state.billing.returnModalBillId || state.billing.thermalModalBillId || state.billing.showPartyDropdown)) {
-          state.godownStockModalOpen = false;
-          state.stockModalProdId = null;
-          state.priceModalProdId = null;
-          state.editProdModalId = null;
-          state.editProdErr = "";
-          state.showAddProduct = false;
-          state.deleteProdModalId = null;
-          state.activeKpiModal = null;
-          state.adminLangMenuOpen = false;
-          state.billing.inventoryModalOpen = false;
-          state.billing.editingItemUid = null;
-          state.billing.editorDraft = null;
-          state.billing.returnModalBillId = null;
-          state.billing.returnDraft = null;
-          state.billing.thermalModalBillId = null;
-          state.billing.showPartyDropdown = false;
-          render();
+        if (ev.key === "Escape") {
+          if (closeTopModalForBack()) {
+            render();
+          }
         }
       });
 
       document.addEventListener("change", async function (ev) {
         const el = ev.target;
+        const stockKey = el.getAttribute("data-stock-input");
+        if (stockKey === "q100" || stockKey === "q200") {
+          const raw = String(el.value || "").trim();
+          const clean = raw === "" ? "" : String(Math.max(0, parseInt(raw, 10) || 0));
+          state.stockDraft[stockKey] = clean;
+          if (clean !== "" && el.value !== clean) el.value = clean;
+          syncStockPreviewDOM(stockKey === "q200" ? "200" : "100");
+          return;
+        }
         const action = el.getAttribute("data-action");
         if (action === "pay-method") {
           state.checkoutMethod = el.value;
@@ -13545,7 +13749,18 @@
             const pHash = await hashPin(pin);
             const ok = (match.pin && String(match.pin) === pin) || (match.pinHash && match.pinHash === pHash);
             if (!ok) state.partnerErr = "Incorrect PIN.";
-            else { state.activePartnerId = match.id; state.partnerErr = ""; }
+            else {
+              state.activePartnerId = match.id;
+              state.partnerErr = "";
+              state.partnerMsg = "";
+              state.restockOpen = false;
+              state.menuOpen = false;
+              state.cartOpen = false;
+              state.view = "partner";
+              savePartnerSession(match.id);
+              installPartnerHistoryLock();
+              window.scrollTo(0, 0);
+            }
           }
           render();
         } else if (form.id === "restock-form") {
@@ -13713,21 +13928,28 @@
           showToast(fmtMsg(acNow.prodUpdatedToast, { name: displayName }));
           render();
         } else if (form.id === "manage-stock-form") {
-          const id = form.getAttribute("data-id");
-          const p = state.db.products.find(x => x.id === id);
+          const id = String(form.getAttribute("data-id") || "");
+          const p = (state.db.products || []).find(x => String(x.id) === id);
           if (!p || p.isCombo) return;
-          const prev100 = Math.max(0, Number(p.godownStock100 || 0));
-          const prev200 = Math.max(0, Number(p.godownStock200 || 0));
-          const pv100 = calcStockAdjPreview(prev100, state.stockDraft.m100 || "add", fd.get("q100"));
-          const pv200 = calcStockAdjPreview(prev200, state.stockDraft.m200 || "add", fd.get("q200"));
+          const prev100 = Math.max(0, parseInt(p.godownStock100, 10) || 0);
+          const prev200 = Math.max(0, parseInt(p.godownStock200, 10) || 0);
+          const raw100 = fd.get("q100") !== null ? fd.get("q100") : state.stockDraft.q100;
+          const raw200 = fd.get("q200") !== null ? fd.get("q200") : state.stockDraft.q200;
+          const mode100 = state.stockDraft.m100 === "reduce" ? "reduce" : "add";
+          const mode200 = state.stockDraft.m200 === "reduce" ? "reduce" : "add";
+          const pv100 = calcStockAdjPreview(prev100, mode100, raw100);
+          const pv200 = calcStockAdjPreview(prev200, mode200, raw200);
           p.godownStock100 = pv100.next;
           p.godownStock200 = pv200.next;
           saveLocalDB();
-          fbWrite("products", id, sanitizeProductForFB(p));
-          logAudit("UPDATE_STOCK", "products/" + id, p.nameEn + " 100ml: " + prev100 + "->" + pv100.next + ", 200ml: " + prev200 + "->" + pv200.next);
+          fbWrite("products", p.id, sanitizeProductForFB(p));
+          logAudit("UPDATE_STOCK", "products/" + p.id, (p.nameEn || p.id) + " 100ml: " + prev100 + "->" + pv100.next + ", 200ml: " + prev200 + "->" + pv200.next);
           state.stockModalProdId = null;
           state.stockDraft = { m100: "add", q100: "", m200: "add", q200: "" };
-          showToast((ADMIN_COPY[state.lang] || ADMIN_COPY.en).stockUpdatedToast);
+          const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+          const msg = fmtMsg(acNow.stockUpdatedToast, { s100: pv100.next, s200: pv200.next });
+          state.adminMsg = msg;
+          showToast(msg);
           render();
         } else if (form.id === "edit-prices-form" || form.classList.contains("edit-product-form")) {
           const id = form.getAttribute("data-id");
@@ -13971,6 +14193,37 @@
           }
         }
       });
+
+      // Hardware / gesture Back-button handler (locks active Partner Portal session)
+      window.addEventListener("popstate", function () {
+        if (closeTopModalForBack()) {
+          render();
+          if (isPartnerLocked()) pushHistoryGuard("partner-lock");
+          return;
+        }
+        if (isPartnerLocked()) {
+          state.view = "partner";
+          pushHistoryGuard("partner-lock");
+          const now = Date.now();
+          if (now - lastPartnerLockToastAt > 1800) {
+            lastPartnerLockToastAt = now;
+            showToast((COPY[state.lang] || COPY.en).partnerLockedHint);
+          }
+          render();
+          return;
+        }
+        if (state.view === "partner" || state.view === "admin") {
+          state.view = "storefront";
+          window.scrollTo(0, 0);
+          render();
+        }
+      });
+
+      // Keep active partner session locked across refreshes with History API guard
+      if (isPartnerLocked()) {
+        state.view = "partner";
+        installPartnerHistoryLock();
+      }
 
       // Boot UI immediately — never wait on network/Firebase
       render();
