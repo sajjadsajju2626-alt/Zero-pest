@@ -1310,6 +1310,68 @@
       outline-offset: 2px;
     }
     .partner-hero-earn.is-clickable:active { transform: scale(0.99); }
+    .partner-hero-edit-btn {
+      position: absolute;
+      top: 12px;
+      inset-inline-end: 12px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #FEF3C7;
+      background: rgba(5, 46, 22, 0.58);
+      border: 1px solid rgba(253, 230, 138, 0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+    .partner-hero-edit-btn:hover, .partner-hero-edit-btn:focus-visible {
+      background: rgba(5, 46, 22, 0.82);
+      border-color: #FDE68A;
+      color: #FFFFFF;
+      outline: 2px solid rgba(253, 230, 138, 0.65);
+      outline-offset: 2px;
+    }
+    .partner-hero-edit-btn:active { transform: scale(0.96); }
+    .partner-hero-earn.has-admin-edit .partner-hero-right { padding-top: 32px; }
+    @media (max-width: 600px) {
+      .partner-hero-earn.has-admin-edit { padding-top: 46px; }
+    }
+    .ple-note {
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #92400E;
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+    [data-mode="dark"] .ple-note {
+      color: #FDE68A;
+      background: rgba(146, 64, 14, 0.22);
+      border-color: rgba(253, 230, 138, 0.35);
+    }
+    .ple-reset-btn {
+      width: 100%;
+      justify-content: center;
+      color: #B91C1C;
+      border-color: #FCA5A5;
+      background: #FEF2F2;
+      font-weight: 700;
+    }
+    .ple-reset-btn:hover { background: #FEE2E2; border-color: #EF4444; }
+    [data-mode="dark"] .ple-reset-btn {
+      color: #FCA5A5;
+      border-color: rgba(248, 113, 113, 0.45);
+      background: rgba(127, 29, 29, 0.28);
+    }
     .partner-tap-cue {
       display: inline-flex;
       align-items: center;
@@ -2369,6 +2431,261 @@
     .partner-rate-line { font-size: 11px; color: var(--zp-ink-muted); line-height: 1.35; }
     .partner-sell-val { color: #0E5A1E; font-weight: 700; }
     [data-mode="dark"] .partner-sell-val { color: #7ee094; }
+
+    .zp-partner-undo-bar {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: max(14px, env(safe-area-inset-bottom, 14px));
+      width: min(560px, calc(100vw - 24px));
+      z-index: 950;
+      background: #0F2F17;
+      color: #FFFFFF;
+      border: 1.5px solid #E7CE99;
+      border-radius: 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36);
+      overflow: hidden;
+      animation: zpUndoSlideUp 0.2s ease-out;
+    }
+    @keyframes zpUndoSlideUp {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .zp-undo-inner {
+      padding: 11px 13px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .zp-undo-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .zp-undo-msg {
+      font-size: 12.5px;
+      line-height: 1.38;
+      color: #F8FAFC;
+      min-width: 0;
+      flex: 1;
+    }
+    .zp-undo-msg strong { color: #FFFFFF; font-weight: 700; }
+    .zp-undo-count-pill {
+      display: inline-block;
+      margin-inline-start: 4px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(231, 206, 153, 0.2);
+      border: 1px solid rgba(231, 206, 153, 0.65);
+      color: #E7CE99;
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .zp-undo-dismiss {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 20px;
+      line-height: 1;
+      padding: 0 2px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .zp-undo-dismiss:hover { color: #FFFFFF; }
+    .zp-undo-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .zp-undo-btn {
+      appearance: none;
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .zp-undo-btn:active { transform: scale(0.97); }
+    .zp-undo-btn.is-undo {
+      background: #FFFFFF;
+      color: #0F2F17;
+      border-color: #FFFFFF;
+    }
+    .zp-undo-btn.is-swap {
+      background: #E7CE99;
+      color: #0F2F17;
+      border-color: #E7CE99;
+    }
+    .zp-undo-track {
+      width: 100%;
+      height: 3.5px;
+      background: rgba(255, 255, 255, 0.16);
+    }
+    .zp-undo-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #E7CE99, #4ADE80);
+      transition: width 0.25s linear;
+    }
+
+    .partner-pay-btn {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1.5px solid #0E5A1E;
+      background: #0E5A1E;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .partner-pay-btn:hover { opacity: 0.93; }
+    .partner-pay-btn:active { transform: scale(0.98); }
+    [data-mode="dark"] .partner-pay-btn {
+      background: #1B7A30;
+      border-color: #E7CE99;
+      color: #FFFFFF;
+    }
+    .partner-settled-pill {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(14, 90, 30, 0.1);
+      border: 1px solid rgba(14, 90, 30, 0.28);
+      color: #0E5A1E;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    [data-mode="dark"] .partner-settled-pill {
+      background: rgba(126, 224, 148, 0.14);
+      border-color: rgba(126, 224, 148, 0.4);
+      color: #7ee094;
+    }
+    .ppay-modal {
+      width: min(440px, calc(100vw - 24px));
+      background: var(--zp-surface);
+      color: var(--zp-ink);
+      border: 1px solid var(--zp-border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      max-height: 92vh;
+    }
+    .ppay-head {
+      padding: 16px 18px;
+      background: #0F2F17;
+      color: #FFFFFF;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .ppay-body {
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ppay-info-box {
+      border: 1px solid var(--zp-border);
+      background: var(--zp-bg);
+      border-radius: 10px;
+      padding: 12px 13px;
+      display: grid;
+      gap: 9px;
+    }
+    .ppay-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ppay-k { font-size: 11.5px; color: var(--zp-ink-muted); font-weight: 600; }
+    .ppay-v { font-size: 13.5px; font-weight: 700; color: var(--zp-ink); word-break: break-all; }
+    .ppay-amt-input {
+      width: 100%;
+      font-size: 20px;
+      font-weight: 800;
+      padding: 10px 12px;
+      border: 1.5px solid var(--zp-primary);
+      border-radius: 8px;
+      background: var(--zp-surface);
+      color: var(--zp-primary);
+    }
+
+    .partner-remove-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(185, 28, 28, 0.28);
+      background: rgba(185, 28, 28, 0.06);
+      color: #b91c1c;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .partner-remove-btn:hover { background: rgba(185, 28, 28, 0.13); border-color: #b91c1c; }
+    [data-mode="dark"] .partner-remove-btn {
+      color: #fca5a5;
+      border-color: rgba(252, 165, 165, 0.35);
+      background: rgba(185, 28, 28, 0.2);
+    }
+    .rmp-warn-box {
+      padding: 11px 13px;
+      border-radius: 8px;
+      border: 1.5px solid #d97706;
+      background: rgba(245, 158, 11, 0.1);
+      color: #92400e;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    [data-mode="dark"] .rmp-warn-box {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: #f59e0b;
+      color: #fde68a;
+    }
+    .rmp-return-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--zp-border);
+      background: var(--zp-bg);
+      font-size: 12.5px;
+      line-height: 1.4;
+      cursor: pointer;
+    }
+    .rmp-return-check input[type="checkbox"] {
+      margin-top: 2px;
+      width: 16px;
+      height: 16px;
+      accent-color: #0E5A1E;
+      flex-shrink: 0;
+    }
 
     .admin-slot-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
     @media (min-width: 900px) { .admin-slot-grid { grid-template-columns: repeat(3, 1fr); } }
@@ -4979,6 +5296,36 @@
           partnerSellLabel: "Sell",
           partnerYourRateLabel: "Your Rate",
           partnerMrpLabel: "MRP",
+          undoBtn: "Undo",
+          undoLoggedLabel: "Logged",
+          undoInLabel: "Undo in",
+          undoSwitchTo100: "Switch to 100 ml",
+          undoSwitchTo200: "Switch to 200 ml",
+          undoDoneToast: "Sale undone: {item} ({size})",
+          undoSwitchedToast: "Switched to {size}: {item}",
+          undoDismissAria: "Dismiss",
+          partnerPayUpiBtn: "Pay via GPay / UPI",
+          partnerAllSettled: "All Settled",
+          partnerPayModalTitle: "Pay Pending Due",
+          partnerPayeeLabel: "Payee",
+          partnerPayAmountLabel: "Amount to Pay (₹)",
+          partnerPayPartialHint: "Pre-filled with your full due. Edit to pay a partial amount.",
+          partnerPayNoteLabel: "Note",
+          partnerOpenUpiAppBtn: "Open GPay / UPI App",
+          partnerCopyNumberBtn: "Copy Number",
+          partnerCopyUpiBtn: "Copy UPI ID",
+          partnerSendScreenshotBtn: "Send Payment Screenshot",
+          partnerEditResetBtn: "Edit / Reset",
+          partnerEditModalTitle: "Edit / Reset Lifetime Earnings",
+          partnerEditPassLabel: "Enter Admin Passcode (456) to Unlock",
+          partnerEditPassErr: "Incorrect passcode. Enter Admin Passcode (456).",
+          partnerEditUnlockBtn: "Unlock",
+          partnerEditProfitLabel: "Lifetime Profit (₹)",
+          partnerEditSoldLabel: "Lifetime Sold Count (bottles)",
+          partnerEditResetZeroBtn: "Reset Both to 0 (Clear Demo)",
+          partnerEditSaveBtn: "Save Changes",
+          partnerEditSavedToast: "Lifetime earnings updated",
+          partnerEditClearSalesNote: "Lowering below logged sales will clear older sales log entries so totals stay accurate.",
           pbTabProduct: "By Product",
           pbTabMonthly: "Monthly & Yearly",
           pbTabRange: "Custom Range",
@@ -5103,6 +5450,36 @@
           partnerSellLabel: "വിൽപ്പന",
           partnerYourRateLabel: "നിങ്ങളുടെ നിരക്ക്",
           partnerMrpLabel: "MRP",
+          undoBtn: "തിരിച്ചെടുക്കുക",
+          undoLoggedLabel: "രേഖപ്പെടുത്തി",
+          undoInLabel: "തിരിച്ചെടുക്കാൻ",
+          undoSwitchTo100: "100 ml-ലേക്ക് മാറ്റുക",
+          undoSwitchTo200: "200 ml-ലേക്ക് മാറ്റുക",
+          undoDoneToast: "വിൽപ്പന തിരിച്ചെടുത്തു: {item} ({size})",
+          undoSwitchedToast: "{size}-ലേക്ക് മാറ്റി: {item}",
+          undoDismissAria: "അടയ്ക്കുക",
+          partnerPayUpiBtn: "GPay / UPI വഴി അടയ്ക്കുക",
+          partnerAllSettled: "എല്ലാം തീർന്നു",
+          partnerPayModalTitle: "ബാക്കി തുക അടയ്ക്കുക",
+          partnerPayeeLabel: "സ്വീകരിക്കുന്നയാൾ",
+          partnerPayAmountLabel: "അടയ്ക്കേണ്ട തുക (₹)",
+          partnerPayPartialHint: "മുഴുവൻ ബാക്കി തുകയാണ് നൽകിയത്. ഭാഗികമായി അടയ്ക്കാൻ തുക മാറ്റാം.",
+          partnerPayNoteLabel: "കുറിപ്പ്",
+          partnerOpenUpiAppBtn: "GPay / UPI ആപ്പ് തുറക്കുക",
+          partnerCopyNumberBtn: "നമ്പർ പകർത്തുക",
+          partnerCopyUpiBtn: "UPI ID പകർത്തുക",
+          partnerSendScreenshotBtn: "പേയ്‌മെന്റ് സ്ക്രീൻഷോട്ട് അയയ്ക്കുക",
+          partnerEditResetBtn: "തിരുത്തുക / റീസെറ്റ്",
+          partnerEditModalTitle: "ലൈഫ്‌ടൈം വരുമാനം തിരുത്തുക / റീസെറ്റ്",
+          partnerEditPassLabel: "തുറക്കാൻ അഡ്മിൻ പാസ്‌കോഡ് (456) നൽകുക",
+          partnerEditPassErr: "തെറ്റായ പാസ്‌കോഡ്. അഡ്മിൻ പാസ്‌കോഡ് (456) നൽകുക.",
+          partnerEditUnlockBtn: "തുറക്കുക",
+          partnerEditProfitLabel: "ലൈഫ്‌ടൈം ലാഭം (₹)",
+          partnerEditSoldLabel: "ആകെ വിറ്റ കുപ്പികൾ",
+          partnerEditResetZeroBtn: "രണ്ടും 0 ആക്കുക (ഡെമോ മായ്ക്കുക)",
+          partnerEditSaveBtn: "മാറ്റങ്ങൾ സേവ് ചെയ്യുക",
+          partnerEditSavedToast: "ലൈഫ്‌ടൈം വരുമാനം പുതുക്കി",
+          partnerEditClearSalesNote: "രേഖപ്പെടുത്തിയ വിൽപ്പനയേക്കാൾ കുറച്ചാൽ കണക്ക് കൃത്യമാക്കാൻ പഴയ സെയിൽസ് ലോഗുകൾ നീക്കം ചെയ്യും.",
           pbTabProduct: "ഉൽപ്പന്നം",
           pbTabMonthly: "മാസവും വർഷവും",
           pbTabRange: "കാലയളവ്",
@@ -5227,6 +5604,36 @@
           partnerSellLabel: "बिक्री",
           partnerYourRateLabel: "आपका रेट",
           partnerMrpLabel: "MRP",
+          undoBtn: "पूर्ववत",
+          undoLoggedLabel: "दर्ज",
+          undoInLabel: "पूर्ववत समय",
+          undoSwitchTo100: "100 ml में बदलें",
+          undoSwitchTo200: "200 ml में बदलें",
+          undoDoneToast: "बिक्री पूर्ववत हुई: {item} ({size})",
+          undoSwitchedToast: "{size} में बदला गया: {item}",
+          undoDismissAria: "बंद करें",
+          partnerPayUpiBtn: "GPay / UPI से भुगतान करें",
+          partnerAllSettled: "सब चुकता",
+          partnerPayModalTitle: "बकाया भुगतान करें",
+          partnerPayeeLabel: "प्राप्तकर्ता",
+          partnerPayAmountLabel: "भुगतान राशि (₹)",
+          partnerPayPartialHint: "पूरा बकाया भरा हुआ है। आंशिक भुगतान के लिए राशि बदलें।",
+          partnerPayNoteLabel: "नोट",
+          partnerOpenUpiAppBtn: "GPay / UPI ऐप खोलें",
+          partnerCopyNumberBtn: "नंबर कॉपी करें",
+          partnerCopyUpiBtn: "UPI ID कॉपी करें",
+          partnerSendScreenshotBtn: "भुगतान स्क्रीनशॉट भेजें",
+          partnerEditResetBtn: "संपादित / रीसेट",
+          partnerEditModalTitle: "कुल कमाई संपादित / रीसेट करें",
+          partnerEditPassLabel: "अनलॉक करने के लिए एडमिन पासकोड (456) दर्ज करें",
+          partnerEditPassErr: "गलत पासकोड। एडमिन पासकोड (456) दर्ज करें।",
+          partnerEditUnlockBtn: "अनलॉक करें",
+          partnerEditProfitLabel: "लाइफटाइम लाभ (₹)",
+          partnerEditSoldLabel: "कुल बेची गई बोतलें",
+          partnerEditResetZeroBtn: "दोनों को 0 करें (डेमो साफ़ करें)",
+          partnerEditSaveBtn: "बदलाव सहेजें",
+          partnerEditSavedToast: "लाइफटाइम कमाई अपडेट की गई",
+          partnerEditClearSalesNote: "दर्ज बिक्री से कम करने पर सही हिसाब के लिए पुरानी बिक्री प्रविष्टियाँ हटा दी जाएँगी।",
           pbTabProduct: "उत्पाद के अनुसार",
           pbTabMonthly: "मासिक और वार्षिक",
           pbTabRange: "कस्टम अवधि",
@@ -5351,6 +5758,36 @@
           partnerSellLabel: "விற்பனை",
           partnerYourRateLabel: "உங்கள் விலை",
           partnerMrpLabel: "MRP",
+          undoBtn: "திரும்பப்பெறு",
+          undoLoggedLabel: "பதிவானது",
+          undoInLabel: "மாற்ற நேரம்",
+          undoSwitchTo100: "100 ml-க்கு மாற்று",
+          undoSwitchTo200: "200 ml-க்கு மாற்று",
+          undoDoneToast: "விற்பனை திரும்பப்பெறப்பட்டது: {item} ({size})",
+          undoSwitchedToast: "{size}-க்கு மாற்றப்பட்டது: {item}",
+          undoDismissAria: "மூடு",
+          partnerPayUpiBtn: "GPay / UPI மூலம் செலுத்து",
+          partnerAllSettled: "அனைத்தும் தீர்ந்தது",
+          partnerPayModalTitle: "நிலுவைத் தொகை செலுத்து",
+          partnerPayeeLabel: "பெறுநர்",
+          partnerPayAmountLabel: "செலுத்த வேண்டிய தொகை (₹)",
+          partnerPayPartialHint: "முழு நிலுவைத் தொகை நிரப்பப்பட்டுள்ளது. பகுதித் தொகை செலுத்த மாற்றவும்.",
+          partnerPayNoteLabel: "குறிப்பு",
+          partnerOpenUpiAppBtn: "GPay / UPI ஆப்பை திற",
+          partnerCopyNumberBtn: "எண்ணை நகலெடு",
+          partnerCopyUpiBtn: "UPI ID நகலெடு",
+          partnerSendScreenshotBtn: "கட்டண ஸ்கிரீன்ஷாட் அனுப்பு",
+          partnerEditResetBtn: "திருத்து / மீட்டமை",
+          partnerEditModalTitle: "மொத்த வருமானம் திருத்து / மீட்டமை",
+          partnerEditPassLabel: "திறக்க நிர்வாக பாஸ்கோட் (456) உள்ளிடவும்",
+          partnerEditPassErr: "தவறான பாஸ்கோட். நிர்வாக பாஸ்கோட் (456) உள்ளிடவும்.",
+          partnerEditUnlockBtn: "திறக்கவும்",
+          partnerEditProfitLabel: "மொத்த லாபம் (₹)",
+          partnerEditSoldLabel: "மொத்தம் விற்ற பாட்டில்கள்",
+          partnerEditResetZeroBtn: "இரண்டையும் 0 ஆக்கு (டெமோ நீக்கு)",
+          partnerEditSaveBtn: "மாற்றங்களை சேமி",
+          partnerEditSavedToast: "மொத்த வருமானம் புதுப்பிக்கப்பட்டது",
+          partnerEditClearSalesNote: "பதிவுசெய்த விற்பனையை விட குறைத்தால், மொத்தம் சரியாக இருக்க பழைய விற்பனை பதிவுகள் நீக்கப்படும்.",
           pbTabProduct: "தயாரிப்பு வாரியாக",
           pbTabMonthly: "மாதாந்திர & ஆண்டு",
           pbTabRange: "தனிப்பயன் காலம்",
@@ -5475,6 +5912,36 @@
           partnerSellLabel: "ಮಾರಾಟ",
           partnerYourRateLabel: "ನಿಮ್ಮ ದರ",
           partnerMrpLabel: "MRP",
+          undoBtn: "ರದ್ದುಮಾಡು",
+          undoLoggedLabel: "ದಾಖಲಾಗಿದೆ",
+          undoInLabel: "ರದ್ದು ಸಮಯ",
+          undoSwitchTo100: "100 ml-ಗೆ ಬದಲಿಸಿ",
+          undoSwitchTo200: "200 ml-ಗೆ ಬದಲಿಸಿ",
+          undoDoneToast: "ಮಾರಾಟ ರದ್ದುಗೊಂಡಿದೆ: {item} ({size})",
+          undoSwitchedToast: "{size}-ಗೆ ಬದಲಾಯಿಸಲಾಗಿದೆ: {item}",
+          undoDismissAria: "ಮುಚ್ಚಿ",
+          partnerPayUpiBtn: "GPay / UPI ಮೂಲಕ ಪಾವತಿಸಿ",
+          partnerAllSettled: "ಎಲ್ಲವೂ ಪಾವತಿಯಾಗಿದೆ",
+          partnerPayModalTitle: "ಬಾಕಿ ಮೊತ್ತ ಪಾವತಿಸಿ",
+          partnerPayeeLabel: "ಸ್ವೀಕರಿಸುವವರು",
+          partnerPayAmountLabel: "ಪಾವತಿಸಬೇಕಾದ ಮೊತ್ತ (₹)",
+          partnerPayPartialHint: "ಪೂರ್ಣ ಬಾಕಿ ಮೊತ್ತ ತುಂಬಲಾಗಿದೆ. ಭಾಗಶಃ ಪಾವತಿಗೆ ಮೊತ್ತ ಬದಲಿಸಿ.",
+          partnerPayNoteLabel: "ಟಿಪ್ಪಣಿ",
+          partnerOpenUpiAppBtn: "GPay / UPI ಆ್ಯಪ್ ತೆರೆಯಿರಿ",
+          partnerCopyNumberBtn: "ಸಂಖ್ಯೆ ನಕಲಿಸಿ",
+          partnerCopyUpiBtn: "UPI ID ನಕಲಿಸಿ",
+          partnerSendScreenshotBtn: "ಪಾವತಿ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಕಳುಹಿಸಿ",
+          partnerEditResetBtn: "ತಿದ್ದು / ರಿಸೆಟ್",
+          partnerEditModalTitle: "ಜೀವಿತಾವಧಿ ಗಳಿಕೆ ತಿದ್ದು / ರಿಸೆಟ್",
+          partnerEditPassLabel: "ತೆರೆಯಲು ಅಡ್ಮಿನ್ ಪಾಸ್‌ಕೋಡ್ (456) ನಮೂದಿಸಿ",
+          partnerEditPassErr: "ತಪ್ಪು ಪಾಸ್‌ಕೋಡ್. ಅಡ್ಮಿನ್ ಪಾಸ್‌ಕೋಡ್ (456) ನಮೂದಿಸಿ.",
+          partnerEditUnlockBtn: "ಅನ್‌ಲಾಕ್",
+          partnerEditProfitLabel: "ಜೀವಿತಾವಧಿ ಲಾಭ (₹)",
+          partnerEditSoldLabel: "ಒಟ್ಟು ಮಾರಾಟವಾದ ಬಾಟಲಿಗಳು",
+          partnerEditResetZeroBtn: "ಎರಡನ್ನೂ 0 ಮಾಡಿ (ಡೆಮೊ ತೆರವುಗೊಳಿಸಿ)",
+          partnerEditSaveBtn: "ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಿ",
+          partnerEditSavedToast: "ಜೀವಿತಾವಧಿ ಗಳಿಕೆ ನವೀಕರಿಸಲಾಗಿದೆ",
+          partnerEditClearSalesNote: "ದಾಖಲಾದ ಮಾರಾಟಕ್ಕಿಂತ ಕಡಿಮೆ ಮಾಡಿದರೆ ಲೆಕ್ಕ ಸರಿಯಾಗಿರಲು ಹಳೆಯ ಮಾರಾಟ ಲಾಗ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸಲಾಗುತ್ತದೆ.",
           pbTabProduct: "ಉತ್ಪನ್ನದ ಪ್ರಕಾರ",
           pbTabMonthly: "ಮಾಸಿಕ & ವಾರ್ಷಿಕ",
           pbTabRange: "ಕಸ್ಟಮ್ ಅವಧಿ",
@@ -5599,6 +6066,36 @@
           partnerSellLabel: "فروخت",
           partnerYourRateLabel: "آپ کا ریٹ",
           partnerMrpLabel: "MRP",
+          undoBtn: "واپس کریں",
+          undoLoggedLabel: "درج ہوا",
+          undoInLabel: "واپس وقت",
+          undoSwitchTo100: "100 ml میں بدلیں",
+          undoSwitchTo200: "200 ml میں بدلیں",
+          undoDoneToast: "فروخت واپس ہو گئی: {item} ({size})",
+          undoSwitchedToast: "{size} میں تبدیل ہو گیا: {item}",
+          undoDismissAria: "بند کریں",
+          partnerPayUpiBtn: "GPay / UPI سے ادائیگی کریں",
+          partnerAllSettled: "سب ادا شدہ",
+          partnerPayModalTitle: "واجب الادا رقم ادا کریں",
+          partnerPayeeLabel: "وصول کنندہ",
+          partnerPayAmountLabel: "ادا کرنے والی رقم (₹)",
+          partnerPayPartialHint: "مکمل واجب الادا رقم درج ہے۔ جزوی ادائیگی کے لیے رقم بدلیں۔",
+          partnerPayNoteLabel: "نوٹ",
+          partnerOpenUpiAppBtn: "GPay / UPI ایپ کھولیں",
+          partnerCopyNumberBtn: "نمبر کاپی کریں",
+          partnerCopyUpiBtn: "UPI ID کاپی کریں",
+          partnerSendScreenshotBtn: "ادائیگی کا اسکرین شاٹ بھیجیں",
+          partnerEditResetBtn: "ترمیم / ری سیٹ",
+          partnerEditModalTitle: "مجموعی کمائی میں ترمیم / ری سیٹ",
+          partnerEditPassLabel: "ان لاک کرنے کے لیے ایڈمن پاس کوڈ (456) درج کریں",
+          partnerEditPassErr: "غلط پاس کوڈ۔ ایڈمن پاس کوڈ (456) درج کریں۔",
+          partnerEditUnlockBtn: "ان لاک کریں",
+          partnerEditProfitLabel: "کل منافع (₹)",
+          partnerEditSoldLabel: "کل فروخت شدہ بوتلیں",
+          partnerEditResetZeroBtn: "دونوں کو 0 کریں (ڈیمو صاف کریں)",
+          partnerEditSaveBtn: "تبدیلیاں محفوظ کریں",
+          partnerEditSavedToast: "مجموعی کمائی اپ ڈیٹ ہو گئی",
+          partnerEditClearSalesNote: "درج فروخت سے کم کرنے پر درست حساب کے لیے پرانے سیلز لاگ حذف ہو جائیں گے۔",
           pbTabProduct: "پروڈکٹ کے لحاظ سے",
           pbTabMonthly: "ماہانہ اور سالانہ",
           pbTabRange: "مخصوص مدت",
@@ -5914,6 +6411,18 @@
           selectPartner: "Select Partner", partnersTitle: "Partners", addPartner: "+ Add Partner",
           colPartner: "Partner", colType: "Type", colStock: "Stock", colSold: "Sold", colProfit: "Profit", colPaid: "Paid", colDue: "Due",
           openView: "Open View →", noPartnersYet: "No partners yet. Click \"+ Add Partner\" to register Dealers, Shopkeepers, or Home Resellers.",
+          rmPartnerBtn: "Remove",
+          rmPartnerTitle: "Remove Partner",
+          rmPartnerSub: "Remove {name} from active partners? Their login access will stop immediately. Past sales and invoices stay preserved.",
+          rmPartnerWarnBoth: "Warning: This partner still has {stock} bottles in stock and {due} pending due.",
+          rmPartnerWarnStock: "Warning: This partner still has {stock} bottles in stock.",
+          rmPartnerWarnDue: "Warning: This partner still has {due} pending due.",
+          rmPartnerReturnStock: "Return remaining partner stock ({stock} bottles) to Godown",
+          rmPartnerPassLabel: "Enter Admin Passcode (456) to Confirm",
+          rmPartnerPassErr: "Incorrect passcode. Enter Admin Passcode (456).",
+          rmPartnerConfirmBtn: "Confirm & Remove",
+          rmPartnerDoneToast: "Removed partner: {name}",
+          dupPartnerPhoneErr: "This phone number is already registered for partner: {name}.",
           reviewsTitle: "Customer Reviews Moderation", noReviewsYet: "No reviews submitted yet.",
           approve: "Approve", hide: "Hide", feature: "Feature", unfeature: "Unfeature", del: "Delete",
           approvedLabel: "Visible", pendingLabel: "Hidden", featuredLabel: "Featured",
@@ -6286,6 +6795,18 @@
           selectPartner: "പാർട്ണറെ തിരഞ്ഞെടുക്കുക", partnersTitle: "പാർട്ണർമാർ", addPartner: "+ പാർട്ണറെ ചേർക്കുക",
           colPartner: "പാർട്ണർ", colType: "തരം", colStock: "സ്റ്റോക്ക്", colSold: "വിറ്റത്", colProfit: "ലാഭം", colPaid: "അടച്ചത്", colDue: "ബാക്കി",
           openView: "കാണുക →", noPartnersYet: "ഇതുവരെ പാർട്ണർമാരില്ല.",
+          rmPartnerBtn: "നീക്കം ചെയ്യുക",
+          rmPartnerTitle: "പാർട്ണറെ നീക്കം ചെയ്യുക",
+          rmPartnerSub: "{name} എന്ന പാർട്ണറെ നീക്കം ചെയ്യണോ? ഇവരുടെ ലോഗിൻ ഉടൻ റദ്ദാകും. പഴയ വിൽപ്പന കണക്കുകളും ബില്ലുകളും സുരക്ഷിതമായി തുടരും.",
+          rmPartnerWarnBoth: "മുന്നറിയിപ്പ്: ഈ പാർട്ണറുടെ കൈവശം {stock} കുപ്പികളും {due} ബാക്കി തുകയും ഉണ്ട്.",
+          rmPartnerWarnStock: "മുന്നറിയിപ്പ്: ഈ പാർട്ണറുടെ കൈവശം {stock} കുപ്പികൾ ഇനിയും ഉണ്ട്.",
+          rmPartnerWarnDue: "മുന്നറിയിപ്പ്: ഈ പാർട്ണർക്ക് {due} ബാക്കി തുക നൽകാനുണ്ട്.",
+          rmPartnerReturnStock: "ബാക്കിയുള്ള സ്റ്റോക്ക് ({stock} കുപ്പികൾ) ഗോഡൗണിലേക്ക് തിരിച്ചെടുക്കുക",
+          rmPartnerPassLabel: "സ്ഥിരീകരിക്കാൻ അഡ്മിൻ പാസ്‌കോഡ് (456) നൽകുക",
+          rmPartnerPassErr: "തെറ്റായ പാസ്‌കോഡ്. അഡ്മിൻ പാസ്‌കോഡ് (456) നൽകുക.",
+          rmPartnerConfirmBtn: "സ്ഥിരീകരിച്ച് നീക്കം ചെയ്യുക",
+          rmPartnerDoneToast: "പാർട്ണറെ നീക്കം ചെയ്തു: {name}",
+          dupPartnerPhoneErr: "ഈ ഫോൺ നമ്പർ ഇതിനകം '{name}' എന്ന പാർട്ണർക്കായി രജിസ്റ്റർ ചെയ്തിട്ടുണ്ട്. ഒരേ നമ്പറിൽ രണ്ട് അക്കൗണ്ട് ഉണ്ടാക്കാനാവില്ല.",
           reviewsTitle: "ഉപഭോക്തൃ അഭിപ്രായ നിയന്ത്രണം", noReviewsYet: "ഇതുവരെ അഭിപ്രായങ്ങൾ ലഭിച്ചിട്ടില്ല.",
           approve: "അംഗീകരിക്കുക", hide: "മറയ്ക്കുക", feature: "ഹൈലൈറ്റ്", unfeature: "മാറ്റുക", del: "നീക്കം ചെയ്യുക",
           approvedLabel: "കാണാം", pendingLabel: "മറച്ചത്", featuredLabel: "ഹൈലൈറ്റ്",
@@ -6658,6 +7179,18 @@
           selectPartner: "पार्टनर चुनें", partnersTitle: "पार्टनर", addPartner: "+ पार्टनर जोड़ें",
           colPartner: "पार्टनर", colType: "प्रकार", colStock: "स्टॉक", colSold: "बिका", colProfit: "लाभ", colPaid: "भुगतान", colDue: "बकाया",
           openView: "देखें →", noPartnersYet: "अभी कोई पार्टनर नहीं है।",
+          rmPartnerBtn: "हटाएं",
+          rmPartnerTitle: "पार्टनर हटाएं",
+          rmPartnerSub: "क्या आप {name} को सक्रिय पार्टनर सूची से हटाना चाहते हैं? उनका लॉगिन तुरंत बंद हो जाएगा। पुरानी बिक्री और बिल सुरक्षित रहेंगे।",
+          rmPartnerWarnBoth: "चेतावनी: इस पार्टनर के पास अभी {stock} बोतलें स्टॉक में और {due} बकाया राशि है।",
+          rmPartnerWarnStock: "चेतावनी: इस पार्टनर के पास अभी {stock} बोतलें स्टॉक में हैं।",
+          rmPartnerWarnDue: "चेतावनी: इस पार्टनर पर अभी {due} बकाया राशि है।",
+          rmPartnerReturnStock: "बचा हुआ स्टॉक ({stock} बोतलें) गोदाम में वापस भेजें",
+          rmPartnerPassLabel: "पुष्टि के लिए एडमिन पासकोड (456) दर्ज करें",
+          rmPartnerPassErr: "गलत पासकोड। एडमिन पासकोड (456) दर्ज करें।",
+          rmPartnerConfirmBtn: "पुष्टि करें और हटाएं",
+          rmPartnerDoneToast: "पार्टनर हटाया गया: {name}",
+          dupPartnerPhoneErr: "यह फ़ोन नंबर पहले से पार्टनर '{name}' के लिए पंजीकृत है। एक ही नंबर से दो खाते नहीं बनाए जा सकते।",
           reviewsTitle: "ग्राहक समीक्षा मॉडरेशन", noReviewsYet: "अभी कोई समीक्षा नहीं आई है।",
           approve: "स्वीकृत करें", hide: "छिपाएँ", feature: "विशेष करें", unfeature: "सामान्य करें", del: "हटाएँ",
           approvedLabel: "दृश्यमान", pendingLabel: "छिपी हुई", featuredLabel: "विशेष",
@@ -7030,6 +7563,18 @@
           selectPartner: "பங்குதாரர் தேர்ந்தெடு", partnersTitle: "பங்குதாரர்கள்", addPartner: "+ பங்குதாரர் சேர்",
           colPartner: "பங்குதாரர்", colType: "வகை", colStock: "இருப்பு", colSold: "விற்பனை", colProfit: "லாபம்", colPaid: "செலுத்தியது", colDue: "பாக்கி",
           openView: "பார்க்க →", noPartnersYet: "இதுவரை பங்குதாரர்கள் இல்லை.",
+          rmPartnerBtn: "நீக்கு",
+          rmPartnerTitle: "பங்குதாரரை நீக்கு",
+          rmPartnerSub: "{name} என்பவரை செயலில் உள்ள பங்குதாரர்களில் இருந்து நீக்கவா? அவர்களது உள்நுழைவு உடனடியாக நிறுத்தப்படும். பழைய விற்பனை மற்றும் பில்கள் பாதுகாக்கப்படும்.",
+          rmPartnerWarnBoth: "எச்சரிக்கை: இந்தப் பங்குதாரரிடம் {stock} பாட்டில்கள் இருப்பும் {due} நிலுவைத் தொகையும் உள்ளன.",
+          rmPartnerWarnStock: "எச்சரிக்கை: இந்தப் பங்குதாரரிடம் {stock} பாட்டில்கள் இருப்பு உள்ளன.",
+          rmPartnerWarnDue: "எச்சரிக்கை: இந்தப் பங்குதாரரிடம் {due} நிலுவைத் தொகை உள்ளது.",
+          rmPartnerReturnStock: "மீதமுள்ள இருப்பை ({stock} பாட்டில்கள்) கிடங்கிற்குத் திரும்பப் பெறுக",
+          rmPartnerPassLabel: "உறுதிப்படுத்த நிர்வாகக் கடவுக்குறியீடு (456) உள்ளிடவும்",
+          rmPartnerPassErr: "தவறான கடவுக்குறியீடு. நிர்வாகக் கடவுக்குறியீடு (456) உள்ளிடவும்.",
+          rmPartnerConfirmBtn: "உறுதிப்படுத்தி நீக்கு",
+          rmPartnerDoneToast: "பங்குதாரர் நீக்கப்பட்டார்: {name}",
+          dupPartnerPhoneErr: "இந்தத் தொலைபேசி எண் ஏற்கனவே '{name}' என்ற பங்குதாரருக்குப் பதிவு செய்யப்பட்டுள்ளது. ஒரே எண்ணில் இரண்டு கணக்குகளை உருவாக்க முடியாது.",
           reviewsTitle: "வாடிக்கையாளர் கருத்து கட்டுப்பாடு", noReviewsYet: "இதுவரை கருத்துகள் இல்லை.",
           approve: "ஒப்புதல்", hide: "மறை", feature: "சிறப்பி", unfeature: "நீக்கு", del: "அழி",
           approvedLabel: "காட்சி", pendingLabel: "மறைத்தது", featuredLabel: "சிறப்பானது",
@@ -7402,6 +7947,18 @@
           selectPartner: "ಪಾಲುದಾರರನ್ನು ಆಯ್ಕೆ ಮಾಡಿ", partnersTitle: "ಪಾಲುದಾರರು", addPartner: "+ ಪಾಲುದಾರರನ್ನು ಸೇರಿಸಿ",
           colPartner: "ಪಾಲುದಾರ", colType: "ಪ್ರಕಾರ", colStock: "ಸ್ಟಾಕ್", colSold: "ಮಾರಾಟ", colProfit: "ಲಾಭ", colPaid: "ಪಾವತಿ", colDue: "ಬಾಕಿ",
           openView: "ತೆರೆಯಿರಿ →", noPartnersYet: "ಇನ್ನೂ ಪಾಲುದಾರರಿಲ್ಲ.",
+          rmPartnerBtn: "ತೆಗೆದುಹಾಕಿ",
+          rmPartnerTitle: "ಪಾಲುದಾರರನ್ನು ತೆಗೆದುಹಾಕಿ",
+          rmPartnerSub: "{name} ಅವರನ್ನು ಸಕ್ರಿಯ ಪಾಲುದಾರರಿಂದ ತೆಗೆದುಹಾಕಬೇಕೇ? ಅವರ ಲಾಗಿನ್ ತಕ್ಷಣ ನಿಲ್ಲುತ್ತದೆ. ಹಳೆಯ ಮಾರಾಟ ಮತ್ತು ಬಿಲ್‌ಗಳು ಸುರಕ್ಷಿತವಾಗಿರುತ್ತವೆ.",
+          rmPartnerWarnBoth: "ಎಚ್ಚರಿಕೆ: ಈ ಪಾಲುದಾರರಲ್ಲಿ ಇನ್ನೂ {stock} ಬಾಟಲಿಗಳು ಸ್ಟಾಕ್‌ನಲ್ಲಿ ಮತ್ತು {due} ಬಾಕಿ ಮೊತ್ತ ಇದೆ.",
+          rmPartnerWarnStock: "ಎಚ್ಚರಿಕೆ: ಈ ಪಾಲುದಾರರಲ್ಲಿ ಇನ್ನೂ {stock} ಬಾಟಲಿಗಳು ಸ್ಟಾಕ್‌ನಲ್ಲಿ ಇವೆ.",
+          rmPartnerWarnDue: "ಎಚ್ಚರಿಕೆ: ಈ ಪಾಲುದಾರರಲ್ಲಿ ಇನ್ನೂ {due} ಬಾಕಿ ಮೊತ್ತ ಇದೆ.",
+          rmPartnerReturnStock: "ಉಳಿದ ಸ್ಟಾಕ್ ({stock} ಬಾಟಲಿಗಳು) ಗೋದಾಮಿಗೆ ಹಿಂದಿರುಗಿಸಿ",
+          rmPartnerPassLabel: "ದೃಢೀಕರಿಸಲು ಅಡ್ಮಿನ್ ಪಾಸ್‌ಕೋಡ್ (456) ನಮೂದಿಸಿ",
+          rmPartnerPassErr: "ತಪ್ಪಾದ ಪಾಸ್‌ಕೋಡ್. ಅಡ್ಮಿನ್ ಪಾಸ್‌ಕೋಡ್ (456) ನಮೂದಿಸಿ.",
+          rmPartnerConfirmBtn: "ದೃಢೀಕರಿಸಿ ತೆಗೆದುಹಾಕಿ",
+          rmPartnerDoneToast: "ಪಾಲುದಾರರನ್ನು ತೆಗೆದುಹಾಕಲಾಗಿದೆ: {name}",
+          dupPartnerPhoneErr: "ಈ ಫೋನ್ ಸಂಖ್ಯೆ ಈಗಾಗಲೇ '{name}' ಪಾಲುದಾರರಿಗೆ ನೋಂದಾಯಿಸಲಾಗಿದೆ. ಒಂದೇ ಸಂಖ್ಯೆಯಲ್ಲಿ ಎರಡು ಖಾತೆಗಳನ್ನು ರಚಿಸಲಾಗುವುದಿಲ್ಲ.",
           reviewsTitle: "ಗ್ರಾಹಕ ವಿಮರ್ಶೆ ನಿಯಂತ್ರಣ", noReviewsYet: "ಇನ್ನೂ ವಿಮರ್ಶೆಗಳಿಲ್ಲ.",
           approve: "ಅನುಮೋದಿಸಿ", hide: "ಮರೆಮಾಡಿ", feature: "ವಿಶೇಷ", unfeature: "ತೆಗೆಯಿರಿ", del: "ಅಳಿಸಿ",
           approvedLabel: "ಕಾಣುತ್ತಿದೆ", pendingLabel: "ಮರೆಮಾಡಿದೆ", featuredLabel: "ವಿಶೇಷ",
@@ -7774,6 +8331,18 @@
           selectPartner: "پارٹنر منتخب کریں", partnersTitle: "پارٹنرز", addPartner: "+ پارٹنر شامل کریں",
           colPartner: "پارٹنر", colType: "قسم", colStock: "اسٹاک", colSold: "فروخت", colProfit: "منافع", colPaid: "ادا شدہ", colDue: "باقی",
           openView: "دیکھیں →", noPartnersYet: "ابھی کوئی پارٹنر نہیں ہے۔",
+          rmPartnerBtn: "ہٹائیں",
+          rmPartnerTitle: "پارٹنر ہٹائیں",
+          rmPartnerSub: "کیا آپ {name} کو فعال پارٹنرز سے ہٹانا چاہتے ہیں؟ ان کا لاگ ان فوراً بند ہو جائے گا۔ پرانی فروخت اور بل محفوظ رہیں گے۔",
+          rmPartnerWarnBoth: "انتباہ: اس پارٹنر کے پاس ابھی {stock} بوتلیں اسٹاک میں اور {due} واجب الادا رقم ہے۔",
+          rmPartnerWarnStock: "انتباہ: اس پارٹنر کے پاس ابھی {stock} بوتلیں اسٹاک میں ہیں۔",
+          rmPartnerWarnDue: "انتباہ: اس پارٹنر کے پاس ابھی {due} واجب الادا رقم ہے۔",
+          rmPartnerReturnStock: "بقیہ اسٹاک ({stock} بوتلیں) گودام میں واپس کریں",
+          rmPartnerPassLabel: "تصدیق کے لیے ایڈمن پاس کوڈ (456) درج کریں",
+          rmPartnerPassErr: "غلط پاس کوڈ۔ ایڈمن پاس کوڈ (456) درج کریں۔",
+          rmPartnerConfirmBtn: "تصدیق کریں اور ہٹائیں",
+          rmPartnerDoneToast: "پارٹنر ہٹا دیا گیا: {name}",
+          dupPartnerPhoneErr: "یہ فون نمبر پہلے سے پارٹنر '{name}' کے نام رجسٹرڈ ہے۔ ایک ہی نمبر پر دو اکاؤنٹ نہیں بنائے جا سکتے۔",
           reviewsTitle: "صارفین کی آراء کی نگرانی", noReviewsYet: "ابھی کوئی رائے موجود نہیں ہے۔",
           approve: "منظور", hide: "چھپائیں", feature: "نمایاں", unfeature: "ہٹائیں", del: "حذف",
           approvedLabel: "ظاہر", pendingLabel: "پوشیدہ", featuredLabel: "نمایاں",
@@ -8609,6 +9178,10 @@
         partnerRangeFrom: new Date().getFullYear() + "-01",
         partnerRangeTo: new Date().getFullYear() + "-12",
         partnerSalesLogOpen: false,
+        partnerUndo: null,
+        partnerPayOpen: false,
+        partnerPayAmount: "",
+        partnerEditModal: null,
         // Admin state
         adminUnlocked: (function () { try { return sessionStorage.getItem(SS_ADMIN) === "1"; } catch (e) { return false; } })(),
         adminTab: "overview",
@@ -8632,6 +9205,9 @@
           mfg200: "", dealer200: "", shop200: "", mrp200: "", stock200: ""
         },
         deleteProdModalId: null,
+        removePartnerModalId: null,
+        removePartnerErr: "",
+        addPartnerErr: "",
         editProdModalId: null,
         editProdErr: "",
         editProdDraft: { name: "", tagline: "", origName: "", origTagline: "", photoDataUrl: "", photoChanged: false },
@@ -10357,7 +10933,311 @@
       function isAdminPartnerPreview() {
         return state.partnerViewMode === "admin_preview" && Boolean(state.activePartnerId && (state.db.partners || []).some(p => p.id === state.activePartnerId));
       }
+      const PARTNER_UNDO_WINDOW_MS = 60000;
+      let zpPartnerUndoTimer = 0;
+      function getPartnerUndoRemainingSec() {
+        const u = state.partnerUndo;
+        if (!u || !u.expiresAt) return 0;
+        const ms = Number(u.expiresAt) - Date.now();
+        return ms > 0 ? Math.min(60, Math.ceil(ms / 1000)) : 0;
+      }
+      function stopPartnerUndoTimer() {
+        if (zpPartnerUndoTimer) {
+          clearInterval(zpPartnerUndoTimer);
+          zpPartnerUndoTimer = 0;
+        }
+      }
+      function clearPartnerUndo(removeDom) {
+        stopPartnerUndoTimer();
+        state.partnerUndo = null;
+        if (removeDom) {
+          const el = document.getElementById("zp-partner-undo-bar");
+          if (el && el.parentNode) el.parentNode.removeChild(el);
+        }
+      }
+      function startPartnerUndoTimer() {
+        stopPartnerUndoTimer();
+        zpPartnerUndoTimer = setInterval(() => {
+          const u = state.partnerUndo;
+          if (!u || state.view !== "partner" || String(u.partnerId) !== String(state.activePartnerId)) {
+            clearPartnerUndo(true);
+            return;
+          }
+          const rem = getPartnerUndoRemainingSec();
+          if (rem <= 0) {
+            clearPartnerUndo(true);
+            return;
+          }
+          const bar = document.getElementById("zp-partner-undo-bar");
+          if (!bar) return;
+          const lcNow = COPY[state.lang] || COPY.en;
+          const cd = bar.querySelector("[data-undo-countdown]");
+          if (cd) cd.textContent = `${lcNow.undoInLabel} ${rem}s`;
+          const fill = bar.querySelector("[data-undo-progress]");
+          if (fill) {
+            const pct = Math.max(0, Math.min(100, ((u.expiresAt - Date.now()) / PARTNER_UNDO_WINDOW_MS) * 100));
+            fill.style.width = `${pct.toFixed(1)}%`;
+          }
+        }, 250);
+      }
+      function revertPartnerSaleRecord(p, saleRecord, skipRemotePartnerSync) {
+        if (!p || !saleRecord) return false;
+        const sz = saleRecord.size === "200ml" ? "200ml" : "100ml";
+        const sKey = sz === "100ml" ? "stock100" : "stock200";
+        const rKey = sz === "100ml" ? "saleOrReturnStock100" : "saleOrReturnStock200";
+        p[sKey] = p[sKey] || {};
+        p[rKey] = p[rKey] || {};
+        const qty = Math.max(1, Number(saleRecord.qty || 1));
+        if (saleRecord.saleMode === "sale_or_return" || saleRecord.isSor) {
+          p[rKey][saleRecord.productId] = Number(p[rKey][saleRecord.productId] || 0) + qty;
+        } else {
+          p[sKey][saleRecord.productId] = Number(p[sKey][saleRecord.productId] || 0) + qty;
+        }
+        const idx = Array.isArray(state.db.partnerSales)
+          ? state.db.partnerSales.findIndex(x => x && String(x.id) === String(saleRecord.id))
+          : -1;
+        if (idx !== -1) state.db.partnerSales.splice(idx, 1);
+        const profitAmt = Number(saleRecord.partnerProfit != null ? saleRecord.partnerProfit : saleRecord.profit || 0);
+        p.totalSoldUnits = Math.max(0, Number(p.totalSoldUnits || 0) - qty);
+        p.totalProfitEarned = Math.max(0, Number((Number(p.totalProfitEarned || 0) - profitAmt).toFixed(2)));
+        p.pendingDue = getPartnerPendingDue(p);
+        if (!skipRemotePartnerSync) {
+          saveLocalDB();
+          fbUpdate("partners", p.id, {
+            stock100: p.stock100 || {},
+            stock200: p.stock200 || {},
+            saleOrReturnStock100: p.saleOrReturnStock100 || {},
+            saleOrReturnStock200: p.saleOrReturnStock200 || {},
+            pendingDue: p.pendingDue,
+            totalSoldUnits: p.totalSoldUnits,
+            totalProfitEarned: p.totalProfitEarned
+          });
+        }
+        if (saleRecord.id) fbDelete("partner_sales", saleRecord.id);
+        return true;
+      }
+      function renderPartnerUndoBar(partner, lc) {
+        const u = state.partnerUndo;
+        if (!u || !partner || String(u.partnerId) !== String(partner.id)) return "";
+        const rem = getPartnerUndoRemainingSec();
+        if (rem <= 0) return "";
+        const szLabel = u.size === "200ml" ? "200 ml" : "100 ml";
+        const oppSz = u.size === "100ml" ? "200ml" : "100ml";
+        const oppSKey = oppSz === "100ml" ? "stock100" : "stock200";
+        const oppRKey = oppSz === "100ml" ? "saleOrReturnStock100" : "saleOrReturnStock200";
+        const oppStock = Number((partner[oppSKey] || {})[u.productId] || 0) + Number((partner[oppRKey] || {})[u.productId] || 0);
+        const prodObj = (state.db.products || []).find(x => x.id === u.productId) || { id: u.productId, nameEn: u.productName, nameMl: u.productNameMl };
+        const dispName = prodText(prodObj, "name") || u.productName;
+        const pct = Math.max(0, Math.min(100, ((u.expiresAt - Date.now()) / PARTNER_UNDO_WINDOW_MS) * 100));
+        const swapLabel = oppSz === "100ml" ? lc.undoSwitchTo100 : lc.undoSwitchTo200;
+        return `
+          <div id="zp-partner-undo-bar" class="zp-partner-undo-bar" role="status" aria-live="polite">
+            <div class="zp-undo-inner">
+              <div class="zp-undo-top">
+                <div class="zp-undo-msg">
+                  ${esc(lc.undoLoggedLabel)}: <strong>${esc(dispName)} (${esc(szLabel)})</strong> ·
+                  <span class="zp-undo-count-pill tabular" data-undo-countdown>${esc(lc.undoInLabel)} ${rem}s</span>
+                </div>
+                <button type="button" class="zp-undo-dismiss" data-action="partner-undo-dismiss" aria-label="${esc(lc.undoDismissAria)}">×</button>
+              </div>
+              <div class="zp-undo-actions">
+                <button type="button" class="zp-undo-btn is-undo" data-action="partner-undo-sale">${esc(lc.undoBtn)}</button>
+                ${oppStock > 0 ? `<button type="button" class="zp-undo-btn is-swap" data-action="partner-swap-size">${esc(swapLabel)}</button>` : ""}
+              </div>
+            </div>
+            <div class="zp-undo-track"><div class="zp-undo-fill" data-undo-progress style="width:${pct.toFixed(1)}%;"></div></div>
+          </div>
+        `;
+      }
+
+      function normalizePartnerPhone(raw) {
+        let digits = String(raw || "").replace(/\D/g, "");
+        if (!digits) return "";
+        while (digits.length > 10 && (digits.startsWith("0") || digits.startsWith("91"))) {
+          digits = digits.startsWith("0") ? digits.slice(1) : digits.slice(2);
+        }
+        return digits;
+      }
+      function findPartnerByPhone(rawPhone, excludePartnerId) {
+        const norm = normalizePartnerPhone(rawPhone);
+        if (!norm) return null;
+        return (state.db.partners || []).find(x => {
+          if (!x || x.active === false) return false;
+          if (excludePartnerId && String(x.id) === String(excludePartnerId)) return false;
+          return normalizePartnerPhone(x.phone) === norm;
+        }) || null;
+      }
+
+      function buildPartnerUpiUrl(partner, amount) {
+        const cfg = state.db.config || {};
+        const upiId = String(cfg.upiId || "zeropest.kerala@okaxis").trim();
+        const amt = Math.max(0, Number(amount || 0));
+        const note = `Partner Due - ${String((partner && partner.name) || "Partner").trim()}`;
+        return `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent("ZERO PEST")}&am=${encodeURIComponent(amt.toFixed(2))}&cu=INR&tn=${encodeURIComponent(note)}`;
+      }
+      function buildPartnerPayWaUrl(partner, amount) {
+        const cfg = state.db.config || {};
+        const waDigits = String(cfg.whatsappNumber || BRAND.whatsappDigits).replace(/\D/g, "");
+        const amt = Math.max(0, Number(amount || 0));
+        const pName = String((partner && partner.name) || "Partner").trim();
+        const msg = `ZERO PEST — Partner Payment Screenshot\nPartner: ${pName}\nAmount Paid: ${fmtINR(amt)}\nDate: ${formatDateDDMMYYYY(Date.now())}\n\nPlease verify and update my pending due.`;
+        return `https://wa.me/${waDigits}?text=${encodeURIComponent(msg)}`;
+      }
+      function renderPartnerPayModal(partner, liveDue, lc) {
+        if (!partner || !state.partnerPayOpen) return "";
+        const cfg = state.db.config || {};
+        const upiId = String(cfg.upiId || "zeropest.kerala@okaxis").trim();
+        const gpayNo = String(cfg.gpayNumber || BRAND.phoneDisplay).trim();
+        const rawAmt = state.partnerPayAmount !== "" && state.partnerPayAmount != null ? Number(state.partnerPayAmount) : Number(liveDue || 0);
+        const amt = Number.isFinite(rawAmt) && rawAmt > 0 ? rawAmt : Number(liveDue || 0);
+        const note = `Partner Due - ${String(partner.name || "Partner").trim()}`;
+        const upiHref = buildPartnerUpiUrl(partner, amt);
+        const waHref = buildPartnerPayWaUrl(partner, amt);
+        return `
+          <div class="overlay overlay-center" data-action="close-partner-pay">
+            <div class="ppay-modal" role="dialog" aria-modal="true" aria-label="${esc(lc.partnerPayModalTitle)}" data-stop="1">
+              <div class="ppay-head">
+                <div>
+                  <h3 class="font-display" style="font-size:21px;margin:0;color:#FFFFFF;">${esc(lc.partnerPayModalTitle)}</h3>
+                  <div style="font-size:11.5px;color:#E7CE99;margin-top:2px;">${esc(partner.name)}</div>
+                </div>
+                <button type="button" data-action="close-partner-pay" aria-label="Close" style="color:#FFFFFF;font-size:24px;line-height:1;">×</button>
+              </div>
+              <div class="ppay-body">
+                <div class="ppay-info-box">
+                  <div class="ppay-row">
+                    <span class="ppay-k">${esc(lc.partnerPayeeLabel)}</span>
+                    <span class="ppay-v" style="color:var(--zp-primary);">ZERO PEST</span>
+                  </div>
+                  <div class="ppay-row">
+                    <div style="min-width:0;">
+                      <div class="ppay-k">UPI ID</div>
+                      <div class="ppay-v" style="font-family:monospace;">${esc(upiId)}</div>
+                    </div>
+                    <button type="button" class="btn btn-outline btn-sm" data-action="copy-partner-pay" data-val="${esc(upiId)}" data-label="${esc(lc.partnerCopyUpiBtn)}">${esc(lc.partnerCopyUpiBtn)}</button>
+                  </div>
+                  <div class="ppay-row">
+                    <div style="min-width:0;">
+                      <div class="ppay-k">GPay Number</div>
+                      <div class="ppay-v tabular">${esc(gpayNo)}</div>
+                    </div>
+                    <button type="button" class="btn btn-outline btn-sm" data-action="copy-partner-pay" data-val="${esc(gpayNo)}" data-label="${esc(lc.partnerCopyNumberBtn)}">${esc(lc.partnerCopyNumberBtn)}</button>
+                  </div>
+                  <div class="ppay-row">
+                    <span class="ppay-k">${esc(lc.partnerPayNoteLabel)}</span>
+                    <span style="font-size:12px;color:var(--zp-ink-muted);font-weight:600;">${esc(note)}</span>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="field-label" for="zp-ppay-amt">${esc(lc.partnerPayAmountLabel)}</label>
+                  <input id="zp-ppay-amt" class="ppay-amt-input tabular" type="number" inputmode="decimal" step="0.01" min="1" data-action="partner-pay-amount" value="${esc(amt.toFixed(2))}" />
+                  <div style="font-size:11.5px;color:var(--zp-ink-muted);margin-top:5px;">${esc(lc.partnerPayPartialHint)}</div>
+                </div>
+
+                <div style="display:grid;gap:9px;">
+                  <a id="zp-ppay-upi-link" href="${esc(upiHref)}" class="btn btn-primary btn-full">${esc(lc.partnerOpenUpiAppBtn)} (${esc(fmtINR(amt))})</a>
+                  <a id="zp-ppay-wa-link" href="${esc(waHref)}" target="_blank" rel="noreferrer" class="btn btn-outline-strong btn-full">${esc(lc.partnerSendScreenshotBtn)}</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function applyPartnerLifetimeEdit(partner, nextProfitRaw, nextUnitsRaw, isResetZero) {
+        if (!isAdminPartnerPreview() || !partner) return;
+        const lcNow = COPY[state.lang] || COPY.en;
+        const newProfit = Math.max(0, Number((Number(nextProfitRaw) || 0).toFixed(2)));
+        const newUnits = Math.max(0, Math.round(Number(nextUnitsRaw) || 0));
+        const allSales = Array.isArray(state.db.partnerSales) ? state.db.partnerSales : [];
+        const mySales = allSales.filter(s => String(s.partnerId) === String(partner.id));
+        const salesProfit = mySales.reduce((sum, s) => sum + Math.max(0, Number(s.partnerProfit || 0)), 0);
+        const salesUnits = mySales.reduce((sum, s) => sum + Math.max(0, Number(s.qty || 1)), 0);
+        const shouldClearSales = Boolean(isResetZero || newProfit < salesProfit || newUnits < salesUnits);
+        let clearedCount = 0;
+        if (shouldClearSales && mySales.length > 0) {
+          clearedCount = mySales.length;
+          const myIds = new Set(mySales.map(s => String(s.id)));
+          mySales.forEach(s => { if (s && s.id) fbDelete("partner_sales", s.id); });
+          state.db.partnerSales = allSales.filter(s => !myIds.has(String(s.id)));
+        }
+        partner.totalProfitEarned = newProfit;
+        partner.totalSoldUnits = newUnits;
+        clearPartnerUndo(false);
+        saveLocalDB();
+        fbUpdate("partners", partner.id, {
+          totalProfitEarned: partner.totalProfitEarned,
+          totalSoldUnits: partner.totalSoldUnits
+        });
+        const actionTag = isResetZero ? "RESET_PARTNER_LIFETIME" : "EDIT_PARTNER_LIFETIME";
+        logAudit(
+          actionTag,
+          "partners/" + partner.id,
+          `${partner.name}: profit=${fmtINR(newProfit)}, units=${newUnits}${clearedCount > 0 ? ` (cleared ${clearedCount} sales log entries)` : ""}`
+        );
+        state.partnerEditModal = null;
+        state.partnerMsg = `${lcNow.partnerEditSavedToast}: ${fmtINR(newProfit)} · ${newUnits}`;
+        showToast(lcNow.partnerEditSavedToast);
+        render();
+      }
+      function renderPartnerLifetimeEditModal(partner, lifetime, lc) {
+        const m = state.partnerEditModal;
+        if (!isAdminPartnerPreview() || !partner || !m || String(m.partnerId) !== String(partner.id)) return "";
+        const isPassStep = m.step !== "edit";
+        return `
+          <div class="overlay overlay-center" data-action="close-partner-lifetime-edit">
+            <div class="ppay-modal" role="dialog" aria-modal="true" aria-label="${esc(lc.partnerEditModalTitle)}" data-stop="1">
+              <div class="ppay-head">
+                <div>
+                  <h3 class="font-display" style="font-size:21px;margin:0;color:#FFFFFF;">${esc(lc.partnerEditModalTitle)}</h3>
+                  <div style="font-size:11.5px;color:#E7CE99;margin-top:2px;">${esc(partner.name)} · ${esc(partner.code)}</div>
+                </div>
+                <button type="button" data-action="close-partner-lifetime-edit" aria-label="Close" style="color:#FFFFFF;font-size:24px;line-height:1;">×</button>
+              </div>
+              <div class="ppay-body">
+                ${isPassStep ? `
+                  <form id="partner-lifetime-pass-form" style="display:grid;gap:12px;">
+                    <div>
+                      <label class="field-label" for="zp-ple-pass">${esc(lc.partnerEditPassLabel)}</label>
+                      <input id="zp-ple-pass" name="adminPass" type="password" inputmode="numeric" class="input tabular" placeholder="•••" autocomplete="off" required />
+                    </div>
+                    ${m.err ? `<div class="alert alert-error">${esc(m.err)}</div>` : ""}
+                    <div style="display:flex;gap:8px;justify-content:flex-end;">
+                      <button type="button" class="btn btn-outline btn-sm" data-action="close-partner-lifetime-edit">Cancel</button>
+                      <button type="submit" class="btn btn-primary btn-sm">${esc(lc.partnerEditUnlockBtn)}</button>
+                    </div>
+                  </form>
+                ` : `
+                  <form id="partner-lifetime-save-form" style="display:grid;gap:12px;">
+                    <div>
+                      <label class="field-label" for="zp-ple-profit">${esc(lc.partnerEditProfitLabel)}</label>
+                      <input id="zp-ple-profit" name="profit" type="number" inputmode="decimal" step="0.01" min="0" class="ppay-amt-input tabular" value="${esc(m.profit !== "" ? m.profit : Number(lifetime.profit || 0).toFixed(2))}" required />
+                    </div>
+                    <div>
+                      <label class="field-label" for="zp-ple-units">${esc(lc.partnerEditSoldLabel)}</label>
+                      <input id="zp-ple-units" name="units" type="number" inputmode="numeric" step="1" min="0" class="ppay-amt-input tabular" value="${esc(m.units !== "" ? m.units : String(Math.round(Number(lifetime.units || 0))))}" required />
+                    </div>
+                    <div class="ple-note">${esc(lc.partnerEditClearSalesNote)}</div>
+                    ${m.err ? `<div class="alert alert-error">${esc(m.err)}</div>` : ""}
+                    <button type="button" class="btn btn-outline ple-reset-btn" data-action="partner-lifetime-reset-zero">${esc(lc.partnerEditResetZeroBtn)}</button>
+                    <div style="display:flex;gap:8px;justify-content:flex-end;">
+                      <button type="button" class="btn btn-outline btn-sm" data-action="close-partner-lifetime-edit">Cancel</button>
+                      <button type="submit" class="btn btn-primary btn-sm">${esc(lc.partnerEditSaveBtn)}</button>
+                    </div>
+                  </form>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
       function exitAdminPartnerPreview() {
+        clearPartnerUndo(false);
+        state.partnerPayOpen = false;
+        state.partnerPayAmount = "";
+        state.partnerEditModal = null;
         state.activePartnerId = null;
         state.partnerViewMode = null;
         state.partnerMsg = "";
@@ -10397,6 +11277,8 @@
           return false;
         }
         if (state.view === "partner") {
+          if (state.partnerEditModal) { state.partnerEditModal = null; return true; }
+          if (state.partnerPayOpen) { state.partnerPayOpen = false; return true; }
           if (state.partnerBreakdown) { state.partnerBreakdown = null; return true; }
           if (state.partnerSalesLogOpen) { state.partnerSalesLogOpen = false; return true; }
           if (state.restockOpen) { state.restockOpen = false; return true; }
@@ -10423,6 +11305,7 @@
           if (state.editProdModalId) { state.editProdModalId = null; state.editProdErr = ""; return true; }
           if (state.showAddProduct) { state.showAddProduct = false; return true; }
           if (state.deleteProdModalId) { state.deleteProdModalId = null; return true; }
+          if (state.removePartnerModalId) { state.removePartnerModalId = null; state.removePartnerErr = ""; return true; }
           if (state.ledgerEditId) { state.ledgerEditId = null; return true; }
           if (state.ledgerUndoId) { state.ledgerUndoId = null; return true; }
           if (state.cleanupModal) { if (!state.cleanupBusy) state.cleanupModal = null; return true; }
@@ -10889,7 +11772,13 @@
                 </form>
               </div>
             ` : `
-              <section class="partner-hero-earn is-clickable" data-action="open-partner-breakdown" data-kind="profit" role="button" tabindex="0" aria-haspopup="dialog" aria-label="${esc(lc.partnerLifetimeLabel)}">
+              <section class="partner-hero-earn is-clickable${isPreview ? " has-admin-edit" : ""}" data-action="open-partner-breakdown" data-kind="profit" role="button" tabindex="0" aria-haspopup="dialog" aria-label="${esc(lc.partnerLifetimeLabel)}">
+                ${isPreview ? `
+                  <button type="button" class="partner-hero-edit-btn" data-action="open-partner-lifetime-edit" data-stop="1" aria-label="${esc(lc.partnerEditModalTitle)}">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                    <span>${esc(lc.partnerEditResetBtn)}</span>
+                  </button>
+                ` : ""}
                 <div class="partner-hero-left">
                   <span class="partner-hero-eyebrow">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01L12 2z"></path></svg>
@@ -10958,7 +11847,14 @@
                   </button>
                   <div class="kpi-card"><div class="kpi-label">${esc(lc.partnerStatTotalTaken)}</div><div class="kpi-val tabular">${esc(fmtINR(partner.totalTakenValue || 0))}</div></div>
                   <div class="kpi-card"><div class="kpi-label">${esc(lc.partnerStatTotalPaid)}</div><div class="kpi-val tabular">${esc(fmtINR(partner.totalPaid || 0))}</div></div>
-                  <div class="kpi-card"><div class="kpi-label">${esc(lc.partnerStatPendingDue)}</div><div class="kpi-val tabular${liveDue === 0 ? " is-settled" : ""}">${liveDue === 0 ? `${esc(fmtINR(0))} — ${esc(lc.partnerDueSettled)}` : esc(fmtINR(liveDue))}</div></div>
+                  <div class="kpi-card">
+                    <div class="kpi-label">${esc(lc.partnerStatPendingDue)}</div>
+                    <div class="kpi-val tabular${liveDue === 0 ? " is-settled" : ""}">${liveDue === 0 ? esc(fmtINR(0)) : esc(fmtINR(liveDue))}</div>
+                    ${liveDue > 0
+                      ? `<button type="button" class="partner-pay-btn" data-action="open-partner-pay">₹ ${esc(lc.partnerPayUpiBtn)}</button>`
+                      : `<div class="partner-settled-pill">✓ ${esc(lc.partnerAllSettled)}</div>`
+                    }
+                  </div>
                 </div>
               ` : `
                 <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:28px;">
@@ -10967,7 +11863,14 @@
                     <div class="kpi-val tabular">${lifetime.units}</div>
                     <div class="kpi-tap-hint">${esc(lc.partnerTapBreakdown)} ${cueArrow}</div>
                   </button>
-                  <div class="kpi-card"><div class="kpi-label">${esc(lc.partnerStatPendingDue)}</div><div class="kpi-val tabular${liveDue === 0 ? " is-settled" : ""}">${liveDue === 0 ? `${esc(fmtINR(0))} — ${esc(lc.partnerDueSettled)}` : esc(fmtINR(liveDue))}</div></div>
+                  <div class="kpi-card">
+                    <div class="kpi-label">${esc(lc.partnerStatPendingDue)}</div>
+                    <div class="kpi-val tabular${liveDue === 0 ? " is-settled" : ""}">${liveDue === 0 ? esc(fmtINR(0)) : esc(fmtINR(liveDue))}</div>
+                    ${liveDue > 0
+                      ? `<button type="button" class="partner-pay-btn" data-action="open-partner-pay">₹ ${esc(lc.partnerPayUpiBtn)}</button>`
+                      : `<div class="partner-settled-pill">✓ ${esc(lc.partnerAllSettled)}</div>`
+                    }
+                  </div>
                 </div>
               `}
 
@@ -11067,6 +11970,9 @@
             `}
           </main>
           ${partner && state.partnerBreakdown ? renderPartnerBreakdownModal(partner, lifetime, lc) : ""}
+          ${partner && state.partnerPayOpen ? renderPartnerPayModal(partner, liveDue, lc) : ""}
+          ${partner && isPreview && state.partnerEditModal ? renderPartnerLifetimeEditModal(partner, lifetime, lc) : ""}
+          ${partner ? renderPartnerUndoBar(partner, lc) : ""}
         `;
       }
 
@@ -11665,6 +12571,7 @@
                       </select>
                       <input class="input" name="location" placeholder="Town / District" />
                       <input class="input" name="pin" value="1234" placeholder="4-Digit PIN" />
+                      ${state.addPartnerErr ? `<div role="alert" style="grid-column:1/-1;padding:9px 12px;border-radius:7px;border:1.5px solid #b91c1c;background:rgba(185,28,28,0.08);color:#b91c1c;font-size:12.5px;font-weight:700;">⚠ ${esc(state.addPartnerErr)}</div>` : ""}
                       <button type="submit" class="btn btn-primary btn-sm" style="grid-column:1/-1;justify-self:start;">${esc(ac.saveChanges)}</button>
                     </form>
                   ` : ""}
@@ -11685,7 +12592,15 @@
                           <td class="tabular">${esc(fmtINR(p.totalTakenValue || 0))}</td>
                           <td class="tabular">${esc(fmtINR(p.totalPaid || 0))}</td>
                           <td class="tabular">${pd === 0 ? `<span class="zp-due-settled">${esc(fmtINR(0))} — ${esc(settledTxt)}</span>` : `<strong>${esc(fmtINR(pd))}</strong>`}</td>
-                          <td><button class="text-link" data-action="open-partner-view" data-id="${esc(p.id)}">${esc(ac.openView)}</button></td>
+                          <td>
+                            <div style="display:flex;align-items:center;gap:10px;white-space:nowrap;">
+                              <button class="text-link" data-action="open-partner-view" data-id="${esc(p.id)}">${esc(ac.openView)}</button>
+                              <button type="button" class="partner-remove-btn" data-action="open-remove-partner" data-id="${esc(p.id)}" aria-label="${esc(ac.rmPartnerTitle)}: ${esc(p.name)}">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg>
+                                <span>${esc(ac.rmPartnerBtn)}</span>
+                              </button>
+                            </div>
+                          </td>
                         </tr>`;
                       }).join("")}</tbody>
                     </table></div>
@@ -11806,10 +12721,11 @@
                       </label>
                     </div>
                     <div class="form-grid-3">
-                      <div><label class="field-label">UPI ID</label><input class="input" name="upiId" value="${esc(cfg.upiId)}" /></div>
-                      <div><label class="field-label">GPay Number</label><input class="input" name="gpayNumber" value="${esc(cfg.gpayNumber)}" /></div>
+                      <div><label class="field-label">Admin UPI ID</label><input class="input" name="upiId" value="${esc(cfg.upiId)}" placeholder="yourname@okaxis" /></div>
+                      <div><label class="field-label">Admin GPay Number</label><input class="input" name="gpayNumber" value="${esc(cfg.gpayNumber)}" placeholder="+91 70341 32343" /></div>
                       <div><label class="field-label">WhatsApp</label><input class="input" name="whatsappNumber" value="${esc(cfg.whatsappNumber)}" /></div>
                     </div>
+                    <div style="font-size:11.5px;color:var(--zp-ink-muted);margin-top:-6px;">Saved UPI ID &amp; GPay Number automatically update both Storefront checkout and the Partner Portal <strong>Pay via GPay / UPI</strong> button.</div>
                     <div style="max-width:340px;">
                       <label class="field-label">${esc(ac.gstinLabel)}</label>
                       <input class="input tabular" name="gstin" value="${esc(cfg.gstin || "")}" placeholder="${esc(ac.gstinPh)}" maxlength="24" style="text-transform:uppercase;" />
@@ -11928,6 +12844,7 @@
           ${state.adminUnlocked && state.showAddProduct ? renderAddProductModal(ac) : ""}
           ${state.adminUnlocked && state.editProdModalId ? renderEditProductModal(ac) : ""}
           ${state.adminUnlocked && state.deleteProdModalId ? renderDeleteProductModal(ac) : ""}
+          ${state.adminUnlocked && state.removePartnerModalId ? renderRemovePartnerModal(ac) : ""}
           ${state.adminUnlocked && state.ledgerEditId ? renderLedgerEditModal(ac) : ""}
           ${state.adminUnlocked && state.ledgerUndoId ? renderLedgerUndoModal(ac) : ""}
           ${state.adminUnlocked && state.cleanupModal ? renderCleanupConfirmModal(ac) : ""}
@@ -15530,6 +16447,55 @@
         `;
       }
 
+      function renderRemovePartnerModal(ac) {
+        const p = (state.db.partners || []).find(x => x.id === state.removePartnerModalId);
+        if (!p) return "";
+        const remStock = partnerTotalBottles(p);
+        const remDue = getPartnerPendingDue(p);
+        let warnMsg = "";
+        if (remStock > 0 && remDue > 0) {
+          warnMsg = String(ac.rmPartnerWarnBoth || "").replace("{stock}", String(remStock)).replace("{due}", fmtINR(remDue));
+        } else if (remStock > 0) {
+          warnMsg = String(ac.rmPartnerWarnStock || "").replace("{stock}", String(remStock));
+        } else if (remDue > 0) {
+          warnMsg = String(ac.rmPartnerWarnDue || "").replace("{due}", fmtINR(remDue));
+        }
+        const subMsg = String(ac.rmPartnerSub || "").replace("{name}", p.name);
+        const returnLbl = String(ac.rmPartnerReturnStock || "").replace("{stock}", String(remStock));
+        return `
+          <div class="overlay overlay-center" data-action="close-remove-partner" role="dialog" aria-modal="true" aria-labelledby="rm-partner-title">
+            <form id="remove-partner-form" class="stock-modal-box" data-stop="1" style="max-width:450px;">
+              <div class="stock-modal-head">
+                <div>
+                  <h2 id="rm-partner-title" class="font-display" style="font-size:22px;margin:0;color:var(--zp-danger);line-height:1.2;">${esc(ac.rmPartnerTitle)}</h2>
+                  <div style="font-size:12px;color:var(--zp-ink-muted);margin-top:2px;">${esc(p.name)} · ${esc(p.phone || "")}</div>
+                </div>
+                <button type="button" data-action="close-remove-partner" aria-label="${esc(ac.cancel)}" style="font-size:24px;line-height:1;padding:2px 6px;color:var(--zp-ink-muted);">×</button>
+              </div>
+              <div class="stock-modal-body" style="display:grid;gap:12px;">
+                <p style="font-size:13px;line-height:1.5;color:var(--zp-ink-muted);margin:0;">${esc(subMsg)}</p>
+                ${warnMsg ? `<div class="rmp-warn-box" role="alert">⚠ ${esc(warnMsg)}</div>` : ""}
+                ${remStock > 0 ? `
+                  <label class="rmp-return-check">
+                    <input type="checkbox" name="returnStock" checked />
+                    <span><strong>${esc(returnLbl)}</strong></span>
+                  </label>
+                ` : ""}
+                <div>
+                  <label class="field-label" for="zp-rm-partner-pass">${esc(ac.rmPartnerPassLabel)}</label>
+                  <input id="zp-rm-partner-pass" class="input tabular" type="password" inputmode="numeric" maxlength="10" name="adminPass" required autocomplete="off" placeholder="456" />
+                  ${state.removePartnerErr ? `<div style="font-size:12px;color:var(--zp-danger);font-weight:700;margin-top:6px;">${esc(state.removePartnerErr)}</div>` : ""}
+                </div>
+              </div>
+              <div class="stock-modal-foot">
+                <button type="button" class="btn btn-outline btn-sm" data-action="close-remove-partner">${esc(ac.cancel)}</button>
+                <button type="submit" class="btn btn-sm" style="background:var(--zp-danger);color:#fff;border:1px solid var(--zp-danger);">${esc(ac.rmPartnerConfirmBtn)}</button>
+              </div>
+            </form>
+          </div>
+        `;
+      }
+
       function renderGodownStockModal(ac) {
         const LOW_THRESHOLD = 20;
         const products = state.db.products || [];
@@ -15710,6 +16676,8 @@
           action === "close-ledger-undo" ||
           action === "close-cleanup-modal" ||
           action === "close-partner-breakdown" ||
+          action === "close-partner-pay" ||
+          action === "close-partner-lifetime-edit" ||
           action === "vid-close-preview"
         ) && stop && ev.target !== btn) return;
 
@@ -16039,6 +17007,10 @@
           render();
         } else if (action === "partner-logout") {
           const lcNow = COPY[state.lang] || COPY.en;
+          clearPartnerUndo(false);
+          state.partnerPayOpen = false;
+          state.partnerPayAmount = "";
+          state.partnerEditModal = null;
           state.activePartnerId = null;
           state.partnerViewMode = null;
           state.partnerMsg = "";
@@ -16144,7 +17116,188 @@
             saleMode: sale.saleMode,
             pendingAdded: sale.pendingAdded
           });
+          state.partnerUndo = {
+            saleId: sale.id,
+            partnerId: p.id,
+            productId: prod.id,
+            productName: prod.nameEn,
+            productNameMl: prod.nameMl || "",
+            size: sz,
+            saleMode: sale.saleMode,
+            isSor,
+            qty: 1,
+            unitRate: rate,
+            mrp,
+            partnerProfit: profit,
+            pendingAdded: pendingAdd,
+            date: sale.date,
+            expiresAt: Date.now() + PARTNER_UNDO_WINDOW_MS
+          };
+          startPartnerUndoTimer();
           state.partnerMsg = `Recorded -1 Sold: ${prod.nameEn} (${sz}) · Profit +${fmtINR(profit)}${isSor ? " · Sale-or-Return due +" + fmtINR(pendingAdd) : ""}`;
+          render();
+        } else if (action === "partner-undo-dismiss") {
+          clearPartnerUndo(true);
+        } else if (action === "open-partner-pay") {
+          const p = state.db.partners.find(x => x.id === state.activePartnerId);
+          const dueNow = getPartnerPendingDue(p);
+          if (!p || dueNow <= 0) return;
+          state.partnerPayAmount = dueNow.toFixed(2);
+          state.partnerPayOpen = true;
+          pushHistoryGuard("partner-pay");
+          render();
+        } else if (action === "close-partner-pay") {
+          state.partnerPayOpen = false;
+          render();
+        } else if (action === "open-partner-lifetime-edit") {
+          if (!isAdminPartnerPreview()) return;
+          const p = state.db.partners.find(x => x.id === state.activePartnerId);
+          if (!p) return;
+          state.partnerEditModal = { step: "pass", partnerId: p.id, profit: "", units: "", err: "" };
+          pushHistoryGuard("partner-lifetime-edit");
+          render();
+        } else if (action === "close-partner-lifetime-edit") {
+          state.partnerEditModal = null;
+          render();
+        } else if (action === "partner-lifetime-reset-zero") {
+          if (!isAdminPartnerPreview() || !state.partnerEditModal || state.partnerEditModal.step !== "edit") return;
+          const p = state.db.partners.find(x => x.id === state.partnerEditModal.partnerId);
+          if (!p) { state.partnerEditModal = null; render(); return; }
+          applyPartnerLifetimeEdit(p, 0, 0, true);
+        } else if (action === "copy-partner-pay") {
+          const val = btn.getAttribute("data-val") || "";
+          const origLbl = btn.getAttribute("data-label") || "Copy";
+          const lcNow = COPY[state.lang] || COPY.en;
+          copyPlainText(val).then(() => {
+            btn.textContent = lcNow.copiedBtn || "Copied!";
+            showToast((lcNow.copiedBtn || "Copied!") + " " + val);
+            setTimeout(() => { btn.textContent = origLbl; }, 1400);
+          });
+        } else if (action === "partner-undo-sale") {
+          const u = state.partnerUndo;
+          if (!u || getPartnerUndoRemainingSec() <= 0) {
+            clearPartnerUndo(true);
+            return;
+          }
+          const p = state.db.partners.find(x => x.id === u.partnerId);
+          const existingSale = (state.db.partnerSales || []).find(x => x && String(x.id) === String(u.saleId));
+          const targetSale = existingSale || {
+            id: u.saleId,
+            partnerId: u.partnerId,
+            productId: u.productId,
+            size: u.size,
+            qty: 1,
+            saleMode: u.saleMode,
+            isSor: u.isSor,
+            partnerProfit: u.partnerProfit
+          };
+          if (p) revertPartnerSaleRecord(p, targetSale, false);
+          clearPartnerUndo(false);
+          const lcNow = COPY[state.lang] || COPY.en;
+          const prodObj = (state.db.products || []).find(x => x.id === u.productId) || { id: u.productId, nameEn: u.productName, nameMl: u.productNameMl };
+          const dispName = prodText(prodObj, "name") || u.productName;
+          const szLabel = u.size === "200ml" ? "200 ml" : "100 ml";
+          const undoMsg = String(lcNow.undoDoneToast || "Sale undone: {item} ({size})").replace("{item}", dispName).replace("{size}", szLabel);
+          state.partnerMsg = undoMsg;
+          showToast(undoMsg);
+          render();
+        } else if (action === "partner-swap-size") {
+          const u = state.partnerUndo;
+          if (!u || getPartnerUndoRemainingSec() <= 0) {
+            clearPartnerUndo(true);
+            return;
+          }
+          const p = state.db.partners.find(x => x.id === u.partnerId);
+          const prod = state.db.products.find(x => x.id === u.productId);
+          const newSz = u.size === "100ml" ? "200ml" : "100ml";
+          if (!p || !prod) {
+            clearPartnerUndo(true);
+            return;
+          }
+          const nSKey = newSz === "100ml" ? "stock100" : "stock200";
+          const nRKey = newSz === "100ml" ? "saleOrReturnStock100" : "saleOrReturnStock200";
+          p[nSKey] = p[nSKey] || {};
+          p[nRKey] = p[nRKey] || {};
+          const oppSor = Number(p[nRKey][prod.id] || 0);
+          const oppReg = Number(p[nSKey][prod.id] || 0);
+          if (oppSor <= 0 && oppReg <= 0) {
+            clearPartnerUndo(true);
+            return;
+          }
+          const existingSale = (state.db.partnerSales || []).find(x => x && String(x.id) === String(u.saleId));
+          const oldSale = existingSale || {
+            id: u.saleId,
+            partnerId: u.partnerId,
+            productId: u.productId,
+            size: u.size,
+            qty: 1,
+            saleMode: u.saleMode,
+            isSor: u.isSor,
+            partnerProfit: u.partnerProfit,
+            date: u.date
+          };
+          revertPartnerSaleRecord(p, oldSale, true);
+          const newIsSor = oppSor > 0;
+          if (newIsSor) p[nRKey][prod.id] = oppSor - 1;
+          else p[nSKey][prod.id] = oppReg - 1;
+          const newRate = newSz === "100ml" ? (p.priceTier === "dealer" ? prod.dealerRate100 : prod.shopRate100) : (p.priceTier === "dealer" ? prod.dealerRate200 : prod.shopRate200);
+          const newMrp = newSz === "100ml" ? prod.mrp100 : prod.mrp200;
+          const newProfit = Math.max(0, Number((newMrp - newRate).toFixed(2)));
+          const newPendingAdd = newIsSor ? Number(newRate.toFixed(2)) : 0;
+          p.pendingDue = getPartnerPendingDue(p);
+          p.totalSoldUnits = Number(p.totalSoldUnits || 0) + 1;
+          p.totalProfitEarned = Number((Number(p.totalProfitEarned || 0) + newProfit).toFixed(2));
+          const newSale = {
+            id: uid("psale"),
+            partnerId: p.id,
+            partnerName: p.name,
+            partnerType: p.type,
+            linkedEmail: String(p.linkedEmail || ""),
+            productId: prod.id,
+            productName: prod.nameEn,
+            size: newSz,
+            qty: 1,
+            unitRate: newRate,
+            mrp: newMrp,
+            partnerProfit: newProfit,
+            saleMode: newIsSor ? "sale_or_return" : "standard",
+            pendingAdded: newPendingAdd,
+            date: oldSale.date || new Date().toISOString().slice(0, 10),
+            createdAt: Date.now()
+          };
+          state.db.partnerSales.unshift(newSale);
+          saveLocalDB();
+          fbUpdate("partners", p.id, {
+            stock100: p.stock100 || {},
+            stock200: p.stock200 || {},
+            saleOrReturnStock100: p.saleOrReturnStock100 || {},
+            saleOrReturnStock200: p.saleOrReturnStock200 || {},
+            pendingDue: p.pendingDue,
+            totalSoldUnits: p.totalSoldUnits,
+            totalProfitEarned: p.totalProfitEarned
+          });
+          fbWrite("partner_sales", newSale.id, {
+            partnerId: newSale.partnerId,
+            partnerName: String(newSale.partnerName).slice(0, 100),
+            partnerType: newSale.partnerType,
+            linkedEmail: newSale.linkedEmail,
+            productId: newSale.productId,
+            productName: String(newSale.productName).slice(0, 100),
+            size: newSale.size,
+            qty: newSale.qty,
+            unitRate: newSale.unitRate,
+            mrp: newSale.mrp,
+            partnerProfit: newSale.partnerProfit,
+            saleMode: newSale.saleMode,
+            pendingAdded: newSale.pendingAdded
+          });
+          clearPartnerUndo(false);
+          const lcNow = COPY[state.lang] || COPY.en;
+          const dispName = prodText(prod, "name") || prod.nameEn;
+          const newSzLabel = newSz === "200ml" ? "200 ml" : "100 ml";
+          const swapMsg = String(lcNow.undoSwitchedToast || "Switched to {size}: {item}").replace("{item}", dispName).replace("{size}", newSzLabel);
+          state.partnerMsg = swapMsg;
+          showToast(swapMsg);
           render();
         } else if (action === "admin-logout") {
           state.adminUnlocked = false;
@@ -16461,6 +17614,7 @@
           render();
         } else if (action === "toggle-add-partner") {
           state.showAddPartner = !state.showAddPartner;
+          state.addPartnerErr = "";
           render();
         } else if (action === "open-partner-view") {
           state.activePartnerId = btn.getAttribute("data-id");
@@ -16471,6 +17625,16 @@
           state.view = "partner";
           pushHistoryGuard("admin-partner-preview");
           window.scrollTo(0, 0);
+          render();
+        } else if (action === "open-remove-partner") {
+          const id = btn.getAttribute("data-id");
+          if (!id) return;
+          state.removePartnerModalId = id;
+          state.removePartnerErr = "";
+          render();
+        } else if (action === "close-remove-partner") {
+          state.removePartnerModalId = null;
+          state.removePartnerErr = "";
           render();
         } else if (action === "dispatch-add-item") {
           const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
@@ -17316,6 +18480,23 @@
 
       document.addEventListener("input", function (ev) {
         const el = ev.target;
+        if (el.getAttribute("data-action") === "partner-pay-amount") {
+          state.partnerPayAmount = el.value;
+          const p = state.db.partners.find(x => x.id === state.activePartnerId);
+          if (p) {
+            const raw = Number(el.value);
+            const amt = Number.isFinite(raw) && raw > 0 ? raw : 0;
+            const lcNow = COPY[state.lang] || COPY.en;
+            const upiA = document.getElementById("zp-ppay-upi-link");
+            if (upiA) {
+              upiA.setAttribute("href", buildPartnerUpiUrl(p, amt));
+              upiA.textContent = `${lcNow.partnerOpenUpiAppBtn} (${fmtINR(amt)})`;
+            }
+            const waA = document.getElementById("zp-ppay-wa-link");
+            if (waA) waA.setAttribute("href", buildPartnerPayWaUrl(p, amt));
+          }
+          return;
+        }
         if (el.getAttribute("data-action") === "mo-rev-comment") {
           const orderNumVal = el.getAttribute("data-order") || "";
           if (orderNumVal) {
@@ -17794,8 +18975,13 @@
           render();
         } else if (form.id === "partner-login-form") {
           const code = String(fd.get("pCode") || "").trim().toLowerCase();
+          const normCodePhone = normalizePartnerPhone(code);
           const pin = String(fd.get("pPin") || "").trim();
-          const match = state.db.partners.find(p => String(p.code || "").toLowerCase() === code || String(p.phone || "").replace(/\D/g, "") === code.replace(/\D/g, ""));
+          const match = state.db.partners.find(p => {
+            if (!p || p.active === false) return false;
+            if (String(p.code || "").toLowerCase() === code) return true;
+            return Boolean(normCodePhone && normalizePartnerPhone(p.phone) === normCodePhone);
+          });
           if (!match) {
             state.partnerErr = "No partner found for that code or phone.";
           } else {
@@ -17835,6 +19021,113 @@
           state.restockOpen = false;
           state.partnerMsg = "Restock request sent live to Zero Pest Admin!";
           render();
+        } else if (form.id === "partner-lifetime-pass-form") {
+          if (!isAdminPartnerPreview() || !state.partnerEditModal) return;
+          const lcNow = COPY[state.lang] || COPY.en;
+          const pass = String(fd.get("adminPass") || "").trim();
+          if (pass !== ADMIN_PASSCODE) {
+            state.partnerEditModal.err = lcNow.partnerEditPassErr || "Incorrect passcode. Enter Admin Passcode (456).";
+            render();
+            return;
+          }
+          const p = state.db.partners.find(x => x.id === state.partnerEditModal.partnerId);
+          if (!p) { state.partnerEditModal = null; render(); return; }
+          const lt = getPartnerLifetimeStats(p);
+          state.partnerEditModal = {
+            step: "edit",
+            partnerId: p.id,
+            profit: Number(lt.profit || 0).toFixed(2),
+            units: String(Math.round(Number(lt.units || 0))),
+            err: ""
+          };
+          render();
+        } else if (form.id === "partner-lifetime-save-form") {
+          if (!isAdminPartnerPreview() || !state.partnerEditModal || state.partnerEditModal.step !== "edit") return;
+          const p = state.db.partners.find(x => x.id === state.partnerEditModal.partnerId);
+          if (!p) { state.partnerEditModal = null; render(); return; }
+          const rawProfit = String(fd.get("profit") ?? "").trim();
+          const rawUnits = String(fd.get("units") ?? "").trim();
+          const nextProfit = Number(rawProfit);
+          const nextUnits = Number(rawUnits);
+          if (rawProfit === "" || !Number.isFinite(nextProfit) || nextProfit < 0 || rawUnits === "" || !Number.isFinite(nextUnits) || nextUnits < 0) {
+            state.partnerEditModal.err = "Enter valid non-negative numbers.";
+            render();
+            return;
+          }
+          applyPartnerLifetimeEdit(p, nextProfit, nextUnits, nextProfit === 0 && Math.round(nextUnits) === 0);
+        } else if (form.id === "remove-partner-form") {
+          const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+          const pass = String(fd.get("adminPass") || "").trim();
+          if (pass !== ADMIN_PASSCODE) {
+            state.removePartnerErr = acNow.rmPartnerPassErr || "Incorrect passcode. Enter Admin Passcode (456).";
+            render();
+            return;
+          }
+          const pid = state.removePartnerModalId;
+          const idx = (state.db.partners || []).findIndex(x => x && x.id === pid);
+          if (idx === -1) {
+            state.removePartnerModalId = null;
+            state.removePartnerErr = "";
+            render();
+            return;
+          }
+          const p = state.db.partners[idx];
+          const shouldReturn = Boolean(form.returnStock && form.returnStock.checked);
+          let returnedTotal = 0;
+          if (shouldReturn) {
+            const pIds = new Set([
+              ...Object.keys(p.stock100 || {}),
+              ...Object.keys(p.saleOrReturnStock100 || {}),
+              ...Object.keys(p.stock200 || {}),
+              ...Object.keys(p.saleOrReturnStock200 || {})
+            ]);
+            pIds.forEach(prodId => {
+              const q100 = Math.max(0, Number((p.stock100 || {})[prodId] || 0) + Number((p.saleOrReturnStock100 || {})[prodId] || 0));
+              const q200 = Math.max(0, Number((p.stock200 || {})[prodId] || 0) + Number((p.saleOrReturnStock200 || {})[prodId] || 0));
+              const prod = (state.db.products || []).find(x => x.id === prodId);
+              if (!prod || (q100 <= 0 && q200 <= 0)) return;
+              if (q100 > 0) {
+                prod.godownStock100 = Number(prod.godownStock100 || 0) + q100;
+                returnedTotal += q100;
+                recordStockLedgerEntry({ productId: prod.id, size: "100ml", entryType: "added", source: "correction", qty: q100, note: "Returned on removing partner: " + p.name, refId: p.id });
+              }
+              if (q200 > 0) {
+                prod.godownStock200 = Number(prod.godownStock200 || 0) + q200;
+                returnedTotal += q200;
+                recordStockLedgerEntry({ productId: prod.id, size: "200ml", entryType: "added", source: "correction", qty: q200, note: "Returned on removing partner: " + p.name, refId: p.id });
+              }
+              fbWrite("products", prod.id, sanitizeProductForFB(prod));
+            });
+          }
+          state.db.partners.splice(idx, 1);
+          if (state.dispatchDraft && state.dispatchDraft.partnerId === p.id) {
+            state.dispatchDraft.partnerId = "";
+            state.dispatchDraft.items = [];
+          }
+          if (state.activePartnerId === p.id) {
+            clearPartnerUndo(false);
+            state.partnerPayOpen = false;
+            state.partnerPayAmount = "";
+            state.partnerEditModal = null;
+            state.activePartnerId = null;
+            state.partnerViewMode = null;
+            savePartnerSession(null);
+          } else {
+            try {
+              const savedRaw = localStorage.getItem(LS_PARTNER_SESSION);
+              if (savedRaw && String(savedRaw) === String(p.id)) savePartnerSession(null);
+            } catch (e) {}
+          }
+          saveLocalDB();
+          fbDelete("partners", p.id);
+          logAudit("REMOVE_PARTNER", "partners/" + p.id, "Removed " + p.name + (returnedTotal > 0 ? " (returned " + returnedTotal + " bottles to Godown)" : ""));
+          state.removePartnerModalId = null;
+          state.removePartnerErr = "";
+          const doneMsg = String(acNow.rmPartnerDoneToast || "Removed partner: {name}").replace("{name}", p.name);
+          state.adminMsg = doneMsg;
+          showToast(doneMsg);
+          render();
+          return;
         } else if (form.id === "admin-login-form") {
           const pass = String(fd.get("passcode") || "").trim();
           if (pass !== ADMIN_PASSCODE) {
@@ -18204,14 +19497,26 @@
           showToast((ADMIN_COPY[state.lang] || ADMIN_COPY.en).pricesUpdatedToast);
           render();
         } else if (form.id === "add-partner-form") {
+          const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
           const name = String(fd.get("name") || "").trim();
+          const rawPhone = String(fd.get("phone") || "").trim().slice(0, 20);
+          const dupPartner = findPartnerByPhone(rawPhone, null);
+          if (dupPartner) {
+            const dupMsg = String(acNow.dupPartnerPhoneErr || "This phone number is already registered for partner: {name}.").replace("{name}", dupPartner.name);
+            state.addPartnerErr = dupMsg;
+            state.adminErr = dupMsg;
+            showToast(dupMsg);
+            render();
+            return;
+          }
+          state.addPartnerErr = "";
           const code = safeId(String(fd.get("code") || "").trim() || ("ZP-" + String(Date.now()).slice(-4)));
           const type = String(fd.get("type") || "shop");
           const pinRaw = String(fd.get("pin") || "1234").trim();
           const pinHash = await hashPin(pinRaw);
           const p = {
             id: code.toLowerCase(), code, name,
-            phone: String(fd.get("phone") || "").trim().slice(0, 20),
+            phone: rawPhone,
             type, priceTier: type === "dealer" ? "dealer" : "shop",
             location: String(fd.get("location") || "").trim().slice(0, 140),
             linkedEmail: "",
