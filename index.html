@@ -2323,9 +2323,52 @@
     @media (min-width: 820px) { .partner-card-grid { grid-template-columns: repeat(2, 1fr); } }
     .partner-prod-card { background: var(--zp-surface); border: 1px solid var(--zp-border); display: flex; flex-direction: column; overflow: hidden; }
     @media (min-width: 520px) { .partner-prod-card { flex-direction: row; } }
-    .partner-prod-img { background: var(--zp-photo-bg); width: 100%; height: 170px; flex-shrink: 0; padding: 8px; display: flex; align-items: center; justify-content: center; }
-    @media (min-width: 520px) { .partner-prod-img { width: 146px; height: auto; min-height: 150px; } }
+    .partner-prod-img { position: relative; background: var(--zp-photo-bg); width: 100%; height: 196px; flex-shrink: 0; padding: 38px 10px 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    @media (min-width: 520px) { .partner-prod-img { width: 164px; height: auto; min-height: 176px; padding: 48px 10px 10px; } }
     .partner-prod-img img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
+    .partner-mrp-badge {
+      position: absolute;
+      top: 8px;
+      inset-inline-end: 8px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      max-width: calc(100% - 16px);
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid #0E5A1E;
+      color: #0E5A1E;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(14, 90, 30, 0.14);
+      pointer-events: none;
+    }
+    .partner-mrp-title { opacity: 0.9; font-weight: 700; }
+    .partner-mrp-prices { font-weight: 800; letter-spacing: 0.01em; }
+    @media (min-width: 520px) {
+      .partner-mrp-badge {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 1px;
+        border-radius: 8px;
+        padding: 3px 8px;
+        font-size: 10px;
+      }
+      [dir="rtl"] .partner-mrp-badge { align-items: flex-start; }
+    }
+    [data-mode="dark"] .partner-mrp-badge {
+      background: rgba(14, 90, 30, 0.95);
+      border-color: #E7CE99;
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+    .partner-rate-line { font-size: 11px; color: var(--zp-ink-muted); line-height: 1.35; }
+    .partner-sell-val { color: #0E5A1E; font-weight: 700; }
+    [data-mode="dark"] .partner-sell-val { color: #7ee094; }
 
     .admin-slot-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
     @media (min-width: 900px) { .admin-slot-grid { grid-template-columns: repeat(3, 1fr); } }
@@ -4933,6 +4976,9 @@
           partnerColRate: "Rate",
           partnerColProfit: "Profit",
           partnerColDate: "Date",
+          partnerSellLabel: "Sell",
+          partnerYourRateLabel: "Your Rate",
+          partnerMrpLabel: "MRP",
           pbTabProduct: "By Product",
           pbTabMonthly: "Monthly & Yearly",
           pbTabRange: "Custom Range",
@@ -5054,6 +5100,9 @@
           partnerColRate: "നിരക്ക്",
           partnerColProfit: "ലാഭം",
           partnerColDate: "തീയതി",
+          partnerSellLabel: "വിൽപ്പന",
+          partnerYourRateLabel: "നിങ്ങളുടെ നിരക്ക്",
+          partnerMrpLabel: "MRP",
           pbTabProduct: "ഉൽപ്പന്നം",
           pbTabMonthly: "മാസവും വർഷവും",
           pbTabRange: "കാലയളവ്",
@@ -5175,6 +5224,9 @@
           partnerColRate: "दर",
           partnerColProfit: "लाभ",
           partnerColDate: "दिनांक",
+          partnerSellLabel: "बिक्री",
+          partnerYourRateLabel: "आपका रेट",
+          partnerMrpLabel: "MRP",
           pbTabProduct: "उत्पाद के अनुसार",
           pbTabMonthly: "मासिक और वार्षिक",
           pbTabRange: "कस्टम अवधि",
@@ -5296,6 +5348,9 @@
           partnerColRate: "விலை",
           partnerColProfit: "லாபம்",
           partnerColDate: "தேதி",
+          partnerSellLabel: "விற்பனை",
+          partnerYourRateLabel: "உங்கள் விலை",
+          partnerMrpLabel: "MRP",
           pbTabProduct: "தயாரிப்பு வாரியாக",
           pbTabMonthly: "மாதாந்திர & ஆண்டு",
           pbTabRange: "தனிப்பயன் காலம்",
@@ -5417,6 +5472,9 @@
           partnerColRate: "ದರ",
           partnerColProfit: "ಲಾಭ",
           partnerColDate: "ದಿನಾಂಕ",
+          partnerSellLabel: "ಮಾರಾಟ",
+          partnerYourRateLabel: "ನಿಮ್ಮ ದರ",
+          partnerMrpLabel: "MRP",
           pbTabProduct: "ಉತ್ಪನ್ನದ ಪ್ರಕಾರ",
           pbTabMonthly: "ಮಾಸಿಕ & ವಾರ್ಷಿಕ",
           pbTabRange: "ಕಸ್ಟಮ್ ಅವಧಿ",
@@ -5538,6 +5596,9 @@
           partnerColRate: "ریٹ",
           partnerColProfit: "منافع",
           partnerColDate: "تاریخ",
+          partnerSellLabel: "فروخت",
+          partnerYourRateLabel: "آپ کا ریٹ",
+          partnerMrpLabel: "MRP",
           pbTabProduct: "پروڈکٹ کے لحاظ سے",
           pbTabMonthly: "ماہانہ اور سالانہ",
           pbTabRange: "مخصوص مدت",
@@ -10919,9 +10980,17 @@
                   const s200 = Number((partner.stock200 || {})[prod.id] || 0);
                   const sor200 = Number((partner.saleOrReturnStock200 || {})[prod.id] || 0);
                   const t200 = s200 + sor200;
+                  const mrp100 = Number(prod.mrp100 || 0);
+                  const mrp200 = Number(prod.mrp200 || 0);
                   return `
                     <div class="partner-prod-card">
-                      <div class="partner-prod-img"><img src="${esc(imgFor(prod.id))}" alt="${esc(prod.nameEn)}" /></div>
+                      <div class="partner-prod-img">
+                        <div class="partner-mrp-badge" aria-label="${esc(lc.partnerSellLabel)} (${esc(lc.partnerMrpLabel)}): ${esc(fmtINR(mrp100))} | ${esc(fmtINR(mrp200))}">
+                          <span class="partner-mrp-title">${esc(lc.partnerSellLabel)} (${esc(lc.partnerMrpLabel)}):</span>
+                          <span class="partner-mrp-prices tabular">${esc(fmtINR(mrp100))} | ${esc(fmtINR(mrp200))}</span>
+                        </div>
+                        <img src="${esc(imgFor(prod.id))}" alt="${esc(prod.nameEn)}" />
+                      </div>
                       <div style="padding:16px;flex:1;display:flex;flex-direction:column;gap:12px;">
                         <div>
                           <h4 class="font-display" style="font-size:22px;margin:0;color:var(--zp-primary);">${esc(prodText(prod, "name"))}</h4>
@@ -10930,14 +10999,14 @@
                         <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--zp-border);gap:10px;">
                           <div>
                             <div class="tabular" style="font-size:13.5px;font-weight:600;">100 ml · ${t100} left</div>
-                            <div style="font-size:11px;color:var(--zp-ink-muted);">Rate ${esc(fmtINR(rateFor(partner, prod, "100ml")))}${sor100 > 0 ? " · " + sor100 + " Sale-or-Return" : ""}</div>
+                            <div class="partner-rate-line tabular">${esc(lc.partnerYourRateLabel)} ${esc(fmtINR(rateFor(partner, prod, "100ml")))} · <span class="partner-sell-val">${esc(lc.partnerSellLabel)} ${esc(fmtINR(mrp100))}</span>${sor100 > 0 ? " · " + sor100 + " Sale-or-Return" : ""}</div>
                           </div>
                           <button class="btn btn-primary btn-sm" ${t100 <= 0 ? "disabled" : ""} data-action="partner-sold" data-id="${esc(prod.id)}" data-size="100ml">${isMl ? "-1 വിറ്റു" : "-1 Sold"}</button>
                         </div>
                         <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--zp-border);gap:10px;">
                           <div>
                             <div class="tabular" style="font-size:13.5px;font-weight:600;">200 ml · ${t200} left</div>
-                            <div style="font-size:11px;color:var(--zp-ink-muted);">Rate ${esc(fmtINR(rateFor(partner, prod, "200ml")))}${sor200 > 0 ? " · " + sor200 + " Sale-or-Return" : ""}</div>
+                            <div class="partner-rate-line tabular">${esc(lc.partnerYourRateLabel)} ${esc(fmtINR(rateFor(partner, prod, "200ml")))} · <span class="partner-sell-val">${esc(lc.partnerSellLabel)} ${esc(fmtINR(mrp200))}</span>${sor200 > 0 ? " · " + sor200 + " Sale-or-Return" : ""}</div>
                           </div>
                           <button class="btn btn-primary btn-sm" ${t200 <= 0 ? "disabled" : ""} data-action="partner-sold" data-id="${esc(prod.id)}" data-size="200ml">${isMl ? "-1 വിറ്റു" : "-1 Sold"}</button>
                         </div>
