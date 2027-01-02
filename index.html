@@ -7120,7 +7120,7 @@
         if (!area) return;
         const ac = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
         const dir = state.lang === "ur" ? "rtl" : "ltr";
-        const nowStr = new Date().toLocaleString("en-IN");
+        const nowStr = formatDateTimeDDMMYYYY(new Date());
         const grandTotal = ordersList.reduce((s, o) => s + Number(o.totalAmount || 0), 0);
         area.setAttribute("dir", dir);
         area.innerHTML = `
@@ -7143,7 +7143,7 @@
             <tbody>
               ${ordersList.map(o => `
                 <tr>
-                  <td><strong>#${esc(o.orderNumber)}</strong></td>
+                  <td><strong>#${esc(o.orderNumber)}</strong>${o.createdAt ? `<br/><span style="font-size:10px;color:#555;">${esc(formatDateDDMMYYYY(o.createdAt))}</span>` : ""}</td>
                   <td><strong>${esc(o.customerName)}</strong><br/>${esc(o.phone)}<br/>${esc(o.address)}${o.pincode ? " - " + esc(o.pincode) : ""}</td>
                   <td>${esc((o.items || []).map(i => `${prodText({ id: i.productId, nameEn: i.nameEn, nameMl: i.nameMl }, "name")} (${i.size}) × ${i.qty}`).join(", "))}</td>
                   <td>${esc(adminPayMethodLabel(o.paymentMethod, ac))}</td>
@@ -7311,6 +7311,84 @@
         const parsed = Date.parse(String(ts));
         return Number.isNaN(parsed) ? Date.now() : parsed;
       }
+      function parseDateParts(dateInput) {
+        if (dateInput == null || dateInput === "") return null;
+        if (dateInput instanceof Date) {
+          return Number.isNaN(dateInput.getTime()) ? null : dateInput;
+        }
+        if (typeof dateInput === "number") {
+          const d = new Date(dateInput);
+          return Number.isNaN(d.getTime()) ? null : d;
+        }
+        if (typeof dateInput === "object") {
+          if (typeof dateInput.toDate === "function") {
+            const d = dateInput.toDate();
+            return d instanceof Date && !Number.isNaN(d.getTime()) ? d : null;
+          }
+          if (typeof dateInput.toMillis === "function") {
+            const d = new Date(dateInput.toMillis());
+            return Number.isNaN(d.getTime()) ? null : d;
+          }
+          if (typeof dateInput.seconds === "number") {
+            const d = new Date(dateInput.seconds * 1000);
+            return Number.isNaN(d.getTime()) ? null : d;
+          }
+          return null;
+        }
+        const s = String(dateInput).trim();
+        if (!s) return null;
+        // Pure YYYY-MM-DD (avoid timezone shift)
+        const isoDate = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+        if (isoDate) {
+          return { dd: isoDate[3].padStart(2, "0"), mm: isoDate[2].padStart(2, "0"), yyyy: isoDate[1] };
+        }
+        // Pure YYYY/MM/DD
+        const slashYmd = s.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
+        if (slashYmd) {
+          return { dd: slashYmd[3].padStart(2, "0"), mm: slashYmd[2].padStart(2, "0"), yyyy: slashYmd[1] };
+        }
+        // Already DD-MM-YYYY or DD/MM/YYYY
+        const dmy = s.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})$/);
+        if (dmy) {
+          return { dd: dmy[1].padStart(2, "0"), mm: dmy[2].padStart(2, "0"), yyyy: dmy[3] };
+        }
+        // Numeric epoch string
+        if (/^\d{10,}$/.test(s)) {
+          const d = new Date(Number(s));
+          return Number.isNaN(d.getTime()) ? null : d;
+        }
+        const parsed = new Date(s);
+        return Number.isNaN(parsed.getTime()) ? null : parsed;
+      }
+      function formatDateDDMMYYYY(dateInput) {
+        if (dateInput == null || dateInput === "") return "";
+        const res = parseDateParts(dateInput);
+        if (!res) return typeof dateInput === "string" ? dateInput.trim() : "";
+        if (res instanceof Date) {
+          const dd = String(res.getDate()).padStart(2, "0");
+          const mm = String(res.getMonth() + 1).padStart(2, "0");
+          const yyyy = String(res.getFullYear());
+          return dd + "-" + mm + "-" + yyyy;
+        }
+        return res.dd + "-" + res.mm + "-" + res.yyyy;
+      }
+      function formatDateTimeDDMMYYYY(dateInput) {
+        if (dateInput == null || dateInput === "") return "";
+        const res = parseDateParts(dateInput);
+        if (!res) return typeof dateInput === "string" ? dateInput.trim() : "";
+        if (res instanceof Date) {
+          const datePart = formatDateDDMMYYYY(res);
+          let hrs = res.getHours();
+          const mins = String(res.getMinutes()).padStart(2, "0");
+          const ampm = hrs >= 12 ? "PM" : "AM";
+          hrs = hrs % 12;
+          if (hrs === 0) hrs = 12;
+          return datePart + ", " + String(hrs).padStart(2, "0") + ":" + mins + " " + ampm;
+        }
+        return res.dd + "-" + res.mm + "-" + res.yyyy;
+      }
+      window.formatDateDDMMYYYY = formatDateDDMMYYYY;
+      window.formatDateTimeDDMMYYYY = formatDateTimeDDMMYYYY;
       function hexFallbackHash(input) {
         const s = String(input || "") + "::zp_kerala_salt";
         let out = "";
@@ -8130,9 +8208,7 @@
         render();
       }
       function formatMyOrderDate(ts) {
-        const d = new Date(Number(ts) || Date.now());
-        if (isNaN(d.getTime())) return "";
-        return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+        return formatDateDDMMYYYY(Number(ts) || Date.now());
       }
       function applySavedAddressToDraft(addr, forEdit) {
         if (!addr) return;
@@ -8533,15 +8609,10 @@
         return r.visible !== undefined ? r.visible !== false : r.approved !== false;
       }
       function formatReviewDate(ts) {
-        if (!ts) return (COPY[state.lang] || COPY.en).revJustNow;
-        const d = new Date(Number(ts) || ts);
-        if (isNaN(d.getTime())) return (COPY[state.lang] || COPY.en).revJustNow;
-        const localeMap = { en: "en-IN", ml: "ml-IN", hi: "hi-IN", ta: "ta-IN", kn: "kn-IN", ur: "ur-IN" };
-        try {
-          return new Intl.DateTimeFormat(localeMap[state.lang] || "en-IN", { day: "numeric", month: "short", year: "numeric" }).format(d);
-        } catch (e) {
-          return d.toISOString().slice(0, 10);
-        }
+        const fallback = (COPY[state.lang] || COPY.en).revJustNow;
+        if (!ts) return fallback;
+        const formatted = formatDateDDMMYYYY(ts);
+        return formatted || fallback;
       }
       function renderStorefront() {
         const c = COPY[state.lang] || COPY.ml;
@@ -9308,14 +9379,7 @@
           const saleTimes = allMySales.map(s => Number(s.createdAt || 0)).filter(t => t > 0);
           if (saleTimes.length) sinceMs = Math.min(...saleTimes);
         }
-        let sinceLabel = "";
-        if (sinceMs > 0) {
-          const d = new Date(sinceMs);
-          if (!isNaN(d.getTime())) {
-            const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-            sinceLabel = String(d.getDate()).padStart(2, "0") + " " + months[d.getMonth()] + " " + d.getFullYear();
-          }
-        }
+        const sinceLabel = sinceMs > 0 ? formatDateDDMMYYYY(sinceMs) : "";
         return { profit, units, sinceLabel };
       }
 
@@ -9637,7 +9701,7 @@
                     ${mySales.length === 0 ? `<p style="font-size:13px;color:var(--zp-ink-muted);margin:0;">${esc(lc.partnerRecentSalesEmpty)}</p>` : `
                       <div class="table-wrap"><table class="zp-table">
                         <thead><tr><th>${esc(lc.partnerColProduct)}</th><th>${esc(lc.partnerColSize)}</th><th>${esc(lc.partnerColMode)}</th><th>${esc(lc.partnerColRate)}</th><th>${esc(lc.partnerColProfit)}</th></tr></thead>
-                        <tbody>${mySales.map(s => `<tr><td>${esc(s.productName)}</td><td>${esc(s.size)}</td><td>${s.saleMode === "sale_or_return" ? "Sale-or-Return" : "Standard"}</td><td class="tabular">${esc(fmtINR(s.unitRate))}</td><td class="tabular" style="color:var(--zp-primary);font-weight:600;">+${esc(fmtINR(s.partnerProfit))}</td></tr>`).join("")}</tbody>
+                        <tbody>${mySales.map(s => { const sDate = s.createdAt ? formatDateDDMMYYYY(s.createdAt) : (s.date ? formatDateDDMMYYYY(s.date) : ""); return `<tr><td><div>${esc(s.productName)}</div>${sDate ? `<div class="tabular" style="font-size:11px;color:var(--zp-ink-muted);margin-top:2px;">${esc(sDate)}</div>` : ""}</td><td>${esc(s.size)}</td><td>${s.saleMode === "sale_or_return" ? "Sale-or-Return" : "Standard"}</td><td class="tabular">${esc(fmtINR(s.unitRate))}</td><td class="tabular" style="color:var(--zp-primary);font-weight:600;">+${esc(fmtINR(s.partnerProfit))}</td></tr>`; }).join("")}</tbody>
                       </table></div>
                     `}
                   </div>
@@ -9983,7 +10047,7 @@
                                 ${o.verificationCode ? `<span class="zp-otp-pill tabular">${esc(ac.otpShortLabel)}: ${esc(o.verificationCode)}</span>` : ""}
                                 ${hasLinkedBill ? `<button type="button" class="adm-order-bill-pill tabular" data-action="pos-view-order-bill" data-bill-id="${esc(o.linkedBillId)}">${esc(ac.linkedBillLabel)} #${esc(o.linkedBillId)}</button>` : ""}
                               </div>
-                              <div style="font-size:12px;color:var(--zp-ink-muted);font-weight:600;">${esc(adminPayMethodLabel(o.paymentMethod, ac))}</div>
+                              <div style="font-size:12px;color:var(--zp-ink-muted);font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;">${o.createdAt ? `<span class="tabular" style="font-weight:500;">${esc(formatDateDDMMYYYY(o.createdAt))}</span><span>·</span>` : ""}<span>${esc(adminPayMethodLabel(o.paymentMethod, ac))}</span></div>
                             </div>
                             ${st === "cancelled" ? `
                               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 14px;background:var(--zp-danger-bg);border-bottom:1px solid var(--zp-danger-border);">
@@ -10282,7 +10346,7 @@
                       <button type="submit" class="btn btn-primary btn-sm">${esc(ac.recordExpense)}</button>
                     </form>
                     <div class="divider-y">
-                      ${state.db.expenses.map(e => `<div style="padding:8px 0;display:flex;justify-content:space-between;font-size:13px;"><div><strong>${esc(e.title)}</strong><div style="font-size:11.5px;color:var(--zp-ink-muted);">${esc(e.date)} · ${esc(e.category)} · ${esc(e.adminName)}</div></div><strong class="tabular">${esc(fmtINR(e.amount))}</strong></div>`).join("") || `<p style="font-size:12.5px;color:var(--zp-ink-muted);">${esc(ac.noExpensesYet)}</p>`}
+                      ${state.db.expenses.map(e => `<div style="padding:8px 0;display:flex;justify-content:space-between;font-size:13px;"><div><strong>${esc(e.title)}</strong><div style="font-size:11.5px;color:var(--zp-ink-muted);">${esc(formatDateDDMMYYYY(e.date))} · ${esc(e.category)} · ${esc(e.adminName)}</div></div><strong class="tabular">${esc(fmtINR(e.amount))}</strong></div>`).join("") || `<p style="font-size:12.5px;color:var(--zp-ink-muted);">${esc(ac.noExpensesYet)}</p>`}
                     </div>
                   </div>
                   <div class="surface-box">
@@ -10292,7 +10356,7 @@
                         <div style="padding:10px 0;font-size:12px;">
                           <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
                             <strong style="color:var(--zp-primary);">${esc(l.adminName)} (${l.adminSlot}/3) · ${esc(l.action)}</strong>
-                            <span style="color:var(--zp-ink-muted);" class="tabular">${new Date(l.createdAt).toLocaleString("en-IN")}</span>
+                            <span style="color:var(--zp-ink-muted);" class="tabular">${esc(formatDateTimeDDMMYYYY(l.createdAt))}</span>
                           </div>
                           <div style="margin-top:2px;">${esc(l.details)}</div>
                         </div>
@@ -11140,7 +11204,7 @@
         if (gstinStr) lines.push("GSTIN: " + gstinStr);
         lines.push("Invoice: #" + bill.invoiceNumber);
         if (!isWs && bill.linkedOrderId) lines.push("Order ID: #" + bill.linkedOrderId);
-        lines.push("Date: " + bill.date);
+        lines.push("Date: " + formatDateDDMMYYYY(bill.date));
         if (showStamp) lines.push("Status: " + statusTxt);
         lines.push("");
         lines.push("Customer: " + bill.customerName);
@@ -11166,7 +11230,7 @@
           (bill.returns || []).forEach(r => {
             if (!r) return;
             const rSz = r.size === "200ml" ? "200 ml" : "100 ml";
-            lines.push("  - " + (r.date || "") + " " + (r.nameEn || "Item") + " (" + rSz + ") x" + r.qty + " [" + returnReasonEnLabel(r.reason) + "]: -" + fmtINR2(r.lineCredit));
+            lines.push("  - " + formatDateDDMMYYYY(r.date) + " " + (r.nameEn || "Item") + " (" + rSz + ") x" + r.qty + " [" + returnReasonEnLabel(r.reason) + "]: -" + fmtINR2(r.lineCredit));
           });
         }
         if (gst.active) {
@@ -11235,7 +11299,7 @@
               <div style="text-align:right;">
                 <div style="font-size:12px;font-weight:700;letter-spacing:0.14em;color:#B69352;">${esc(invHeading)}${gst.active ? " · GST" : ""}</div>
                 <div class="tabular" style="font-size:19px;font-weight:700;color:#143326;margin-top:2px;">#${esc(bill.invoiceNumber)}</div>
-                <div class="tabular" style="font-size:12.5px;color:#4B5563;margin-top:2px;">Date: ${esc(bill.date)}</div>
+                <div class="tabular" style="font-size:12.5px;color:#4B5563;margin-top:2px;">Date: ${esc(formatDateDDMMYYYY(bill.date))}</div>
                 ${!isWs && bill.linkedOrderId ? `<div class="tabular" style="font-size:11.5px;color:#065F46;font-weight:700;margin-top:2px;">Order ID: #${esc(bill.linkedOrderId)}</div>` : ""}
               </div>
             </div>
@@ -11302,7 +11366,7 @@
                   const rSz = r.size === "200ml" ? "200 ml" : "100 ml";
                   return `
                     <div class="inv-return-log-row">
-                      <span>${esc(r.date || "")} · <strong>${esc(rName)}</strong> (${rSz}) × ${r.qty} · ${esc(returnReasonEnLabel(r.reason))}${r.restocked ? ` · <span style="color:#065F46;font-weight:700;">Restocked</span>` : ""}</span>
+                      <span>${esc(formatDateDDMMYYYY(r.date))} · <strong>${esc(rName)}</strong> (${rSz}) × ${r.qty} · ${esc(returnReasonEnLabel(r.reason))}${r.restocked ? ` · <span style="color:#065F46;font-weight:700;">Restocked</span>` : ""}</span>
                       <strong class="tabular" style="white-space:nowrap;">−${esc(fmtINR2(r.lineCredit))}</strong>
                     </div>
                   `;
@@ -11442,7 +11506,7 @@
             <hr class="zp-th-dash" />
             <div class="zp-th-kv"><span>${isWs ? "Invoice:" : "Bill No:"}</span><span class="zp-th-bold">#${esc(bill.invoiceNumber)}</span></div>
             ${!isWs && bill.linkedOrderId ? `<div class="zp-th-kv"><span>Order No:</span><span>#${esc(bill.linkedOrderId)}</span></div>` : ""}
-            <div class="zp-th-kv"><span>Date: ${esc(bill.date)}</span><span>${esc(timeStr)}</span></div>
+            <div class="zp-th-kv"><span>Date: ${esc(formatDateDDMMYYYY(bill.date))}</span><span>${esc(timeStr)}</span></div>
             <div class="zp-th-kv"><span>${isWs ? "Party:" : "Customer:"}</span><span style="white-space:normal;">${esc(bill.customerName)}</span></div>
             ${bill.customerPhone ? `<div class="zp-th-kv"><span>Phone:</span><span>${esc(bill.customerPhone)}</span></div>` : ""}
             <hr class="zp-th-dash" />
@@ -11567,7 +11631,7 @@
 
         // Left align meta
         push(0x1b, 0x61, 0x00);
-        line(escPosRow((isWs ? "Inv: #" : "Bill: #") + escPosToAscii(bill.invoiceNumber), escPosToAscii(bill.date)));
+        line(escPosRow((isWs ? "Inv: #" : "Bill: #") + escPosToAscii(bill.invoiceNumber), escPosToAscii(formatDateDDMMYYYY(bill.date))));
         if (!isWs && bill.linkedOrderId) line("Order: #" + escPosToAscii(bill.linkedOrderId));
         if (timeStr) line(escPosRow("Time:", timeStr));
         line((isWs ? "Party: " : "Customer: ") + escPosToAscii(bill.customerName).slice(0, 22));
@@ -11685,7 +11749,7 @@
         out.push(center("Phone: " + escPosToAscii(BRAND.phoneDisplay)));
         if (gstinStr) out.push(center("GSTIN: " + gstinStr));
         out.push(dash);
-        out.push(escPosRow((isWs ? "Inv: #" : "Bill: #") + escPosToAscii(bill.invoiceNumber), escPosToAscii(bill.date)));
+        out.push(escPosRow((isWs ? "Inv: #" : "Bill: #") + escPosToAscii(bill.invoiceNumber), escPosToAscii(formatDateDDMMYYYY(bill.date))));
         if (!isWs && bill.linkedOrderId) out.push("Order: #" + escPosToAscii(bill.linkedOrderId));
         if (timeStr) out.push(escPosRow("Time:", timeStr));
         out.push((isWs ? "Party: " : "Customer: ") + escPosToAscii(bill.customerName).slice(0, 22));
@@ -12165,7 +12229,7 @@
                   ${!isWs && bill.linkedOrderId ? `<span class="zp-otp-pill tabular">#${esc(bill.linkedOrderId)}</span>` : ""}
                 </div>
                 <div style="font-size:13px;font-weight:600;margin-top:3px;">${esc(bill.customerName)}${bill.customerPhone ? ` · <span class="tabular" style="font-weight:400;color:var(--zp-ink-muted);">${esc(bill.customerPhone)}</span>` : ""}</div>
-                <div class="tabular" style="font-size:11.5px;color:var(--zp-ink-muted);margin-top:2px;">${esc(bill.date)} · ${itemCnt} ${esc(ac.billItemsCount)}${retQtyTotal > 0 ? ` (−${retQtyTotal} ${esc(ac.retReturnedLabel)})` : ""} · ${esc(bill.paymentMode === "online" ? ac.payOnline : bill.paymentMode === "cash" ? ac.payCash : ac.payUnpaid)}</div>
+                <div class="tabular" style="font-size:11.5px;color:var(--zp-ink-muted);margin-top:2px;">${esc(formatDateDDMMYYYY(bill.date))} · ${itemCnt} ${esc(ac.billItemsCount)}${retQtyTotal > 0 ? ` (−${retQtyTotal} ${esc(ac.retReturnedLabel)})` : ""} · ${esc(bill.paymentMode === "online" ? ac.payOnline : bill.paymentMode === "cash" ? ac.payCash : ac.payUnpaid)}</div>
               </div>
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 <div style="text-align:end;margin-inline-end:6px;">
@@ -12289,7 +12353,7 @@
                         const rSz = r.size === "200ml" ? "200 ml" : "100 ml";
                         return `
                           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:4px;border-top:1px dashed var(--zp-border);">
-                            <span><span class="tabular" style="color:var(--zp-ink-muted);">${esc(r.date || "")}</span> · <strong>${esc(rName)}</strong> (${rSz}) × ${r.qty} · ${esc(returnReasonLabel(r.reason, ac))} · <span style="font-weight:700;color:${r.restocked ? "#065F46" : "var(--zp-danger)"};">${esc(r.restocked ? ac.retRestockedBadge : ac.retNotRestockedBadge)}</span></span>
+                            <span><span class="tabular" style="color:var(--zp-ink-muted);">${esc(formatDateDDMMYYYY(r.date))}</span> · <strong>${esc(rName)}</strong> (${rSz}) × ${r.qty} · ${esc(returnReasonLabel(r.reason, ac))} · <span style="font-weight:700;color:${r.restocked ? "#065F46" : "var(--zp-danger)"};">${esc(r.restocked ? ac.retRestockedBadge : ac.retNotRestockedBadge)}</span></span>
                             <strong class="tabular" style="color:var(--zp-danger);">−${esc(fmtINR2(r.lineCredit))}</strong>
                           </div>
                         `;
@@ -12521,7 +12585,7 @@
                       <input type="text" class="input tabular" value="#${esc(b.invoiceNo)}" readonly style="font-weight:700;color:var(--zp-primary);" />
                     </div>
                     <div>
-                      <label class="field-label">${esc(ac.billDate)}</label>
+                      <label class="field-label">${esc(ac.billDate)} <span id="pos-bill-date-display" class="tabular" style="font-weight:600;color:var(--zp-primary);">(${esc(formatDateDDMMYYYY(b.date))})</span></label>
                       <input type="date" class="input tabular" data-action="pos-bill-date" value="${esc(b.date)}" />
                     </div>
                   </div>
@@ -13051,7 +13115,7 @@
                       <tr>
                         <td><strong>${esc(ex.title)}</strong>${ex.notes ? `<div style="font-size:11.5px;color:var(--zp-ink-muted);">${esc(ex.notes)}</div>` : ""}</td>
                         <td style="font-size:12px;text-transform:capitalize;">${esc(ex.category || "other")}</td>
-                        <td class="tabular" style="font-size:12px;white-space:nowrap;">${esc(ex.date || "")}</td>
+                        <td class="tabular" style="font-size:12px;white-space:nowrap;">${esc(formatDateDDMMYYYY(ex.date))}</td>
                         <td class="tabular" style="font-weight:700;color:var(--zp-primary);white-space:nowrap;">${esc(fmtINR(ex.amount || 0))}</td>
                         <td style="font-size:12px;">${esc(ex.adminName || "")}</td>
                       </tr>
@@ -13259,13 +13323,7 @@
       }
 
       function formatLedgerDateTime(ts) {
-        const d = new Date(Number(ts) || Date.now());
-        if (isNaN(d.getTime())) return "—";
-        try {
-          return d.toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
-        } catch (e) {
-          return d.toISOString().slice(0, 16).replace("T", " ");
-        }
+        return formatDateTimeDDMMYYYY(ts) || "—";
       }
 
       function getLedgerProductLabel(entry) {
@@ -15887,6 +15945,8 @@
           render();
         } else if (action === "pos-bill-date") {
           state.billing.date = el.value || new Date().toISOString().slice(0, 10);
+          const lbl = document.getElementById("pos-bill-date-display");
+          if (lbl) lbl.textContent = "(" + formatDateDDMMYYYY(state.billing.date) + ")";
         } else if (action === "cancel-restock-toggle") {
           if (state.cancelOrderModal) {
             const noteEl = document.getElementById("cancel-note-input");
