@@ -639,7 +639,8 @@ service cloud.firestore {
         && isValidId(logId)
         && isValidAuditLog(incoming())
         && incoming().createdAt == request.time;
-      allow update, delete: if false;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(logId);
     }
 
     // ---- Admin POS / Billing Sale Invoices ----
@@ -684,7 +685,7 @@ service cloud.firestore {
           'productId', 'productName', 'size', 'qty', 'note',
           'undone', 'editedCount', 'origProductId', 'origSize', 'origQty', 'updatedAt'
         ]);
-      allow delete: if false;
+      allow delete: if isAdmin() && isValidId(entryId);
     }
   }
 }

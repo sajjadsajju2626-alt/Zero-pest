@@ -1158,6 +1158,334 @@
       color: var(--zp-primary);
       opacity: 0.8;
     }
+    /* Partner Lifetime Earnings Hero Banner (GPay Rewards style) */
+    .partner-hero-earn {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      color: #FFFFFF;
+      background:
+        radial-gradient(circle at 92% 14%, rgba(245, 196, 81, 0.34) 0%, rgba(245, 196, 81, 0) 44%),
+        radial-gradient(circle at 8% 95%, rgba(16, 185, 129, 0.28) 0%, rgba(16, 185, 129, 0) 48%),
+        linear-gradient(135deg, #064e3b 0%, #0d6b52 52%, #0f3f3c 100%);
+      border: 1px solid rgba(245, 196, 81, 0.38);
+      box-shadow: 0 12px 30px rgba(6, 78, 59, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      text-align: start;
+    }
+    .partner-hero-earn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 22%, rgba(255, 248, 214, 0.11) 42%, transparent 58%);
+      transform: translateX(-100%);
+      animation: zpHeroShine 7s ease-in-out infinite;
+    }
+    @keyframes zpHeroShine {
+      0%, 55% { transform: translateX(-100%); }
+      85%, 100% { transform: translateX(130%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .partner-hero-earn::before { animation: none; display: none; }
+    }
+    [data-mode="dark"] .partner-hero-earn {
+      border-color: rgba(245, 196, 81, 0.45);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .partner-hero-left {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 6px;
+      min-width: 220px;
+      flex: 1;
+    }
+    .partner-hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #FDE68A;
+      background: rgba(245, 196, 81, 0.16);
+      border: 1px solid rgba(245, 196, 81, 0.36);
+      border-radius: 999px;
+      padding: 3px 10px;
+      justify-self: start;
+    }
+    .partner-hero-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(236, 253, 245, 0.92);
+      margin-top: 2px;
+    }
+    .partner-hero-amount {
+      font-size: clamp(34px, 6vw, 48px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.22);
+    }
+    .partner-hero-sub {
+      font-size: 12.5px;
+      color: rgba(209, 250, 229, 0.85);
+    }
+    .partner-hero-right {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    [dir="rtl"] .partner-hero-right { align-items: flex-start; }
+    .partner-hero-trophy {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, rgba(253, 230, 138, 0.28), rgba(217, 119, 6, 0.28));
+      border: 1px solid rgba(253, 230, 138, 0.5);
+      color: #FDE68A;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
+    .partner-hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .partner-hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #ECFDF5;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 5px 10px;
+      white-space: nowrap;
+    }
+    @media (max-width: 600px) {
+      .partner-hero-earn { padding: 18px; border-radius: 14px; }
+      .partner-hero-right { display: none; }
+    }
+    .kpi-val.is-settled { color: #166534; }
+    [data-mode="dark"] .kpi-val.is-settled { color: #86efac; }
+    .zp-due-settled { color: #166534; font-weight: 700; }
+    [data-mode="dark"] .zp-due-settled { color: #86efac; }
+    .partner-hero-earn.is-clickable {
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .partner-hero-earn.is-clickable:hover, .partner-hero-earn.is-clickable:focus-visible {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 36px rgba(6, 78, 59, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      outline: 2px solid rgba(253, 230, 138, 0.72);
+      outline-offset: 2px;
+    }
+    .partner-hero-earn.is-clickable:active { transform: scale(0.99); }
+    .partner-tap-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #FDE68A;
+      margin-top: 2px;
+    }
+    .kpi-card.is-tap-card {
+      cursor: pointer;
+      text-align: start;
+      width: 100%;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .kpi-card.is-tap-card:hover, .kpi-card.is-tap-card:focus-visible {
+      border-color: var(--zp-primary);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      transform: translateY(-1px);
+      outline: none;
+    }
+    .kpi-card.is-tap-card:active { transform: scale(0.99); }
+    .kpi-tap-hint {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--zp-primary);
+      opacity: 0.78;
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .pb-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .pb-tab-btn {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--zp-border);
+      background: var(--zp-bg);
+      color: var(--zp-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+    .pb-tab-btn.is-active {
+      background: var(--zp-primary);
+      color: var(--zp-on-primary, #FFFFFF);
+      border-color: var(--zp-primary);
+    }
+    .pb-list {
+      display: grid;
+      gap: 8px;
+    }
+    .pb-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--zp-border);
+      background: var(--zp-bg);
+    }
+    .pb-row-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--zp-primary);
+      line-height: 1.3;
+    }
+    .pb-row-sub {
+      font-size: 11.5px;
+      color: var(--zp-ink-muted);
+      margin-top: 3px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pb-size-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--zp-surface);
+      border: 1px solid var(--zp-border);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--zp-primary);
+    }
+    .pb-row-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--zp-primary);
+      white-space: nowrap;
+    }
+    .pb-row-val.is-profit { color: #166534; }
+    [data-mode="dark"] .pb-row-val.is-profit { color: #86efac; }
+    .pb-total-bar {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(6, 78, 59, 0.08);
+      border: 1px solid rgba(6, 78, 59, 0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    [data-mode="dark"] .pb-total-bar {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(134, 239, 172, 0.3);
+    }
+    /* Partner Portal Collapsible Recent Sales Log */
+    .psl-card {
+      padding: 0;
+      overflow: hidden;
+    }
+    .psl-toggle-btn {
+      width: 100%;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      text-align: start;
+      cursor: pointer;
+      background: transparent;
+      color: inherit;
+      font-family: inherit;
+      transition: background 0.15s ease;
+    }
+    .psl-toggle-btn:hover, .psl-toggle-btn:focus-visible {
+      background: rgba(6, 78, 59, 0.045);
+      outline: none;
+    }
+    [data-mode="dark"] .psl-toggle-btn:hover, [data-mode="dark"] .psl-toggle-btn:focus-visible {
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .psl-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .psl-count-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--zp-bg);
+      border: 1px solid var(--zp-border);
+      color: var(--zp-primary);
+      white-space: nowrap;
+    }
+    .psl-sub {
+      font-size: 12.5px;
+      color: var(--zp-ink-muted);
+      margin-top: 3px;
+    }
+    .psl-chev {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--zp-border);
+      background: var(--zp-bg);
+      color: var(--zp-primary);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+    .psl-chev.is-open { transform: rotate(180deg); }
+    .psl-body {
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--zp-border);
+      padding-top: 16px;
+    }
     .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     @media (min-width: 900px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
     .kpi-card { background: var(--zp-surface); border: 1px solid var(--zp-border); padding: 18px; }
@@ -1499,6 +1827,116 @@
       font-size: 12.5px;
     }
     .sl-impact-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    /* Hidden Data Reset & Cleanup Vault */
+    .cv-entry-row {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--zp-border);
+      display: flex;
+      justify-content: flex-end;
+    }
+    .cv-entry-link {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--zp-ink-muted);
+      opacity: 0.62;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: opacity 0.15s ease, color 0.15s ease, background 0.15s ease;
+      cursor: pointer;
+    }
+    .cv-entry-link:hover, .cv-entry-link:focus-visible {
+      opacity: 1;
+      color: #991b1b;
+      background: rgba(185, 28, 28, 0.06);
+    }
+    [data-mode="dark"] .cv-entry-link:hover, [data-mode="dark"] .cv-entry-link:focus-visible {
+      color: #fca5a5;
+      background: rgba(248, 113, 113, 0.1);
+    }
+    .cv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .cv-card {
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--zp-border);
+      background: var(--zp-surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .cv-card.is-factory {
+      grid-column: 1 / -1;
+      border-color: rgba(185, 28, 28, 0.42);
+      background: rgba(185, 28, 28, 0.045);
+    }
+    [data-mode="dark"] .cv-card.is-factory {
+      border-color: rgba(248, 113, 113, 0.42);
+      background: rgba(248, 113, 113, 0.08);
+    }
+    .cv-safe-note {
+      font-size: 12px;
+      color: #166534;
+      background: rgba(20, 83, 45, 0.08);
+      border: 1px solid rgba(20, 83, 45, 0.22);
+      padding: 8px 10px;
+      border-radius: 8px;
+      line-height: 1.45;
+    }
+    [data-mode="dark"] .cv-safe-note {
+      color: #86efac;
+      background: rgba(134, 239, 172, 0.1);
+      border-color: rgba(134, 239, 172, 0.26);
+    }
+    .cv-count-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--zp-bg);
+      border: 1px solid var(--zp-border);
+      color: var(--zp-primary);
+      white-space: nowrap;
+    }
+    .cv-btn-danger {
+      background: #b91c1c;
+      color: #fff;
+      border: 1px solid #991b1b;
+    }
+    .cv-btn-danger:hover { background: #991b1b; }
+    .cv-btn-danger:disabled { opacity: 0.55; cursor: not-allowed; }
+    .cv-scope-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .cv-scope-btn {
+      padding: 10px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--zp-border);
+      background: var(--zp-bg);
+      color: var(--zp-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+    .cv-scope-btn.is-active {
+      border-color: #b91c1c;
+      background: rgba(185, 28, 28, 0.08);
+      color: #991b1b;
+    }
+    [data-mode="dark"] .cv-scope-btn.is-active {
+      border-color: #f87171;
+      background: rgba(248, 113, 113, 0.14);
+      color: #fca5a5;
+    }
     .kpi-label { font-size: 12px; color: var(--zp-ink-muted); }
     .kpi-val { font-size: 22px; font-weight: 600; color: var(--zp-primary); margin-top: 6px; }
     .tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--zp-border); margin-bottom: 22px; }
@@ -3812,7 +4250,41 @@
           partnerLogoutBtn: "Logout",
           partnerLoggedOutToast: "Logged out successfully",
           partnerLockedHint: "Tap Logout to return to the shop",
-          partnerBackStoreBtn: "Store"
+          partnerBackStoreBtn: "Store",
+          partnerBackAdminBtn: "Back to Admin",
+          partnerAdminPreviewBadge: "Admin Preview",
+          partnerLifetimeLabel: "Total Lifetime Profit",
+          partnerLifetimeSub: "Partner Earnings Since Joining",
+          partnerSinceLabel: "Partner Since",
+          partnerBottlesSoldLabel: "Total Bottles Sold",
+          partnerEarningsBadge: "Lifetime Earnings",
+          partnerLifetimeNote: "All-time total · never resets",
+          partnerStatTotalSold: "Total Sold",
+          partnerStatTotalProfit: "Total Profit",
+          partnerStatTotalTaken: "Total Taken",
+          partnerStatTotalPaid: "Total Paid",
+          partnerStatPendingDue: "Pending Due",
+          partnerDueSettled: "Settled",
+          partnerTapBreakdown: "Tap for breakdown",
+          partnerBreakdownSoldTitle: "Total Sold — Product Breakdown",
+          partnerBreakdownProfitTitle: "Total Lifetime Profit — Breakdown",
+          partnerBreakdownSub: "Item-wise totals across all recorded sales.",
+          partnerBreakdownTotalBottles: "Total Bottles Sold",
+          partnerBreakdownEarlier: "Earlier History (Unitemized)",
+          partnerBreakdownNoSales: "No product sales logged yet.",
+          partnerBreakdownClose: "Close",
+          partnerBreakdownBottlesUnit: "btl",
+          partnerRecentSalesTitle: "Recent Sales Log",
+          partnerRecentSalesCountOne: "{n} entry",
+          partnerRecentSalesCountMany: "{n} entries",
+          partnerRecentSalesTapShow: "Tap to view sales history",
+          partnerRecentSalesTapHide: "Tap to hide sales history",
+          partnerRecentSalesEmpty: "No sales logged yet.",
+          partnerColProduct: "Product",
+          partnerColSize: "Size",
+          partnerColMode: "Mode",
+          partnerColRate: "Rate",
+          partnerColProfit: "Profit"
         },
         ml: {
           navCollection: "ഉൽപ്പന്നങ്ങൾ", navFormulas: "ചേരുവകൾ", navReviews: "അഭിപ്രായങ്ങൾ", navAbout: "ഞങ്ങളെക്കുറിച്ച്", bag: "ബാഗ്",
@@ -3875,7 +4347,41 @@
           partnerLogoutBtn: "ലോഗ് ഔട്ട്",
           partnerLoggedOutToast: "വിജയകരമായി ലോഗ് ഔട്ട് ചെയ്തു",
           partnerLockedHint: "സ്റ്റോറിലേക്ക് മടങ്ങാൻ ലോഗ് ഔട്ട് അമർത്തുക",
-          partnerBackStoreBtn: "സ്റ്റോർ"
+          partnerBackStoreBtn: "സ്റ്റോർ",
+          partnerBackAdminBtn: "അഡ്മിനിലേക്ക് മടങ്ങുക",
+          partnerAdminPreviewBadge: "അഡ്മിൻ പ്രിവ്യൂ",
+          partnerLifetimeLabel: "ആകെ നേടിയ ലാഭം",
+          partnerLifetimeSub: "ചേർന്നത് മുതലുള്ള പാർട്ണർ വരുമാനം",
+          partnerSinceLabel: "പാർട്ണർ ആയത്",
+          partnerBottlesSoldLabel: "ആകെ വിറ്റ കുപ്പികൾ",
+          partnerEarningsBadge: "ലൈഫ്‌ടൈം വരുമാനം",
+          partnerLifetimeNote: "മുഴുവൻ കാലത്തെ തുക · ഒരിക്കലും റീസെറ്റാകില്ല",
+          partnerStatTotalSold: "ആകെ വിറ്റ എണ്ണം",
+          partnerStatTotalProfit: "ആകെ ലാഭം",
+          partnerStatTotalTaken: "ആകെ എടുത്തത്",
+          partnerStatTotalPaid: "ആകെ അടച്ച തുക",
+          partnerStatPendingDue: "കമ്പനിക്ക് കൊടുക്കാനുള്ള ബാക്കി തുക",
+          partnerDueSettled: "ബാക്കിയില്ല",
+          partnerTapBreakdown: "വിശദാംശങ്ങൾക്ക് ടാപ്പ് ചെയ്യുക",
+          partnerBreakdownSoldTitle: "ആകെ വിറ്റ എണ്ണം — ഉൽപ്പന്ന വിവരം",
+          partnerBreakdownProfitTitle: "ആകെ ലാഭം — ഉൽപ്പന്ന വിവരം",
+          partnerBreakdownSub: "രേഖപ്പെടുത്തിയ എല്ലാ വിൽപ്പനകളുടെയും ഉൽപ്പന്ന തിരിച്ചുള്ള കണക്ക്.",
+          partnerBreakdownTotalBottles: "ആകെ വിറ്റ കുപ്പികൾ",
+          partnerBreakdownEarlier: "പഴയ ചരിത്രം (വേർതിരിക്കാത്തത്)",
+          partnerBreakdownNoSales: "ഇതുവരെ ഉൽപ്പന്ന വിൽപ്പനകൾ രേഖപ്പെടുത്തിയിട്ടില്ല.",
+          partnerBreakdownClose: "അടയ്ക്കുക",
+          partnerBreakdownBottlesUnit: "കുപ്പി",
+          partnerRecentSalesTitle: "അവസാന വിൽപ്പനകൾ",
+          partnerRecentSalesCountOne: "{n} എൻട്രി",
+          partnerRecentSalesCountMany: "{n} എൻട്രികൾ",
+          partnerRecentSalesTapShow: "വിൽപ്പന ചരിത്രം കാണാൻ ടാപ്പ് ചെയ്യുക",
+          partnerRecentSalesTapHide: "വിൽപ്പന ചരിത്രം മറയ്ക്കാൻ ടാപ്പ് ചെയ്യുക",
+          partnerRecentSalesEmpty: "ഇതുവരെ വിൽപ്പനകൾ രേഖപ്പെടുത്തിയിട്ടില്ല.",
+          partnerColProduct: "ഉൽപ്പന്നം",
+          partnerColSize: "വലിപ്പം",
+          partnerColMode: "രീതി",
+          partnerColRate: "നിരക്ക്",
+          partnerColProfit: "ലാഭം"
         },
         hi: {
           navCollection: "उत्पाद", navFormulas: "फ़ॉर्मूला", navReviews: "समीक्षाएँ", navAbout: "हमारे बारे में", bag: "बैग",
@@ -3938,7 +4444,41 @@
           partnerLogoutBtn: "लॉग आउट",
           partnerLoggedOutToast: "सफलतापूर्वक लॉग आउट हो गया",
           partnerLockedHint: "दुकान पर लौटने के लिए लॉग आउट दबाएं",
-          partnerBackStoreBtn: "स्टोर"
+          partnerBackStoreBtn: "स्टोर",
+          partnerBackAdminBtn: "एडमिन पर वापस जाएं",
+          partnerAdminPreviewBadge: "एडमिन प्रीव्यू",
+          partnerLifetimeLabel: "कुल आजीवन लाभ",
+          partnerLifetimeSub: "जुड़ने के बाद से पार्टनर की कमाई",
+          partnerSinceLabel: "पार्टनर शुरुआत",
+          partnerBottlesSoldLabel: "कुल बेची गई बोतलें",
+          partnerEarningsBadge: "आजीवन कमाई",
+          partnerLifetimeNote: "कुल संचित लाभ · कभी रीसेट नहीं होता",
+          partnerStatTotalSold: "कुल बिका",
+          partnerStatTotalProfit: "कुल लाभ",
+          partnerStatTotalTaken: "कुल लिया गया",
+          partnerStatTotalPaid: "कुल भुगतान",
+          partnerStatPendingDue: "कंपनी को बकाया राशि",
+          partnerDueSettled: "चुकता",
+          partnerTapBreakdown: "विवरण के लिए टैप करें",
+          partnerBreakdownSoldTitle: "कुल बिका — उत्पाद विवरण",
+          partnerBreakdownProfitTitle: "कुल आजीवन लाभ — उत्पाद विवरण",
+          partnerBreakdownSub: "सभी दर्ज बिक्री का उत्पाद-वार योग।",
+          partnerBreakdownTotalBottles: "कुल बेची गई बोतलें",
+          partnerBreakdownEarlier: "पिछला इतिहास (अविभाजित)",
+          partnerBreakdownNoSales: "अभी कोई उत्पाद बिक्री दर्ज नहीं हुई।",
+          partnerBreakdownClose: "बंद करें",
+          partnerBreakdownBottlesUnit: "बोतल",
+          partnerRecentSalesTitle: "हालिया बिक्री लॉग",
+          partnerRecentSalesCountOne: "{n} प्रविष्टि",
+          partnerRecentSalesCountMany: "{n} प्रविष्टियाँ",
+          partnerRecentSalesTapShow: "बिक्री इतिहास देखने के लिए टैप करें",
+          partnerRecentSalesTapHide: "बिक्री इतिहास छिपाने के लिए टैप करें",
+          partnerRecentSalesEmpty: "अभी कोई बिक्री दर्ज नहीं हुई।",
+          partnerColProduct: "उत्पाद",
+          partnerColSize: "आकार",
+          partnerColMode: "मोड",
+          partnerColRate: "दर",
+          partnerColProfit: "लाभ"
         },
         ta: {
           navCollection: "தயாரிப்புகள்", navFormulas: "மூலப்பொருட்கள்", navReviews: "கருத்துகள்", navAbout: "எங்களைப் பற்றி", bag: "பை",
@@ -4001,7 +4541,41 @@
           partnerLogoutBtn: "வெளியேறு",
           partnerLoggedOutToast: "வெற்றிகரமாக வெளியேறினீர்கள்",
           partnerLockedHint: "கடைக்குத் திரும்ப வெளியேறு அழுத்தவும்",
-          partnerBackStoreBtn: "கடை"
+          partnerBackStoreBtn: "கடை",
+          partnerBackAdminBtn: "நிர்வாகத்திற்குத் திரும்பு",
+          partnerAdminPreviewBadge: "நிர்வாக முன்னோட்டம்",
+          partnerLifetimeLabel: "மொத்த வாழ்நாள் லாபம்",
+          partnerLifetimeSub: "இணைந்தது முதல் பங்குதாரர் வருமானம்",
+          partnerSinceLabel: "இணைந்த தேதி",
+          partnerBottlesSoldLabel: "மொத்தம் விற்ற பாட்டில்கள்",
+          partnerEarningsBadge: "வாழ்நாள் வருமானம்",
+          partnerLifetimeNote: "என்றென்றும் சேரும் தொகை · மீட்டமைக்கப்படாது",
+          partnerStatTotalSold: "மொத்தம் விற்றது",
+          partnerStatTotalProfit: "மொத்த லாபம்",
+          partnerStatTotalTaken: "மொத்தம் எடுத்தது",
+          partnerStatTotalPaid: "மொத்தம் செலுத்தியது",
+          partnerStatPendingDue: "நிறுவனத்திற்கு நிலுவைத் தொகை",
+          partnerDueSettled: "தீர்க்கப்பட்டது",
+          partnerTapBreakdown: "விவரங்களுக்குத் தட்டவும்",
+          partnerBreakdownSoldTitle: "மொத்தம் விற்றது — தயாரிப்பு விவரம்",
+          partnerBreakdownProfitTitle: "மொத்த வாழ்நாள் லாபம் — விவரம்",
+          partnerBreakdownSub: "பதிவான அனைத்து விற்பனைகளின் தயாரிப்பு வாரியான கணக்கு.",
+          partnerBreakdownTotalBottles: "மொத்தம் விற்ற பாட்டில்கள்",
+          partnerBreakdownEarlier: "முந்தைய வரலாறு (பிரிக்கப்படாதது)",
+          partnerBreakdownNoSales: "இதுவரை விற்பனைப் பதிவுகள் இல்லை.",
+          partnerBreakdownClose: "மூடு",
+          partnerBreakdownBottlesUnit: "பாட்டில்",
+          partnerRecentSalesTitle: "சமீபத்திய விற்பனைப் பதிவு",
+          partnerRecentSalesCountOne: "{n} பதிவு",
+          partnerRecentSalesCountMany: "{n} பதிவுகள்",
+          partnerRecentSalesTapShow: "விற்பனை வரலாற்றைக் காணத் தட்டவும்",
+          partnerRecentSalesTapHide: "விற்பனை வரலாற்றை மறைக்கத் தட்டவும்",
+          partnerRecentSalesEmpty: "இதுவரை விற்பனைப் பதிவுகள் இல்லை.",
+          partnerColProduct: "தயாரிப்பு",
+          partnerColSize: "அளவு",
+          partnerColMode: "வகை",
+          partnerColRate: "விலை",
+          partnerColProfit: "லாபம்"
         },
         kn: {
           navCollection: "ಉತ್ಪನ್ನಗಳು", navFormulas: "ಸೂತ್ರಗಳು", navReviews: "ವಿಮರ್ಶೆಗಳು", navAbout: "ನಮ್ಮ ಬಗ್ಗೆ", bag: "ಚೀಲ",
@@ -4064,7 +4638,41 @@
           partnerLogoutBtn: "ಲಾಗ್ ಔಟ್",
           partnerLoggedOutToast: "ಯಶಸ್ವಿಯಾಗಿ ಲಾಗ್ ಔಟ್ ಆಗಿದೆ",
           partnerLockedHint: "ಅಂಗಡಿಗೆ ಮರಳಲು ಲಾಗ್ ಔಟ್ ಒತ್ತಿರಿ",
-          partnerBackStoreBtn: "ಸ್ಟೋರ್"
+          partnerBackStoreBtn: "ಸ್ಟೋರ್",
+          partnerBackAdminBtn: "ಅಡ್ಮಿನ್‌ಗೆ ಹಿಂತಿರುಗಿ",
+          partnerAdminPreviewBadge: "ಅಡ್ಮಿನ್ ಪ್ರಿವ್ಯೂ",
+          partnerLifetimeLabel: "ಒಟ್ಟು ಜೀವಮಾನದ ಲಾಭ",
+          partnerLifetimeSub: "ಸೇರಿದಾಗಿನಿಂದ ಪಾಲುದಾರರ ಗಳಿಕೆ",
+          partnerSinceLabel: "ಪಾಲುದಾರರಾದ ದಿನಾಂಕ",
+          partnerBottlesSoldLabel: "ಒಟ್ಟು ಮಾರಾಟವಾದ ಬಾಟಲಿಗಳು",
+          partnerEarningsBadge: "ಜೀವಮಾನದ ಗಳಿಕೆ",
+          partnerLifetimeNote: "ಸಂಪೂರ್ಣ ಅವಧಿಯ ಮೊತ್ತ · ಎಂದಿಗೂ ರೀಸೆಟ್ ಆಗುವುದಿಲ್ಲ",
+          partnerStatTotalSold: "ಒಟ್ಟು ಮಾರಾಟ",
+          partnerStatTotalProfit: "ಒಟ್ಟು ಲಾಭ",
+          partnerStatTotalTaken: "ಒಟ್ಟು ತೆಗೆದುಕೊಂಡದ್ದು",
+          partnerStatTotalPaid: "ಒಟ್ಟು ಪಾವತಿ",
+          partnerStatPendingDue: "ಕಂಪನಿಗೆ ಬಾಕಿ ಮೊತ್ತ",
+          partnerDueSettled: "ಪಾವತಿಯಾಗಿದೆ",
+          partnerTapBreakdown: "ವಿವರಗಳಿಗಾಗಿ ಟ್ಯಾಪ್ ಮಾಡಿ",
+          partnerBreakdownSoldTitle: "ಒಟ್ಟು ಮಾರಾಟ — ಉತ್ಪನ್ನ ವಿವರ",
+          partnerBreakdownProfitTitle: "ಒಟ್ಟು ಜೀವಮಾನದ ಲಾಭ — ವಿವರ",
+          partnerBreakdownSub: "ದಾಖಲಾದ ಎಲ್ಲಾ ಮಾರಾಟಗಳ ಉತ್ಪನ್ನವಾರು ಲೆಕ್ಕ.",
+          partnerBreakdownTotalBottles: "ಒಟ್ಟು ಮಾರಾಟವಾದ ಬಾಟಲಿಗಳು",
+          partnerBreakdownEarlier: "ಹಿಂದಿನ ಇತಿಹಾಸ (ವಿಭಜಿಸದ)",
+          partnerBreakdownNoSales: "ಇನ್ನೂ ಯಾವುದೇ ಉತ್ಪನ್ನ ಮಾರಾಟ ದಾಖಲಾಗಿಲ್ಲ.",
+          partnerBreakdownClose: "ಮುಚ್ಚಿ",
+          partnerBreakdownBottlesUnit: "ಬಾಟಲ್",
+          partnerRecentSalesTitle: "ಇತ್ತೀಚಿನ ಮಾರಾಟ ದಾಖಲೆ",
+          partnerRecentSalesCountOne: "{n} ದಾಖಲೆ",
+          partnerRecentSalesCountMany: "{n} ದಾಖಲೆಗಳು",
+          partnerRecentSalesTapShow: "ಮಾರಾಟ ಇತಿಹಾಸ ನೋಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ",
+          partnerRecentSalesTapHide: "ಮಾರಾಟ ಇತಿಹಾಸ ಮರೆಮಾಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ",
+          partnerRecentSalesEmpty: "ಇನ್ನೂ ಯಾವುದೇ ಮಾರಾಟ ದಾಖಲಾಗಿಲ್ಲ.",
+          partnerColProduct: "ಉತ್ಪನ್ನ",
+          partnerColSize: "ಗಾತ್ರ",
+          partnerColMode: "ವಿಧಾನ",
+          partnerColRate: "ದರ",
+          partnerColProfit: "ಲಾಭ"
         },
         ur: {
           navCollection: "مصنوعات", navFormulas: "اجزاء", navReviews: "آراء", navAbout: "ہمارے بارے میں", bag: "بیگ",
@@ -4127,7 +4735,41 @@
           partnerLogoutBtn: "لاگ آؤٹ",
           partnerLoggedOutToast: "کامیابی سے لاگ آؤٹ ہوگیا",
           partnerLockedHint: "دکان پر واپس جانے کے لیے لاگ آؤٹ دبائیں",
-          partnerBackStoreBtn: "اسٹور"
+          partnerBackStoreBtn: "اسٹور",
+          partnerBackAdminBtn: "ایڈمن پر واپس جائیں",
+          partnerAdminPreviewBadge: "ایڈمن پری ویو",
+          partnerLifetimeLabel: "کل تاحیات منافع",
+          partnerLifetimeSub: "شامل ہونے کے بعد سے پارٹنر کی کمائی",
+          partnerSinceLabel: "شراکت کا آغاز",
+          partnerBottlesSoldLabel: "کل فروخت شدہ بوتلیں",
+          partnerEarningsBadge: "تاحیات کمائی",
+          partnerLifetimeNote: "ہمیشہ کا کل منافع · کبھی ری سیٹ نہیں ہوتا",
+          partnerStatTotalSold: "کل فروخت شدہ",
+          partnerStatTotalProfit: "کل منافع",
+          partnerStatTotalTaken: "کل مال لیا",
+          partnerStatTotalPaid: "کل ادا شدہ",
+          partnerStatPendingDue: "کمپنی کو واجب الادا رقم",
+          partnerDueSettled: "ادا شدہ",
+          partnerTapBreakdown: "تفصیل کے لیے ٹیپ کریں",
+          partnerBreakdownSoldTitle: "کل فروخت — مصنوعات کی تفصیل",
+          partnerBreakdownProfitTitle: "کل تاحیات منافع — تفصیل",
+          partnerBreakdownSub: "تمام درج شدہ فروخت کا مصنوعات کے لحاظ سے حساب۔",
+          partnerBreakdownTotalBottles: "کل فروخت شدہ بوتلیں",
+          partnerBreakdownEarlier: "پچھلی تاریخ (غیر منقسم)",
+          partnerBreakdownNoSales: "ابھی تک کوئی فروخت درج نہیں ہوئی۔",
+          partnerBreakdownClose: "بند کریں",
+          partnerBreakdownBottlesUnit: "بوتل",
+          partnerRecentSalesTitle: "حالیہ فروخت کا ریکارڈ",
+          partnerRecentSalesCountOne: "{n} اندراج",
+          partnerRecentSalesCountMany: "{n} اندراجات",
+          partnerRecentSalesTapShow: "فروخت کی تاریخ دیکھنے کے لیے ٹیپ کریں",
+          partnerRecentSalesTapHide: "فروخت کی تاریخ چھپانے کے لیے ٹیپ کریں",
+          partnerRecentSalesEmpty: "ابھی تک کوئی فروخت درج نہیں ہوئی۔",
+          partnerColProduct: "مصنوع",
+          partnerColSize: "سائز",
+          partnerColMode: "قسم",
+          partnerColRate: "ریٹ",
+          partnerColProfit: "منافع"
         }
       };
 
@@ -4163,6 +4805,44 @@
           slFixedToast: "Stock entry corrected! Godown & 4-in-1 Combo updated.",
           slUndoneToast: "Entry undone & Godown Stock reversed!",
           slInvalidQtyToast: "Quantity must be at least 1 bottle.",
+          cvEntryLink: "Advanced Data Cleanup",
+          cvVaultTitle: "Data Reset & Cleanup Vault",
+          cvGateSub: "Hidden high-risk zone. Re-enter your Admin Passcode (456) to access section-by-section wipe tools.",
+          cvGateBtn: "Unlock Cleanup Vault",
+          cvGateErr: "Incorrect passcode. Vault remains locked.",
+          cvBackSettings: "Back to Settings",
+          cvLockAgain: "Lock Vault",
+          cvHeaderSub: "Safely wipe demo or test records section by section. Products, photos, prices, partners, offers & settings stay safe.",
+          cvOrdersTitle: "Clear Orders Only",
+          cvOrdersDesc: "Remove all direct orders or only a selected month/year.",
+          cvBillsTitle: "Clear Sale Bills & History",
+          cvBillsDesc: "Remove all saved invoices or only a selected month/year.",
+          cvStockTitle: "Reset Godown Stock to 0",
+          cvStockDesc: "Sets 100 ml & 200 ml stock of every product (and 4-in-1 Combo) back to 0.",
+          cvLedgerTitle: "Clear Stock Ledger & Log",
+          cvLedgerDesc: "Permanently clears all Godown & dispatch correction history entries.",
+          cvExpTitle: "Clear Expenses & Audit Logs",
+          cvExpDesc: "Removes recorded business expenses and admin activity audit logs.",
+          cvFactoryTitle: "Full Factory Reset (Demo History)",
+          cvFactoryDesc: "Wipes Orders, Sale Bills, Stock Logs, Expenses, Audit Logs & sets Godown Stock to 0.",
+          cvFactorySafe: "Kept safe: Product names, photos, prices, Partners, Offers, Video Ads, Reviews & Settings.",
+          cvWipeBtn: "Clear...",
+          cvResetZeroBtn: "Reset to 0",
+          cvFactoryBtn: "Factory Reset...",
+          cvConfirmTitle: "Confirm Permanent Cleanup",
+          cvScopeLabel: "Select Scope",
+          cvScopeAll: "All Records",
+          cvScopeMonth: "Specific Month / Year",
+          cvMonthLabel: "Month / Year",
+          cvAffectedLabel: "Items to clear",
+          cvNoMonths: "No dated records found.",
+          cvPassVerifyLabel: "Re-enter Admin Passcode (456) to Confirm",
+          cvConfirmYesBtn: "Yes, Permanently Clear",
+          cvClearing: "Clearing...",
+          cvDoneToast: "Cleared {count} record(s) and synced!",
+          cvStockZeroToast: "Godown stock reset to 0 for all products!",
+          cvFactoryDoneToast: "Factory reset complete! All demo history cleared; catalog & settings kept safe.",
+          cvNothingToast: "No matching records to clear.",
           kpiGodown: "Godown Stock", kpiMarket: "Market Stock (Partners)", kpiRevenue: "Total Revenue",
           kpiDues: "Pending Partner Dues", kpiNetProfit: "Net Profit (Secret Mfg Cost)",
           kpiBuffer: "Marketing Buffer (₹2.50/btl)", kpiExpenses: "Recorded Expenses", kpiSold: "Total Units Sold",
@@ -4369,7 +5049,7 @@
           dispatchStock: "Dispatch Stock to Partner", confirmDispatch: "Confirm Dispatch",
           collectPayment: "Collect Partner Payment", recordPayment: "Record Payment",
           selectPartner: "Select Partner", partnersTitle: "Partners", addPartner: "+ Add Partner",
-          colPartner: "Partner", colType: "Type", colStock: "Stock", colSold: "Sold", colPaid: "Paid", colDue: "Due",
+          colPartner: "Partner", colType: "Type", colStock: "Stock", colSold: "Sold", colProfit: "Profit", colPaid: "Paid", colDue: "Due",
           openView: "Open View →", noPartnersYet: "No partners yet. Click \"+ Add Partner\" to register Dealers, Shopkeepers, or Home Resellers.",
           reviewsTitle: "Customer Reviews Moderation", noReviewsYet: "No reviews submitted yet.",
           approve: "Approve", hide: "Hide", feature: "Feature", unfeature: "Unfeature", del: "Delete",
@@ -4488,6 +5168,44 @@
           slFixedToast: "സ്റ്റോക്ക് എൻട്രി തിരുത്തി! ഗോഡൗണും 4-in-1 കോംബോയും അപ്‌ഡേറ്റ് ചെയ്തു.",
           slUndoneToast: "എൻട്രി റദ്ദാക്കി & ഗോഡൗൺ സ്റ്റോക്ക് തിരിച്ചെടുത്തു!",
           slInvalidQtyToast: "കുറഞ്ഞത് 1 കുപ്പി എങ്കിലും നൽകുക.",
+          cvEntryLink: "വിപുലമായ ഡാറ്റ ക്ലീനപ്പ്",
+          cvVaultTitle: "ഡാറ്റ റീസെറ്റ് & ക്ലീനപ്പ് വോൾട്ട്",
+          cvGateSub: "സുരക്ഷിതമായ ഡാറ്റ ക്ലീനിംഗ് വിഭാഗം. തുടരാൻ അഡ്മിൻ പാസ്‌കോഡ് (456) വീണ്ടും നൽകുക.",
+          cvGateBtn: "വോൾട്ട് തുറക്കുക",
+          cvGateErr: "തെറ്റായ പാസ്‌കോഡ്. വോൾട്ട് ലോക്കായി തുടരുന്നു.",
+          cvBackSettings: "സെറ്റിംഗ്സിലേക്ക് മടങ്ങുക",
+          cvLockAgain: "വോൾട്ട് ലോക്ക് ചെയ്യുക",
+          cvHeaderSub: "ഡെമോ അല്ലെങ്കിൽ ടെസ്റ്റ് വിവരങ്ങൾ ഓരോ വിഭാഗമായി സുരക്ഷിതമായി മായ്ക്കാം. ഉൽപ്പന്നങ്ങൾ, ഫോട്ടോകൾ, വിലകൾ, പാർട്ണർമാർ, ഓഫറുകൾ, സെറ്റിംഗ്സ് എന്നിവ സുരക്ഷിതമായിരിക്കും.",
+          cvOrdersTitle: "ഓർഡറുകൾ മാത്രം മായ്ക്കുക",
+          cvOrdersDesc: "എല്ലാ ഓർഡറുകളും അല്ലെങ്കിൽ തിരഞ്ഞെടുത്ത മാസം/വർഷത്തെ ഓർഡറുകളും നീക്കം ചെയ്യുക.",
+          cvBillsTitle: "സെയിൽ ബില്ലുകൾ മാത്രം മായ്ക്കുക",
+          cvBillsDesc: "സേവ് ചെയ്ത എല്ലാ ബില്ലുകളും അല്ലെങ്കിൽ തിരഞ്ഞെടുത്ത മാസം/വർഷത്തെ ബില്ലുകളും നീക്കം ചെയ്യുക.",
+          cvStockTitle: "ഗോഡൗൺ സ്റ്റോക്ക് 0 ആക്കുക",
+          cvStockDesc: "എല്ലാ ഉൽപ്പന്നങ്ങളുടെയും (4-in-1 കോംബോ ഉൾപ്പെടെ) 100 ml & 200 ml സ്റ്റോക്ക് 0 ആക്കുന്നു.",
+          cvLedgerTitle: "സ്റ്റോക്ക് ലെഡ്ജർ / ലോഗ് മായ്ക്കുക",
+          cvLedgerDesc: "എല്ലാ ഗോഡൗൺ & ഡിസ്പാച്ച് തിരുത്തൽ ചരിത്രവും സ്ഥിരമായി മായ്ക്കുന്നു.",
+          cvExpTitle: "ചെലവുകളും ഓഡിറ്റ് ലോഗുകളും മായ്ക്കുക",
+          cvExpDesc: "രേഖപ്പെടുത്തിയ ചെലവുകളും അഡ്മിൻ പ്രവർത്തന ലോഗുകളും നീക്കം ചെയ്യുന്നു.",
+          cvFactoryTitle: "ഫുൾ ഫാക്ടറി റീസെറ്റ് (ഡെമോ ഹിസ്റ്ററി)",
+          cvFactoryDesc: "ഓർഡറുകൾ, ബില്ലുകൾ, സ്റ്റോക്ക് ലോഗുകൾ, ചെലവുകൾ, ഓഡിറ്റ് ലോഗുകൾ എന്നിവ മായ്ച്ച് ഗോഡൗൺ സ്റ്റോക്ക് 0 ആക്കുന്നു.",
+          cvFactorySafe: "സുരക്ഷിതം: ഉൽപ്പന്നങ്ങളുടെ പേര്, ഫോട്ടോ, വില, പാർട്ണർമാർ, ഓഫറുകൾ, വീഡിയോ പരസ്യങ്ങൾ, റിവ്യൂസ്, സെറ്റിംഗ്സ്.",
+          cvWipeBtn: "മായ്ക്കുക...",
+          cvResetZeroBtn: "0 ആക്കുക",
+          cvFactoryBtn: "ഫാക്ടറി റീസെറ്റ്...",
+          cvConfirmTitle: "സ്ഥിരമായി മായ്ക്കൽ സ്ഥിരീകരിക്കുക",
+          cvScopeLabel: "പരിധി തിരഞ്ഞെടുക്കുക",
+          cvScopeAll: "എല്ലാ വിവരങ്ങളും",
+          cvScopeMonth: "പ്രത്യേക മാസം / വർഷം",
+          cvMonthLabel: "മാസം / വർഷം",
+          cvAffectedLabel: "മായ്ക്കാനുള്ള എണ്ണം",
+          cvNoMonths: "തീയതി ഉള്ള വിവരങ്ങൾ കണ്ടെത്തിയില്ല.",
+          cvPassVerifyLabel: "സ്ഥിരീകരിക്കാൻ അഡ്മിൻ പാസ്‌കോഡ് (456) വീണ്ടും നൽകുക",
+          cvConfirmYesBtn: "അതെ, സ്ഥിരമായി മായ്ക്കുക",
+          cvClearing: "മായ്ക്കുന്നു...",
+          cvDoneToast: "{count} രേഖകൾ മായ്ച്ച് സിങ്ക് ചെയ്തു!",
+          cvStockZeroToast: "എല്ലാ ഉൽപ്പന്നങ്ങളുടെയും ഗോഡൗൺ സ്റ്റോക്ക് 0 ആക്കി!",
+          cvFactoryDoneToast: "ഫാക്ടറി റീസെറ്റ് പൂർത്തിയായി! കാറ്റലോഗും സെറ്റിംഗ്സും സുരക്ഷിതമാണ്.",
+          cvNothingToast: "മായ്ക്കാൻ വിവരങ്ങളൊന്നുമില്ല.",
           kpiGodown: "ഗോഡൗൺ സ്റ്റോക്ക്", kpiMarket: "മാർക്കറ്റ് സ്റ്റോക്ക് (പാർട്ണർമാർ)", kpiRevenue: "ആകെ വരുമാനം",
           kpiDues: "ലഭിക്കാനുള്ള തുക", kpiNetProfit: "അറ്റാദായം (നിർമ്മാണ ചെലവ് പ്രകാരം)",
           kpiBuffer: "മാർക്കറ്റിംഗ് ബഫർ (₹2.50/കുപ്പി)", kpiExpenses: "രേഖപ്പെടുത്തിയ ചെലവുകൾ", kpiSold: "ആകെ വിറ്റത്",
@@ -4694,7 +5412,7 @@
           dispatchStock: "പാർട്ണർക്ക് സ്റ്റോക്ക് അയയ്ക്കുക", confirmDispatch: "അയയ്ക്കൽ സ്ഥിരീകരിക്കുക",
           collectPayment: "പാർട്ണർ പേയ്‌മെന്റ് രേഖപ്പെടുത്തുക", recordPayment: "പേയ്‌മെന്റ് സേവ് ചെയ്യുക",
           selectPartner: "പാർട്ണറെ തിരഞ്ഞെടുക്കുക", partnersTitle: "പാർട്ണർമാർ", addPartner: "+ പാർട്ണറെ ചേർക്കുക",
-          colPartner: "പാർട്ണർ", colType: "തരം", colStock: "സ്റ്റോക്ക്", colSold: "വിറ്റത്", colPaid: "അടച്ചത്", colDue: "ബാക്കി",
+          colPartner: "പാർട്ണർ", colType: "തരം", colStock: "സ്റ്റോക്ക്", colSold: "വിറ്റത്", colProfit: "ലാഭം", colPaid: "അടച്ചത്", colDue: "ബാക്കി",
           openView: "കാണുക →", noPartnersYet: "ഇതുവരെ പാർട്ണർമാരില്ല.",
           reviewsTitle: "ഉപഭോക്തൃ അഭിപ്രായ നിയന്ത്രണം", noReviewsYet: "ഇതുവരെ അഭിപ്രായങ്ങൾ ലഭിച്ചിട്ടില്ല.",
           approve: "അംഗീകരിക്കുക", hide: "മറയ്ക്കുക", feature: "ഹൈലൈറ്റ്", unfeature: "മാറ്റുക", del: "നീക്കം ചെയ്യുക",
@@ -4813,6 +5531,44 @@
           slFixedToast: "स्टॉक एंट्री सुधारी गई! गोदाम और 4-in-1 कॉम्बो अपडेट हुआ।",
           slUndoneToast: "एंट्री पूर्ववत हुई और गोदाम स्टॉक वापस हो गया!",
           slInvalidQtyToast: "मात्रा कम से कम 1 बोतल होनी चाहिए।",
+          cvEntryLink: "उन्नत डेटा क्लीनअप",
+          cvVaultTitle: "डेटा रीसेट और क्लीनअप वॉल्ट",
+          cvGateSub: "गोपनीय उच्च-जोखिम अनुभाग। वाइप टूल्स खोलने के लिए एडमिन पासकोड (456) फिर से दर्ज करें।",
+          cvGateBtn: "वॉल्ट अनलॉक करें",
+          cvGateErr: "गलत पासकोड। वॉल्ट लॉक ही रहा।",
+          cvBackSettings: "सेटिंग्स पर वापस जाएँ",
+          cvLockAgain: "वॉल्ट लॉक करें",
+          cvHeaderSub: "डेमो या टेस्ट रिकॉर्ड सुरक्षित रूप से अनुभाग-वार हटाएँ। उत्पाद, फ़ोटो, कीमतें, पार्टनर, ऑफ़र और सेटिंग्स सुरक्षित रहेंगे।",
+          cvOrdersTitle: "केवल ऑर्डर हटाएँ",
+          cvOrdersDesc: "सभी ऑर्डर या केवल चुने हुए महीने/वर्ष के ऑर्डर हटाएँ।",
+          cvBillsTitle: "सेल बिल और इतिहास हटाएँ",
+          cvBillsDesc: "सभी सहेजे गए बिल या चुने हुए महीने/वर्ष के बिल हटाएँ।",
+          cvStockTitle: "गोदाम स्टॉक 0 करें",
+          cvStockDesc: "सभी उत्पादों (और 4-in-1 कॉम्बो) का 100 ml और 200 ml स्टॉक 0 पर सेट करता है।",
+          cvLedgerTitle: "स्टॉक लेज़र और लॉग हटाएँ",
+          cvLedgerDesc: "सभी गोदाम और डिस्पैच सुधार इतिहास को स्थायी रूप से हटाता है।",
+          cvExpTitle: "खर्च और ऑडिट लॉग हटाएँ",
+          cvExpDesc: "दर्ज व्यावसायिक खर्च और एडमिन गतिविधि ऑडिट लॉग हटाता है।",
+          cvFactoryTitle: "पूर्ण फ़ैक्टरी रीसेट (डेमो इतिहास)",
+          cvFactoryDesc: "ऑर्डर, सेल बिल, स्टॉक लॉग, खर्च, ऑडिट लॉग हटाता है और गोदाम स्टॉक 0 करता है।",
+          cvFactorySafe: "सुरक्षित रहेगा: उत्पाद नाम, फ़ोटो, कीमतें, पार्टनर, ऑफ़र, वीडियो विज्ञापन, समीक्षाएँ और सेटिंग्स।",
+          cvWipeBtn: "हटाएँ...",
+          cvResetZeroBtn: "0 पर रीसेट",
+          cvFactoryBtn: "फ़ैक्टरी रीसेट...",
+          cvConfirmTitle: "स्थायी क्लीनअप की पुष्टि करें",
+          cvScopeLabel: "दायरा चुनें",
+          cvScopeAll: "सभी रिकॉर्ड",
+          cvScopeMonth: "विशिष्ट महीना / वर्ष",
+          cvMonthLabel: "महीना / वर्ष",
+          cvAffectedLabel: "हटने वाले आइटम",
+          cvNoMonths: "कोई दिनांकित रिकॉर्ड नहीं मिला।",
+          cvPassVerifyLabel: "पुष्टि के लिए एडमिन पासकोड (456) फिर से दर्ज करें",
+          cvConfirmYesBtn: "हाँ, स्थायी रूप से हटाएँ",
+          cvClearing: "हटाया जा रहा है...",
+          cvDoneToast: "{count} रिकॉर्ड हटाए गए और सिंक हुए!",
+          cvStockZeroToast: "सभी उत्पादों का गोदाम स्टॉक 0 कर दिया गया!",
+          cvFactoryDoneToast: "फ़ैक्टरी रीसेट पूर्ण! कैटलॉग और सेटिंग्स सुरक्षित हैं।",
+          cvNothingToast: "हटाने के लिए कोई रिकॉर्ड नहीं मिला।",
           kpiGodown: "गोदाम स्टॉक", kpiMarket: "मार्केट स्टॉक (पार्टनर)", kpiRevenue: "कुल राजस्व",
           kpiDues: "बकाया राशि", kpiNetProfit: "शुद्ध लाभ (गुप्त लागत)",
           kpiBuffer: "मार्केटिंग बफर (₹2.50/बोतल)", kpiExpenses: "दर्ज खर्च", kpiSold: "कुल बिक्री इकाइयाँ",
@@ -5019,7 +5775,7 @@
           dispatchStock: "पार्टनर को स्टॉक भेजें", confirmDispatch: "डिस्पैच की पुष्टि करें",
           collectPayment: "पार्टनर भुगतान दर्ज करें", recordPayment: "भुगतान सहेजें",
           selectPartner: "पार्टनर चुनें", partnersTitle: "पार्टनर", addPartner: "+ पार्टनर जोड़ें",
-          colPartner: "पार्टनर", colType: "प्रकार", colStock: "स्टॉक", colSold: "बिका", colPaid: "भुगतान", colDue: "बकाया",
+          colPartner: "पार्टनर", colType: "प्रकार", colStock: "स्टॉक", colSold: "बिका", colProfit: "लाभ", colPaid: "भुगतान", colDue: "बकाया",
           openView: "देखें →", noPartnersYet: "अभी कोई पार्टनर नहीं है।",
           reviewsTitle: "ग्राहक समीक्षा मॉडरेशन", noReviewsYet: "अभी कोई समीक्षा नहीं आई है।",
           approve: "स्वीकृत करें", hide: "छिपाएँ", feature: "विशेष करें", unfeature: "सामान्य करें", del: "हटाएँ",
@@ -5138,6 +5894,44 @@
           slFixedToast: "இருப்புப் பதிவு திருத்தப்பட்டது! கிடங்கும் 4-in-1 காம்போவும் புதுப்பிக்கப்பட்டன.",
           slUndoneToast: "பதிவு ரத்து செய்யப்பட்டு கிடங்கு இருப்பு திரும்பப் பெறப்பட்டது!",
           slInvalidQtyToast: "எண்ணிக்கை குறைந்தது 1 குப்பியாக இருக்க வேண்டும்.",
+          cvEntryLink: "மேம்பட்ட தரவு சுத்தம்",
+          cvVaultTitle: "தரவு மீட்டமைப்பு & சுத்திகரிப்பு பெட்டகம்",
+          cvGateSub: "மறைக்கப்பட்ட முக்கியப் பகுதி. தரவு அழிப்புக் கருவிகளைத் திறக்க நிர்வாகக் கடவுச்சொல் (456) மீண்டும் உள்ளிடவும்.",
+          cvGateBtn: "பெட்டகத்தைத் திற",
+          cvGateErr: "தவறான கடவுச்சொல். பெட்டகம் பூட்டப்பட்டுள்ளது.",
+          cvBackSettings: "அமைப்புகளுக்குத் திரும்பு",
+          cvLockAgain: "பெட்டகத்தைப் பூட்டு",
+          cvHeaderSub: "டெமோ அல்லது சோதனைப் பதிவுகளைப் பிரிவு வாரியாகப் பாதுகாப்பாக அழிக்கவும். தயாரிப்புகள், படங்கள், விலைகள், பங்குதாரர்கள், சலுகைகள் & அமைப்புகள் பாதுகாப்பாக இருக்கும்.",
+          cvOrdersTitle: "ஆர்டர்களை மட்டும் அழி",
+          cvOrdersDesc: "அனைத்து ஆர்டர்கள் அல்லது தேர்ந்தெடுத்த மாதம்/ஆண்டின் ஆர்டர்களை நீக்கு.",
+          cvBillsTitle: "விற்பனை பில்களை அழி",
+          cvBillsDesc: "அனைத்து சேமித்த பில்கள் அல்லது தேர்ந்தெடுத்த மாதம்/ஆண்டின் பில்களை நீக்கு.",
+          cvStockTitle: "கிடங்கு இருப்பை 0 ஆக்கு",
+          cvStockDesc: "அனைத்து தயாரிப்புகளின் (4-in-1 காம்போ உட்பட) 100 ml & 200 ml இருப்பை 0 ஆக்கும்.",
+          cvLedgerTitle: "இருப்பு லெட்ஜர் & பதிவை அழி",
+          cvLedgerDesc: "அனைத்து கிடங்கு மற்றும் அனுப்பல் திருத்த வரலாற்றை நிரந்தரமாக அழிக்கும்.",
+          cvExpTitle: "செலவுகள் & தணிக்கை பதிவுகளை அழி",
+          cvExpDesc: "பதிவு செய்யப்பட்ட செலவுகள் மற்றும் நிர்வாகத் தணிக்கை பதிவுகளை நீக்கும்.",
+          cvFactoryTitle: "முழு தொழிற்சாலை மீட்டமைப்பு (டெமோ வரலாறு)",
+          cvFactoryDesc: "ஆர்டர்கள், பில்கள், இருப்புப் பதிவுகள், செலவுகள், தணிக்கை பதிவுகளை அழித்து இருப்பை 0 ஆக்கும்.",
+          cvFactorySafe: "பாதுகாப்பு: தயாரிப்பு பெயர், படம், விலை, பங்குதாரர்கள், சலுகைகள், வீடியோ விளம்பரம், கருத்துகள் & அமைப்புகள்.",
+          cvWipeBtn: "அழி...",
+          cvResetZeroBtn: "0 ஆக்கு",
+          cvFactoryBtn: "தொழிற்சாலை மீட்டமைப்பு...",
+          cvConfirmTitle: "நிரந்தர அழிப்பை உறுதிப்படுத்தவும்",
+          cvScopeLabel: "வரம்பைத் தேர்ந்தெடுக்கவும்",
+          cvScopeAll: "அனைத்துப் பதிவுகள்",
+          cvScopeMonth: "குறிப்பிட்ட மாதம் / ஆண்டு",
+          cvMonthLabel: "மாதம் / ஆண்டு",
+          cvAffectedLabel: "அழிக்கப்படும் எண்ணிக்கை",
+          cvNoMonths: "தேதியிட்ட பதிவுகள் இல்லை.",
+          cvPassVerifyLabel: "உறுதிப்படுத்த நிர்வாகக் கடவுச்சொல் (456) மீண்டும் உள்ளிடவும்",
+          cvConfirmYesBtn: "ஆம், நிரந்தரமாக அழி",
+          cvClearing: "அழிக்கப்படுகிறது...",
+          cvDoneToast: "{count} பதிவுகள் அழிக்கப்பட்டு ஒத்திசைக்கப்பட்டன!",
+          cvStockZeroToast: "அனைத்து தயாரிப்புகளின் கிடங்கு இருப்பு 0 ஆக்கப்பட்டது!",
+          cvFactoryDoneToast: "மீட்டமைப்பு முடிந்தது! பட்டியலும் அமைப்புகளும் பாதுகாப்பாக உள்ளன.",
+          cvNothingToast: "அழிக்கப் பொருத்தமான பதிவுகள் இல்லை.",
           kpiGodown: "கிடங்கு இருப்பு", kpiMarket: "சந்தை இருப்பு", kpiRevenue: "மொத்த வருவாய்",
           kpiDues: "நிலுவைத் தொகை", kpiNetProfit: "நிகர லாபம்",
           kpiBuffer: "மார்க்கெட்டிங் பஃபர் (₹2.50)", kpiExpenses: "பதிவு செய்த செலவுகள்", kpiSold: "விற்பனை எண்ணிக்கை",
@@ -5344,7 +6138,7 @@
           dispatchStock: "பங்குதாரருக்கு இருப்பு அனுப்பு", confirmDispatch: "அனுப்ப உறுதி செய்",
           collectPayment: "பங்குதாரர் கட்டணம் பதிவு", recordPayment: "கட்டணம் சேமி",
           selectPartner: "பங்குதாரர் தேர்ந்தெடு", partnersTitle: "பங்குதாரர்கள்", addPartner: "+ பங்குதாரர் சேர்",
-          colPartner: "பங்குதாரர்", colType: "வகை", colStock: "இருப்பு", colSold: "விற்பனை", colPaid: "செலுத்தியது", colDue: "பாக்கி",
+          colPartner: "பங்குதாரர்", colType: "வகை", colStock: "இருப்பு", colSold: "விற்பனை", colProfit: "லாபம்", colPaid: "செலுத்தியது", colDue: "பாக்கி",
           openView: "பார்க்க →", noPartnersYet: "இதுவரை பங்குதாரர்கள் இல்லை.",
           reviewsTitle: "வாடிக்கையாளர் கருத்து கட்டுப்பாடு", noReviewsYet: "இதுவரை கருத்துகள் இல்லை.",
           approve: "ஒப்புதல்", hide: "மறை", feature: "சிறப்பி", unfeature: "நீக்கு", del: "அழி",
@@ -5463,6 +6257,44 @@
           slFixedToast: "ಸ್ಟಾಕ್ ದಾಖಲೆ ತಿದ್ದಲಾಗಿದೆ! ಗೋದಾಮು ಮತ್ತು 4-in-1 ಕಾಂಬೋ ನವೀಕರಿಸಲಾಗಿದೆ.",
           slUndoneToast: "ದಾಖಲೆ ರದ್ದಾಗಿದೆ ಮತ್ತು ಗೋದಾಮು ಸ್ಟಾಕ್ ಹಿಂಪಡೆಯಲಾಗಿದೆ!",
           slInvalidQtyToast: "ಪ್ರಮಾಣ ಕನಿಷ್ಠ 1 ಬಾಟಲ್ ಆಗಿರಬೇಕು.",
+          cvEntryLink: "ಸುಧಾರಿತ ಡೇಟಾ ಸ್ವಚ್ಛತೆ",
+          cvVaultTitle: "ಡೇಟಾ ರೀಸೆಟ್ ಮತ್ತು ಕ್ಲೀನಪ್ ವಾಲ್ಟ್",
+          cvGateSub: "ಮರೆಮಾಡಲಾದ ಸೂಕ್ಷ್ಮ ವಿಭಾಗ. ಮುಂದುವರಿಯಲು ಅಡ್ಮಿನ್ ಪಾಸ್‌ಕೋಡ್ (456) ಮತ್ತೆ ನಮೂದಿಸಿ.",
+          cvGateBtn: "ವಾಲ್ಟ್ ಅನ್‌ಲಾಕ್ ಮಾಡಿ",
+          cvGateErr: "ತಪ್ಪು ಪಾಸ್‌ಕೋಡ್. ವಾಲ್ಟ್ ಲಾಕ್ ಆಗೇ ಉಳಿದಿದೆ.",
+          cvBackSettings: "ಸೆಟ್ಟಿಂಗ್ಸ್‌ಗೆ ಹಿಂತಿರುಗಿ",
+          cvLockAgain: "ವಾಲ್ಟ್ ಲಾಕ್ ಮಾಡಿ",
+          cvHeaderSub: "ಡೆಮೊ ಅಥವಾ ಪರೀಕ್ಷಾ ದಾಖಲೆಗಳನ್ನು ವಿಭಾಗವಾರು ಸುರಕ್ಷಿತವಾಗಿ ಅಳಿಸಿ. ಉತ್ಪನ್ನಗಳು, ಫೋಟೋಗಳು, ಬೆಲೆಗಳು, ಪಾಲುದಾರರು, ಆಫರ್‌ಗಳು ಮತ್ತು ಸೆಟ್ಟಿಂಗ್ಸ್ ಸುರಕ್ಷಿತವಾಗಿರುತ್ತವೆ.",
+          cvOrdersTitle: "ಆರ್ಡರ್‌ಗಳನ್ನು ಮಾತ್ರ ಅಳಿಸಿ",
+          cvOrdersDesc: "ಎಲ್ಲಾ ಆರ್ಡರ್‌ಗಳು ಅಥವಾ ಆಯ್ದ ತಿಂಗಳು/ವರ್ಷದ ಆರ್ಡರ್‌ಗಳನ್ನು ತೆಗೆದುಹಾಕಿ.",
+          cvBillsTitle: "ಸೇಲ್ ಬಿಲ್‌ಗಳು ಮತ್ತು ಇತಿಹಾಸ ಅಳಿಸಿ",
+          cvBillsDesc: "ಎಲ್ಲಾ ಉಳಿಸಿದ ಬಿಲ್‌ಗಳು ಅಥವಾ ಆಯ್ದ ತಿಂಗಳು/ವರ್ಷದ ಬಿಲ್‌ಗಳನ್ನು ತೆಗೆದುಹಾಕಿ.",
+          cvStockTitle: "ಗೋದಾಮು ಸ್ಟಾಕ್ 0 ಮಾಡಿ",
+          cvStockDesc: "ಎಲ್ಲಾ ಉತ್ಪನ್ನಗಳ (4-in-1 ಕಾಂಬೋ ಸೇರಿ) 100 ml & 200 ml ಸ್ಟಾಕ್ ಅನ್ನು 0 ಗೆ ಹೊಂದಿಸುತ್ತದೆ.",
+          cvLedgerTitle: "ಸ್ಟಾಕ್ ಲೆಡ್ಜರ್ ಮತ್ತು ಲಾಗ್ ಅಳಿಸಿ",
+          cvLedgerDesc: "ಎಲ್ಲಾ ಗೋದಾಮು ಮತ್ತು ರವಾನೆ ತಿದ್ದುಪಡಿ ಇತಿಹಾಸವನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸುತ್ತದೆ.",
+          cvExpTitle: "ಖರ್ಚುಗಳು ಮತ್ತು ಆಡಿಟ್ ಲಾಗ್‌ಗಳನ್ನು ಅಳಿಸಿ",
+          cvExpDesc: "ದಾಖಲಾದ ಖರ್ಚುಗಳು ಮತ್ತು ಅಡ್ಮಿನ್ ಚಟುವಟಿಕೆ ಆಡಿಟ್ ಲಾಗ್‌ಗಳನ್ನು ತೆಗೆದುಹಾಕುತ್ತದೆ.",
+          cvFactoryTitle: "ಪೂರ್ಣ ಫ್ಯಾಕ್ಟರಿ ರೀಸೆಟ್ (ಡೆಮೊ ಇತಿಹಾಸ)",
+          cvFactoryDesc: "ಆರ್ಡರ್‌ಗಳು, ಬಿಲ್‌ಗಳು, ಸ್ಟಾಕ್ ಲಾಗ್‌ಗಳು, ಖರ್ಚುಗಳು, ಆಡಿಟ್ ಲಾಗ್‌ಗಳನ್ನು ಅಳಿಸಿ ಗೋದಾಮು ಸ್ಟಾಕ್ 0 ಮಾಡುತ್ತದೆ.",
+          cvFactorySafe: "ಸುರಕ್ಷಿತ: ಉತ್ಪನ್ನ ಹೆಸರು, ಫೋಟೋ, ಬೆಲೆ, ಪಾಲುದಾರರು, ಆಫರ್‌ಗಳು, ವೀಡಿಯೊ ಜಾಹೀರಾತುಗಳು, ವಿಮರ್ಶೆಗಳು ಮತ್ತು ಸೆಟ್ಟಿಂಗ್ಸ್.",
+          cvWipeBtn: "ಅಳಿಸಿ...",
+          cvResetZeroBtn: "0 ಗೆ ರೀಸೆಟ್",
+          cvFactoryBtn: "ಫ್ಯಾಕ್ಟರಿ ರೀಸೆಟ್...",
+          cvConfirmTitle: "ಶಾಶ್ವತ ಅಳಿಸುವಿಕೆಯನ್ನು ದೃಢೀಕರಿಸಿ",
+          cvScopeLabel: "ವ್ಯಾಪ್ತಿ ಆಯ್ಕೆಮಾಡಿ",
+          cvScopeAll: "ಎಲ್ಲಾ ದಾಖಲೆಗಳು",
+          cvScopeMonth: "ನಿರ್ದಿಷ್ಟ ತಿಂಗಳು / ವರ್ಷ",
+          cvMonthLabel: "ತಿಂಗಳು / ವರ್ಷ",
+          cvAffectedLabel: "ಅಳಿಸಬೇಕಾದ ದಾಖಲೆಗಳು",
+          cvNoMonths: "ದಿನಾಂಕದ ದಾಖಲೆಗಳು ಕಂಡುಬಂದಿಲ್ಲ.",
+          cvPassVerifyLabel: "ದೃಢೀಕರಿಸಲು ಅಡ್ಮಿನ್ ಪಾಸ್‌ಕೋಡ್ (456) ಮತ್ತೆ ನಮೂದಿಸಿ",
+          cvConfirmYesBtn: "ಹೌದು, ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಿ",
+          cvClearing: "ಅಳಿಸಲಾಗುತ್ತಿದೆ...",
+          cvDoneToast: "{count} ದಾಖಲೆಗಳನ್ನು ಅಳಿಸಿ ಸಿಂಕ್ ಮಾಡಲಾಗಿದೆ!",
+          cvStockZeroToast: "ಎಲ್ಲಾ ಉತ್ಪನ್ನಗಳ ಗೋದಾಮು ಸ್ಟಾಕ್ 0 ಮಾಡಲಾಗಿದೆ!",
+          cvFactoryDoneToast: "ಫ್ಯಾಕ್ಟರಿ ರೀಸೆಟ್ ಪೂರ್ಣ! ಕ್ಯಾಟಲಾಗ್ ಮತ್ತು ಸೆಟ್ಟಿಂಗ್ಸ್ ಸುರಕ್ಷಿತವಾಗಿವೆ.",
+          cvNothingToast: "ಅಳಿಸಲು ಯಾವುದೇ ದಾಖಲೆಗಳಿಲ್ಲ.",
           kpiGodown: "ಗೋದಾಮು ಸ್ಟಾಕ್", kpiMarket: "ಮಾರುಕಟ್ಟೆ ಸ್ಟಾಕ್", kpiRevenue: "ಒಟ್ಟು ಆದಾಯ",
           kpiDues: "ಬಾಕಿ ಮೊತ್ತ", kpiNetProfit: "ನಿವ್ವಳ ಲಾಭ",
           kpiBuffer: "ಮಾರ್ಕೆಟಿಂಗ್ ಬಫರ್ (₹2.50)", kpiExpenses: "ದಾಖಲಾದ ಖರ್ಚುಗಳು", kpiSold: "ಒಟ್ಟು ಮಾರಾಟ",
@@ -5669,7 +6501,7 @@
           dispatchStock: "ಪಾಲುದಾರರಿಗೆ ಸ್ಟಾಕ್ ಕಳುಹಿಸಿ", confirmDispatch: "ರವಾನೆ ದೃಢೀಕರಿಸಿ",
           collectPayment: "ಪಾಲುದಾರ ಪಾವತಿ ದಾಖಲಿಸಿ", recordPayment: "ಪಾವತಿ ಉಳಿಸಿ",
           selectPartner: "ಪಾಲುದಾರರನ್ನು ಆಯ್ಕೆ ಮಾಡಿ", partnersTitle: "ಪಾಲುದಾರರು", addPartner: "+ ಪಾಲುದಾರರನ್ನು ಸೇರಿಸಿ",
-          colPartner: "ಪಾಲುದಾರ", colType: "ಪ್ರಕಾರ", colStock: "ಸ್ಟಾಕ್", colSold: "ಮಾರಾಟ", colPaid: "ಪಾವತಿ", colDue: "ಬಾಕಿ",
+          colPartner: "ಪಾಲುದಾರ", colType: "ಪ್ರಕಾರ", colStock: "ಸ್ಟಾಕ್", colSold: "ಮಾರಾಟ", colProfit: "ಲಾಭ", colPaid: "ಪಾವತಿ", colDue: "ಬಾಕಿ",
           openView: "ತೆರೆಯಿರಿ →", noPartnersYet: "ಇನ್ನೂ ಪಾಲುದಾರರಿಲ್ಲ.",
           reviewsTitle: "ಗ್ರಾಹಕ ವಿಮರ್ಶೆ ನಿಯಂತ್ರಣ", noReviewsYet: "ಇನ್ನೂ ವಿಮರ್ಶೆಗಳಿಲ್ಲ.",
           approve: "ಅನುಮೋದಿಸಿ", hide: "ಮರೆಮಾಡಿ", feature: "ವಿಶೇಷ", unfeature: "ತೆಗೆಯಿರಿ", del: "ಅಳಿಸಿ",
@@ -5788,6 +6620,44 @@
           slFixedToast: "اسٹاک اندراج درست ہو گیا! گودام اور 4-in-1 کومبو اپ ڈیٹ ہو گئے۔",
           slUndoneToast: "اندراج واپس کر دیا گیا اور گودام اسٹاک بحال ہو گیا!",
           slInvalidQtyToast: "مقدار کم از کم 1 بوتل ہونی چاہیے۔",
+          cvEntryLink: "ایڈوانسڈ ڈیٹا صفائی",
+          cvVaultTitle: "ڈیٹا ری سیٹ اور کلین اپ والٹ",
+          cvGateSub: "خفیہ اور حساس سیکشن۔ ڈیٹا صاف کرنے کے ٹولز کھولنے کے لیے ایڈمن پاس کوڈ (456) دوبارہ درج کریں۔",
+          cvGateBtn: "والٹ ان لاک کریں",
+          cvGateErr: "غلط پاس کوڈ۔ والٹ مقفل رہا۔",
+          cvBackSettings: "ترتیبات پر واپس جائیں",
+          cvLockAgain: "والٹ لاک کریں",
+          cvHeaderSub: "ڈیمو یا ٹیسٹ ریکارڈز کو سیکشن کے لحاظ سے محفوظ طریقے سے صاف کریں۔ مصنوعات، تصاویر، قیمتیں، پارٹنرز، آفرز اور ترتیبات محفوظ رہیں گی۔",
+          cvOrdersTitle: "صرف آرڈرز صاف کریں",
+          cvOrdersDesc: "تمام آرڈرز یا صرف منتخب مہینے/سال کے آرڈرز ہٹائیں۔",
+          cvBillsTitle: "سیل بل اور تاریخ صاف کریں",
+          cvBillsDesc: "تمام محفوظ شدہ بل یا منتخب مہینے/سال کے بل ہٹائیں۔",
+          cvStockTitle: "گودام اسٹاک 0 کریں",
+          cvStockDesc: "تمام مصنوعات (اور 4-in-1 کومبو) کا 100 ml اور 200 ml اسٹاک 0 پر سیٹ کرتا ہے۔",
+          cvLedgerTitle: "اسٹاک لیجر اور لاگ صاف کریں",
+          cvLedgerDesc: "تمام گودام اور ڈسپیچ تصحیح تاریخ کو مستقل طور پر صاف کرتا ہے۔",
+          cvExpTitle: "اخراجات اور آڈٹ لاگز صاف کریں",
+          cvExpDesc: "درج شدہ کاروباری اخراجات اور ایڈمن سرگرمی لاگز ہٹاتا ہے۔",
+          cvFactoryTitle: "مکمل فیکٹری ری سیٹ (ڈیمو تاریخ)",
+          cvFactoryDesc: "آرڈرز، بل، اسٹاک لاگز، اخراجات، آڈٹ لاگز صاف کرتا ہے اور گودام اسٹاک 0 کرتا ہے۔",
+          cvFactorySafe: "محفوظ رہے گا: مصنوعات کے نام، تصاویر، قیمتیں، پارٹنرز، آفرز، ویڈیو اشتہارات، آراء اور ترتیبات۔",
+          cvWipeBtn: "صاف کریں...",
+          cvResetZeroBtn: "0 پر ری سیٹ",
+          cvFactoryBtn: "فیکٹری ری سیٹ...",
+          cvConfirmTitle: "مستقل صفائی کی تصدیق کریں",
+          cvScopeLabel: "دائرہ منتخب کریں",
+          cvScopeAll: "تمام ریکارڈز",
+          cvScopeMonth: "مخصوص مہینہ / سال",
+          cvMonthLabel: "مہینہ / سال",
+          cvAffectedLabel: "صاف ہونے والے ریکارڈز",
+          cvNoMonths: "تاریخ والے ریکارڈز نہیں ملے۔",
+          cvPassVerifyLabel: "تصدیق کے لیے ایڈمن پاس کوڈ (456) دوبارہ درج کریں",
+          cvConfirmYesBtn: "ہاں، مستقل طور پر صاف کریں",
+          cvClearing: "صاف کیا جا رہا ہے...",
+          cvDoneToast: "{count} ریکارڈز صاف اور سنک ہو گئے!",
+          cvStockZeroToast: "تمام مصنوعات کا گودام اسٹاک 0 کر دیا گیا!",
+          cvFactoryDoneToast: "فیکٹری ری سیٹ مکمل! کیٹلاگ اور ترتیبات محفوظ ہیں۔",
+          cvNothingToast: "صاف کرنے کے لیے کوئی ریکارڈ نہیں۔",
           kpiGodown: "گودام اسٹاک", kpiMarket: "مارکیٹ اسٹاک", kpiRevenue: "کل آمدنی",
           kpiDues: "واجب الادا رقم", kpiNetProfit: "خالص منافع",
           kpiBuffer: "مارکیٹنگ بفر (₹2.50)", kpiExpenses: "درج اخراجات", kpiSold: "کل فروخت",
@@ -5994,7 +6864,7 @@
           dispatchStock: "پارٹنر کو اسٹاک بھیجیں", confirmDispatch: "ترسیل کی تصدیق",
           collectPayment: "پارٹنر ادائیگی درج کریں", recordPayment: "ادائیگی محفوظ کریں",
           selectPartner: "پارٹنر منتخب کریں", partnersTitle: "پارٹنرز", addPartner: "+ پارٹنر شامل کریں",
-          colPartner: "پارٹنر", colType: "قسم", colStock: "اسٹاک", colSold: "فروخت", colPaid: "ادا شدہ", colDue: "باقی",
+          colPartner: "پارٹنر", colType: "قسم", colStock: "اسٹاک", colSold: "فروخت", colProfit: "منافع", colPaid: "ادا شدہ", colDue: "باقی",
           openView: "دیکھیں →", noPartnersYet: "ابھی کوئی پارٹنر نہیں ہے۔",
           reviewsTitle: "صارفین کی آراء کی نگرانی", noReviewsYet: "ابھی کوئی رائے موجود نہیں ہے۔",
           approve: "منظور", hide: "چھپائیں", feature: "نمایاں", unfeature: "ہٹائیں", del: "حذف",
@@ -6605,9 +7475,9 @@
           stock200: p.stock200 || {},
           saleOrReturnStock100: p.saleOrReturnStock100 || {},
           saleOrReturnStock200: p.saleOrReturnStock200 || {},
-          totalTakenValue: Math.max(0, Number(p.totalTakenValue || 0)),
-          totalPaid: Math.max(0, Number(p.totalPaid || 0)),
-          pendingDue: Math.max(0, Number(p.pendingDue || 0)),
+          totalTakenValue: Math.max(0, Number(Number(p.totalTakenValue || 0).toFixed(2))),
+          totalPaid: Math.max(0, Number(Number(p.totalPaid || 0).toFixed(2))),
+          pendingDue: getPartnerPendingDue(p),
           totalSoldUnits: Math.max(0, Number(p.totalSoldUnits || 0)),
           totalProfitEarned: Math.max(0, Number(p.totalProfitEarned || 0))
         };
@@ -6735,9 +7605,12 @@
         checkoutDraft: { label: "", name: "", phone: "", address: "", pin: "", note: "" },
         // Partner state
         activePartnerId: initialPartnerValid,
+        partnerViewMode: initialPartnerValid ? "partner" : null, // 'partner' | 'admin_preview' | null
         partnerMsg: "",
         partnerErr: "",
         restockOpen: false,
+        partnerBreakdown: null,
+        partnerSalesLogOpen: false,
         // Admin state
         adminUnlocked: (function () { try { return sessionStorage.getItem(SS_ADMIN) === "1"; } catch (e) { return false; } })(),
         adminTab: "overview",
@@ -6778,6 +7651,10 @@
         ledgerEditId: null,
         ledgerEditDraft: { productId: "", size: "100ml", qty: "1", note: "" },
         ledgerUndoId: null,
+        cleanupVaultUnlocked: false,
+        cleanupVaultPinErr: "",
+        cleanupModal: null,
+        cleanupBusy: false,
         billing: {
           billType: "retail",
           wholesaleTier: "shop",
@@ -7596,6 +8473,24 @@
         } catch (e) {}
       }
 
+      async function fbDeleteIds(col, ids) {
+        const list = (ids || []).map(x => String(x || "")).filter(Boolean);
+        let ok = 0, failed = 0;
+        if (!list.length || !fbApi || typeof fbApi.deleteDoc !== "function") {
+          return { ok: 0, failed: 0, offline: true };
+        }
+        for (const id of list) {
+          try {
+            await fbApi.deleteDoc(col, id);
+            ok++;
+          } catch (err) {
+            failed++;
+            console.warn("FB batch delete fallback:", col, id, err);
+          }
+        }
+        return { ok, failed, offline: false };
+      }
+
       async function syncOfficialCatalogToFirebase() {
         if (!fbApi) {
           state.adminMsg = "Offline mode: official catalog is active locally in browser storage.";
@@ -8314,7 +9209,22 @@
       }
 
       function isPartnerLocked() {
-        return Boolean(state.activePartnerId && (state.db.partners || []).some(p => p.id === state.activePartnerId));
+        return state.partnerViewMode === "partner" && Boolean(state.activePartnerId && (state.db.partners || []).some(p => p.id === state.activePartnerId));
+      }
+      function isAdminPartnerPreview() {
+        return state.partnerViewMode === "admin_preview" && Boolean(state.activePartnerId && (state.db.partners || []).some(p => p.id === state.activePartnerId));
+      }
+      function exitAdminPartnerPreview() {
+        state.activePartnerId = null;
+        state.partnerViewMode = null;
+        state.partnerMsg = "";
+        state.partnerErr = "";
+        state.restockOpen = false;
+        state.partnerBreakdown = null;
+        state.partnerSalesLogOpen = false;
+        state.view = "admin";
+        state.adminTab = "partners";
+        window.scrollTo(0, 0);
       }
 
       let lastPartnerLockToastAt = 0;
@@ -8344,6 +9254,8 @@
           return false;
         }
         if (state.view === "partner") {
+          if (state.partnerBreakdown) { state.partnerBreakdown = null; return true; }
+          if (state.partnerSalesLogOpen) { state.partnerSalesLogOpen = false; return true; }
           if (state.restockOpen) { state.restockOpen = false; return true; }
           return false;
         }
@@ -8370,11 +9282,159 @@
           if (state.deleteProdModalId) { state.deleteProdModalId = null; return true; }
           if (state.ledgerEditId) { state.ledgerEditId = null; return true; }
           if (state.ledgerUndoId) { state.ledgerUndoId = null; return true; }
+          if (state.cleanupModal) { if (!state.cleanupBusy) state.cleanupModal = null; return true; }
+          if (state.adminTab === "cleanup_vault") {
+            state.adminTab = "settings";
+            state.cleanupVaultUnlocked = false;
+            state.cleanupVaultPinErr = "";
+            return true;
+          }
           if (state.activeKpiModal) { state.activeKpiModal = null; return true; }
           if (state.adminLangMenuOpen) { state.adminLangMenuOpen = false; return true; }
           return false;
         }
         return false;
+      }
+
+      function getPartnerLifetimeStats(partner) {
+        if (!partner) return { profit: 0, units: 0, sinceLabel: "" };
+        const allMySales = (Array.isArray(state.db.partnerSales) ? state.db.partnerSales : []).filter(s => String(s.partnerId) === String(partner.id));
+        const salesProfit = allMySales.reduce((sum, s) => sum + Math.max(0, Number(s.partnerProfit || 0)), 0);
+        const salesUnits = allMySales.reduce((sum, s) => sum + Math.max(0, Number(s.qty || 1)), 0);
+        const profit = Number(Math.max(Number(partner.totalProfitEarned || 0), salesProfit).toFixed(2));
+        const units = Math.max(Number(partner.totalSoldUnits || 0), salesUnits);
+        let sinceMs = Number(partner.createdAt || 0);
+        if (!sinceMs || isNaN(sinceMs)) {
+          const saleTimes = allMySales.map(s => Number(s.createdAt || 0)).filter(t => t > 0);
+          if (saleTimes.length) sinceMs = Math.min(...saleTimes);
+        }
+        let sinceLabel = "";
+        if (sinceMs > 0) {
+          const d = new Date(sinceMs);
+          if (!isNaN(d.getTime())) {
+            const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            sinceLabel = String(d.getDate()).padStart(2, "0") + " " + months[d.getMonth()] + " " + d.getFullYear();
+          }
+        }
+        return { profit, units, sinceLabel };
+      }
+
+      function computePartnerDue(totalTake, totalPaid) {
+        const raw = Math.max(0, (Number(totalTake) || 0) - (Number(totalPaid) || 0));
+        const rounded = Number(raw.toFixed(2));
+        return rounded <= 0.05 ? 0 : rounded;
+      }
+
+      function getPartnerPendingDue(partner) {
+        if (!partner) return 0;
+        return computePartnerDue(partner.totalTakenValue, partner.totalPaid);
+      }
+
+      function getPartnerProductBreakdown(partner, lifetime) {
+        const allMySales = partner
+          ? (Array.isArray(state.db.partnerSales) ? state.db.partnerSales : []).filter(s => String(s.partnerId) === String(partner.id))
+          : [];
+        const byId = new Map();
+        const catalog = Array.isArray(state.db.products) ? state.db.products : [];
+        catalog.forEach(p => {
+          byId.set(String(p.id), {
+            productId: String(p.id),
+            name: prodText(p, "name") || p.nameEn || String(p.id),
+            isCombo: Boolean(p.isCombo),
+            qty100: 0,
+            qty200: 0,
+            totalQty: 0,
+            profit: 0
+          });
+        });
+        let salesUnitsTotal = 0;
+        let salesProfitTotal = 0;
+        allMySales.forEach(s => {
+          const pid = String(s.productId || s.productName || "other");
+          if (!byId.has(pid)) {
+            byId.set(pid, {
+              productId: pid,
+              name: String(s.productName || pid),
+              isCombo: false,
+              qty100: 0,
+              qty200: 0,
+              totalQty: 0,
+              profit: 0
+            });
+          }
+          const row = byId.get(pid);
+          const q = Math.max(0, Number(s.qty || 1));
+          const pr = Math.max(0, Number(s.partnerProfit || 0));
+          if (String(s.size) === "200ml") row.qty200 += q;
+          else row.qty100 += q;
+          row.totalQty += q;
+          row.profit = Number((row.profit + pr).toFixed(2));
+          salesUnitsTotal += q;
+          salesProfitTotal = Number((salesProfitTotal + pr).toFixed(2));
+        });
+        const rows = Array.from(byId.values());
+        const earlierUnits = Math.max(0, Number((lifetime && lifetime.units) || 0) - salesUnitsTotal);
+        const rawEarlierProfit = Math.max(0, Number((lifetime && lifetime.profit) || 0) - salesProfitTotal);
+        const earlierProfit = Number(rawEarlierProfit.toFixed(2)) <= 0.05 ? 0 : Number(rawEarlierProfit.toFixed(2));
+        return { rows, salesUnitsTotal, salesProfitTotal, earlierUnits, earlierProfit };
+      }
+
+      function renderPartnerBreakdownModal(partner, lifetime, lc) {
+        const kind = state.partnerBreakdown === "profit" ? "profit" : "sold";
+        const bd = getPartnerProductBreakdown(partner, lifetime);
+        const isProfit = kind === "profit";
+        const title = isProfit ? lc.partnerBreakdownProfitTitle : lc.partnerBreakdownSoldTitle;
+        const unitLbl = lc.partnerBreakdownBottlesUnit || "btl";
+        return `
+          <div class="overlay overlay-center" data-action="close-partner-breakdown" role="dialog" aria-modal="true" aria-labelledby="pb-modal-title">
+            <div class="stock-modal-box" data-stop="1" style="max-width:500px;">
+              <div class="stock-modal-head">
+                <div>
+                  <h2 id="pb-modal-title" class="font-display" style="font-size:21px;margin:0;color:var(--zp-primary);">${esc(title)}</h2>
+                  <p style="font-size:12px;color:var(--zp-ink-muted);margin:3px 0 0;">${esc(lc.partnerBreakdownSub)}</p>
+                </div>
+                <button type="button" data-action="close-partner-breakdown" aria-label="${esc(lc.partnerBreakdownClose)}" style="font-size:24px;line-height:1;padding:2px 6px;color:var(--zp-ink-muted);">×</button>
+              </div>
+              <div class="stock-modal-body">
+                <div class="pb-tabs">
+                  <button type="button" class="pb-tab-btn${!isProfit ? " is-active" : ""}" data-action="switch-partner-breakdown" data-kind="sold">${esc(lc.partnerStatTotalSold)} (${lifetime.units})</button>
+                  <button type="button" class="pb-tab-btn${isProfit ? " is-active" : ""}" data-action="switch-partner-breakdown" data-kind="profit">${esc(lc.partnerStatTotalProfit)} (${esc(fmtINR(lifetime.profit))})</button>
+                </div>
+                <div class="pb-list">
+                  ${bd.rows.map(r => `
+                    <div class="pb-row">
+                      <div style="min-width:0;flex:1;">
+                        <div class="pb-row-name">${esc(r.name)}</div>
+                        <div class="pb-row-sub">
+                          ${r.qty100 > 0 ? `<span class="pb-size-pill tabular">100 ml: ${r.qty100}</span>` : ""}
+                          ${r.qty200 > 0 ? `<span class="pb-size-pill tabular">200 ml: ${r.qty200}</span>` : ""}
+                          ${isProfit && r.totalQty > 0 ? `<span class="tabular">${r.totalQty} ${esc(unitLbl)}</span>` : ""}
+                          ${!isProfit && r.totalQty === 0 ? `<span>0 ${esc(unitLbl)}</span>` : ""}
+                        </div>
+                      </div>
+                      <div class="pb-row-val tabular${isProfit ? " is-profit" : ""}">${isProfit ? esc(fmtINR(r.profit)) : r.totalQty}</div>
+                    </div>
+                  `).join("")}
+                  ${(isProfit ? bd.earlierProfit > 0 : bd.earlierUnits > 0) ? `
+                    <div class="pb-row" style="border-style:dashed;">
+                      <div style="min-width:0;flex:1;">
+                        <div class="pb-row-name" style="color:var(--zp-ink-muted);font-weight:600;">${esc(lc.partnerBreakdownEarlier)}</div>
+                      </div>
+                      <div class="pb-row-val tabular${isProfit ? " is-profit" : ""}">${isProfit ? esc(fmtINR(bd.earlierProfit)) : bd.earlierUnits}</div>
+                    </div>
+                  ` : ""}
+                </div>
+                <div class="pb-total-bar">
+                  <strong style="font-size:13.5px;color:var(--zp-primary);">${esc(isProfit ? lc.partnerLifetimeLabel : lc.partnerBreakdownTotalBottles)}</strong>
+                  <strong class="tabular" style="font-size:20px;color:${isProfit ? "#166534" : "var(--zp-primary)"};">${isProfit ? esc(fmtINR(lifetime.profit)) : lifetime.units}</strong>
+                </div>
+              </div>
+              <div class="stock-modal-foot">
+                <button type="button" class="btn btn-primary btn-sm" data-action="close-partner-breakdown">${esc(lc.partnerBreakdownClose)}</button>
+              </div>
+            </div>
+          </div>
+        `;
       }
 
       function renderPartnerPortal() {
@@ -8383,17 +9443,26 @@
         const partner = state.db.partners.find(p => p.id === state.activePartnerId) || null;
         const rateFor = (p, prod, sz) => sz === "100ml" ? (p.priceTier === "dealer" ? prod.dealerRate100 : prod.shopRate100) : (p.priceTier === "dealer" ? prod.dealerRate200 : prod.shopRate200);
         const mySales = partner ? state.db.partnerSales.filter(s => s.partnerId === partner.id).slice(0, 20) : [];
+        const lifetime = getPartnerLifetimeStats(partner);
+        const liveDue = getPartnerPendingDue(partner);
+
+        const isPreview = isAdminPartnerPreview();
+        const isLockedPartner = Boolean(partner && !isPreview);
+        const backArrow = state.lang === "ur" ? "→" : "←";
+        const cueArrow = state.lang === "ur" ? "‹" : "›";
 
         return `
           <header class="panel-header">
             <div class="container panel-header-inner">
               <div style="display:flex;align-items:center;gap:12px;min-width:0;">
-                ${!partner ? `<button class="btn btn-outline btn-sm" data-action="go-store">← ${esc(lc.partnerBackStoreBtn)}</button>` : `
+                ${!partner ? `<button class="btn btn-outline btn-sm" data-action="go-store">${backArrow} ${esc(lc.partnerBackStoreBtn)}</button>` : (isPreview ? `
+                  <button type="button" class="btn btn-outline-strong btn-sm" data-action="back-to-admin-partners" style="white-space:nowrap;">${backArrow} ${esc(lc.partnerBackAdminBtn)}</button>
+                ` : `
                   <span class="partner-session-pill" title="${esc(lc.partnerLockedHint)}">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
                     <span>${esc(BRAND.name)}</span>
                   </span>
-                `}
+                `)}
                 <h1 class="font-display" style="font-size:22px;margin:0;color:var(--zp-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(lc.partnerLogin)}</h1>
               </div>
               <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
@@ -8401,12 +9470,14 @@
                   <span>${esc(langMeta(state.lang).native)}</span><span style="font-size:9px;opacity:0.7;">▾</span>
                 </button>
                 <button class="icon-btn" data-action="toggle-mode">${state.mode === "dark" ? "☀" : "☾"}</button>
-                ${partner ? `
+                ${isLockedPartner ? `
                   <button type="button" class="partner-logout-btn" data-action="partner-logout">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
                     <span>${esc(lc.partnerLogoutBtn)}</span>
                   </button>
-                ` : ""}
+                ` : (isPreview ? `
+                  <span class="partner-session-pill">${esc(lc.partnerAdminPreviewBadge)}</span>
+                ` : "")}
               </div>
             </div>
           </header>
@@ -8431,6 +9502,36 @@
                 </form>
               </div>
             ` : `
+              <section class="partner-hero-earn is-clickable" data-action="open-partner-breakdown" data-kind="profit" role="button" tabindex="0" aria-haspopup="dialog" aria-label="${esc(lc.partnerLifetimeLabel)}">
+                <div class="partner-hero-left">
+                  <span class="partner-hero-eyebrow">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01L12 2z"></path></svg>
+                    <span>${esc(lc.partnerEarningsBadge)}</span>
+                  </span>
+                  <div class="partner-hero-label">${esc(lc.partnerLifetimeLabel)}</div>
+                  <div class="partner-hero-amount tabular">${esc(fmtINR(lifetime.profit))}</div>
+                  <div class="partner-hero-sub">${esc(lc.partnerLifetimeSub)} · ${esc(lc.partnerLifetimeNote)}</div>
+                  <div class="partner-hero-meta">
+                    <span class="partner-hero-chip tabular">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+                      <span>${esc(lc.partnerBottlesSoldLabel)}: <strong>${lifetime.units}</strong></span>
+                    </span>
+                    ${lifetime.sinceLabel ? `
+                      <span class="partner-hero-chip tabular">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        <span>${esc(lc.partnerSinceLabel)}: <strong>${esc(lifetime.sinceLabel)}</strong></span>
+                      </span>
+                    ` : ""}
+                  </div>
+                  <div class="partner-tap-cue">${esc(lc.partnerTapBreakdown)} ${cueArrow}</div>
+                </div>
+                <div class="partner-hero-right" aria-hidden="true">
+                  <div class="partner-hero-trophy">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>
+                  </div>
+                </div>
+              </section>
+
               <div class="surface-box" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
                 <div>
                   <div class="kicker" style="margin-bottom:4px;">${esc(partner.type === "dealer" ? "Dealer" : partner.type === "home_reseller" ? "Home Reseller" : "Shopkeeper")} · ${esc(partner.code)}</div>
@@ -8456,13 +9557,32 @@
 
               ${state.partnerMsg ? `<div class="alert alert-success">${esc(state.partnerMsg)}</div>` : ""}
 
-              <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-bottom:28px;">
-                <div class="kpi-card"><div class="kpi-label">${isMl ? "ആകെ വിറ്റത്" : "Units Sold"}</div><div class="kpi-val tabular">${partner.totalSoldUnits || 0}</div></div>
-                <div class="kpi-card"><div class="kpi-label">${isMl ? "നേടിയ ലാഭം" : "Profit Earned"}</div><div class="kpi-val tabular">${esc(fmtINR(partner.totalProfitEarned || 0))}</div></div>
-                <div class="kpi-card"><div class="kpi-label">${isMl ? "ആകെ എടുത്തത്" : "Total Taken"}</div><div class="kpi-val tabular">${esc(fmtINR(partner.totalTakenValue || 0))}</div></div>
-                <div class="kpi-card"><div class="kpi-label">${isMl ? "അടച്ച തുക" : "Paid"}</div><div class="kpi-val tabular">${esc(fmtINR(partner.totalPaid || 0))}</div></div>
-                <div class="kpi-card"><div class="kpi-label">${isMl ? "ബാക്കി നൽകേണ്ടത്" : "Pending Due"}</div><div class="kpi-val tabular">${esc(fmtINR(partner.pendingDue || 0))}</div></div>
-              </div>
+              ${isPreview ? `
+                <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-bottom:28px;">
+                  <button type="button" class="kpi-card is-tap-card" data-action="open-partner-breakdown" data-kind="sold" aria-haspopup="dialog">
+                    <div class="kpi-label">${esc(lc.partnerStatTotalSold)}</div>
+                    <div class="kpi-val tabular">${lifetime.units}</div>
+                    <div class="kpi-tap-hint">${esc(lc.partnerTapBreakdown)} ${cueArrow}</div>
+                  </button>
+                  <button type="button" class="kpi-card is-tap-card" data-action="open-partner-breakdown" data-kind="profit" aria-haspopup="dialog">
+                    <div class="kpi-label">${esc(lc.partnerStatTotalProfit)}</div>
+                    <div class="kpi-val tabular">${esc(fmtINR(lifetime.profit))}</div>
+                    <div class="kpi-tap-hint">${esc(lc.partnerTapBreakdown)} ${cueArrow}</div>
+                  </button>
+                  <div class="kpi-card"><div class="kpi-label">${esc(lc.partnerStatTotalTaken)}</div><div class="kpi-val tabular">${esc(fmtINR(partner.totalTakenValue || 0))}</div></div>
+                  <div class="kpi-card"><div class="kpi-label">${esc(lc.partnerStatTotalPaid)}</div><div class="kpi-val tabular">${esc(fmtINR(partner.totalPaid || 0))}</div></div>
+                  <div class="kpi-card"><div class="kpi-label">${esc(lc.partnerStatPendingDue)}</div><div class="kpi-val tabular${liveDue === 0 ? " is-settled" : ""}">${liveDue === 0 ? `${esc(fmtINR(0))} — ${esc(lc.partnerDueSettled)}` : esc(fmtINR(liveDue))}</div></div>
+                </div>
+              ` : `
+                <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:28px;">
+                  <button type="button" class="kpi-card is-tap-card" data-action="open-partner-breakdown" data-kind="sold" aria-haspopup="dialog">
+                    <div class="kpi-label">${esc(lc.partnerStatTotalSold)}</div>
+                    <div class="kpi-val tabular">${lifetime.units}</div>
+                    <div class="kpi-tap-hint">${esc(lc.partnerTapBreakdown)} ${cueArrow}</div>
+                  </button>
+                  <div class="kpi-card"><div class="kpi-label">${esc(lc.partnerStatPendingDue)}</div><div class="kpi-val tabular${liveDue === 0 ? " is-settled" : ""}">${liveDue === 0 ? `${esc(fmtINR(0))} — ${esc(lc.partnerDueSettled)}` : esc(fmtINR(liveDue))}</div></div>
+                </div>
+              `}
 
               <h3 class="font-display" style="font-size:28px;color:var(--zp-primary);margin:0 0 14px;">${isMl ? "എന്റെ സ്റ്റോക്ക് (-1 വിറ്റു)" : "My Stock — Tap -1 Sold"}</h3>
               <div class="partner-card-grid" style="margin-bottom:28px;">
@@ -8501,17 +9621,31 @@
                 }).join("")}
               </div>
 
-              <div class="surface-box">
-                <h3 class="font-display" style="font-size:24px;margin:0 0 12px;color:var(--zp-primary);">${isMl ? "അവസാന വിൽപ്പനകൾ" : "Recent Sales Log"}</h3>
-                ${mySales.length === 0 ? `<p style="font-size:13px;color:var(--zp-ink-muted);margin:0;">No sales logged yet.</p>` : `
-                  <div class="table-wrap"><table class="zp-table">
-                    <thead><tr><th>Product</th><th>Size</th><th>Mode</th><th>Rate</th><th>Profit</th></tr></thead>
-                    <tbody>${mySales.map(s => `<tr><td>${esc(s.productName)}</td><td>${esc(s.size)}</td><td>${s.saleMode === "sale_or_return" ? "Sale-or-Return" : "Standard"}</td><td class="tabular">${esc(fmtINR(s.unitRate))}</td><td class="tabular" style="color:var(--zp-primary);font-weight:600;">+${esc(fmtINR(s.partnerProfit))}</td></tr>`).join("")}</tbody>
-                  </table></div>
-                `}
+              <div class="surface-box psl-card">
+                <button type="button" class="psl-toggle-btn" data-action="toggle-partner-sales-log" aria-expanded="${state.partnerSalesLogOpen ? "true" : "false"}">
+                  <div style="min-width:0;flex:1;">
+                    <div class="psl-title-row">
+                      <h3 class="font-display" style="font-size:22px;margin:0;color:var(--zp-primary);">${esc(lc.partnerRecentSalesTitle)}</h3>
+                      <span class="psl-count-badge tabular">(${esc(String(mySales.length === 1 ? lc.partnerRecentSalesCountOne : lc.partnerRecentSalesCountMany).replace("{n}", String(mySales.length)))})</span>
+                    </div>
+                    <div class="psl-sub">${esc(state.partnerSalesLogOpen ? lc.partnerRecentSalesTapHide : lc.partnerRecentSalesTapShow)} ${state.partnerSalesLogOpen ? "▴" : "▾"}</div>
+                  </div>
+                  <span class="psl-chev${state.partnerSalesLogOpen ? " is-open" : ""}" aria-hidden="true">▾</span>
+                </button>
+                ${state.partnerSalesLogOpen ? `
+                  <div class="psl-body">
+                    ${mySales.length === 0 ? `<p style="font-size:13px;color:var(--zp-ink-muted);margin:0;">${esc(lc.partnerRecentSalesEmpty)}</p>` : `
+                      <div class="table-wrap"><table class="zp-table">
+                        <thead><tr><th>${esc(lc.partnerColProduct)}</th><th>${esc(lc.partnerColSize)}</th><th>${esc(lc.partnerColMode)}</th><th>${esc(lc.partnerColRate)}</th><th>${esc(lc.partnerColProfit)}</th></tr></thead>
+                        <tbody>${mySales.map(s => `<tr><td>${esc(s.productName)}</td><td>${esc(s.size)}</td><td>${s.saleMode === "sale_or_return" ? "Sale-or-Return" : "Standard"}</td><td class="tabular">${esc(fmtINR(s.unitRate))}</td><td class="tabular" style="color:var(--zp-primary);font-weight:600;">+${esc(fmtINR(s.partnerProfit))}</td></tr>`).join("")}</tbody>
+                      </table></div>
+                    `}
+                  </div>
+                ` : ""}
               </div>
             `}
           </main>
+          ${partner && state.partnerBreakdown ? renderPartnerBreakdownModal(partner, lifetime, lc) : ""}
         `;
       }
 
@@ -8585,7 +9719,7 @@
           .filter(p => !p.isCombo)
           .reduce((s, p) => s + Math.max(0, Number(p.godownStock100 || 0)) + Math.max(0, Number(p.godownStock200 || 0)), 0);
         const marketUnits = state.db.partners.reduce((s, p) => s + partnerTotalBottles(p), 0);
-        const pendingDues = state.db.partners.reduce((s, p) => s + Number(p.pendingDue || 0), 0);
+        const pendingDues = Number(state.db.partners.reduce((s, p) => s + getPartnerPendingDue(p), 0).toFixed(2));
         const totalExpenses = state.db.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
         const getCost = (id, sz) => {
           const e = (state.db.secrets.costs || {})[id];
@@ -9018,7 +10152,11 @@
                     <h3 class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);">${esc(ac.collectPayment)}</h3>
                     <select class="select" name="partnerId" required>
                       <option value="">${esc(ac.selectPartner)}</option>
-                      ${state.db.partners.map(p => `<option value="${esc(p.id)}">${esc(p.name)} — ${esc(ac.colDue)} ${esc(fmtINR(p.pendingDue || 0))}</option>`).join("")}
+                      ${state.db.partners.map(p => {
+                        const pd = getPartnerPendingDue(p);
+                        const settledTxt = (COPY[state.lang] || COPY.en).partnerDueSettled;
+                        return `<option value="${esc(p.id)}">${esc(p.name)} — ${esc(ac.colDue)} ${pd === 0 ? esc(fmtINR(0)) + " (" + esc(settledTxt) + ")" : esc(fmtINR(pd))}</option>`;
+                      }).join("")}
                     </select>
                     <div class="form-grid-2">
                       <input class="input" name="amount" type="number" step="0.01" min="1" required placeholder="₹" />
@@ -9051,18 +10189,24 @@
                   ` : ""}
                   ${state.db.partners.length === 0 ? `<p style="font-size:13.5px;color:var(--zp-ink-muted);">${esc(ac.noPartnersYet)}</p>` : `
                     <div class="table-wrap"><table class="zp-table">
-                      <thead><tr><th>${esc(ac.colPartner)}</th><th>${esc(ac.colType)}</th><th>${esc(ac.colStock)}</th><th>${esc(ac.colSold)}</th><th>${esc(ac.colPaid)}</th><th>${esc(ac.colDue)}</th><th>${esc(ac.colAction)}</th></tr></thead>
-                      <tbody>${state.db.partners.map(p => `
+                      <thead><tr><th>${esc(ac.colPartner)}</th><th>${esc(ac.colType)}</th><th>${esc(ac.colStock)}</th><th>${esc(ac.colSold)}</th><th>${esc(ac.colProfit)}</th><th>${esc(ac.duesTotalTaken)}</th><th>${esc(ac.colPaid)}</th><th>${esc(ac.colDue)}</th><th>${esc(ac.colAction)}</th></tr></thead>
+                      <tbody>${state.db.partners.map(p => {
+                        const pl = getPartnerLifetimeStats(p);
+                        const pd = getPartnerPendingDue(p);
+                        const settledTxt = (COPY[state.lang] || COPY.en).partnerDueSettled;
+                        return `
                         <tr>
                           <td><strong>${esc(p.name)}</strong><div style="font-size:12px;color:var(--zp-ink-muted);">${esc(p.code)} · ${esc(p.phone)}</div></td>
                           <td style="font-size:12px;">${p.type === "dealer" ? "Dealer" : p.type === "home_reseller" ? "Home Reseller" : "Shopkeeper"}</td>
                           <td class="tabular">${partnerTotalBottles(p)}</td>
-                          <td class="tabular">${p.totalSoldUnits || 0}</td>
+                          <td class="tabular">${pl.units}</td>
+                          <td class="tabular" style="color:#166534;font-weight:600;">${esc(fmtINR(pl.profit))}</td>
+                          <td class="tabular">${esc(fmtINR(p.totalTakenValue || 0))}</td>
                           <td class="tabular">${esc(fmtINR(p.totalPaid || 0))}</td>
-                          <td class="tabular"><strong>${esc(fmtINR(p.pendingDue || 0))}</strong></td>
+                          <td class="tabular">${pd === 0 ? `<span class="zp-due-settled">${esc(fmtINR(0))} — ${esc(settledTxt)}</span>` : `<strong>${esc(fmtINR(pd))}</strong>`}</td>
                           <td><button class="text-link" data-action="open-partner-view" data-id="${esc(p.id)}">${esc(ac.openView)}</button></td>
-                        </tr>
-                      `).join("")}</tbody>
+                        </tr>`;
+                      }).join("")}</tbody>
                     </table></div>
                   `}
                 </div>
@@ -9160,6 +10304,7 @@
 
               ${state.adminTab === "videoads" ? renderVideoAdsTab(ac) : ""}
               ${state.adminTab === "stocklog" ? renderStockLedgerTab(ac) : ""}
+              ${state.adminTab === "cleanup_vault" ? renderCleanupVaultTab(ac) : ""}
 
               ${state.adminTab === "settings" ? `
                 <div class="surface-box">
@@ -9289,6 +10434,10 @@
                   </div>
                   <button class="btn btn-outline-strong btn-sm" data-action="sync-official">${esc(ac.syncCatalog)}</button>
                 </div>
+
+                <div class="cv-entry-row">
+                  <button type="button" class="cv-entry-link" data-action="open-cleanup-vault">⚙ ${esc(ac.cvEntryLink)}</button>
+                </div>
               ` : ""}
             `}
           </main>
@@ -9300,6 +10449,7 @@
           ${state.adminUnlocked && state.deleteProdModalId ? renderDeleteProductModal(ac) : ""}
           ${state.adminUnlocked && state.ledgerEditId ? renderLedgerEditModal(ac) : ""}
           ${state.adminUnlocked && state.ledgerUndoId ? renderLedgerUndoModal(ac) : ""}
+          ${state.adminUnlocked && state.cleanupModal ? renderCleanupConfirmModal(ac) : ""}
           ${state.adminUnlocked && state.cancelOrderModal ? renderCancelOrderModal(ac) : ""}
           ${state.adminUnlocked && state.activeKpiModal ? renderKpiDetailModal(state.activeKpiModal, a, ac) : ""}
           ${state.adminUnlocked && state.billing.inventoryModalOpen ? renderBillingInventorySheet(ac) : ""}
@@ -11803,8 +12953,8 @@
           sub = ac.duesModalSub;
           footerAction = "partners";
           footerLabel = ac.openPartnersTab;
-          const rows = partners.slice().sort((x, y) => Number(y.pendingDue || 0) - Number(x.pendingDue || 0));
-          const withDue = rows.filter(p => Number(p.pendingDue || 0) > 0).length;
+          const rows = partners.slice().sort((x, y) => getPartnerPendingDue(y) - getPartnerPendingDue(x));
+          const withDue = rows.filter(p => getPartnerPendingDue(p) > 0).length;
           const totalPaid = rows.reduce((s, p) => s + Number(p.totalPaid || 0), 0);
           const totalTaken = rows.reduce((s, p) => s + Number(p.totalTakenValue || 0), 0);
           bodyHtml = `
@@ -11820,14 +12970,14 @@
                   <thead><tr><th>${esc(ac.colPartner)}</th><th>${esc(ac.colType)}</th><th>${esc(ac.duesTotalTaken)}</th><th>${esc(ac.colPaid)}</th><th>${esc(ac.colDue)}</th></tr></thead>
                   <tbody>
                     ${rows.map(p => {
-                      const due = Number(p.pendingDue || 0);
+                      const due = getPartnerPendingDue(p);
                       return `
                         <tr>
                           <td><strong>${esc(p.name)}</strong><div style="font-size:11.5px;color:var(--zp-ink-muted);">${esc(p.phone || p.location || "")}</div></td>
                           <td style="font-size:12px;white-space:nowrap;">${esc(adminPartnerTypeLabel(p.type, ac))}</td>
                           <td class="tabular">${esc(fmtINR(p.totalTakenValue || 0))}</td>
                           <td class="tabular">${esc(fmtINR(p.totalPaid || 0))}</td>
-                          <td class="tabular" style="white-space:nowrap;">${due > 0 ? `<span class="stock-badge stock-badge-low">${esc(fmtINR(due))}</span>` : `<span class="stock-badge stock-badge-ok">${esc(ac.duesClear)}</span>`}</td>
+                          <td class="tabular" style="white-space:nowrap;">${due > 0 ? `<span class="stock-badge stock-badge-low">${esc(fmtINR(due))}</span>` : `<span class="stock-badge stock-badge-ok">${esc(fmtINR(0))} — ${esc((COPY[state.lang] || COPY.en).partnerDueSettled)}</span>`}</td>
                         </tr>
                       `;
                     }).join("")}
@@ -12268,6 +13418,9 @@
                 }).join("")}
               </div>
             `}
+            <div class="cv-entry-row">
+              <button type="button" class="cv-entry-link" data-action="open-cleanup-vault">⚙ ${esc(ac.cvEntryLink)}</button>
+            </div>
           </div>
         `;
       }
@@ -12369,6 +13522,281 @@
                 <button type="button" class="btn btn-outline btn-sm" data-action="close-ledger-undo">${esc(ac.cancel)}</button>
                 <button type="button" class="btn btn-sm" style="background:#b91c1c;color:#fff;border:1px solid #991b1b;" data-action="confirm-ledger-undo" data-id="${esc(entry.id)}">${esc(ac.slUndoConfirmBtn)}</button>
               </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // ============================================================
+      // HIDDEN PASSCODE-PROTECTED DATA RESET & CLEANUP VAULT
+      // ============================================================
+      function getCleanupMonthKey(item, kind) {
+        if (!item) return "";
+        if (kind === "bills" && typeof item.date === "string" && /^\d{4}-\d{2}/.test(item.date)) {
+          return item.date.slice(0, 7);
+        }
+        const raw = item.createdAt || item.date;
+        if (typeof raw === "string" && /^\d{4}-\d{2}/.test(raw)) return raw.slice(0, 7);
+        const ms = Number(raw || 0);
+        if (ms > 0) {
+          const d = new Date(ms);
+          if (!isNaN(d.getTime())) {
+            return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+          }
+        }
+        return "";
+      }
+
+      function formatCleanupMonthLabel(ym) {
+        const m = /^(\d{4})-(\d{2})$/.exec(String(ym || ""));
+        if (!m) return String(ym || "");
+        const year = Number(m[1]);
+        const monthIdx = Number(m[2]) - 1;
+        const d = new Date(year, monthIdx, 1);
+        const names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        return (names[monthIdx] || m[2]) + " " + year;
+      }
+
+      function getAvailableCleanupMonths(items, kind) {
+        const map = new Map();
+        (Array.isArray(items) ? items : []).forEach(it => {
+          const key = getCleanupMonthKey(it, kind);
+          if (!key) return;
+          map.set(key, (map.get(key) || 0) + 1);
+        });
+        return Array.from(map.keys()).sort((a, b) => b.localeCompare(a)).map(key => ({
+          key,
+          label: formatCleanupMonthLabel(key),
+          count: map.get(key) || 0
+        }));
+      }
+
+      function getCleanupTargets(section, scope, monthKey) {
+        const ordersAll = Array.isArray(state.db.orders) ? state.db.orders : [];
+        const billsAll = Array.isArray(state.db.saleBills) ? state.db.saleBills : [];
+        const ledgerAll = Array.isArray(state.db.stockLedger) ? state.db.stockLedger : [];
+        const expAll = Array.isArray(state.db.expenses) ? state.db.expenses : [];
+        const auditAll = Array.isArray(state.db.auditLogs) ? state.db.auditLogs : [];
+        const nonCombo = (Array.isArray(state.db.products) ? state.db.products : []).filter(p => !p.isCombo);
+        const byMonth = (arr, kind) => {
+          if (scope !== "month") return arr.slice();
+          if (!monthKey) return [];
+          return arr.filter(x => getCleanupMonthKey(x, kind) === monthKey);
+        };
+        if (section === "orders") {
+          const orders = byMonth(ordersAll, "orders");
+          return { orders, bills: [], ledger: [], expenses: [], auditLogs: [], productsToZero: [], count: orders.length };
+        }
+        if (section === "bills") {
+          const bills = byMonth(billsAll, "bills");
+          return { orders: [], bills, ledger: [], expenses: [], auditLogs: [], productsToZero: [], count: bills.length };
+        }
+        if (section === "stock") {
+          const productsToZero = nonCombo.filter(p => (parseInt(p.godownStock100, 10) || 0) > 0 || (parseInt(p.godownStock200, 10) || 0) > 0);
+          return { orders: [], bills: [], ledger: [], expenses: [], auditLogs: [], productsToZero, count: productsToZero.length };
+        }
+        if (section === "ledger") {
+          return { orders: [], bills: [], ledger: ledgerAll.slice(), expenses: [], auditLogs: [], productsToZero: [], count: ledgerAll.length };
+        }
+        if (section === "expenses_logs") {
+          return { orders: [], bills: [], ledger: [], expenses: expAll.slice(), auditLogs: auditAll.slice(), productsToZero: [], count: expAll.length + auditAll.length };
+        }
+        if (section === "factory") {
+          const productsToZero = nonCombo.slice();
+          const count = ordersAll.length + billsAll.length + ledgerAll.length + expAll.length + auditAll.length + productsToZero.filter(p => (parseInt(p.godownStock100, 10) || 0) > 0 || (parseInt(p.godownStock200, 10) || 0) > 0).length;
+          return { orders: ordersAll.slice(), bills: billsAll.slice(), ledger: ledgerAll.slice(), expenses: expAll.slice(), auditLogs: auditAll.slice(), productsToZero, count };
+        }
+        return { orders: [], bills: [], ledger: [], expenses: [], auditLogs: [], productsToZero: [], count: 0 };
+      }
+
+      function getCleanupSectionMeta(section, ac) {
+        if (section === "orders") return { title: ac.cvOrdersTitle, desc: ac.cvOrdersDesc, allowMonth: true };
+        if (section === "bills") return { title: ac.cvBillsTitle, desc: ac.cvBillsDesc, allowMonth: true };
+        if (section === "stock") return { title: ac.cvStockTitle, desc: ac.cvStockDesc, allowMonth: false };
+        if (section === "ledger") return { title: ac.cvLedgerTitle, desc: ac.cvLedgerDesc, allowMonth: false };
+        if (section === "expenses_logs") return { title: ac.cvExpTitle, desc: ac.cvExpDesc, allowMonth: false };
+        return { title: ac.cvFactoryTitle, desc: ac.cvFactoryDesc, allowMonth: false, isFactory: true };
+      }
+
+      function syncCleanupModalPreviewDOM() {
+        const cm = state.cleanupModal;
+        if (!cm) return;
+        const targets = getCleanupTargets(cm.section, cm.scope, cm.monthKey);
+        const countEl = document.getElementById("cv-affected-count");
+        if (countEl) countEl.textContent = String(targets.count);
+        const monthWrap = document.getElementById("cv-month-wrap");
+        if (monthWrap) monthWrap.style.display = cm.scope === "month" ? "block" : "none";
+        document.querySelectorAll("[data-action='cv-scope']").forEach(b => {
+          b.classList.toggle("is-active", b.getAttribute("data-scope") === cm.scope);
+        });
+      }
+
+      function renderCleanupVaultTab(ac) {
+        const backArrow = state.lang === "ur" ? "→" : "←";
+        if (!state.cleanupVaultUnlocked) {
+          return `
+            <div class="sl-gate-card">
+              <div class="sl-gate-icon" aria-hidden="true" style="color:#991b1b;background:rgba(185,28,28,0.1);border-color:rgba(185,28,28,0.28);">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>
+              </div>
+              <h3 class="font-display" style="font-size:24px;margin:0 0 6px;color:#991b1b;">${esc(ac.cvVaultTitle)}</h3>
+              <p style="font-size:13px;color:var(--zp-ink-muted);margin:0 0 18px;line-height:1.5;">${esc(ac.cvGateSub)}</p>
+              <form id="cleanup-vault-lock-form" style="display:grid;gap:12px;text-align:start;">
+                <div>
+                  <label class="field-label" for="cv-pass-inp">${esc(ac.passcodeLabel)}</label>
+                  <input id="cv-pass-inp" class="input tabular" name="passcode" type="password" inputmode="numeric" autocomplete="off" placeholder="${esc(ac.passcodePh)}" required />
+                </div>
+                ${state.cleanupVaultPinErr ? `<div class="alert alert-error" style="margin:0;">${esc(state.cleanupVaultPinErr)}</div>` : ""}
+                <button type="submit" class="btn cv-btn-danger btn-full">${esc(ac.cvGateBtn)}</button>
+                <button type="button" class="btn btn-outline btn-full btn-sm" data-action="close-cleanup-vault">${backArrow} ${esc(ac.cvBackSettings)}</button>
+              </form>
+            </div>
+          `;
+        }
+        const ordersCount = (state.db.orders || []).length;
+        const billsCount = (state.db.saleBills || []).length;
+        const stockTotal = (state.db.products || []).filter(p => !p.isCombo).reduce((s, p) => s + (parseInt(p.godownStock100, 10) || 0) + (parseInt(p.godownStock200, 10) || 0), 0);
+        const ledgerCount = (state.db.stockLedger || []).length;
+        const expLogsCount = (state.db.expenses || []).length + (state.db.auditLogs || []).length;
+        return `
+          <div class="surface-box">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+              <div>
+                <h3 class="font-display" style="font-size:24px;margin:0;color:#991b1b;">${esc(ac.cvVaultTitle)}</h3>
+                <p style="font-size:12.5px;color:var(--zp-ink-muted);margin:4px 0 0;max-width:620px;line-height:1.45;">${esc(ac.cvHeaderSub)}</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" data-action="close-cleanup-vault">${backArrow} ${esc(ac.cvBackSettings)}</button>
+                <button type="button" class="btn btn-outline btn-sm" data-action="lock-cleanup-vault">🔒 ${esc(ac.cvLockAgain)}</button>
+              </div>
+            </div>
+
+            <div class="cv-grid">
+              <div class="cv-card">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+                    <strong style="font-size:14.5px;color:var(--zp-primary);">${esc(ac.cvOrdersTitle)}</strong>
+                    <span class="cv-count-pill tabular">${ordersCount}</span>
+                  </div>
+                  <p style="font-size:12.5px;color:var(--zp-ink-muted);margin:0;line-height:1.45;">${esc(ac.cvOrdersDesc)}</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" style="color:#991b1b;border-color:rgba(185,28,28,0.4);align-self:flex-start;" data-action="open-cleanup-modal" data-section="orders" aria-haspopup="dialog">${esc(ac.cvWipeBtn)}</button>
+              </div>
+
+              <div class="cv-card">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+                    <strong style="font-size:14.5px;color:var(--zp-primary);">${esc(ac.cvBillsTitle)}</strong>
+                    <span class="cv-count-pill tabular">${billsCount}</span>
+                  </div>
+                  <p style="font-size:12.5px;color:var(--zp-ink-muted);margin:0;line-height:1.45;">${esc(ac.cvBillsDesc)}</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" style="color:#991b1b;border-color:rgba(185,28,28,0.4);align-self:flex-start;" data-action="open-cleanup-modal" data-section="bills" aria-haspopup="dialog">${esc(ac.cvWipeBtn)}</button>
+              </div>
+
+              <div class="cv-card">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+                    <strong style="font-size:14.5px;color:var(--zp-primary);">${esc(ac.cvStockTitle)}</strong>
+                    <span class="cv-count-pill tabular">${stockTotal} ${esc(ac.bottles)}</span>
+                  </div>
+                  <p style="font-size:12.5px;color:var(--zp-ink-muted);margin:0;line-height:1.45;">${esc(ac.cvStockDesc)}</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" style="color:#991b1b;border-color:rgba(185,28,28,0.4);align-self:flex-start;" data-action="open-cleanup-modal" data-section="stock" aria-haspopup="dialog">${esc(ac.cvResetZeroBtn)}</button>
+              </div>
+
+              <div class="cv-card">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+                    <strong style="font-size:14.5px;color:var(--zp-primary);">${esc(ac.cvLedgerTitle)}</strong>
+                    <span class="cv-count-pill tabular">${ledgerCount}</span>
+                  </div>
+                  <p style="font-size:12.5px;color:var(--zp-ink-muted);margin:0;line-height:1.45;">${esc(ac.cvLedgerDesc)}</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" style="color:#991b1b;border-color:rgba(185,28,28,0.4);align-self:flex-start;" data-action="open-cleanup-modal" data-section="ledger" aria-haspopup="dialog">${esc(ac.cvWipeBtn)}</button>
+              </div>
+
+              <div class="cv-card">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+                    <strong style="font-size:14.5px;color:var(--zp-primary);">${esc(ac.cvExpTitle)}</strong>
+                    <span class="cv-count-pill tabular">${expLogsCount}</span>
+                  </div>
+                  <p style="font-size:12.5px;color:var(--zp-ink-muted);margin:0;line-height:1.45;">${esc(ac.cvExpDesc)}</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" style="color:#991b1b;border-color:rgba(185,28,28,0.4);align-self:flex-start;" data-action="open-cleanup-modal" data-section="expenses_logs" aria-haspopup="dialog">${esc(ac.cvWipeBtn)}</button>
+              </div>
+
+              <div class="cv-card is-factory">
+                <div style="display:grid;gap:8px;">
+                  <strong style="font-size:15.5px;color:#991b1b;">⚠ ${esc(ac.cvFactoryTitle)}</strong>
+                  <p style="font-size:12.5px;color:var(--zp-ink-muted);margin:0;line-height:1.45;">${esc(ac.cvFactoryDesc)}</p>
+                  <div class="cv-safe-note">✓ ${esc(ac.cvFactorySafe)}</div>
+                </div>
+                <button type="button" class="btn cv-btn-danger btn-sm" style="align-self:flex-start;" data-action="open-cleanup-modal" data-section="factory" aria-haspopup="dialog">${esc(ac.cvFactoryBtn)}</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderCleanupConfirmModal(ac) {
+        const cm = state.cleanupModal;
+        if (!cm) return "";
+        const meta = getCleanupSectionMeta(cm.section, ac);
+        const months = meta.allowMonth
+          ? getAvailableCleanupMonths(cm.section === "orders" ? state.db.orders : state.db.saleBills, cm.section)
+          : [];
+        const activeMonth = cm.monthKey || (months[0] ? months[0].key : "");
+        const targets = getCleanupTargets(cm.section, cm.scope, activeMonth);
+        return `
+          <div class="overlay overlay-center" data-action="close-cleanup-modal" role="dialog" aria-modal="true" aria-labelledby="cv-confirm-title">
+            <div class="stock-modal-box" data-stop="1" style="max-width:480px;">
+              <div class="stock-modal-head">
+                <div>
+                  <h2 id="cv-confirm-title" class="font-display" style="font-size:21px;margin:0;color:#991b1b;">${esc(ac.cvConfirmTitle)}</h2>
+                  <p style="font-size:12.5px;color:var(--zp-ink-muted);margin:3px 0 0;">${esc(meta.title)}</p>
+                </div>
+                <button type="button" data-action="close-cleanup-modal" aria-label="${esc(ac.cancel)}" style="font-size:24px;line-height:1;padding:2px 6px;color:var(--zp-ink-muted);">×</button>
+              </div>
+              <form id="cleanup-confirm-form">
+                <div class="stock-modal-body" style="display:grid;gap:14px;">
+                  <p style="font-size:13px;color:var(--zp-ink-muted);margin:0;line-height:1.5;">${esc(meta.desc)}</p>
+                  ${meta.isFactory ? `<div class="cv-safe-note">✓ ${esc(ac.cvFactorySafe)}</div>` : ""}
+                  ${meta.allowMonth ? `
+                    <div>
+                      <div class="field-label" style="margin-bottom:6px;">${esc(ac.cvScopeLabel)}</div>
+                      <div class="cv-scope-row">
+                        <button type="button" class="cv-scope-btn${cm.scope !== "month" ? " is-active" : ""}" data-action="cv-scope" data-scope="all">${esc(ac.cvScopeAll)}</button>
+                        <button type="button" class="cv-scope-btn${cm.scope === "month" ? " is-active" : ""}" data-action="cv-scope" data-scope="month">${esc(ac.cvScopeMonth)}</button>
+                      </div>
+                    </div>
+                    <div id="cv-month-wrap" style="display:${cm.scope === "month" ? "block" : "none"};">
+                      <label class="field-label" for="cv-month-select">${esc(ac.cvMonthLabel)}</label>
+                      ${months.length ? `
+                        <select id="cv-month-select" class="select" name="monthKey" data-action="cv-month-select">
+                          ${months.map(m => `<option value="${esc(m.key)}" ${m.key === activeMonth ? "selected" : ""}>${esc(m.label)} (${m.count})</option>`).join("")}
+                        </select>
+                      ` : `<div style="font-size:12.5px;color:var(--zp-ink-muted);padding:8px 0;">${esc(ac.cvNoMonths)}</div>`}
+                    </div>
+                  ` : ""}
+                  <div class="sl-impact-box">
+                    <div class="sl-impact-row">
+                      <span>${esc(ac.cvAffectedLabel)}</span>
+                      <strong id="cv-affected-count" class="tabular" style="font-size:16px;color:#991b1b;">${targets.count}</strong>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="field-label" for="cv-confirm-pass">${esc(ac.cvPassVerifyLabel)}</label>
+                    <input id="cv-confirm-pass" class="input tabular" name="passcode" type="password" inputmode="numeric" autocomplete="off" placeholder="${esc(ac.passcodePh)}" required />
+                  </div>
+                  ${cm.err ? `<div class="alert alert-error" style="margin:0;">${esc(cm.err)}</div>` : ""}
+                </div>
+                <div class="stock-modal-foot">
+                  <button type="button" class="btn btn-outline btn-sm" data-action="close-cleanup-modal" ${state.cleanupBusy ? "disabled" : ""}>${esc(ac.cancel)}</button>
+                  <button type="submit" class="btn cv-btn-danger btn-sm" ${state.cleanupBusy ? "disabled" : ""}>${esc(state.cleanupBusy ? ac.cvClearing : ac.cvConfirmYesBtn)}</button>
+                </div>
+              </form>
             </div>
           </div>
         `;
@@ -12805,6 +14233,8 @@
           action === "pos-close-return" ||
           action === "close-ledger-edit" ||
           action === "close-ledger-undo" ||
+          action === "close-cleanup-modal" ||
+          action === "close-partner-breakdown" ||
           action === "vid-close-preview"
         ) && stop && ev.target !== btn) return;
 
@@ -13118,12 +14548,18 @@
           window.scrollTo(0, 0);
           if (state.adminUnlocked) syncAdminFromFirebase().then(render);
           render();
+        } else if (action === "back-to-admin-partners") {
+          exitAdminPartnerPreview();
+          render();
         } else if (action === "partner-logout") {
           const lcNow = COPY[state.lang] || COPY.en;
           state.activePartnerId = null;
+          state.partnerViewMode = null;
           state.partnerMsg = "";
           state.partnerErr = "";
           state.restockOpen = false;
+          state.partnerBreakdown = null;
+          state.partnerSalesLogOpen = false;
           state.menuOpen = false;
           state.cartOpen = false;
           state.view = "storefront";
@@ -13138,6 +14574,21 @@
           render();
         } else if (action === "toggle-restock") {
           state.restockOpen = !state.restockOpen;
+          render();
+        } else if (action === "toggle-partner-sales-log") {
+          state.partnerSalesLogOpen = !state.partnerSalesLogOpen;
+          if (state.partnerSalesLogOpen) pushHistoryGuard("partner-sales-log");
+          render();
+        } else if (action === "open-partner-breakdown") {
+          const kind = btn.getAttribute("data-kind") === "profit" ? "profit" : "sold";
+          state.partnerBreakdown = kind;
+          pushHistoryGuard("partner-modal");
+          render();
+        } else if (action === "switch-partner-breakdown") {
+          state.partnerBreakdown = btn.getAttribute("data-kind") === "profit" ? "profit" : "sold";
+          render();
+        } else if (action === "close-partner-breakdown") {
+          state.partnerBreakdown = null;
           render();
         } else if (action === "partner-sold") {
           const p = state.db.partners.find(x => x.id === state.activePartnerId);
@@ -13158,7 +14609,7 @@
           const mrp = sz === "100ml" ? prod.mrp100 : prod.mrp200;
           const profit = Math.max(0, Number((mrp - rate).toFixed(2)));
           const pendingAdd = isSor ? Number(rate.toFixed(2)) : 0;
-          p.pendingDue = Number((Number(p.pendingDue || 0) + pendingAdd).toFixed(2));
+          p.pendingDue = getPartnerPendingDue(p);
           p.totalSoldUnits = Number(p.totalSoldUnits || 0) + 1;
           p.totalProfitEarned = Number((Number(p.totalProfitEarned || 0) + profit).toFixed(2));
           const sale = { id: uid("psale"), partnerId: p.id, partnerName: p.name, partnerType: p.type, linkedEmail: String(p.linkedEmail || ""), productId: prod.id, productName: prod.nameEn, size: sz, qty: 1, unitRate: rate, mrp, partnerProfit: profit, saleMode: isSor ? "sale_or_return" : "standard", pendingAdded: pendingAdd, createdAt: Date.now() };
@@ -13196,6 +14647,9 @@
           state.stockLedgerPinErr = "";
           state.ledgerEditId = null;
           state.ledgerUndoId = null;
+          state.cleanupVaultUnlocked = false;
+          state.cleanupVaultPinErr = "";
+          state.cleanupModal = null;
           state.godownStockModalOpen = false;
           state.activeKpiModal = null;
           try { sessionStorage.removeItem(SS_ADMIN); } catch (e) {}
@@ -13206,14 +14660,62 @@
         } else if (action === "admin-tab") {
           const nextTab = btn.getAttribute("data-tab");
           state.adminTab = nextTab;
-          // Always re-lock Stock Log & Fix whenever the admin enters/leaves it
+          // Always re-lock Stock Log & Fix and Cleanup Vault whenever the admin enters/leaves
           state.stockLedgerUnlocked = false;
           state.stockLedgerPinErr = "";
           state.ledgerEditId = null;
           state.ledgerUndoId = null;
+          state.cleanupVaultUnlocked = false;
+          state.cleanupVaultPinErr = "";
+          state.cleanupModal = null;
           state.adminMsg = "";
           state.adminErr = "";
           render();
+        } else if (action === "open-cleanup-vault") {
+          state.adminTab = "cleanup_vault";
+          state.stockLedgerUnlocked = false;
+          state.stockLedgerPinErr = "";
+          state.ledgerEditId = null;
+          state.ledgerUndoId = null;
+          state.cleanupVaultUnlocked = false;
+          state.cleanupVaultPinErr = "";
+          state.cleanupModal = null;
+          state.adminMsg = "";
+          state.adminErr = "";
+          render();
+        } else if (action === "close-cleanup-vault") {
+          state.adminTab = "settings";
+          state.cleanupVaultUnlocked = false;
+          state.cleanupVaultPinErr = "";
+          state.cleanupModal = null;
+          render();
+        } else if (action === "lock-cleanup-vault") {
+          state.cleanupVaultUnlocked = false;
+          state.cleanupVaultPinErr = "";
+          state.cleanupModal = null;
+          render();
+        } else if (action === "open-cleanup-modal") {
+          if (!state.cleanupVaultUnlocked) return;
+          const section = btn.getAttribute("data-section") || "orders";
+          const months = section === "orders"
+            ? getAvailableCleanupMonths(state.db.orders, "orders")
+            : (section === "bills" ? getAvailableCleanupMonths(state.db.saleBills, "bills") : []);
+          state.cleanupModal = {
+            section,
+            scope: "all",
+            monthKey: months[0] ? months[0].key : "",
+            err: ""
+          };
+          render();
+        } else if (action === "close-cleanup-modal") {
+          if (state.cleanupBusy) return;
+          state.cleanupModal = null;
+          render();
+        } else if (action === "cv-scope") {
+          if (!state.cleanupModal) return;
+          state.cleanupModal.scope = btn.getAttribute("data-scope") === "month" ? "month" : "all";
+          state.cleanupModal.err = "";
+          syncCleanupModalPreviewDOM();
         } else if (action === "lock-stock-ledger") {
           state.stockLedgerUnlocked = false;
           state.stockLedgerPinErr = "";
@@ -13457,11 +14959,12 @@
           render();
         } else if (action === "open-partner-view") {
           state.activePartnerId = btn.getAttribute("data-id");
+          state.partnerViewMode = "admin_preview";
           state.restockOpen = false;
           state.partnerMsg = "";
           state.partnerErr = "";
           state.view = "partner";
-          installPartnerHistoryLock();
+          pushHistoryGuard("admin-partner-preview");
           window.scrollTo(0, 0);
           render();
         } else if (action === "fulfill-restock") {
@@ -13674,6 +15177,9 @@
           state.adminTab = btn.getAttribute("data-tab") || "overview";
           state.stockLedgerUnlocked = false;
           state.stockLedgerPinErr = "";
+          state.cleanupVaultUnlocked = false;
+          state.cleanupVaultPinErr = "";
+          state.cleanupModal = null;
           state.adminMsg = "";
           state.adminErr = "";
           render();
@@ -14368,6 +15874,11 @@
           syncLedgerEditImpactDOM();
           return;
         }
+        if (action === "cv-month-select" && state.cleanupModal) {
+          state.cleanupModal.monthKey = String(el.value || "");
+          syncCleanupModalPreviewDOM();
+          return;
+        }
         if (action === "pay-method") {
           state.checkoutMethod = el.value;
           render();
@@ -14644,6 +16155,7 @@
             if (!ok) state.partnerErr = "Incorrect PIN.";
             else {
               state.activePartnerId = match.id;
+              state.partnerViewMode = "partner";
               state.partnerErr = "";
               state.partnerMsg = "";
               state.restockOpen = false;
@@ -14867,6 +16379,95 @@
           state.stockLedgerUnlocked = true;
           state.stockLedgerPinErr = "";
           render();
+        } else if (form.id === "cleanup-vault-lock-form") {
+          const pass = String(fd.get("passcode") || "").trim();
+          const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+          if (pass !== ADMIN_PASSCODE) {
+            state.cleanupVaultPinErr = acNow.cvGateErr;
+            render();
+            return;
+          }
+          state.cleanupVaultUnlocked = true;
+          state.cleanupVaultPinErr = "";
+          render();
+        } else if (form.id === "cleanup-confirm-form") {
+          if (!state.cleanupVaultUnlocked || !state.cleanupModal || state.cleanupBusy) return;
+          const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+          const pass = String(fd.get("passcode") || "").trim();
+          if (pass !== ADMIN_PASSCODE) {
+            state.cleanupModal.err = acNow.cvGateErr;
+            render();
+            return;
+          }
+          const cm = Object.assign({}, state.cleanupModal);
+          const monthSel = document.getElementById("cv-month-select");
+          if (monthSel && monthSel.value) cm.monthKey = String(monthSel.value);
+          const targets = getCleanupTargets(cm.section, cm.scope, cm.monthKey);
+          if (targets.count === 0 && cm.section !== "factory") {
+            state.cleanupModal = null;
+            showToast(acNow.cvNothingToast);
+            render();
+            return;
+          }
+          state.cleanupBusy = true;
+          render();
+          try {
+            if (targets.orders.length) {
+              const orderIds = targets.orders.map(o => String(o.id || o.orderNumber || "")).filter(Boolean);
+              const rm = new Set(orderIds);
+              await fbDeleteIds("orders", orderIds);
+              await fbDeleteIds("order_statuses", orderIds);
+              state.db.orders = (state.db.orders || []).filter(o => !rm.has(String(o.id || o.orderNumber || "")));
+            }
+            if (targets.bills.length) {
+              const billIds = targets.bills.map(b => String(b.id || b.invoiceNumber || "")).filter(Boolean);
+              const rm = new Set(billIds);
+              await fbDeleteIds("sale_bills", billIds);
+              state.db.saleBills = (state.db.saleBills || []).filter(b => !rm.has(String(b.id || b.invoiceNumber || "")));
+              if (state.billing && state.billing.activeInvoiceId && rm.has(String(state.billing.activeInvoiceId))) {
+                state.billing.activeInvoiceId = null;
+              }
+            }
+            if (targets.productsToZero.length) {
+              for (const p of targets.productsToZero) {
+                p.godownStock100 = 0;
+                p.godownStock200 = 0;
+                if (fbApi && typeof fbApi.writeDoc === "function") {
+                  try { await fbApi.writeDoc("products", p.id, sanitizeProductForFB(p)); } catch (err) { console.warn("FB stock reset fallback:", p.id, err); }
+                }
+              }
+            }
+            if (targets.ledger.length) {
+              const ledgerIds = targets.ledger.map(e => String(e.id || "")).filter(Boolean);
+              await fbDeleteIds("stock_ledger", ledgerIds);
+              state.db.stockLedger = [];
+            }
+            if (targets.expenses.length) {
+              const expIds = targets.expenses.map(e => String(e.id || "")).filter(Boolean);
+              await fbDeleteIds("expenses", expIds);
+              state.db.expenses = [];
+            }
+            if (targets.auditLogs.length) {
+              const alIds = targets.auditLogs.map(l => String(l.id || "")).filter(Boolean);
+              await fbDeleteIds("audit_logs", alIds);
+              state.db.auditLogs = [];
+            }
+            saveLocalDB();
+            if (cm.section !== "expenses_logs" && cm.section !== "factory") {
+              logAudit("CLEANUP_VAULT", cm.section, "Cleared " + targets.count + " record(s) [scope=" + cm.scope + (cm.scope === "month" ? " " + cm.monthKey : "") + "]");
+            }
+            state.cleanupModal = null;
+            if (cm.section === "factory") {
+              showToast(acNow.cvFactoryDoneToast);
+            } else if (cm.section === "stock") {
+              showToast(acNow.cvStockZeroToast);
+            } else {
+              showToast(fmtMsg(acNow.cvDoneToast, { count: targets.count }));
+            }
+          } finally {
+            state.cleanupBusy = false;
+            render();
+          }
         } else if (form.id === "ledger-edit-form") {
           const eid = String(form.getAttribute("data-id") || "");
           const entry = (state.db.stockLedger || []).find(x => String(x.id) === eid);
@@ -15000,7 +16601,7 @@
           p[targetObj][prod.id] = Number(p[targetObj][prod.id] || 0) + qty;
           p.totalTakenValue = Number((Number(p.totalTakenValue || 0) + val).toFixed(2));
           if (mode === "cash") p.totalPaid = Number((Number(p.totalPaid || 0) + val).toFixed(2));
-          if (mode === "credit") p.pendingDue = Number((Number(p.pendingDue || 0) + val).toFixed(2));
+          p.pendingDue = getPartnerPendingDue(p);
           const adm = getActiveAdmin();
           const dsp = {
             id: uid("dsp"),
@@ -15048,7 +16649,7 @@
           const amt = Number(fd.get("amount") || 0);
           if (!p || amt <= 0) return;
           p.totalPaid = Number((Number(p.totalPaid || 0) + amt).toFixed(2));
-          p.pendingDue = Math.max(0, Number((Number(p.pendingDue || 0) - amt).toFixed(2)));
+          p.pendingDue = getPartnerPendingDue(p);
           const adm = getActiveAdmin();
           const pay = {
             id: uid("pay"),
@@ -15075,8 +16676,11 @@
             adminName: pay.adminName,
             notes: pay.notes
           });
-          logAudit("COLLECT_PAYMENT", "partners/" + p.id, "Collected " + fmtINR(amt) + " from " + p.name);
-          state.adminMsg = "Recorded " + fmtINR(amt) + " payment from " + p.name + ".";
+          logAudit("COLLECT_PAYMENT", "partners/" + p.id, "Collected " + fmtINR(amt) + " from " + p.name + " · Due: " + fmtINR(p.pendingDue));
+          const settledLbl = (COPY[state.lang] || COPY.en).partnerDueSettled;
+          state.adminMsg = p.pendingDue === 0
+            ? `Recorded ${fmtINR(amt)} payment from ${p.name}. ${fmtINR(0)} — ${settledLbl}!`
+            : `Recorded ${fmtINR(amt)} payment from ${p.name}. Pending Due: ${fmtINR(p.pendingDue)}.`;
           render();
         } else if (form.id === "expense-form") {
           const adm = getActiveAdmin();
@@ -15200,6 +16804,11 @@
             lastPartnerLockToastAt = now;
             showToast((COPY[state.lang] || COPY.en).partnerLockedHint);
           }
+          render();
+          return;
+        }
+        if (state.view === "partner" && state.partnerViewMode === "admin_preview") {
+          exitAdminPartnerPreview();
           render();
           return;
         }
