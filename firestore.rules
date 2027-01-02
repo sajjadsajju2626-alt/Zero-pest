@@ -119,7 +119,7 @@ service cloud.firestore {
       return data.keys().hasAll(['slot', 'dataUrl', 'updatedAt'])
         && data.keys().hasOnly(['slot', 'dataUrl', 'label', 'updatedByAdmin', 'updatedAt'])
         && isValidId(data.slot)
-        && data.dataUrl is string && data.dataUrl.size() >= 10 && data.dataUrl.size() <= 280000
+        && data.dataUrl is string && data.dataUrl.size() >= 10 && data.dataUrl.size() <= 960000
         && isOptionalString(data, 'label', 100)
         && isOptionalString(data, 'updatedByAdmin', 80)
         && data.updatedAt is timestamp;
