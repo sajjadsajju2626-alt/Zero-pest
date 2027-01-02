@@ -3,11 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ZERO PEST Kerala — Organic Botanical Home Protection</title>
-  <meta name="description" content="Lab-tested, 100% allergen-free organic pest control from Kasaragod, Kerala. Fast-acting botanical sprays for Flies, Cockroaches, Termites, and Ants." />
-  <meta property="og:title" content="ZERO PEST Kerala — Organic Botanical Home Protection" />
-  <meta property="og:description" content="Lab-tested, 100% allergen-free organic pest control from Kasaragod, Kerala. Order directly via WhatsApp." />
+  <title>ZERO PEST — Organic Home Pest Protection</title>
+  <meta name="description" content="Lab-tested organic sprays against Fly, Cockroach, Ant &amp; Termite. Madhur, Kasaragod." />
+  <link rel="icon" type="image/png" href="https://sajjadsajju2626-alt.github.io/Zero-pest/logo.png" />
+  <link rel="apple-touch-icon" href="https://sajjadsajju2626-alt.github.io/Zero-pest/logo.png" />
+  <meta property="og:title" content="ZERO PEST — Organic Home Pest Protection" />
+  <meta property="og:description" content="Lab-tested organic sprays against Fly, Cockroach, Ant &amp; Termite. Madhur, Kasaragod." />
+  <meta property="og:url" content="https://sajjadsajju2626-alt.github.io/Zero-pest/" />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://sajjadsajju2626-alt.github.io/Zero-pest/logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ZERO PEST — Organic Home Pest Protection" />
+  <meta name="twitter:description" content="Lab-tested organic sprays against Fly, Cockroach, Ant &amp; Termite. Madhur, Kasaragod." />
+  <meta name="twitter:image" content="https://sajjadsajju2626-alt.github.io/Zero-pest/logo.png" />
   <meta name="theme-color" content="#143326" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1334,6 +1342,33 @@
       align-items: center;
       gap: 4px;
     }
+    .pb-mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--zp-surface-muted);
+      border: 1px solid var(--zp-border);
+    }
+    .pb-mode-btn {
+      padding: 8px 6px;
+      border-radius: 9px;
+      border: 0;
+      background: transparent;
+      color: var(--zp-ink-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.25;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .pb-mode-btn.is-active {
+      background: var(--zp-primary);
+      color: var(--zp-primary-text, #FFFFFF);
+    }
     .pb-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1355,6 +1390,133 @@
       background: var(--zp-primary);
       color: var(--zp-on-primary, #FFFFFF);
       border-color: var(--zp-primary);
+    }
+    .pb-filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .pb-range-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 440px) {
+      .pb-range-grid { grid-template-columns: 1fr; }
+    }
+    .pb-range-box {
+      display: grid;
+      gap: 4px;
+    }
+    .pb-range-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--zp-ink-muted);
+    }
+    .pb-range-pair {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 6px;
+    }
+    .pb-summary-hero {
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #064E3B 0%, #047857 100%);
+      color: #FFFFFF;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .pb-summary-hero-lbl {
+      font-size: 11.5px;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+    .pb-summary-hero-sub {
+      font-size: 11.5px;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+    .pb-summary-hero-val {
+      font-size: 21px;
+      font-weight: 800;
+      color: #FDE68A;
+      white-space: nowrap;
+    }
+    .pb-month-list {
+      display: grid;
+      gap: 6px;
+    }
+    .pb-month-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--zp-border);
+      background: var(--zp-bg);
+      font-size: 13px;
+    }
+    .pb-month-row.has-sales {
+      border-color: rgba(6, 78, 59, 0.3);
+      background: rgba(6, 78, 59, 0.055);
+    }
+    [data-mode="dark"] .pb-month-row.has-sales {
+      border-color: rgba(110, 231, 183, 0.3);
+      background: rgba(16, 185, 129, 0.12);
+    }
+    .pb-month-name {
+      font-weight: 600;
+      color: var(--zp-ink);
+    }
+    .pb-month-row.has-sales .pb-month-name {
+      color: var(--zp-primary);
+      font-weight: 700;
+    }
+    .pb-month-right {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      white-space: nowrap;
+    }
+    .pb-month-btl {
+      font-size: 11.5px;
+      color: var(--zp-ink-muted);
+    }
+    .pb-month-profit {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--zp-ink-muted);
+      min-width: 58px;
+      text-align: end;
+    }
+    .pb-month-row.has-sales .pb-month-profit {
+      color: #166534;
+    }
+    [data-mode="dark"] .pb-month-row.has-sales .pb-month-profit {
+      color: #6EE7B7;
+    }
+    .pb-sec-head {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--zp-ink-muted);
+      margin: 12px 0 6px;
+    }
+    .pb-alltime-note {
+      font-size: 11px;
+      color: var(--zp-ink-muted);
+      text-align: center;
+      margin-top: 10px;
     }
     .pb-list {
       display: grid;
@@ -1482,9 +1644,84 @@
     }
     .psl-chev.is-open { transform: rotate(180deg); }
     .psl-body {
-      padding: 0 20px 20px;
+      padding: 16px 20px 20px;
       border-top: 1px solid var(--zp-border);
-      padding-top: 16px;
+    }
+    .psl-table td {
+      vertical-align: middle;
+    }
+    .psl-date-sub {
+      font-size: 11px;
+      color: var(--zp-ink-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+    .psl-profit-val {
+      color: #166534;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    [data-mode="dark"] .psl-profit-val {
+      color: #6EE7B7;
+    }
+    .psl-mobile-list {
+      display: none;
+      gap: 10px;
+    }
+    .psl-sale-card {
+      border: 1px solid var(--zp-border);
+      background: var(--zp-bg);
+      border-radius: 10px;
+      padding: 11px 12px;
+      display: grid;
+      gap: 6px;
+    }
+    .psl-sale-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+    .psl-sale-main {
+      min-width: 0;
+      flex: 1;
+      font-size: 13.5px;
+      line-height: 1.3;
+      color: var(--zp-ink);
+      word-break: break-word;
+    }
+    .psl-sale-tags {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--zp-ink-muted);
+      white-space: nowrap;
+    }
+    .psl-sale-profit {
+      font-size: 14px;
+      font-weight: 700;
+      color: #166534;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    [data-mode="dark"] .psl-sale-profit {
+      color: #6EE7B7;
+    }
+    .psl-sale-meta {
+      font-size: 11.5px;
+      color: var(--zp-ink-muted);
+      white-space: nowrap;
+    }
+    @media (max-width: 640px) {
+      .psl-body {
+        padding: 12px 14px 16px;
+      }
+      .psl-desktop-table {
+        display: none;
+      }
+      .psl-mobile-list {
+        display: grid;
+      }
     }
     .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     @media (min-width: 900px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
@@ -3879,6 +4116,134 @@
       #zp-seasonal-fx { display: none !important; }
       * { transition-duration: 0.01ms !important; }
     }
+    /* Multi-item Partner Dispatch Cart */
+    .dsp-picker-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) 92px 74px auto;
+      gap: 8px;
+      align-items: end;
+    }
+    @media (max-width: 640px) {
+      .dsp-picker-row {
+        grid-template-columns: minmax(0, 1fr) 96px;
+      }
+      .dsp-picker-row .dsp-add-btn {
+        grid-column: span 1;
+        width: 100%;
+        justify-content: center;
+      }
+    }
+    .dsp-cart-box {
+      border: 1px solid var(--zp-border);
+      background: var(--zp-surface-muted);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: grid;
+      gap: 8px;
+    }
+    .dsp-cart-box.is-empty {
+      border-style: dashed;
+      background: transparent;
+      color: var(--zp-ink-muted);
+      font-size: 12px;
+      line-height: 1.45;
+      padding: 10px 12px;
+    }
+    .dsp-cart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--zp-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .dsp-cart-list {
+      display: grid;
+      gap: 6px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .dsp-cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--zp-surface);
+      border: 1px solid var(--zp-border);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 12.5px;
+    }
+    .dsp-cart-meta {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .dsp-cart-name {
+      font-weight: 600;
+      color: var(--zp-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dsp-cart-sub {
+      font-size: 11px;
+      color: var(--zp-ink-muted);
+    }
+    .dsp-qty-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--zp-primary);
+      background: rgba(20, 51, 38, 0.08);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    [data-mode="dark"] .dsp-qty-pill {
+      background: rgba(182, 147, 82, 0.18);
+      color: var(--zp-accent);
+    }
+    .dsp-remove-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      line-height: 1;
+      color: var(--zp-danger);
+      border: 1px solid var(--zp-danger-border);
+      background: var(--zp-danger-bg);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .dsp-remove-btn:hover { opacity: 0.85; }
+    .dsp-cart-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--zp-border);
+      font-size: 12px;
+      color: var(--zp-ink-muted);
+    }
+    .dsp-cart-foot strong {
+      color: var(--zp-primary);
+      font-size: 13px;
+    }
+    .dsp-add-btn {
+      height: 40px;
+      padding: 0 12px;
+      white-space: nowrap;
+      font-weight: 700;
+    }
   </style>
 </head>
 <body>
@@ -4034,10 +4399,10 @@
           ur: { name: "کاکروچ ریموور", tagline: "نیم، پان اور تلسی کے ساتھ کونوں کا گہرا تحفظ۔", usage: "اچھی طرح ہلا کر کونوں اور چھپی جگہوں پر رات کے وقت اسپرے کریں۔" }
         },
         termite_remover: {
-          hi: { name: "टर्माइट रिमूवर (दीमक)", tagline: "लकड़ी, फ़र्नीचर और दीमक के घोंसलों के लिए प्राकृतिक कवच।", usage: "अच्छी तरह हिलाकर दीमक या उनके घोंसलों पर सीधे स्प्रे करें। 24 घंटों में असर दिखेगा।" },
-          ta: { name: "கரையான் விரட்டி", tagline: "மரச் சாமான்கள் மற்றும் கரையான் கூடுகளுக்கு வலிமையான இயற்கை கவசம்.", usage: "நன்றாக குலுக்கி கரையான்கள் அல்லது கூடுகளில் நேரடியாக ஸ்ப்ரே செய்யவும். 24 மணி நேரத்தில் பலன்." },
-          kn: { name: "ಗೆದ್ದಲು ನಿವಾರಕ", tagline: "ಮರ, ಪೀಠೋಪಕರಣ ಮತ್ತು ಗೆದ್ದಲು ಗೂಡುಗಳಿಗೆ ನೈಸರ್ಗಿಕ ಕವಚ.", usage: "ಚೆನ್ನಾಗಿ ಅಲ್ಲಾಡಿಸಿ ಗೆದ್ದಲು ಅಥವಾ ಗೂಡುಗಳ ಮೇಲೆ ನೇರವಾಗಿ ಸ್ಪ್ರೇ ಮಾಡಿ. 24 ಗಂಟೆಗಳಲ್ಲಿ ಫಲಿತಾಂಶ." },
-          ur: { name: "ٹرمائٹ ریموور (دیمک)", tagline: "لکڑی، فرنیچر اور دیمک کے لیے قدرتی حفاظت۔", usage: "اچھی طرح ہلا کر دیمک یا اس کے ٹھکانوں پر اسپرے کریں۔ 24 گھنٹوں میں اثر۔" }
+          hi: { name: "दीमक", tagline: "लकड़ी, फ़र्नीचर और दीमक के घोंसलों के लिए प्राकृतिक कवच।", usage: "अच्छी तरह हिलाकर दीमक या उनके घोंसलों पर सीधे स्प्रे करें। 24 घंटों में असर दिखेगा।" },
+          ta: { name: "கரையான்", tagline: "மரச் சாமான்கள் மற்றும் கரையான் கூடுகளுக்கு வலிமையான இயற்கை கவசம்.", usage: "நன்றாக குலுக்கி கரையான்கள் அல்லது கூடுகளில் நேரடியாக ஸ்ப்ரே செய்யவும். 24 மணி நேரத்தில் பலன்." },
+          kn: { name: "ಗೆದ್ದಲು", tagline: "ಮರ, ಪೀಠೋಪಕರಣ ಮತ್ತು ಗೆದ್ದಲು ಗೂಡುಗಳಿಗೆ ನೈಸರ್ಗಿಕ ಕವಚ.", usage: "ಚೆನ್ನಾಗಿ ಅಲ್ಲಾಡಿಸಿ ಗೆದ್ದಲು ಅಥವಾ ಗೂಡುಗಳ ಮೇಲೆ ನೇರವಾಗಿ ಸ್ಪ್ರೇ ಮಾಡಿ. 24 ಗಂಟೆಗಳಲ್ಲಿ ಫಲಿತಾಂಶ." },
+          ur: { name: "دیمک", tagline: "لکڑی، فرنیچر اور دیمک کے لیے قدرتی حفاظت۔", usage: "اچھی طرح ہلا کر دیمک یا اس کے ٹھکانوں پر اسپرے کریں۔ 24 گھنٹوں میں اثر۔" }
         },
         ant_remover: {
           hi: { name: "एंट रिमूवर (चींटी)", tagline: "पुदीना, अदरक और अमरूद के अर्क से चींटियों से सुरक्षित सुरक्षा।", usage: "अच्छी तरह हिलाकर चींटियों और उनके घोंसलों पर सीधे स्प्रे करें। 3–4 घंटों में असर।" },
@@ -4064,8 +4429,16 @@
       const ML_FULL_NAMES = {
         fly_remover: "ഈച്ച റിമൂവർ",
         cockroach_remover: "കൂറ റിമൂവർ",
-        termite_remover: "ചിതൽ റിമൂവർ",
+        termite_remover: "ചിതൽ",
         ant_remover: "ഉറുമ്പ് റിമൂവർ"
+      };
+      const TERMITE_LABELS = {
+        en: "Termite Remover",
+        ml: "ചിതൽ",
+        hi: "दीमक",
+        ta: "கரையான்",
+        kn: "ಗೆದ್ದಲು",
+        ur: "دیمک"
       };
 
       const SEASONAL_ANIM_THEMES = [
@@ -4284,7 +4657,22 @@
           partnerColSize: "Size",
           partnerColMode: "Mode",
           partnerColRate: "Rate",
-          partnerColProfit: "Profit"
+          partnerColProfit: "Profit",
+          partnerColDate: "Date",
+          pbTabProduct: "By Product",
+          pbTabMonthly: "Monthly & Yearly",
+          pbTabRange: "Custom Range",
+          pbYearLabel: "Select Year",
+          pbYearTotalLabel: "Selected Year Total",
+          pbFromLabel: "From Month / Year",
+          pbToLabel: "To Month / Year",
+          pbRangeTotalLabel: "Range Total Profit",
+          pbRangeBottlesLabel: "Bottles Sold",
+          pbRangeMonthsHead: "Months in Range",
+          pbRangeProductsHead: "Products in Range",
+          pbRangeEmpty: "No sales recorded in this range.",
+          pbRangeInvalid: "Start month must be on or before end month.",
+          pbAllTimeNote: "Top all-time lifetime total is never changed by filters."
         },
         ml: {
           navCollection: "ഉൽപ്പന്നങ്ങൾ", navFormulas: "ചേരുവകൾ", navReviews: "അഭിപ്രായങ്ങൾ", navAbout: "ഞങ്ങളെക്കുറിച്ച്", bag: "ബാഗ്",
@@ -4381,7 +4769,22 @@
           partnerColSize: "വലിപ്പം",
           partnerColMode: "രീതി",
           partnerColRate: "നിരക്ക്",
-          partnerColProfit: "ലാഭം"
+          partnerColProfit: "ലാഭം",
+          partnerColDate: "തീയതി",
+          pbTabProduct: "ഉൽപ്പന്നം",
+          pbTabMonthly: "മാസവും വർഷവും",
+          pbTabRange: "കാലയളവ്",
+          pbYearLabel: "വർഷം തിരഞ്ഞെടുക്കുക",
+          pbYearTotalLabel: "തിരഞ്ഞെടുത്ത വർഷത്തെ ആകെ",
+          pbFromLabel: "ആരംഭ മാസം / വർഷം",
+          pbToLabel: "അവസാന മാസം / വർഷം",
+          pbRangeTotalLabel: "തിരഞ്ഞെടുത്ത കാലയളവിലെ ലാഭം",
+          pbRangeBottlesLabel: "വിറ്റ കുപ്പികൾ",
+          pbRangeMonthsHead: "ഈ കാലയളവിലെ മാസങ്ങൾ",
+          pbRangeProductsHead: "ഈ കാലയളവിലെ ഉൽപ്പന്നങ്ങൾ",
+          pbRangeEmpty: "ഈ കാലയളവിൽ വിൽപ്പന രേഖപ്പെടുത്തിയിട്ടില്ല.",
+          pbRangeInvalid: "ആരംഭ മാസം അവസാന മാസത്തിന് മുമ്പോ തുല്യമോ ആയിരിക്കണം.",
+          pbAllTimeNote: "മുകളിലെ ആകെ ലൈഫ് ടൈം വരുമാനം ഫിൽട്ടറുകൾ മാറ്റില്ല."
         },
         hi: {
           navCollection: "उत्पाद", navFormulas: "फ़ॉर्मूला", navReviews: "समीक्षाएँ", navAbout: "हमारे बारे में", bag: "बैग",
@@ -4478,7 +4881,22 @@
           partnerColSize: "आकार",
           partnerColMode: "मोड",
           partnerColRate: "दर",
-          partnerColProfit: "लाभ"
+          partnerColProfit: "लाभ",
+          partnerColDate: "दिनांक",
+          pbTabProduct: "उत्पाद के अनुसार",
+          pbTabMonthly: "मासिक और वार्षिक",
+          pbTabRange: "कस्टम अवधि",
+          pbYearLabel: "वर्ष चुनें",
+          pbYearTotalLabel: "चयनित वर्ष का कुल",
+          pbFromLabel: "प्रारंभ माह / वर्ष",
+          pbToLabel: "अंतिम माह / वर्ष",
+          pbRangeTotalLabel: "अवधि का कुल लाभ",
+          pbRangeBottlesLabel: "बेची गई बोतलें",
+          pbRangeMonthsHead: "इस अवधि के महीने",
+          pbRangeProductsHead: "इस अवधि के उत्पाद",
+          pbRangeEmpty: "इस अवधि में कोई बिक्री दर्ज नहीं है।",
+          pbRangeInvalid: "प्रारंभ माह अंतिम माह से पहले या बराबर होना चाहिए।",
+          pbAllTimeNote: "ऊपर का कुल आजीवन लाभ फ़िल्टर से नहीं बदलता।"
         },
         ta: {
           navCollection: "தயாரிப்புகள்", navFormulas: "மூலப்பொருட்கள்", navReviews: "கருத்துகள்", navAbout: "எங்களைப் பற்றி", bag: "பை",
@@ -4575,7 +4993,22 @@
           partnerColSize: "அளவு",
           partnerColMode: "வகை",
           partnerColRate: "விலை",
-          partnerColProfit: "லாபம்"
+          partnerColProfit: "லாபம்",
+          partnerColDate: "தேதி",
+          pbTabProduct: "தயாரிப்பு வாரியாக",
+          pbTabMonthly: "மாதாந்திர & ஆண்டு",
+          pbTabRange: "தனிப்பயன் காலம்",
+          pbYearLabel: "ஆண்டு தேர்வு",
+          pbYearTotalLabel: "தேர்ந்தெடுத்த ஆண்டின் மொத்தம்",
+          pbFromLabel: "தொடக்க மாதம் / ஆண்டு",
+          pbToLabel: "இறுதி மாதம் / ஆண்டு",
+          pbRangeTotalLabel: "கால மொத்த லாபம்",
+          pbRangeBottlesLabel: "விற்ற பாட்டில்கள்",
+          pbRangeMonthsHead: "இந்தக் கால மாதங்கள்",
+          pbRangeProductsHead: "இந்தக் கால தயாரிப்புகள்",
+          pbRangeEmpty: "இந்தக் காலத்தில் விற்பனை இல்லை.",
+          pbRangeInvalid: "தொடக்க மாதம் இறுதி மாதத்திற்கு முன் அல்லது சமமாக இருக்க வேண்டும்.",
+          pbAllTimeNote: "மேலே உள்ள மொத்த வாழ்நாள் வருமானம் மாறாது."
         },
         kn: {
           navCollection: "ಉತ್ಪನ್ನಗಳು", navFormulas: "ಸೂತ್ರಗಳು", navReviews: "ವಿಮರ್ಶೆಗಳು", navAbout: "ನಮ್ಮ ಬಗ್ಗೆ", bag: "ಚೀಲ",
@@ -4672,7 +5105,22 @@
           partnerColSize: "ಗಾತ್ರ",
           partnerColMode: "ವಿಧಾನ",
           partnerColRate: "ದರ",
-          partnerColProfit: "ಲಾಭ"
+          partnerColProfit: "ಲಾಭ",
+          partnerColDate: "ದಿನಾಂಕ",
+          pbTabProduct: "ಉತ್ಪನ್ನದ ಪ್ರಕಾರ",
+          pbTabMonthly: "ಮಾಸಿಕ & ವಾರ್ಷಿಕ",
+          pbTabRange: "ಕಸ್ಟಮ್ ಅವಧಿ",
+          pbYearLabel: "ವರ್ಷ ಆಯ್ಕೆಮಾಡಿ",
+          pbYearTotalLabel: "ಆಯ್ಕೆ ಮಾಡಿದ ವರ್ಷದ ಒಟ್ಟು",
+          pbFromLabel: "ಆರಂಭ ತಿಂಗಳು / ವರ್ಷ",
+          pbToLabel: "ಅಂತಿಮ ತಿಂಗಳು / ವರ್ಷ",
+          pbRangeTotalLabel: "ಅವಧಿಯ ಒಟ್ಟು ಲಾಭ",
+          pbRangeBottlesLabel: "ಮಾರಾಟವಾದ ಬಾಟಲಿಗಳು",
+          pbRangeMonthsHead: "ಈ ಅವಧಿಯ ತಿಂಗಳುಗಳು",
+          pbRangeProductsHead: "ಈ ಅವಧಿಯ ಉತ್ಪನ್ನಗಳು",
+          pbRangeEmpty: "ಈ ಅವಧಿಯಲ್ಲಿ ಯಾವುದೇ ಮಾರಾಟ ದಾಖಲಾಗಿಲ್ಲ.",
+          pbRangeInvalid: "ಆರಂಭ ತಿಂಗಳು ಅಂತಿಮ ತಿಂಗಳಿಗೆ ಮುನ್ನ ಅಥವಾ ಸಮವಾಗಿರಬೇಕು.",
+          pbAllTimeNote: "ಮೇಲಿನ ಒಟ್ಟು ಜೀವಮಾನದ ಲಾಭ ಫಿಲ್ಟರ್‌ನಿಂದ ಬದಲಾಗುವುದಿಲ್ಲ."
         },
         ur: {
           navCollection: "مصنوعات", navFormulas: "اجزاء", navReviews: "آراء", navAbout: "ہمارے بارے میں", bag: "بیگ",
@@ -4769,8 +5217,31 @@
           partnerColSize: "سائز",
           partnerColMode: "قسم",
           partnerColRate: "ریٹ",
-          partnerColProfit: "منافع"
+          partnerColProfit: "منافع",
+          partnerColDate: "تاریخ",
+          pbTabProduct: "پروڈکٹ کے لحاظ سے",
+          pbTabMonthly: "ماہانہ اور سالانہ",
+          pbTabRange: "مخصوص مدت",
+          pbYearLabel: "سال منتخب کریں",
+          pbYearTotalLabel: "منتخب سال کا کل",
+          pbFromLabel: "ابتدائی مہینہ / سال",
+          pbToLabel: "آخری مہینہ / سال",
+          pbRangeTotalLabel: "مدت کا کل منافع",
+          pbRangeBottlesLabel: "فروخت شدہ بوتلیں",
+          pbRangeMonthsHead: "اس مدت کے مہینے",
+          pbRangeProductsHead: "اس مدت کی مصنوعات",
+          pbRangeEmpty: "اس مدت میں کوئی فروخت درج نہیں۔",
+          pbRangeInvalid: "ابتدائی مہینہ آخری مہینے سے پہلے یا برابر ہونا چاہیے۔",
+          pbAllTimeNote: "اوپر کی کل لائف ٹائم آمدنی فلٹر سے تبدیل نہیں ہوتی۔"
         }
+      };
+      const PB_MONTHS = {
+        en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+        ml: ["ജനുവരി", "ഫെബ്രുവരി", "മാർച്ച്", "ഏപ്രിൽ", "മേയ്", "ജൂൺ", "ജൂലൈ", "ആഗസ്റ്റ്", "സെപ്റ്റംബർ", "ഒക്ടോബർ", "നവംബർ", "ഡിസംബർ"],
+        hi: ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"],
+        ta: ["ஜனவரி", "பிப்ரவரி", "மார்ச்", "ஏப்ரல்", "மே", "ஜூன்", "ஜூலை", "ஆகஸ்ட்", "செப்டம்பர்", "அக்டோபர்", "நவம்பர்", "டிசம்பர்"],
+        kn: ["ಜನವರಿ", "ಫೆಬ್ರವರಿ", "ಮಾರ್ಚ್", "ಏಪ್ರಿಲ್", "ಮೇ", "ಜೂನ್", "ಜುಲೈ", "ಆಗಸ್ಟ್", "ಸೆಪ್ಟೆಂಬರ್", "ಅಕ್ಟೋಬರ್", "ನವೆಂಬರ್", "ಡಿಸೆಂಬರ್"],
+        ur: ["جنوری", "فروری", "مارچ", "اپریل", "مئی", "جون", "جولائی", "اگست", "ستمبر", "اکتوبر", "نومبر", "دسمبر"]
       };
 
       const ADMIN_COPY = {
@@ -5047,6 +5518,15 @@
           stampHiddenToast: "PAID / UNPAID stamp hidden (clean invoice)",
           pendingRestock: "Pending Restock Requests", markFulfilled: "Mark Fulfilled",
           dispatchStock: "Dispatch Stock to Partner", confirmDispatch: "Confirm Dispatch",
+          dspAddToList: "+ Add to List", dspSelectedItems: "Selected Items",
+          dspEmptyCartHint: "Select a product, size & qty above, then tap \"+ Add to List\" to dispatch multiple items together.",
+          dspRemoveItemAria: "Remove item", dspClearList: "Clear",
+          dspItemOne: "{n} item", dspItemsMany: "{n} items",
+          dspBottleOne: "{n} bottle", dspBottlesMany: "{n} bottles",
+          dspSelectPartnerFirst: "Please select a partner first!",
+          dspNeedItemFirst: "Please add at least one item to the list first!",
+          dspSuccessToast: "Dispatched {bottles} bottles to {partner}!",
+          dspTotalShort: "Total",
           collectPayment: "Collect Partner Payment", recordPayment: "Record Payment",
           selectPartner: "Select Partner", partnersTitle: "Partners", addPartner: "+ Add Partner",
           colPartner: "Partner", colType: "Type", colStock: "Stock", colSold: "Sold", colProfit: "Profit", colPaid: "Paid", colDue: "Due",
@@ -5410,6 +5890,15 @@
           stampHiddenToast: "PAID / UNPAID സ്റ്റാമ്പ് മറച്ചു (ക്ലീൻ ഇൻവോയ്‌സ്)",
           pendingRestock: "റീസ്റ്റോക്ക് അഭ്യർത്ഥനകൾ", markFulfilled: "പൂർത്തിയാക്കി",
           dispatchStock: "പാർട്ണർക്ക് സ്റ്റോക്ക് അയയ്ക്കുക", confirmDispatch: "അയയ്ക്കൽ സ്ഥിരീകരിക്കുക",
+          dspAddToList: "+ ലിസ്റ്റിൽ ചേർക്കുക", dspSelectedItems: "തിരഞ്ഞെടുത്ത ഇനങ്ങൾ",
+          dspEmptyCartHint: "ഒന്നിലധികം ഉൽപ്പന്നങ്ങൾ ഒരുമിച്ച് അയയ്ക്കാൻ മുകളിൽ ഉൽപ്പന്നം, അളവ്, എണ്ണം തിരഞ്ഞെടുത്ത് \"+ ലിസ്റ്റിൽ ചേർക്കുക\" അമർത്തുക.",
+          dspRemoveItemAria: "ഇനം നീക്കം ചെയ്യുക", dspClearList: "മായ്ക്കുക",
+          dspItemOne: "{n} ഇനം", dspItemsMany: "{n} ഇനങ്ങൾ",
+          dspBottleOne: "{n} കുപ്പി", dspBottlesMany: "{n} കുപ്പികൾ",
+          dspSelectPartnerFirst: "ദയവായി ആദ്യം ഒരു പാർട്ണറെ തിരഞ്ഞെടുക്കുക!",
+          dspNeedItemFirst: "ദയവായി ആദ്യം കുറഞ്ഞത് ഒരു ഇനമെങ്കിലും ലിസ്റ്റിൽ ചേർക്കുക!",
+          dspSuccessToast: "{partner}-ന് {bottles} കുപ്പികൾ അയച്ചു!",
+          dspTotalShort: "ആകെ",
           collectPayment: "പാർട്ണർ പേയ്‌മെന്റ് രേഖപ്പെടുത്തുക", recordPayment: "പേയ്‌മെന്റ് സേവ് ചെയ്യുക",
           selectPartner: "പാർട്ണറെ തിരഞ്ഞെടുക്കുക", partnersTitle: "പാർട്ണർമാർ", addPartner: "+ പാർട്ണറെ ചേർക്കുക",
           colPartner: "പാർട്ണർ", colType: "തരം", colStock: "സ്റ്റോക്ക്", colSold: "വിറ്റത്", colProfit: "ലാഭം", colPaid: "അടച്ചത്", colDue: "ബാക്കി",
@@ -5773,6 +6262,15 @@
           stampHiddenToast: "PAID / UNPAID स्टैम्प छिपाया गया (साफ़ इनवॉइस)",
           pendingRestock: "लंबित रीस्टॉक अनुरोध", markFulfilled: "पूर्ण चिह्नित करें",
           dispatchStock: "पार्टनर को स्टॉक भेजें", confirmDispatch: "डिस्पैच की पुष्टि करें",
+          dspAddToList: "+ सूची में जोड़ें", dspSelectedItems: "चयनित आइटम",
+          dspEmptyCartHint: "एक साथ कई उत्पाद भेजने के लिए ऊपर उत्पाद, साइज और मात्रा चुनकर \"+ सूची में जोड़ें\" दबाएँ।",
+          dspRemoveItemAria: "आइटम हटाएँ", dspClearList: "साफ़ करें",
+          dspItemOne: "{n} आइटम", dspItemsMany: "{n} आइटम",
+          dspBottleOne: "{n} बोतल", dspBottlesMany: "{n} बोतलें",
+          dspSelectPartnerFirst: "कृपया पहले एक पार्टनर चुनें!",
+          dspNeedItemFirst: "कृपया पहले सूची में कम से कम एक आइटम जोड़ें!",
+          dspSuccessToast: "{partner} को {bottles} बोतलें भेजी गईं!",
+          dspTotalShort: "कुल",
           collectPayment: "पार्टनर भुगतान दर्ज करें", recordPayment: "भुगतान सहेजें",
           selectPartner: "पार्टनर चुनें", partnersTitle: "पार्टनर", addPartner: "+ पार्टनर जोड़ें",
           colPartner: "पार्टनर", colType: "प्रकार", colStock: "स्टॉक", colSold: "बिका", colProfit: "लाभ", colPaid: "भुगतान", colDue: "बकाया",
@@ -6136,6 +6634,15 @@
           stampHiddenToast: "PAID / UNPAID முத்திரை மறைக்கப்பட்டது",
           pendingRestock: "மீள் இருப்பு கோரிக்கைகள்", markFulfilled: "முடிந்தது எனக் குறி",
           dispatchStock: "பங்குதாரருக்கு இருப்பு அனுப்பு", confirmDispatch: "அனுப்ப உறுதி செய்",
+          dspAddToList: "+ பட்டியலில் சேர்", dspSelectedItems: "தேர்ந்தெடுத்த பொருட்கள்",
+          dspEmptyCartHint: "பல பொருட்களை ஒன்றாக அனுப்ப, மேலே பொருள், அளவு மற்றும் எண்ணிக்கையைத் தேர்ந்து \"+ பட்டியலில் சேர்\" தட்டவும்.",
+          dspRemoveItemAria: "பொருளை நீக்கு", dspClearList: "அழி",
+          dspItemOne: "{n} பொருள்", dspItemsMany: "{n} பொருட்கள்",
+          dspBottleOne: "{n} பாட்டில்", dspBottlesMany: "{n} பாட்டில்கள்",
+          dspSelectPartnerFirst: "முதலில் ஒரு பங்குதாரரைத் தேர்ந்தெடுக்கவும்!",
+          dspNeedItemFirst: "முதலில் குறைந்தது ஒரு பொருளையாவது பட்டியலில் சேர்க்கவும்!",
+          dspSuccessToast: "{partner}-க்கு {bottles} பாட்டில்கள் அனுப்பப்பட்டன!",
+          dspTotalShort: "மொத்தம்",
           collectPayment: "பங்குதாரர் கட்டணம் பதிவு", recordPayment: "கட்டணம் சேமி",
           selectPartner: "பங்குதாரர் தேர்ந்தெடு", partnersTitle: "பங்குதாரர்கள்", addPartner: "+ பங்குதாரர் சேர்",
           colPartner: "பங்குதாரர்", colType: "வகை", colStock: "இருப்பு", colSold: "விற்பனை", colProfit: "லாபம்", colPaid: "செலுத்தியது", colDue: "பாக்கி",
@@ -6499,6 +7006,15 @@
           stampHiddenToast: "PAID / UNPAID ಸ್ಟ್ಯಾಂಪ್ ಮರೆಮಾಡಲಾಗಿದೆ",
           pendingRestock: "ರೀಸ್ಟಾಕ್ ವಿನಂತಿಗಳು", markFulfilled: "ಪೂರ್ಣಗೊಂಡಿದೆ",
           dispatchStock: "ಪಾಲುದಾರರಿಗೆ ಸ್ಟಾಕ್ ಕಳುಹಿಸಿ", confirmDispatch: "ರವಾನೆ ದೃಢೀಕರಿಸಿ",
+          dspAddToList: "+ ಪಟ್ಟಿಗೆ ಸೇರಿಸಿ", dspSelectedItems: "ಆಯ್ಕೆ ಮಾಡಿದ ವಸ್ತುಗಳು",
+          dspEmptyCartHint: "ಹಲವು ಉತ್ಪನ್ನಗಳನ್ನು ಒಟ್ಟಿಗೆ ಕಳುಹಿಸಲು, ಮೇಲೆ ಉತ್ಪನ್ನ, ಗಾತ್ರ ಮತ್ತು ಪ್ರಮಾಣವನ್ನು ಆಯ್ಕೆ ಮಾಡಿ \"+ ಪಟ್ಟಿಗೆ ಸೇರಿಸಿ\" ಒತ್ತಿರಿ.",
+          dspRemoveItemAria: "ವಸ್ತು ತೆಗೆಯಿರಿ", dspClearList: "ತೆರವುಗೊಳಿಸಿ",
+          dspItemOne: "{n} ವಸ್ತು", dspItemsMany: "{n} ವಸ್ತುಗಳು",
+          dspBottleOne: "{n} ಬಾಟಲಿ", dspBottlesMany: "{n} ಬಾಟಲಿಗಳು",
+          dspSelectPartnerFirst: "ದಯವಿಟ್ಟು ಮೊದಲು ಪಾಲುದಾರರನ್ನು ಆಯ್ಕೆ ಮಾಡಿ!",
+          dspNeedItemFirst: "ದಯವಿಟ್ಟು ಮೊದಲು ಪಟ್ಟಿಗೆ ಕನಿಷ್ಠ ಒಂದು ವಸ್ತುವನ್ನು ಸೇರಿಸಿ!",
+          dspSuccessToast: "{partner} ಅವರಿಗೆ {bottles} ಬಾಟಲಿಗಳನ್ನು ಕಳುಹಿಸಲಾಗಿದೆ!",
+          dspTotalShort: "ಒಟ್ಟು",
           collectPayment: "ಪಾಲುದಾರ ಪಾವತಿ ದಾಖಲಿಸಿ", recordPayment: "ಪಾವತಿ ಉಳಿಸಿ",
           selectPartner: "ಪಾಲುದಾರರನ್ನು ಆಯ್ಕೆ ಮಾಡಿ", partnersTitle: "ಪಾಲುದಾರರು", addPartner: "+ ಪಾಲುದಾರರನ್ನು ಸೇರಿಸಿ",
           colPartner: "ಪಾಲುದಾರ", colType: "ಪ್ರಕಾರ", colStock: "ಸ್ಟಾಕ್", colSold: "ಮಾರಾಟ", colProfit: "ಲಾಭ", colPaid: "ಪಾವತಿ", colDue: "ಬಾಕಿ",
@@ -6862,6 +7378,15 @@
           stampHiddenToast: "PAID / UNPAID اسٹیمپ چھپا دیا گیا",
           pendingRestock: "ری اسٹاک درخواستیں", markFulfilled: "مکمل نشان زد کریں",
           dispatchStock: "پارٹنر کو اسٹاک بھیجیں", confirmDispatch: "ترسیل کی تصدیق",
+          dspAddToList: "+ فہرست میں شامل کریں", dspSelectedItems: "منتخب اشیاء",
+          dspEmptyCartHint: "متعدد مصنوعات ایک ساتھ بھیجنے کے لیے اوپر پروڈکٹ، سائز اور مقدار منتخب کریں اور \"+ فہرست میں شامل کریں\" دبائیں۔",
+          dspRemoveItemAria: "آئٹم ہٹائیں", dspClearList: "صاف کریں",
+          dspItemOne: "{n} آئٹم", dspItemsMany: "{n} اشیاء",
+          dspBottleOne: "{n} بوتل", dspBottlesMany: "{n} بوتلیں",
+          dspSelectPartnerFirst: "براہ کرم پہلے پارٹنر منتخب کریں!",
+          dspNeedItemFirst: "براہ کرم پہلے فہرست میں کم از کم ایک آئٹم شامل کریں!",
+          dspSuccessToast: "{partner} کو {bottles} بوتلیں بھیج دی گئیں!",
+          dspTotalShort: "کل",
           collectPayment: "پارٹنر ادائیگی درج کریں", recordPayment: "ادائیگی محفوظ کریں",
           selectPartner: "پارٹنر منتخب کریں", partnersTitle: "پارٹنرز", addPartner: "+ پارٹنر شامل کریں",
           colPartner: "پارٹنر", colType: "قسم", colStock: "اسٹاک", colSold: "فروخت", colProfit: "منافع", colPaid: "ادا شدہ", colDue: "باقی",
@@ -7688,6 +8213,10 @@
         partnerErr: "",
         restockOpen: false,
         partnerBreakdown: null,
+        partnerBreakdownTab: "product",
+        partnerBreakdownYear: new Date().getFullYear(),
+        partnerRangeFrom: new Date().getFullYear() + "-01",
+        partnerRangeTo: new Date().getFullYear() + "-12",
         partnerSalesLogOpen: false,
         // Admin state
         adminUnlocked: (function () { try { return sessionStorage.getItem(SS_ADMIN) === "1"; } catch (e) { return false; } })(),
@@ -7703,6 +8232,7 @@
         priceModalProdId: null,
         stockDraft: { m100: "add", q100: "", m200: "add", q200: "" },
         showAddPartner: false,
+        dispatchDraft: { partnerId: "", mode: "sale_or_return", prodId: "", size: "100ml", qty: "10", items: [] },
         showAddProduct: false,
         newProdErr: "",
         newProdDraft: {
@@ -7777,13 +8307,42 @@
       function langMeta(code) {
         return LANGUAGES.find(l => l.code === code) || LANGUAGES[0];
       }
+      function resolveCanonicalProdId(p) {
+        if (!p) return "";
+        const rawId = typeof p === "string" ? p : (p.id || p.productId || "");
+        const idSlug = String(rawId).trim().toLowerCase().replace(/[\s-]+/g, "_");
+        const enLow = String(typeof p === "object" ? (p.nameEn || p.productName || p.name || "") : "").trim().toLowerCase();
+        const combined = (idSlug + " " + enLow);
+        if (idSlug === "combo_pack" || combined.includes("4-in-1") || combined.includes("4_in_1") || combined.includes("combo")) return "combo_pack";
+        if (idSlug === "termite_remover" || idSlug === "termite" || idSlug.includes("termite") || /\btermites?\b/.test(enLow)) return "termite_remover";
+        if (idSlug === "fly_remover" || idSlug === "fly" || /\bfly\b|\bhousefl(y|ies)\b/.test(enLow)) return "fly_remover";
+        if (idSlug === "cockroach_remover" || idSlug === "cockroach" || /\bcockroach(es)?\b/.test(enLow)) return "cockroach_remover";
+        if (idSlug === "ant_remover" || idSlug === "ant" || /\bants?\b/.test(enLow)) return "ant_remover";
+        return String(rawId || "");
+      }
       function prodText(p, field) {
+        if (!p) return "";
         const lang = state.lang;
-        const def = DEFAULT_PRODUCTS.find(x => x.id === p.id);
+        const canonId = resolveCanonicalProdId(p);
+        const def = DEFAULT_PRODUCTS.find(x => x.id === p.id) || DEFAULT_PRODUCTS.find(x => x.id === canonId);
         const nameEdited = !def || (String(p.nameEn || "").trim() !== String(def.nameEn || "").trim()) || (String(p.nameMl || "").trim() !== String(def.nameMl || "").trim());
         const tagEdited = !def || (String(p.taglineEn || "").trim() !== String(def.taglineEn || "").trim()) || (String(p.taglineMl || "").trim() !== String(def.taglineMl || "").trim());
+        if (field === "name" && canonId === "termite_remover") {
+          const mlRaw = String(p.nameMl || "").trim();
+          const enRaw = String(p.nameEn || p.productName || "").trim();
+          if (lang === "en") return enRaw || TERMITE_LABELS.en;
+          if (lang === "ml") {
+            const hasMalayalam = /[\u0D00-\u0D7F]/.test(mlRaw);
+            const isEnglishFallback = !mlRaw || !hasMalayalam || /termite/i.test(mlRaw) || (enRaw && mlRaw.toLowerCase() === enRaw.toLowerCase());
+            return isEnglishFallback ? TERMITE_LABELS.ml : mlRaw;
+          }
+          if (TERMITE_LABELS[lang]) {
+            const isDefaultEn = !enRaw || /^termite(\s+remover)?$/i.test(enRaw);
+            if (isDefaultEn || !nameEdited) return TERMITE_LABELS[lang];
+          }
+        }
         if (lang === "ml") {
-          if (field === "name") return nameEdited ? (p.nameMl || p.nameEn) : (ML_FULL_NAMES[p.id] || p.nameMl || p.nameEn);
+          if (field === "name") return nameEdited ? (p.nameMl || ML_FULL_NAMES[canonId] || p.nameEn) : (ML_FULL_NAMES[p.id] || ML_FULL_NAMES[canonId] || p.nameMl || p.nameEn);
           return field === "tagline" ? (p.taglineMl || p.taglineEn) : (p.usageMl || p.usageEn);
         }
         if (lang === "en") {
@@ -7791,7 +8350,7 @@
         }
         if (field === "name" && nameEdited) return p.nameEn;
         if (field === "tagline" && tagEdited) return p.taglineEn;
-        const t = PRODUCT_I18N[p.id] && PRODUCT_I18N[p.id][lang];
+        const t = (PRODUCT_I18N[p.id] && PRODUCT_I18N[p.id][lang]) || (PRODUCT_I18N[canonId] && PRODUCT_I18N[canonId][lang]);
         if (t && t[field]) return t[field];
         return field === "name" ? p.nameEn : field === "tagline" ? p.taglineEn : p.usageEn;
       }
@@ -9443,15 +10002,257 @@
         return { rows, salesUnitsTotal, salesProfitTotal, earlierUnits, earlierProfit };
       }
 
+      function parsePartnerSaleYM(sale) {
+        if (!sale) return null;
+        const raw = sale.date || sale.createdAt || sale.timestamp;
+        if (raw == null || raw === "") return null;
+        const res = parseDateParts(raw);
+        if (!res) return null;
+        let yyyy = 0, mm = 0;
+        if (res instanceof Date) {
+          yyyy = res.getFullYear();
+          mm = res.getMonth() + 1;
+        } else {
+          yyyy = parseInt(res.yyyy, 10);
+          mm = parseInt(res.mm, 10);
+        }
+        if (!yyyy || mm < 1 || mm > 12) return null;
+        return { year: yyyy, monthIdx: mm - 1, ymKey: yyyy + "-" + String(mm).padStart(2, "0") };
+      }
+
+      function getPartnerSaleYears(allMySales) {
+        const curY = new Date().getFullYear();
+        const set = new Set([curY, curY - 1]);
+        allMySales.forEach(s => {
+          const p = parsePartnerSaleYM(s);
+          if (p && p.year >= 2020 && p.year <= curY + 5) set.add(p.year);
+        });
+        return Array.from(set).sort((a, b) => b - a);
+      }
+
+      function getPartnerMonthlyYearlyStats(allMySales, year) {
+        const y = parseInt(year, 10) || new Date().getFullYear();
+        const months = Array.from({ length: 12 }, (_, idx) => ({ monthIdx: idx, profit: 0, units: 0 }));
+        let yearProfit = 0;
+        let yearUnits = 0;
+        allMySales.forEach(s => {
+          const ym = parsePartnerSaleYM(s);
+          if (!ym || ym.year !== y) return;
+          const q = Math.max(0, Number(s.qty || 1));
+          const pr = Math.max(0, Number(s.partnerProfit || 0));
+          months[ym.monthIdx].profit = Number((months[ym.monthIdx].profit + pr).toFixed(2));
+          months[ym.monthIdx].units += q;
+          yearProfit = Number((yearProfit + pr).toFixed(2));
+          yearUnits += q;
+        });
+        return { year: y, months, yearProfit, yearUnits };
+      }
+
+      function getPartnerRangeStats(allMySales, fromYm, toYm) {
+        const norm = (v, fallback) => /^\d{4}-\d{2}$/.test(String(v || "")) ? String(v) : fallback;
+        const curY = new Date().getFullYear();
+        const fKey = norm(fromYm, curY + "-01");
+        const tKey = norm(toYm, curY + "-12");
+        if (fKey > tKey) {
+          return { invalid: true, fromKey: fKey, toKey: tKey, totalProfit: 0, totalUnits: 0, months: [], products: [] };
+        }
+        const byMonth = new Map();
+        const byProd = new Map();
+        let totalProfit = 0;
+        let totalUnits = 0;
+        allMySales.forEach(s => {
+          const ym = parsePartnerSaleYM(s);
+          if (!ym || ym.ymKey < fKey || ym.ymKey > tKey) return;
+          const q = Math.max(0, Number(s.qty || 1));
+          const pr = Math.max(0, Number(s.partnerProfit || 0));
+          if (!byMonth.has(ym.ymKey)) byMonth.set(ym.ymKey, { ymKey: ym.ymKey, year: ym.year, monthIdx: ym.monthIdx, profit: 0, units: 0 });
+          const mRow = byMonth.get(ym.ymKey);
+          mRow.profit = Number((mRow.profit + pr).toFixed(2));
+          mRow.units += q;
+          const pid = resolveCanonicalProdId({ id: s.productId, nameEn: s.productName }) || String(s.productId || s.productName || "other");
+          const pLabel = prodText({ id: s.productId, nameEn: s.productName, nameMl: s.productNameMl }, "name") || String(s.productName || pid);
+          if (!byProd.has(pid)) byProd.set(pid, { productId: pid, name: pLabel, qty100: 0, qty200: 0, totalQty: 0, profit: 0 });
+          const pRow = byProd.get(pid);
+          if (String(s.size) === "200ml") pRow.qty200 += q; else pRow.qty100 += q;
+          pRow.totalQty += q;
+          pRow.profit = Number((pRow.profit + pr).toFixed(2));
+          totalProfit = Number((totalProfit + pr).toFixed(2));
+          totalUnits += q;
+        });
+        const months = Array.from(byMonth.values()).sort((a, b) => a.ymKey.localeCompare(b.ymKey));
+        const products = Array.from(byProd.values()).sort((a, b) => b.profit - a.profit || b.totalQty - a.totalQty);
+        return { invalid: false, fromKey: fKey, toKey: tKey, totalProfit, totalUnits, months, products };
+      }
+
       function renderPartnerBreakdownModal(partner, lifetime, lc) {
         const kind = state.partnerBreakdown === "profit" ? "profit" : "sold";
-        const bd = getPartnerProductBreakdown(partner, lifetime);
+        const activeTab = ["product", "monthly", "range"].includes(state.partnerBreakdownTab) ? state.partnerBreakdownTab : "product";
+        const allMySales = partner
+          ? (Array.isArray(state.db.partnerSales) ? state.db.partnerSales : []).filter(s => String(s.partnerId) === String(partner.id))
+          : [];
         const isProfit = kind === "profit";
-        const title = isProfit ? lc.partnerBreakdownProfitTitle : lc.partnerBreakdownSoldTitle;
+        const title = activeTab === "monthly"
+          ? lc.pbTabMonthly
+          : activeTab === "range"
+            ? lc.pbTabRange
+            : (isProfit ? lc.partnerBreakdownProfitTitle : lc.partnerBreakdownSoldTitle);
         const unitLbl = lc.partnerBreakdownBottlesUnit || "btl";
+        const monthNames = PB_MONTHS[state.lang] || PB_MONTHS.en;
+        const yearsList = getPartnerSaleYears(allMySales);
+        const selYear = yearsList.includes(Number(state.partnerBreakdownYear)) ? Number(state.partnerBreakdownYear) : yearsList[0];
+        const curY = new Date().getFullYear();
+        const fNorm = /^\d{4}-\d{2}$/.test(String(state.partnerRangeFrom || "")) ? String(state.partnerRangeFrom) : (curY + "-01");
+        const tNorm = /^\d{4}-\d{2}$/.test(String(state.partnerRangeTo || "")) ? String(state.partnerRangeTo) : (curY + "-12");
+        const [fY, fM] = fNorm.split("-").map(x => parseInt(x, 10));
+        const [tY, tM] = tNorm.split("-").map(x => parseInt(x, 10));
+        const rangeYears = Array.from(new Set([...yearsList, fY, tY])).sort((a, b) => b - a);
+
+        let bodyInner = "";
+        if (activeTab === "product") {
+          const bd = getPartnerProductBreakdown(partner, lifetime);
+          bodyInner = `
+            <div class="pb-tabs">
+              <button type="button" class="pb-tab-btn${!isProfit ? " is-active" : ""}" data-action="switch-partner-breakdown" data-kind="sold">${esc(lc.partnerStatTotalSold)} (${lifetime.units})</button>
+              <button type="button" class="pb-tab-btn${isProfit ? " is-active" : ""}" data-action="switch-partner-breakdown" data-kind="profit">${esc(lc.partnerStatTotalProfit)} (${esc(fmtINR(lifetime.profit))})</button>
+            </div>
+            <div class="pb-list">
+              ${bd.rows.map(r => `
+                <div class="pb-row">
+                  <div style="min-width:0;flex:1;">
+                    <div class="pb-row-name">${esc(r.name)}</div>
+                    <div class="pb-row-sub">
+                      ${r.qty100 > 0 ? `<span class="pb-size-pill tabular">100 ml: ${r.qty100}</span>` : ""}
+                      ${r.qty200 > 0 ? `<span class="pb-size-pill tabular">200 ml: ${r.qty200}</span>` : ""}
+                      ${isProfit && r.totalQty > 0 ? `<span class="tabular">${r.totalQty} ${esc(unitLbl)}</span>` : ""}
+                      ${!isProfit && r.totalQty === 0 ? `<span>0 ${esc(unitLbl)}</span>` : ""}
+                    </div>
+                  </div>
+                  <div class="pb-row-val tabular${isProfit ? " is-profit" : ""}">${isProfit ? esc(fmtINR(r.profit)) : r.totalQty}</div>
+                </div>
+              `).join("")}
+              ${(isProfit ? bd.earlierProfit > 0 : bd.earlierUnits > 0) ? `
+                <div class="pb-row" style="border-style:dashed;">
+                  <div style="min-width:0;flex:1;">
+                    <div class="pb-row-name" style="color:var(--zp-ink-muted);font-weight:600;">${esc(lc.partnerBreakdownEarlier)}</div>
+                  </div>
+                  <div class="pb-row-val tabular${isProfit ? " is-profit" : ""}">${isProfit ? esc(fmtINR(bd.earlierProfit)) : bd.earlierUnits}</div>
+                </div>
+              ` : ""}
+            </div>
+            <div class="pb-total-bar">
+              <strong style="font-size:13.5px;color:var(--zp-primary);">${esc(isProfit ? lc.partnerLifetimeLabel : lc.partnerBreakdownTotalBottles)}</strong>
+              <strong class="tabular" style="font-size:20px;color:${isProfit ? "#166534" : "var(--zp-primary)"};">${isProfit ? esc(fmtINR(lifetime.profit)) : lifetime.units}</strong>
+            </div>
+          `;
+        } else if (activeTab === "monthly") {
+          const my = getPartnerMonthlyYearlyStats(allMySales, selYear);
+          bodyInner = `
+            <div class="pb-filter-row">
+              <label for="pb-year-select" style="font-size:12.5px;font-weight:700;color:var(--zp-primary);">${esc(lc.pbYearLabel)}</label>
+              <select id="pb-year-select" class="select tabular" style="width:auto;min-width:110px;padding:7px 10px;font-size:13px;" data-action="pb-year-select">
+                ${yearsList.map(y => `<option value="${y}" ${y === selYear ? "selected" : ""}>${y}</option>`).join("")}
+              </select>
+            </div>
+            <div class="pb-summary-hero">
+              <div>
+                <div class="pb-summary-hero-lbl">${esc(lc.pbYearTotalLabel)} (${selYear})</div>
+                <div class="pb-summary-hero-sub tabular">${esc(lc.pbRangeBottlesLabel)}: <strong>${my.yearUnits}</strong> ${esc(unitLbl)}</div>
+              </div>
+              <div class="pb-summary-hero-val tabular">${esc(fmtINR(my.yearProfit))}</div>
+            </div>
+            <div class="pb-month-list">
+              ${my.months.map(m => {
+                const has = m.units > 0 || m.profit > 0;
+                return `
+                  <div class="pb-month-row${has ? " has-sales" : ""}">
+                    <span class="pb-month-name">${esc(monthNames[m.monthIdx])}</span>
+                    <span class="pb-month-right tabular">
+                      <span class="pb-month-btl">${m.units} ${esc(unitLbl)}</span>
+                      <span class="pb-month-profit">${esc(fmtINR(m.profit))}</span>
+                    </span>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+            <div class="pb-alltime-note">${esc(lc.pbAllTimeNote)}</div>
+          `;
+        } else {
+          const rs = getPartnerRangeStats(allMySales, fNorm, tNorm);
+          const fromLbl = monthNames[(fM - 1)] + " " + fY;
+          const toLbl = monthNames[(tM - 1)] + " " + tY;
+          bodyInner = `
+            <div class="pb-range-grid">
+              <div class="pb-range-box">
+                <span class="pb-range-label">${esc(lc.pbFromLabel)}</span>
+                <div class="pb-range-pair">
+                  <select class="select" style="padding:7px 8px;font-size:12.5px;" data-action="pb-range-from-m" aria-label="${esc(lc.pbFromLabel)}">
+                    ${monthNames.map((mn, i) => `<option value="${String(i + 1).padStart(2, "0")}" ${fM === i + 1 ? "selected" : ""}>${esc(mn)}</option>`).join("")}
+                  </select>
+                  <select class="select tabular" style="padding:7px 8px;font-size:12.5px;" data-action="pb-range-from-y" aria-label="${esc(lc.pbFromLabel)}">
+                    ${rangeYears.map(y => `<option value="${y}" ${fY === y ? "selected" : ""}>${y}</option>`).join("")}
+                  </select>
+                </div>
+              </div>
+              <div class="pb-range-box">
+                <span class="pb-range-label">${esc(lc.pbToLabel)}</span>
+                <div class="pb-range-pair">
+                  <select class="select" style="padding:7px 8px;font-size:12.5px;" data-action="pb-range-to-m" aria-label="${esc(lc.pbToLabel)}">
+                    ${monthNames.map((mn, i) => `<option value="${String(i + 1).padStart(2, "0")}" ${tM === i + 1 ? "selected" : ""}>${esc(mn)}</option>`).join("")}
+                  </select>
+                  <select class="select tabular" style="padding:7px 8px;font-size:12.5px;" data-action="pb-range-to-y" aria-label="${esc(lc.pbToLabel)}">
+                    ${rangeYears.map(y => `<option value="${y}" ${tY === y ? "selected" : ""}>${y}</option>`).join("")}
+                  </select>
+                </div>
+              </div>
+            </div>
+            ${rs.invalid ? `<div class="alert alert-error" style="margin:0 0 12px;font-size:12px;">${esc(lc.pbRangeInvalid)}</div>` : ""}
+            <div class="pb-summary-hero">
+              <div>
+                <div class="pb-summary-hero-lbl">${esc(lc.pbRangeTotalLabel)}</div>
+                <div class="pb-summary-hero-sub tabular">${esc(fromLbl)} → ${esc(toLbl)} · ${esc(lc.pbRangeBottlesLabel)}: <strong>${rs.totalUnits}</strong></div>
+              </div>
+              <div class="pb-summary-hero-val tabular">${esc(fmtINR(rs.totalProfit))}</div>
+            </div>
+            ${!rs.invalid && rs.totalUnits === 0 ? `<p style="font-size:13px;color:var(--zp-ink-muted);text-align:center;margin:14px 0;">${esc(lc.pbRangeEmpty)}</p>` : ""}
+            ${rs.months.length > 0 ? `
+              <div class="pb-sec-head">${esc(lc.pbRangeMonthsHead)}</div>
+              <div class="pb-month-list">
+                ${rs.months.map(m => `
+                  <div class="pb-month-row has-sales">
+                    <span class="pb-month-name">${esc(monthNames[m.monthIdx])} ${m.year}</span>
+                    <span class="pb-month-right tabular">
+                      <span class="pb-month-btl">${m.units} ${esc(unitLbl)}</span>
+                      <span class="pb-month-profit">${esc(fmtINR(m.profit))}</span>
+                    </span>
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
+            ${rs.products.length > 0 ? `
+              <div class="pb-sec-head">${esc(lc.pbRangeProductsHead)}</div>
+              <div class="pb-list">
+                ${rs.products.map(r => `
+                  <div class="pb-row">
+                    <div style="min-width:0;flex:1;">
+                      <div class="pb-row-name">${esc(r.name)}</div>
+                      <div class="pb-row-sub">
+                        ${r.qty100 > 0 ? `<span class="pb-size-pill tabular">100 ml: ${r.qty100}</span>` : ""}
+                        ${r.qty200 > 0 ? `<span class="pb-size-pill tabular">200 ml: ${r.qty200}</span>` : ""}
+                        <span class="tabular">${r.totalQty} ${esc(unitLbl)}</span>
+                      </div>
+                    </div>
+                    <div class="pb-row-val tabular is-profit">${esc(fmtINR(r.profit))}</div>
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
+            <div class="pb-alltime-note">${esc(lc.pbAllTimeNote)}</div>
+          `;
+        }
+
         return `
           <div class="overlay overlay-center" data-action="close-partner-breakdown" role="dialog" aria-modal="true" aria-labelledby="pb-modal-title">
-            <div class="stock-modal-box" data-stop="1" style="max-width:500px;">
+            <div class="stock-modal-box" data-stop="1" style="max-width:520px;">
               <div class="stock-modal-head">
                 <div>
                   <h2 id="pb-modal-title" class="font-display" style="font-size:21px;margin:0;color:var(--zp-primary);">${esc(title)}</h2>
@@ -9460,38 +10261,12 @@
                 <button type="button" data-action="close-partner-breakdown" aria-label="${esc(lc.partnerBreakdownClose)}" style="font-size:24px;line-height:1;padding:2px 6px;color:var(--zp-ink-muted);">×</button>
               </div>
               <div class="stock-modal-body">
-                <div class="pb-tabs">
-                  <button type="button" class="pb-tab-btn${!isProfit ? " is-active" : ""}" data-action="switch-partner-breakdown" data-kind="sold">${esc(lc.partnerStatTotalSold)} (${lifetime.units})</button>
-                  <button type="button" class="pb-tab-btn${isProfit ? " is-active" : ""}" data-action="switch-partner-breakdown" data-kind="profit">${esc(lc.partnerStatTotalProfit)} (${esc(fmtINR(lifetime.profit))})</button>
+                <div class="pb-mode-tabs" role="tablist">
+                  <button type="button" role="tab" aria-selected="${activeTab === "product" ? "true" : "false"}" class="pb-mode-btn${activeTab === "product" ? " is-active" : ""}" data-action="pb-mode-tab" data-tab="product">${esc(lc.pbTabProduct)}</button>
+                  <button type="button" role="tab" aria-selected="${activeTab === "monthly" ? "true" : "false"}" class="pb-mode-btn${activeTab === "monthly" ? " is-active" : ""}" data-action="pb-mode-tab" data-tab="monthly">${esc(lc.pbTabMonthly)}</button>
+                  <button type="button" role="tab" aria-selected="${activeTab === "range" ? "true" : "false"}" class="pb-mode-btn${activeTab === "range" ? " is-active" : ""}" data-action="pb-mode-tab" data-tab="range">${esc(lc.pbTabRange)}</button>
                 </div>
-                <div class="pb-list">
-                  ${bd.rows.map(r => `
-                    <div class="pb-row">
-                      <div style="min-width:0;flex:1;">
-                        <div class="pb-row-name">${esc(r.name)}</div>
-                        <div class="pb-row-sub">
-                          ${r.qty100 > 0 ? `<span class="pb-size-pill tabular">100 ml: ${r.qty100}</span>` : ""}
-                          ${r.qty200 > 0 ? `<span class="pb-size-pill tabular">200 ml: ${r.qty200}</span>` : ""}
-                          ${isProfit && r.totalQty > 0 ? `<span class="tabular">${r.totalQty} ${esc(unitLbl)}</span>` : ""}
-                          ${!isProfit && r.totalQty === 0 ? `<span>0 ${esc(unitLbl)}</span>` : ""}
-                        </div>
-                      </div>
-                      <div class="pb-row-val tabular${isProfit ? " is-profit" : ""}">${isProfit ? esc(fmtINR(r.profit)) : r.totalQty}</div>
-                    </div>
-                  `).join("")}
-                  ${(isProfit ? bd.earlierProfit > 0 : bd.earlierUnits > 0) ? `
-                    <div class="pb-row" style="border-style:dashed;">
-                      <div style="min-width:0;flex:1;">
-                        <div class="pb-row-name" style="color:var(--zp-ink-muted);font-weight:600;">${esc(lc.partnerBreakdownEarlier)}</div>
-                      </div>
-                      <div class="pb-row-val tabular${isProfit ? " is-profit" : ""}">${isProfit ? esc(fmtINR(bd.earlierProfit)) : bd.earlierUnits}</div>
-                    </div>
-                  ` : ""}
-                </div>
-                <div class="pb-total-bar">
-                  <strong style="font-size:13.5px;color:var(--zp-primary);">${esc(isProfit ? lc.partnerLifetimeLabel : lc.partnerBreakdownTotalBottles)}</strong>
-                  <strong class="tabular" style="font-size:20px;color:${isProfit ? "#166534" : "var(--zp-primary)"};">${isProfit ? esc(fmtINR(lifetime.profit)) : lifetime.units}</strong>
-                </div>
+                ${bodyInner}
               </div>
               <div class="stock-modal-foot">
                 <button type="button" class="btn btn-primary btn-sm" data-action="close-partner-breakdown">${esc(lc.partnerBreakdownClose)}</button>
@@ -9662,8 +10437,8 @@
                       <div class="partner-prod-img"><img src="${esc(imgFor(prod.id))}" alt="${esc(prod.nameEn)}" /></div>
                       <div style="padding:16px;flex:1;display:flex;flex-direction:column;gap:12px;">
                         <div>
-                          <h4 class="font-display" style="font-size:22px;margin:0;color:var(--zp-primary);">${esc(isMl ? prod.nameMl : prod.nameEn)}</h4>
-                          <div style="font-size:12px;color:var(--zp-ink-muted);">${esc(isMl ? prod.nameEn : prod.nameMl)}</div>
+                          <h4 class="font-display" style="font-size:22px;margin:0;color:var(--zp-primary);">${esc(prodText(prod, "name"))}</h4>
+                          <div style="font-size:12px;color:var(--zp-ink-muted);">${esc(state.lang === "en" ? (resolveCanonicalProdId(prod) === "termite_remover" ? TERMITE_LABELS.ml : prod.nameMl) : prod.nameEn)}</div>
                         </div>
                         <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--zp-border);gap:10px;">
                           <div>
@@ -9699,10 +10474,36 @@
                 ${state.partnerSalesLogOpen ? `
                   <div class="psl-body">
                     ${mySales.length === 0 ? `<p style="font-size:13px;color:var(--zp-ink-muted);margin:0;">${esc(lc.partnerRecentSalesEmpty)}</p>` : `
-                      <div class="table-wrap"><table class="zp-table">
-                        <thead><tr><th>${esc(lc.partnerColProduct)}</th><th>${esc(lc.partnerColSize)}</th><th>${esc(lc.partnerColMode)}</th><th>${esc(lc.partnerColRate)}</th><th>${esc(lc.partnerColProfit)}</th></tr></thead>
-                        <tbody>${mySales.map(s => { const sDate = s.createdAt ? formatDateDDMMYYYY(s.createdAt) : (s.date ? formatDateDDMMYYYY(s.date) : ""); return `<tr><td><div>${esc(s.productName)}</div>${sDate ? `<div class="tabular" style="font-size:11px;color:var(--zp-ink-muted);margin-top:2px;">${esc(sDate)}</div>` : ""}</td><td>${esc(s.size)}</td><td>${s.saleMode === "sale_or_return" ? "Sale-or-Return" : "Standard"}</td><td class="tabular">${esc(fmtINR(s.unitRate))}</td><td class="tabular" style="color:var(--zp-primary);font-weight:600;">+${esc(fmtINR(s.partnerProfit))}</td></tr>`; }).join("")}</tbody>
+                      <div class="table-wrap psl-desktop-table"><table class="zp-table psl-table">
+                        <thead><tr><th>${esc(lc.partnerColProduct)}</th><th>${esc(lc.partnerColSize)}</th><th>${esc(lc.partnerColMode)}</th><th>${esc(lc.partnerColRate)}</th><th style="text-align:end;">${esc(lc.partnerColProfit)}</th></tr></thead>
+                        <tbody>${mySales.map(s => {
+                          const sDate = formatDateDDMMYYYY(s.date || s.createdAt || s.timestamp) || "—";
+                          const szLabel = s.size === "200ml" ? "200 ml" : s.size === "100ml" ? "100 ml" : String(s.size || "");
+                          const modeLabel = s.saleMode === "sale_or_return" ? "Sale-or-Return" : "Standard";
+                          const sLabel = prodText({ id: s.productId, nameEn: s.productName, nameMl: s.productNameMl }, "name") || s.productName;
+                          return `<tr><td><strong>${esc(sLabel)}</strong><div class="psl-date-sub tabular">${esc(sDate)}</div></td><td class="tabular" style="white-space:nowrap;">${esc(szLabel)}</td><td style="white-space:nowrap;">${esc(modeLabel)}</td><td class="tabular" style="white-space:nowrap;">${esc(fmtINR(s.unitRate))}</td><td class="tabular psl-profit-val" style="text-align:end;">+${esc(fmtINR(s.partnerProfit))}</td></tr>`;
+                        }).join("")}</tbody>
                       </table></div>
+                      <div class="psl-mobile-list">
+                        ${mySales.map(s => {
+                          const sDate = formatDateDDMMYYYY(s.date || s.createdAt || s.timestamp) || "—";
+                          const szLabel = s.size === "200ml" ? "200 ml" : s.size === "100ml" ? "100 ml" : String(s.size || "");
+                          const modeLabel = s.saleMode === "sale_or_return" ? "Sale-or-Return" : "Standard";
+                          const sLabel = prodText({ id: s.productId, nameEn: s.productName, nameMl: s.productNameMl }, "name") || s.productName;
+                          return `
+                            <article class="psl-sale-card">
+                              <div class="psl-sale-row">
+                                <div class="psl-sale-main"><strong>${esc(sLabel)}</strong> <span class="psl-sale-tags">(${esc(szLabel)} · ${esc(modeLabel)})</span></div>
+                                <div class="psl-sale-profit tabular">+${esc(fmtINR(s.partnerProfit))}</div>
+                              </div>
+                              <div class="psl-sale-row">
+                                <span class="psl-sale-meta tabular">${esc(lc.partnerColDate)}: ${esc(sDate)}</span>
+                                <span class="psl-sale-meta tabular">${esc(lc.partnerColRate)}: ${esc(fmtINR(s.unitRate))}</span>
+                              </div>
+                            </article>
+                          `;
+                        }).join("")}
+                      </div>
                     `}
                   </div>
                 ` : ""}
@@ -10195,21 +10996,81 @@
                 <div class="form-grid-2" style="margin-bottom:20px;">
                   <form id="dispatch-form" class="surface-box" style="margin:0;display:grid;gap:10px;">
                     <h3 class="font-display" style="font-size:24px;margin:0;color:var(--zp-primary);">${esc(ac.dispatchStock)}</h3>
-                    <select class="select" name="partnerId" required>
-                      <option value="">${esc(ac.selectPartner)}</option>
-                      ${state.db.partners.map(p => `<option value="${esc(p.id)}">${esc(p.name)} (${esc(p.type)})</option>`).join("")}
-                    </select>
-                    <div class="form-grid-3">
-                      <select class="select" name="prodId">${state.db.products.filter(x => !x.isCombo).map(x => `<option value="${esc(x.id)}">${esc(prodText(x, "name"))}</option>`).join("")}</select>
-                      <select class="select" name="size"><option value="100ml">100 ml</option><option value="200ml">200 ml</option></select>
-                      <input class="input" name="qty" type="number" min="1" value="10" required />
-                    </div>
-                    <select class="select" name="mode">
-                      <option value="sale_or_return">Sale-or-Return (₹0)</option>
-                      <option value="credit">Credit</option>
-                      <option value="cash">Cash</option>
-                    </select>
-                    <button type="submit" class="btn btn-primary btn-sm">${esc(ac.confirmDispatch)}</button>
+                    ${(() => {
+                      const nonComboProds = state.db.products.filter(x => !x.isCombo);
+                      const dd = state.dispatchDraft || (state.dispatchDraft = { partnerId: "", mode: "sale_or_return", prodId: "", size: "100ml", qty: "10", items: [] });
+                      if (!dd.prodId || !nonComboProds.some(x => x.id === dd.prodId)) dd.prodId = nonComboProds[0] ? nonComboProds[0].id : "";
+                      const selPartner = state.db.partners.find(x => x.id === dd.partnerId) || null;
+                      const cart = Array.isArray(dd.items) ? dd.items : [];
+                      const totalBottles = cart.reduce((s, it) => s + (parseInt(it.qty, 10) || 0), 0);
+                      const rateForItem = (partnerObj, prodObj, sz) => {
+                        if (!prodObj) return 0;
+                        const tier = partnerObj ? partnerObj.priceTier : "shop";
+                        return sz === "100ml"
+                          ? (tier === "dealer" ? Number(prodObj.dealerRate100 || 0) : Number(prodObj.shopRate100 || 0))
+                          : (tier === "dealer" ? Number(prodObj.dealerRate200 || 0) : Number(prodObj.shopRate200 || 0));
+                      };
+                      const totalValue = cart.reduce((s, it) => {
+                        const prodObj = state.db.products.find(x => x.id === it.productId);
+                        return s + rateForItem(selPartner, prodObj, it.size) * (parseInt(it.qty, 10) || 0);
+                      }, 0);
+                      const itemCntTxt = (cart.length === 1 ? ac.dspItemOne : ac.dspItemsMany).replace("{n}", String(cart.length));
+                      const btlCntTxt = (totalBottles === 1 ? ac.dspBottleOne : ac.dspBottlesMany).replace("{n}", String(totalBottles));
+                      return `
+                        <div class="form-grid-2">
+                          <select class="select" name="partnerId" data-action="dispatch-partner" required>
+                            <option value="">${esc(ac.selectPartner)}</option>
+                            ${state.db.partners.map(p => `<option value="${esc(p.id)}" ${p.id === dd.partnerId ? "selected" : ""}>${esc(p.name)} (${esc(p.type)})</option>`).join("")}
+                          </select>
+                          <select class="select" name="mode" data-action="dispatch-mode">
+                            <option value="sale_or_return" ${dd.mode === "sale_or_return" ? "selected" : ""}>Sale-or-Return (₹0)</option>
+                            <option value="credit" ${dd.mode === "credit" ? "selected" : ""}>Credit</option>
+                            <option value="cash" ${dd.mode === "cash" ? "selected" : ""}>Cash</option>
+                          </select>
+                        </div>
+                        <div class="dsp-picker-row">
+                          <select class="select" name="prodId" data-action="dispatch-prod" aria-label="Product">${nonComboProds.map(x => `<option value="${esc(x.id)}" ${x.id === dd.prodId ? "selected" : ""}>${esc(prodText(x, "name"))}</option>`).join("")}</select>
+                          <select class="select" name="size" data-action="dispatch-size" aria-label="Size"><option value="100ml" ${dd.size !== "200ml" ? "selected" : ""}>100 ml</option><option value="200ml" ${dd.size === "200ml" ? "selected" : ""}>200 ml</option></select>
+                          <input class="input tabular" name="qty" data-action="dispatch-qty" type="number" min="1" step="1" inputmode="numeric" value="${esc(dd.qty || "1")}" aria-label="Quantity" />
+                          <button type="button" class="btn btn-outline-strong btn-sm dsp-add-btn" data-action="dispatch-add-item">${esc(ac.dspAddToList)}</button>
+                        </div>
+                        ${cart.length === 0 ? `
+                          <div class="dsp-cart-box is-empty">${esc(ac.dspEmptyCartHint)}</div>
+                        ` : `
+                          <div class="dsp-cart-box">
+                            <div class="dsp-cart-head">
+                              <span>${esc(ac.dspSelectedItems)} · <span class="tabular">${esc(itemCntTxt)}</span></span>
+                              <button type="button" class="text-link" style="font-size:11px;color:var(--zp-danger);text-transform:none;letter-spacing:0;" data-action="dispatch-clear-cart">${esc(ac.dspClearList)}</button>
+                            </div>
+                            <div class="dsp-cart-list">
+                              ${cart.map((it, idx) => {
+                                const prodObj = state.db.products.find(x => x.id === it.productId);
+                                const labelName = prodObj ? prodText(prodObj, "name") : it.productName;
+                                const szLabel = it.size === "200ml" ? "200 ml" : "100 ml";
+                                const stkKey = it.size === "200ml" ? "godownStock200" : "godownStock100";
+                                const avail = prodObj ? Number(prodObj[stkKey] || 0) : 0;
+                                const lineVal = selPartner ? rateForItem(selPartner, prodObj, it.size) * it.qty : 0;
+                                return `
+                                  <div class="dsp-cart-item">
+                                    <div class="dsp-cart-meta">
+                                      <span class="dsp-cart-name">${esc(labelName)}</span>
+                                      <span class="dsp-cart-sub tabular">${esc(szLabel)} · Stock: ${avail}${selPartner ? ` · ${esc(fmtINR(lineVal))}` : ""}</span>
+                                    </div>
+                                    <span class="dsp-qty-pill tabular">× ${it.qty}</span>
+                                    <button type="button" class="dsp-remove-btn" data-action="dispatch-remove-item" data-idx="${idx}" aria-label="${esc(ac.dspRemoveItemAria)}">×</button>
+                                  </div>
+                                `;
+                              }).join("")}
+                            </div>
+                            <div class="dsp-cart-foot tabular">
+                              <span>${esc(ac.dspTotalShort)}: <strong>${esc(btlCntTxt)}</strong></span>
+                              ${selPartner ? `<strong>${esc(fmtINR(totalValue))}</strong>` : ""}
+                            </div>
+                          </div>
+                        `}
+                        <button type="submit" class="btn btn-primary btn-sm">${esc(ac.confirmDispatch)}${cart.length > 0 ? ` <span class="tabular">(${esc(itemCntTxt)} · ${esc(btlCntTxt)})</span>` : ""}</button>
+                      `;
+                    })()}
                   </form>
 
                   <form id="payment-form" class="surface-box" style="margin:0;display:grid;gap:10px;">
@@ -14640,7 +15501,12 @@
         } else if (action === "open-partner-breakdown") {
           const kind = btn.getAttribute("data-kind") === "profit" ? "profit" : "sold";
           state.partnerBreakdown = kind;
+          state.partnerBreakdownTab = "product";
           pushHistoryGuard("partner-modal");
+          render();
+        } else if (action === "pb-mode-tab") {
+          const t = btn.getAttribute("data-tab");
+          state.partnerBreakdownTab = ["product", "monthly", "range"].includes(t) ? t : "product";
           render();
         } else if (action === "switch-partner-breakdown") {
           state.partnerBreakdown = btn.getAttribute("data-kind") === "profit" ? "profit" : "sold";
@@ -14670,7 +15536,7 @@
           p.pendingDue = getPartnerPendingDue(p);
           p.totalSoldUnits = Number(p.totalSoldUnits || 0) + 1;
           p.totalProfitEarned = Number((Number(p.totalProfitEarned || 0) + profit).toFixed(2));
-          const sale = { id: uid("psale"), partnerId: p.id, partnerName: p.name, partnerType: p.type, linkedEmail: String(p.linkedEmail || ""), productId: prod.id, productName: prod.nameEn, size: sz, qty: 1, unitRate: rate, mrp, partnerProfit: profit, saleMode: isSor ? "sale_or_return" : "standard", pendingAdded: pendingAdd, createdAt: Date.now() };
+          const sale = { id: uid("psale"), partnerId: p.id, partnerName: p.name, partnerType: p.type, linkedEmail: String(p.linkedEmail || ""), productId: prod.id, productName: prod.nameEn, size: sz, qty: 1, unitRate: rate, mrp, partnerProfit: profit, saleMode: isSor ? "sale_or_return" : "standard", pendingAdded: pendingAdd, date: new Date().toISOString().slice(0, 10), createdAt: Date.now() };
           state.db.partnerSales.unshift(sale);
           saveLocalDB();
           fbUpdate("partners", p.id, {
@@ -15024,6 +15890,61 @@
           state.view = "partner";
           pushHistoryGuard("admin-partner-preview");
           window.scrollTo(0, 0);
+          render();
+        } else if (action === "dispatch-add-item") {
+          const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+          const form = document.getElementById("dispatch-form");
+          const dd = state.dispatchDraft || (state.dispatchDraft = { partnerId: "", mode: "sale_or_return", prodId: "", size: "100ml", qty: "10", items: [] });
+          if (form) {
+            const pSel = form.querySelector('[name="partnerId"]');
+            const mSel = form.querySelector('[name="mode"]');
+            const prSel = form.querySelector('[name="prodId"]');
+            const sSel = form.querySelector('[name="size"]');
+            const qInp = form.querySelector('[name="qty"]');
+            if (pSel) dd.partnerId = String(pSel.value || "");
+            if (mSel) dd.mode = String(mSel.value || "sale_or_return");
+            if (prSel) dd.prodId = String(prSel.value || "");
+            if (sSel) dd.size = sSel.value === "200ml" ? "200ml" : "100ml";
+            if (qInp) dd.qty = String(qInp.value || "");
+          }
+          const prod = state.db.products.find(x => !x.isCombo && x.id === dd.prodId);
+          const sz = dd.size === "200ml" ? "200ml" : "100ml";
+          const qty = Math.max(0, parseInt(dd.qty, 10) || 0);
+          if (!prod || qty < 1) {
+            showToast(acNow.dspNeedItemFirst);
+            return;
+          }
+          const stkKey = sz === "100ml" ? "godownStock100" : "godownStock200";
+          const avail = Number(prod[stkKey] || 0);
+          const existing = dd.items.find(it => it.productId === prod.id && it.size === sz);
+          const nextQty = (existing ? existing.qty : 0) + qty;
+          if (nextQty > avail) {
+            const msg = `Insufficient godown stock for ${prod.nameEn} (${sz === "200ml" ? "200 ml" : "100 ml"}). Available: ${avail}.`;
+            state.adminErr = msg;
+            showToast(msg);
+            render();
+            return;
+          }
+          state.adminErr = "";
+          if (existing) {
+            existing.qty = nextQty;
+          } else {
+            dd.items.push({ productId: prod.id, productName: prod.nameEn, size: sz, qty });
+          }
+          render();
+        } else if (action === "dispatch-remove-item") {
+          const dd = state.dispatchDraft;
+          if (dd && Array.isArray(dd.items)) {
+            const idx = parseInt(btn.getAttribute("data-idx"), 10);
+            if (!isNaN(idx) && idx >= 0 && idx < dd.items.length) {
+              dd.items.splice(idx, 1);
+            }
+          }
+          state.adminErr = "";
+          render();
+        } else if (action === "dispatch-clear-cart") {
+          if (state.dispatchDraft) state.dispatchDraft.items = [];
+          state.adminErr = "";
           render();
         } else if (action === "fulfill-restock") {
           const req = state.db.restockRequests.find(x => x.id === btn.getAttribute("data-id"));
@@ -15937,6 +16858,53 @@
           syncCleanupModalPreviewDOM();
           return;
         }
+        if (action === "dispatch-partner") {
+          const dd = state.dispatchDraft || (state.dispatchDraft = { partnerId: "", mode: "sale_or_return", prodId: "", size: "100ml", qty: "10", items: [] });
+          dd.partnerId = String(el.value || "");
+          render();
+          return;
+        }
+        if (action === "dispatch-mode") {
+          const dd = state.dispatchDraft || (state.dispatchDraft = { partnerId: "", mode: "sale_or_return", prodId: "", size: "100ml", qty: "10", items: [] });
+          dd.mode = String(el.value || "sale_or_return");
+          return;
+        }
+        if (action === "dispatch-prod") {
+          const dd = state.dispatchDraft || (state.dispatchDraft = { partnerId: "", mode: "sale_or_return", prodId: "", size: "100ml", qty: "10", items: [] });
+          dd.prodId = String(el.value || "");
+          return;
+        }
+        if (action === "dispatch-size") {
+          const dd = state.dispatchDraft || (state.dispatchDraft = { partnerId: "", mode: "sale_or_return", prodId: "", size: "100ml", qty: "10", items: [] });
+          dd.size = el.value === "200ml" ? "200ml" : "100ml";
+          return;
+        }
+        if (action === "pb-year-select") {
+          state.partnerBreakdownYear = parseInt(el.value, 10) || new Date().getFullYear();
+          render();
+          return;
+        }
+        if (action === "pb-range-from-m" || action === "pb-range-from-y") {
+          const curY = new Date().getFullYear();
+          const cur = /^\d{4}-\d{2}$/.test(String(state.partnerRangeFrom || "")) ? String(state.partnerRangeFrom) : (curY + "-01");
+          const [y, m] = cur.split("-");
+          state.partnerRangeFrom = action === "pb-range-from-y" ? (String(el.value || y) + "-" + m) : (y + "-" + String(el.value || m).padStart(2, "0"));
+          render();
+          return;
+        }
+        if (action === "pb-range-to-m" || action === "pb-range-to-y") {
+          const curY = new Date().getFullYear();
+          const cur = /^\d{4}-\d{2}$/.test(String(state.partnerRangeTo || "")) ? String(state.partnerRangeTo) : (curY + "-12");
+          const [y, m] = cur.split("-");
+          state.partnerRangeTo = action === "pb-range-to-y" ? (String(el.value || y) + "-" + m) : (y + "-" + String(el.value || m).padStart(2, "0"));
+          render();
+          return;
+        }
+        if (action === "dispatch-qty") {
+          const dd = state.dispatchDraft || (state.dispatchDraft = { partnerId: "", mode: "sale_or_return", prodId: "", size: "100ml", qty: "10", items: [] });
+          dd.qty = String(Math.max(1, parseInt(el.value, 10) || 1));
+          return;
+        }
         if (action === "pay-method") {
           state.checkoutMethod = el.value;
           render();
@@ -16639,37 +17607,98 @@
           state.adminMsg = "Partner " + name + " (" + code + ") created.";
           render();
         } else if (form.id === "dispatch-form") {
-          const p = state.db.partners.find(x => x.id === String(fd.get("partnerId")));
-          const prod = state.db.products.find(x => x.id === String(fd.get("prodId")));
-          const sz = String(fd.get("size"));
-          const qty = Number(fd.get("qty") || 0);
-          const mode = String(fd.get("mode"));
-          if (!p || !prod || qty < 1) return;
-          const stkKey = sz === "100ml" ? "godownStock100" : "godownStock200";
-          if (qty > Number(prod[stkKey] || 0)) {
-            state.adminErr = "Insufficient godown stock for " + prod.nameEn + " (" + sz + ").";
+          const acNow = ADMIN_COPY[state.lang] || ADMIN_COPY.en;
+          const dd = state.dispatchDraft || (state.dispatchDraft = { partnerId: "", mode: "sale_or_return", prodId: "", size: "100ml", qty: "10", items: [] });
+          const partnerIdVal = String(fd.get("partnerId") || dd.partnerId || "");
+          const p = state.db.partners.find(x => x.id === partnerIdVal);
+          if (!p) {
+            state.adminErr = acNow.dspSelectPartnerFirst;
+            showToast(acNow.dspSelectPartnerFirst);
             render();
             return;
           }
-          const rate = sz === "100ml" ? (p.priceTier === "dealer" ? prod.dealerRate100 : prod.shopRate100) : (p.priceTier === "dealer" ? prod.dealerRate200 : prod.shopRate200);
-          const val = Number((rate * qty).toFixed(2));
-          const amountPaidNow = mode === "cash" ? val : 0;
-          const pendingAdded = mode === "credit" ? val : 0;
-          prod[stkKey] -= qty;
-          const targetObj = mode === "sale_or_return" ? (sz === "100ml" ? "saleOrReturnStock100" : "saleOrReturnStock200") : (sz === "100ml" ? "stock100" : "stock200");
-          p[targetObj] = p[targetObj] || {};
-          p[targetObj][prod.id] = Number(p[targetObj][prod.id] || 0) + qty;
-          p.totalTakenValue = Number((Number(p.totalTakenValue || 0) + val).toFixed(2));
-          if (mode === "cash") p.totalPaid = Number((Number(p.totalPaid || 0) + val).toFixed(2));
+          const mode = String(fd.get("mode") || dd.mode || "sale_or_return");
+          let batch = Array.isArray(dd.items) && dd.items.length > 0 ? dd.items.map(it => ({
+            productId: String(it.productId || ""),
+            productName: String(it.productName || ""),
+            size: it.size === "200ml" ? "200ml" : "100ml",
+            qty: Math.max(0, parseInt(it.qty, 10) || 0)
+          })).filter(it => it.productId && it.qty >= 1) : [];
+          // Fallback: if cart is empty but valid single item is filled in inputs, dispatch it directly
+          if (batch.length === 0) {
+            const singleProd = state.db.products.find(x => !x.isCombo && x.id === String(fd.get("prodId") || dd.prodId || ""));
+            const singleSz = String(fd.get("size") || dd.size || "100ml") === "200ml" ? "200ml" : "100ml";
+            const singleQty = Math.max(0, parseInt(fd.get("qty") || dd.qty, 10) || 0);
+            if (!singleProd || singleQty < 1) {
+              state.adminErr = acNow.dspNeedItemFirst;
+              showToast(acNow.dspNeedItemFirst);
+              render();
+              return;
+            }
+            batch = [{ productId: singleProd.id, productName: singleProd.nameEn, size: singleSz, qty: singleQty }];
+          }
+          // Atomic validation of cumulative godown stock across all items before modifying anything
+          const requiredMap = {};
+          for (const it of batch) {
+            const prod = state.db.products.find(x => !x.isCombo && x.id === it.productId);
+            if (!prod) {
+              state.adminErr = "Product not found: " + (it.productName || it.productId);
+              render();
+              return;
+            }
+            const k = prod.id + "__" + it.size;
+            requiredMap[k] = (requiredMap[k] || 0) + it.qty;
+          }
+          for (const k of Object.keys(requiredMap)) {
+            const [pid, sz] = k.split("__");
+            const prod = state.db.products.find(x => x.id === pid);
+            const stkKey = sz === "100ml" ? "godownStock100" : "godownStock200";
+            const avail = Number(prod[stkKey] || 0);
+            if (requiredMap[k] > avail) {
+              const msg = `Insufficient godown stock for ${prod.nameEn} (${sz === "200ml" ? "200 ml" : "100 ml"}). Available: ${avail}, requested: ${requiredMap[k]}.`;
+              state.adminErr = msg;
+              showToast(msg);
+              render();
+              return;
+            }
+          }
+          // Apply all deductions and partner stock updates atomically
+          const dspId = uid("dsp");
+          const dspItems = [];
+          const touchedProdIds = new Set();
+          let totalVal = 0;
+          let totalBottles = 0;
+          for (const it of batch) {
+            const prod = state.db.products.find(x => x.id === it.productId);
+            const stkKey = it.size === "100ml" ? "godownStock100" : "godownStock200";
+            const rate = it.size === "100ml"
+              ? (p.priceTier === "dealer" ? Number(prod.dealerRate100 || 0) : Number(prod.shopRate100 || 0))
+              : (p.priceTier === "dealer" ? Number(prod.dealerRate200 || 0) : Number(prod.shopRate200 || 0));
+            const lineVal = Number((rate * it.qty).toFixed(2));
+            prod[stkKey] = Math.max(0, Number(prod[stkKey] || 0) - it.qty);
+            touchedProdIds.add(prod.id);
+            const targetObj = mode === "sale_or_return"
+              ? (it.size === "100ml" ? "saleOrReturnStock100" : "saleOrReturnStock200")
+              : (it.size === "100ml" ? "stock100" : "stock200");
+            p[targetObj] = p[targetObj] || {};
+            p[targetObj][prod.id] = Number(p[targetObj][prod.id] || 0) + it.qty;
+            dspItems.push({ productId: prod.id, productName: prod.nameEn, size: it.size, qty: it.qty, unitRate: rate });
+            totalVal = Number((totalVal + lineVal).toFixed(2));
+            totalBottles += it.qty;
+          }
+          const amountPaidNow = mode === "cash" ? totalVal : 0;
+          const pendingAdded = mode === "credit" ? totalVal : 0;
+          p.totalTakenValue = Number((Number(p.totalTakenValue || 0) + totalVal).toFixed(2));
+          if (mode === "cash") p.totalPaid = Number((Number(p.totalPaid || 0) + totalVal).toFixed(2));
           p.pendingDue = getPartnerPendingDue(p);
           const adm = getActiveAdmin();
           const dsp = {
-            id: uid("dsp"),
+            id: dspId,
             partnerId: p.id,
             partnerName: String(p.name).slice(0, 100),
-            items: [{ productId: prod.id, productName: prod.nameEn, size: sz, qty, unitRate: rate }],
+            items: dspItems,
             paymentMode: mode,
-            totalValue: val,
+            totalValue: totalVal,
             amountPaidNow,
             pendingAdded,
             adminSlot: adm.slot,
@@ -16678,7 +17707,10 @@
           };
           state.db.partnerDispatches.unshift(dsp);
           saveLocalDB();
-          fbWrite("products", prod.id, sanitizeProductForFB(prod));
+          touchedProdIds.forEach(pid => {
+            const prod = state.db.products.find(x => x.id === pid);
+            if (prod) fbWrite("products", prod.id, sanitizeProductForFB(prod));
+          });
           fbUpdate("partners", p.id, sanitizePartnerPatchForFB(p));
           fbWrite("partner_dispatches", dsp.id, {
             partnerId: dsp.partnerId,
@@ -16691,18 +17723,29 @@
             adminSlot: dsp.adminSlot,
             adminName: dsp.adminName
           });
-          recordStockLedgerEntry({
-            productId: prod.id,
-            size: sz,
-            entryType: "dispatched",
-            source: "partner_dispatch",
-            qty,
-            refId: dsp.id,
-            note: "Partner dispatch · " + p.name + " (" + mode + ")"
+          dspItems.forEach(it => {
+            recordStockLedgerEntry({
+              productId: it.productId,
+              size: it.size,
+              entryType: "dispatched",
+              source: "partner_dispatch",
+              qty: it.qty,
+              refId: dsp.id,
+              note: "Partner dispatch · " + p.name + " (" + mode + ")"
+            });
           });
-          logAudit("DISPATCH_STOCK", "partners/" + p.id, `Dispatched ${qty}× ${prod.nameEn} (${sz}) · ${mode} · ${fmtINR(val)}`);
+          const summaryTxt = dspItems.map(it => `${it.qty}× ${it.productName} (${it.size})`).join(", ");
+          logAudit("DISPATCH_STOCK", "partners/" + p.id, `Batch dispatched ${totalBottles} bottles [${summaryTxt}] · ${mode} · ${fmtINR(totalVal)}`);
+          dd.items = [];
+          dd.qty = "10";
+          dd.partnerId = p.id;
+          dd.mode = mode;
+          const okToast = String(acNow.dspSuccessToast || "Dispatched {bottles} bottles to {partner}!")
+            .replace("{bottles}", String(totalBottles))
+            .replace("{partner}", p.name);
           state.adminErr = "";
-          state.adminMsg = `Dispatched ${qty} × ${prod.nameEn} (${sz}) to ${p.name} (${mode}).`;
+          state.adminMsg = okToast;
+          showToast(okToast);
           render();
         } else if (form.id === "payment-form") {
           const p = state.db.partners.find(x => x.id === String(fd.get("partnerId")));
